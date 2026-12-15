@@ -1,0 +1,22 @@
+@page { size: A4; margin: 15mm 14mm 15mm 14mm; }
+.doc, body.print { font-family: "Segoe UI", Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1a1a1a; }
+body.print { margin: 0; }
+.doc h2, body.print h2 { font-size: 15pt; color: #0b3d6e; border-bottom: 2px solid #0b3d6e; padding-bottom: 5px; margin: 0 0 10px 0; font-weight: 600; }
+.doc h3, body.print h3 { font-size: 11.5pt; color: #0b3d6e; margin: 20px 0 6px 0; padding: 6px 10px; background: #eef3f8; border-left: 4px solid #0b3d6e; font-weight: 600; page-break-after: avoid; }
+.doc h4, body.print h4 { font-size: 10.5pt; margin: 14px 0 4px 0; color: #333; font-weight: 600; border-bottom: 1px dashed #b9cbe0; padding-bottom: 2px; page-break-after: avoid; }
+.m { display: inline-block; background: #c0392b; color: #fff; font-size: 8pt; font-weight: 600; padding: 1px 8px; border-radius: 9px; margin-left: 6px; vertical-align: middle; white-space: nowrap; }
+.m.a { background: #1e7d46; }
+.paper { font-size: 9pt; background: #f4f7fb; border: 1px solid #d3dfec; padding: 6px 10px; margin-bottom: 10px; color: #333; }
+.part { font-weight: 600; font-size: 10pt; color: #0b3d6e; margin: 18px 0 2px 0; border-bottom: 1px solid #b9cbe0; text-transform: uppercase; letter-spacing: .3px; }
+.fix { background: #fff4e5; border-left: 4px solid #e67e22; padding: 5px 9px; margin: 6px 0; font-size: 9.5pt; }
+.ok { background: #eaf7ee; border-left: 4px solid #27ae60; padding: 5px 9px; margin: 6px 0; font-size: 9.5pt; }
+.ref { background: #f3f0fa; border-left: 4px solid #6c4fb3; padding: 4px 9px; margin: 6px 0; font-size: 9pt; color: #444; }
+.small { font-size: 9pt; color: #555; }
+table { border-collapse: collapse; margin: 6px 0 10px 0; font-size: 9.5pt; page-break-inside: avoid; max-width: 100%; }
+th, td { border: 1px solid #a9b8ca; padding: 3px 7px; vertical-align: top; text-align: left; }
+th { background: #e3ebf4; font-weight: 600; }
+pre { font-family: Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 8.4pt; background: #f7f7f7; border: 1px solid #ddd; padding: 6px 8px; line-height: 1.25; white-space: pre; overflow-x: auto; page-break-inside: avoid; }
+code { font-family: Consolas, "Liberation Mono", "DejaVu Sans Mono", monospace; font-size: 9pt; }
+ul, ol { margin: 3px 0 6px 0; padding-left: 22px; }
+p { margin: 4px 0 7px 0; }
+@media print { .fix, .ok, .ref { display: none; } }
