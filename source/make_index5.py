@@ -72,6 +72,7 @@ aside label{font-size:12px;color:#a9c0da;display:block;margin:10px 0 4px}
 #menu{align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-height:44px;padding:8px 14px;font-weight:600;cursor:pointer;margin-bottom:10px}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pgp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:15px}.pgp:empty{display:none}.pgp i{display:inline-block;width:90px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.pgp i b{display:block;height:100%;background:#1e7d46}
 .bar a{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:600}
 .dl{background:var(--acc);color:#fff}
 .ghost{border:1px solid var(--line);color:var(--ink);background:var(--card)}
@@ -95,7 +96,7 @@ select.j{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var
 <main class="content">
 <button id="menu" aria-controls="side" aria-expanded="false">☰ Subjects &amp; papers</button>
 <div class="crumb" id="crumb"></div>
-<div class="bar" id="bar"><select class="j" id="jump" aria-label="Jump to"></select><a class="dl" id="dl" href="#" download>Download PDF</a></div>
+<div class="bar" id="bar"><span class="pgp" id="pgp"></span><a class="dl" id="dl" href="#" download>Download PDF</a></div>
 <div id="msg" role="status"></div>
 <section id="view"></section>
 <div class="bar" style="margin-top:18px"><a class="ghost" id="dlall" href="pdf/All_Papers.pdf" download>Everything in one PDF</a><a class="ghost" href="#report">What was corrected</a></div>
@@ -129,7 +130,7 @@ h3.sub{margin:8px 0 8px;font-size:18px}.key{color:var(--mut);margin-top:14px}a.c
 {
 const D=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
-const sem=$('sem'),nav=$('nav'),view=$('view'),dl=$('dl'),jump=$('jump'),msg=$('msg'),bar=$('bar'),crumb=$('crumb'),side=$('side'),menu=$('menu');
+const sem=$('sem'),nav=$('nav'),view=$('view'),dl=$('dl'),pgp=$('pgp'),msg=$('msg'),bar=$('bar'),crumb=$('crumb'),side=$('side'),menu=$('menu');
 const SEM=D.sems[0];
 sem.innerHTML=D.sems.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')+['II','III','IV'].map(r=>`<option disabled>Semester ${r} — not added yet</option>`).join('');
 const store={get(k){try{return localStorage.getItem('mecse.'+SEM.id+'.'+k)==='1'}catch(e){return false}},set(k,v){try{v?localStorage.setItem('mecse.'+SEM.id+'.'+k,'1'):localStorage.removeItem('mecse.'+SEM.id+'.'+k)}catch(e){}}};
@@ -161,13 +162,12 @@ nav.addEventListener('click',e=>{const t=e.target.closest('button[data-tg]');if(
   const al=e.target.closest('button[data-all]');if(al){openG=al.dataset.all==='1'?new Set(SEM.subjects.map(s=>s.sid)):new Set();LS.set('open',[...openG]);drawNav()}});
 function prevNext(){const i=FLOW.findIndex(f=>f.h===cur);if(i<0)return '';const p=FLOW[i-1],n=FLOW[i+1];
   return `<nav class="pn" aria-label="Previous and next">${p?`<a href="#${p.h}"><small>← Previous</small>${p.s.abbr} · ${p.l}</a>`:'<span></span>'}${n?`<a class="nx" href="#${n.h}"><small>Next →</small>${n.s.abbr} · ${n.l}</a>`:''}</nav>`}
+let pgK=null,pgN='';function setPg(ks,noun){pgK=ks;pgN=noun;if(!ks){pgp.innerHTML='';return}const [d,n,p]=pct(ks);pgp.innerHTML=`<i><b style="width:${p}%"></b></i>${d} of ${n} ${noun} done`}
 function setDl(href,name,label){if(!href){bar.style.display='none';return}bar.style.display='';dl.href=href;dl.dataset.f=name;dl.setAttribute('download',name);dl.textContent=label}
-function fillJump(sel,lab){const hs=[...view.querySelectorAll(sel)];jump.style.display=hs.length?'':'none';
-  jump.innerHTML=`<option value="">${lab}</option>`+hs.map((h,i)=>{if(!h.id)h.id='j'+i;const t=h.textContent.replace(/\s+/g,' ').trim();return `<option value="${h.id}">${t.length>70?t.slice(0,70)+'…':t}</option>`}).join('')}
 function wrapTables(){view.querySelectorAll('.doc table').forEach(t=>{if(t.parentNode.classList.contains('tbl'))return;const w=document.createElement('div');w.className='tbl';t.parentNode.insertBefore(w,t);w.appendChild(t)})}
 const COLS=['CAT-I','CAT-II','Assignment I','Assignment II','Assignment III'];
-function home(){
-  crumb.textContent=SEM.name+' › Overview';setDl('pdf/All_Papers.pdf','ME_CSE_Sem1_All.pdf','Download everything (PDF)');jump.style.display='none';
+function home(){setPg(null);
+  crumb.textContent=SEM.name+' › Overview';setDl('pdf/All_Papers.pdf','ME_CSE_Sem1_All.pdf','Download everything (PDF)');
   const allT=SEM.subjects.flatMap(tkeys),allQ=SEM.subjects.flatMap(qkeys);const [d,n,p]=pct([...allT,...allQ]);
   const th=SEM.subjects.filter(s=>s.kind==='theory'),labs=SEM.subjects.filter(s=>s.kind==='lab');
   const last=LS.get('last',null),lf=last&&FLOW.find(f=>f.h===last);let h=`<div class="hero"><h2>${p}% of Semester I done</h2><p>${d} of ${n} checklist items ticked · topics ${pct(allT)[2]}% · questions ${pct(allQ)[2]}% · ticks are saved in this browser only</p>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div>`;
@@ -181,12 +181,12 @@ function home(){
 }
 function syllabus(s){
   crumb.textContent=`${SEM.name} › ${s.name} › Syllabus & notes`;setDl('pdf/'+s.sylpdf,s.sylpdf,'Download '+s.abbr+' syllabus & notes (PDF)');
-  view.innerHTML=`<article class="doc">${D.syl[s.sid]}</article>`+prevNext();
+  view.innerHTML=`<article class="doc">${D.syl[s.sid]}</article>`+prevNext();setPg(tkeys(s),s.kind==='lab'?'experiments':'topics');
   view.querySelectorAll('input.tk').forEach(c=>{const k='t:'+c.dataset.k;c.dataset.k=k;c.checked=store.get(k);c.closest('.topic').classList.toggle('done',c.checked)});
-  wrapTables();fillJump('.doc h3.unit','Jump to unit…');
+  wrapTables();
 }
-function checklist(s){
-  crumb.textContent=`${SEM.name} › ${s.name} › Checklist`;setDl(null);jump.style.display='none';
+function checklist(s){setPg(null);
+  crumb.textContent=`${SEM.name} › ${s.name} › Checklist`;setDl(null);
   let h=`<article class="doc cl"><h2>${s.name} — checklist</h2>${meter(s.kind==='lab'?'Experiments done':'Topics revised',tkeys(s))}${s.papers.length?meter('Questions answered',qkeys(s)):''}`;
   s.units.forEach((u,ui)=>{h+=`<h3>${s.kind==='lab'?'':'Unit '+(ui+1)+': '}${u.title}</h3>`+u.names.map((n,ti)=>`<label><input type="checkbox" data-k="t:${s.sid}:${ui}:${ti}">${n}</label>`).join('')});
   if(s.papers.length){h+='<h3>Papers — tick each question you have written or revised</h3>';
@@ -197,13 +197,13 @@ function checklist(s){
 }
 function paper(s,p){
   crumb.textContent=`${SEM.name} › ${s.name} › ${p.label}`;setDl('pdf/'+p.pdf,p.pdf,'Download '+s.abbr+' '+p.label+' (PDF)');
-  view.innerHTML=`<article class="doc">${D.papers[p.pid]}</article>`+prevNext();
+  view.innerHTML=`<article class="doc">${D.papers[p.pid]}</article>`+prevNext();setPg(pkeys(p),'questions');
   view.querySelectorAll('.doc h3[data-q]').forEach(h=>{const k='q:'+p.pid+':'+h.dataset.q;const c=document.createElement('input');c.type='checkbox';c.dataset.k=k;c.setAttribute('aria-label','Mark answered');c.checked=store.get(k);h.prepend(c)});
-  wrapTables();fillJump('.doc h3','Jump to question…');
+  wrapTables();
 }
 function route(keep){
   const h=location.hash.slice(1)||'home';cur=h;msg.textContent='';side.classList.remove('open');menu.setAttribute('aria-expanded','false');
-  if(h==='report'){crumb.textContent=SEM.name+' › What was corrected';setDl('pdf/Checking_Report.pdf','Checking_Report.pdf','Download report (PDF)');jump.style.display='none';view.innerHTML=`<article class="doc">${D.report}</article>`;wrapTables()}
+  if(h==='report'){setPg(null);crumb.textContent=SEM.name+' › What was corrected';setDl('pdf/Checking_Report.pdf','Checking_Report.pdf','Download report (PDF)');view.innerHTML=`<article class="doc">${D.report}</article>`;wrapTables()}
   else if(h==='home')home();
   else{const m=h.match(/^([a-z]+)-(syllabus|checklist)$/);
     if(m&&subj(m[1])){m[2]==='syllabus'?syllabus(subj(m[1])):checklist(subj(m[1]))}
@@ -217,8 +217,7 @@ function route(keep){
 menu.addEventListener('click',()=>{const o=side.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){pendingGo=a.dataset.go;if(location.hash==='#'+a.getAttribute('href').slice(1)){e.preventDefault();route()}}});
 document.addEventListener('change',e=>{const c=e.target;if(c.matches('input[type=checkbox][data-k]')){store.set(c.dataset.k,c.checked);const t=c.closest('.topic');if(t)t.classList.toggle('done',c.checked);
-  if(view.querySelector('.cl')){const y=scrollY;route(true);scrollTo(0,y)}else drawNav()}});
-jump.addEventListener('change',()=>{const el=document.getElementById(jump.value);if(el)el.scrollIntoView({behavior:'smooth'});jump.selectedIndex=0});
+  if(view.querySelector('.cl')){const y=scrollY;route(true);scrollTo(0,y)}else{drawNav();setPg(pgK,pgN)}}});
 async function save(a,name,e){if(!downloads)return;e.preventDefault();msg.textContent='Preparing '+name+'…';
   try{const r=await fetch(a.getAttribute('href'));const b=await r.blob();await downloads.save({filename:name,data:b});msg.textContent='Saved '+name+'.'}
   catch(err){msg.textContent=err&&err.code==='declined'?'Download cancelled.':'Could not save here; opening the file instead.';if(!err||err.code!=='declined')window.open(a.href,'_blank')}}
