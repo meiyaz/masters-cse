@@ -1,0 +1,5 @@
+source/tmp_*.html
+source/sections.json
+source/data3.json
+source/pdfjobs.json
+__pycache__/

@@ -1,0 +1,288 @@
+import os
+W = os.path.dirname(os.path.abspath(__file__))
+import json, re
+D = json.load(open(W + '/data3.json'))
+css = open(W + '/site_style.css').read()
+css = re.sub(r'@page[^}]*}', '', css)
+css = re.sub(r'@media print[^}]*}\s*}', '', css)
+blob = json.dumps(D).replace('<', '\\u003c')
+
+page = '''<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b3d6e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ME CSE">
+<title>M.E. CSE study portal — VMKVEC</title>
+<meta name="claude:search" content="Study portal for M.E. Computer Science, chosen by semester. Each subject has its syllabus with unit-wise class notes for revision, a checklist that tracks revised topics and finished questions, and CAT and assignment papers with full answers, each downloadable as PDF. Looks like a course notes site with tabs and progress bars.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f6,#0e1620);--ink:light-dark(#14202b,#e6edf3);--navy:#0b3d6e;--card:light-dark(#fff,#172330);--line:light-dark(#d5dee8,#2a3a4b);--mut:light-dark(#566472,#9fb0c0);--acc:#d9480f;--ok:#1e7d46}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Roboto,Arial,"Liberation Sans",Helvetica,sans-serif;overflow-x:clip}
+button,select,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--navy);color:#fff;padding:18px 16px 0}
+.wrap{max-width:1180px;margin:0 auto}
+.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header h1{margin:0;font-size:clamp(22px,4vw,32px);line-height:1.1;font-weight:650}
+header p{margin:4px 0 12px;color:#c9d8ea;font-size:15px}
+#sem{background:#fff;color:#14202b;border:0;border-radius:8px;min-height:44px;padding:8px 10px;font-size:16px}
+.subs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin}
+.subs button{flex:none;border:0;background:transparent;color:#c9d8ea;padding:12px 14px;border-radius:8px 8px 0 0;cursor:pointer;font-weight:600;min-height:44px}
+.subs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<style>
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+aside{background:var(--navy);color:#dbe6f3;padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside h1{font-size:20px;line-height:1.15;margin:0 0 4px;color:#fff;font-weight:650}
+aside .tag{font-size:12px;line-height:1.35;color:#a9c0da;margin:2px 0 10px}
+#pwa{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+#pwa button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:8px;min-height:40px;padding:6px 10px;font-weight:600;cursor:pointer;text-align:left}
+#pwa small{color:#a9c0da;font-size:12px}
+.toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#14202b;color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+.toast button{background:#d9480f;color:#fff;border:0;border-radius:8px;min-height:40px;padding:6px 12px;font-weight:600;cursor:pointer}
+aside label{font-size:12px;color:#a9c0da;display:block;margin:10px 0 4px}
+#sem{width:100%;background:#fff;color:#14202b;border:0;border-radius:8px;min-height:44px;padding:8px 10px;font-size:16px}
+.nav{list-style:none;margin:8px 0 0;padding:0}
+.nav a{display:flex;justify-content:space-between;gap:8px;align-items:center;color:#dbe6f3;text-decoration:none;padding:9px 10px;border-radius:8px;min-height:40px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,.08)}
+.nav a[aria-current=page]{background:#fff;color:#0b3d6e}
+.nav .lv2 a{font-weight:500;padding-left:24px;font-size:15px;min-height:36px}
+.nav .pc{font-size:12px;font-weight:600;opacity:.85}
+.nav .sep{font-size:12px;color:#a9c0da;margin:14px 10px 4px;display:flex;justify-content:space-between;align-items:center}
+.nav .sep button{background:none;border:0;color:#a9c0da;font-size:12px;cursor:pointer;padding:4px 0;text-decoration:underline}
+.grp{border-top:1px solid rgba(255,255,255,.16);padding:4px 0}
+.grp:last-of-type{border-bottom:1px solid rgba(255,255,255,.16)}
+.gh{display:flex;align-items:center;gap:2px}
+.gh a{flex:1}
+.gh button{flex:none;width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:#dbe6f3;cursor:pointer;font-size:16px;transition:transform .15s}
+.gh button:hover{background:rgba(255,255,255,.08)}
+.grp.open .gh button{transform:rotate(90deg)}
+.grp .lv2{display:none;border-left:2px solid rgba(255,255,255,.18);margin:2px 0 6px 18px}
+.grp.open .lv2{display:block}
+.nav .lv2 a{padding-left:12px}
+.gh small{display:block;font-weight:400;font-size:11px;color:#a9c0da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh a[aria-current=page] small{color:#4b6580}
+.pn{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;max-width:1000px;margin-top:16px}
+.pn a{flex:1 1 220px;display:block;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;text-decoration:none;min-height:44px}
+.pn a small{display:block;color:var(--mut);font-size:12px}.pn a.nx{text-align:right}
+.cont{display:inline-flex;margin-top:12px;background:var(--navy);color:#fff;text-decoration:none;border-radius:8px;padding:10px 16px;font-weight:600;min-height:44px;align-items:center}
+.lvl .secs a{font-size:12px;font-weight:500}.doc h3 .m{flex:none}.secs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.secs a{font-size:12px;padding:3px 9px;border-radius:12px;background:var(--bg);color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+#menu{display:none}
+.content{padding:18px 18px 48px;min-width:0}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:10px}
+@media(max-width:860px){.app{grid-template-columns:1fr}aside{position:fixed;inset:0 auto 0 0;width:86%;max-width:320px;z-index:20;transform:translateX(-105%);transition:transform .2s}
+ aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}#menu{display:inline-flex}}
+#menu{align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;min-height:44px;padding:8px 14px;font-weight:600;cursor:pointer;margin-bottom:10px}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pgp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:15px}.pgp:empty{display:none}.pgp i{display:inline-block;width:90px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.pgp i b{display:block;height:100%;background:#1e7d46}
+.bar a{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:8px;text-decoration:none;font-weight:600}
+.dl{background:var(--acc);color:#fff}
+.ghost{border:1px solid var(--line);color:var(--ink);background:var(--card)}
+select.j{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;max-width:100%}
+#msg{font-size:14px;color:var(--mut);min-height:18px;margin:-4px 0 8px}
+.doc{background:#fff;color:#1a1a1a;border-radius:10px;padding:clamp(16px,4vw,40px);box-shadow:0 1px 3px rgba(0,0,0,.12);max-width:1000px}
+.doc .tbl{overflow-x:auto}.doc table{font-size:14px}
+.doc h3{scroll-margin-top:12px;display:flex;gap:10px;align-items:flex-start}
+.doc h3.unit{background:#0b3d6e;color:#fff;border:0}
+.doc .topic{border-bottom:1px solid #e6ecf2;padding-bottom:6px}
+.doc .topic h4{display:flex;gap:10px;align-items:center;font-size:16px;border:0;margin-top:16px}
+.doc .syl{background:#f4f7fb;padding:6px 10px;border:1px solid #d3dfec}
+.doc input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#1e7d46;margin-top:1px;cursor:pointer}
+.doc .done{opacity:.75}
+.prac{font-size:14px}.prac a{display:inline-block;margin:2px 4px 2px 0;padding:3px 10px;border-radius:12px;background:#e8eef6;color:#0b3d6e;text-decoration:none;font-weight:600}
+</style>
+<div class="app">
+<aside id="side"><h1>M.E. CSE study portal</h1><p class="tag">VMKVEC — Vinayaka Mission's Kirupananda Variyar Engineering College, Salem</p><div id="pwa"></div>
+<label for="sem">Semester</label><select id="sem"></select>
+<ul class="nav" id="nav"></ul></aside>
+<main class="content">
+<button id="menu" aria-controls="side" aria-expanded="false">☰ Subjects &amp; papers</button>
+<div class="crumb" id="crumb"></div>
+<div class="bar" id="bar"><span class="pgp" id="pgp"></span><a class="dl" id="dl" href="#" download>Download PDF</a></div>
+<div id="msg" role="status"></div>
+<section id="view"></section>
+<div class="bar" style="margin-top:18px"><a class="ghost" id="dlall" href="pdf/All_Papers.pdf" download>Everything in one PDF</a><a class="ghost" href="#report">What was corrected</a></div>
+</main></div>
+<style>
+.ov{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+.lvl{border-collapse:collapse;width:100%;font-size:14px;min-width:820px}
+.lvl th,.lvl td{border:0;border-bottom:1px solid var(--line);padding:10px 10px;text-align:left;vertical-align:middle;background:transparent;color:var(--ink)}
+.lvl thead th{font-size:12px;color:var(--mut);font-weight:600;white-space:nowrap}
+.lvl tbody th a{color:var(--ink);font-weight:700;text-decoration:none;font-size:16px}.lvl tbody th small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.lvl .lv{display:flex;justify-content:space-between;gap:6px;font-size:13px}.lvl .lv span{color:var(--mut)}
+.lvl .na{color:var(--mut)}.lvl tr.tot th,.lvl tr.tot td{background:light-dark(#f4f7fb,#1d2b3a)}
+h3.sub{margin:8px 0 8px;font-size:18px}.key{color:var(--mut);margin-top:14px}a.card{text-decoration:none;display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;cursor:pointer;color:var(--ink);text-align:left;font:inherit}
+.card h3{margin:0 0 2px;font-size:18px}.card .c{color:var(--mut);font-size:13px;margin:0 0 10px}
+.meter{font-size:13px;color:var(--mut);margin-top:8px}
+.track{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:3px}.track i{display:block;height:100%;background:var(--ok)}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.hero h2{margin:0 0 4px;font-size:clamp(22px,3vw,28px)}.hero p{margin:0;color:var(--mut)}
+.big{font-size:40px;font-weight:700;color:var(--ok);line-height:1}
+.cl h3{margin:20px 0 6px;font-size:17px}
+.cl label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.cl input{width:22px;height:22px;flex:none;accent-color:#1e7d46}
+.cl .pp{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.cl .pp label{border:1px solid var(--line);border-radius:16px;padding:4px 10px;font-size:14px}
+.reset{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+</style>
+<script type="application/json" id="data">''' + blob + '''</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const sem=$('sem'),nav=$('nav'),view=$('view'),dl=$('dl'),pgp=$('pgp'),msg=$('msg'),bar=$('bar'),crumb=$('crumb'),side=$('side'),menu=$('menu');
+const SEM=D.sems[0];
+sem.innerHTML=D.sems.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')+['II','III','IV'].map(r=>`<option disabled>Semester ${r} — not added yet</option>`).join('');
+const store={get(k){try{return localStorage.getItem('mecse.'+SEM.id+'.'+k)==='1'}catch(e){return false}},set(k,v){try{v?localStorage.setItem('mecse.'+SEM.id+'.'+k,'1'):localStorage.removeItem('mecse.'+SEM.id+'.'+k)}catch(e){}}};
+let downloads=null;try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{downloads=d}).catch(()=>{})}catch(e){}
+const subj=sid=>SEM.subjects.find(s=>s.sid===sid);
+const tkeys=s=>s.units.flatMap((u,ui)=>u.names.map((_,ti)=>`t:${s.sid}:${ui}:${ti}`));
+const pkeys=p=>p.qs.map(q=>`q:${p.pid}:${q}`);
+const qkeys=s=>s.papers.flatMap(pkeys);
+const pct=ks=>{const n=ks.length,d=ks.filter(k=>store.get(k)).length;return [d,n,n?Math.round(100*d/n):0]};
+const meter=(label,ks)=>{const [d,n,p]=pct(ks);return `<div class="meter">${label}: ${d}/${n} (${p}%)<div class="track"><i style="width:${p}%"></i></div></div>`};
+const cell=ks=>{if(!ks.length)return '<td class="na">—</td>';const [d,n,p]=pct(ks);return `<td><div class="lv"><b>${p}%</b><span>${d}/${n}</span></div><div class="track"><i style="width:${p}%;background:${p===100?'#1e7d46':p>=50?'#2f7fbf':p>0?'#d9480f':'transparent'}"></i></div></td>`};
+let pendingGo=null,cur='home';
+const LS={get(k,d){try{const v=localStorage.getItem('mecse.ui.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mecse.ui.'+k,JSON.stringify(v))}catch(e){}}};
+let openG=new Set(LS.get('open',[]));
+const seq=s=>[[s.sid+'-syllabus','Syllabus & notes'],...(s.papers.length?[[s.sid+'-checklist','Checklist']]:[[s.sid+'-checklist','Checklist']]),...s.papers.map(p=>[p.pid,p.label])];
+const FLOW=SEM.subjects.flatMap(s=>seq(s).map(([h,l])=>({h,l,s})));
+const ownerOf=h=>SEM.subjects.find(s=>h.startsWith(s.sid+'-'));
+function drawNav(){
+  const h=cur;const own=ownerOf(h);if(own)openG.add(own.sid);
+  const [,,tp]=pct([...SEM.subjects.flatMap(tkeys),...SEM.subjects.flatMap(qkeys)]);
+  let o=`<li><a href="#home" ${h==='home'?'aria-current="page"':''}>Overview <span class="pc">${tp}%</span></a></li><li class="sep">Subjects <span><button data-all="1">Expand all</button> · <button data-all="0">Collapse all</button></span></li>`;
+  for(const s of SEM.subjects){const isOpen=openG.has(s.sid);const [,,sp]=pct([...tkeys(s),...qkeys(s)]);
+    o+=`<li class="grp${isOpen?' open':''}"><div class="gh"><a href="#${s.sid}-syllabus" ${own===s&&h===s.sid+'-syllabus'?'aria-current="page"':''}><span>${s.abbr}<small>${s.name}</small></span><span class="pc">${sp}%</span></a><button data-tg="${s.sid}" aria-expanded="${isOpen}" aria-label="Show ${s.abbr} sections">›</button></div>`;
+    o+='<ul class="nav lv2">'+seq(s).map(([k,l])=>{const p=s.papers.find(x=>x.pid===k);const ks=k.endsWith('-syllabus')?tkeys(s):p?pkeys(p):null;return `<li><a href="#${k}" ${k===h?'aria-current="page"':''}>${l}${ks?` <span class="pc">${pct(ks)[2]}%</span>`:''}</a></li>`}).join('')+'</ul></li>'}
+  o+=`<li class="sep">More</li><li><a href="#report" ${h==='report'?'aria-current="page"':''}>What was corrected</a></li>`;
+  nav.innerHTML=o;LS.set('open',[...openG]);
+}
+nav.addEventListener('click',e=>{const t=e.target.closest('button[data-tg]');if(t){e.preventDefault();const id=t.dataset.tg;openG.has(id)?openG.delete(id):openG.add(id);LS.set('open',[...openG]);const g=t.closest('.grp');g.classList.toggle('open');t.setAttribute('aria-expanded',g.classList.contains('open'));return}
+  const al=e.target.closest('button[data-all]');if(al){openG=al.dataset.all==='1'?new Set(SEM.subjects.map(s=>s.sid)):new Set();LS.set('open',[...openG]);drawNav()}});
+function prevNext(){const i=FLOW.findIndex(f=>f.h===cur);if(i<0)return '';const p=FLOW[i-1],n=FLOW[i+1];
+  return `<nav class="pn" aria-label="Previous and next">${p?`<a href="#${p.h}"><small>← Previous</small>${p.s.abbr} · ${p.l}</a>`:'<span></span>'}${n?`<a class="nx" href="#${n.h}"><small>Next →</small>${n.s.abbr} · ${n.l}</a>`:''}</nav>`}
+let pgK=null,pgN='';function setPg(ks,noun){pgK=ks;pgN=noun;if(!ks){pgp.innerHTML='';return}const [d,n,p]=pct(ks);pgp.innerHTML=`<i><b style="width:${p}%"></b></i>${d} of ${n} ${noun} done`}
+function setDl(href,name,label){if(!href){bar.style.display='none';return}bar.style.display='';dl.href=href;dl.dataset.f=name;dl.setAttribute('download',name);dl.textContent=label}
+function wrapTables(){view.querySelectorAll('.doc table').forEach(t=>{if(t.parentNode.classList.contains('tbl'))return;const w=document.createElement('div');w.className='tbl';t.parentNode.insertBefore(w,t);w.appendChild(t)})}
+const COLS=['CAT-I','CAT-II','Assignment I','Assignment II','Assignment III'];
+function home(){setPg(null);
+  crumb.textContent=SEM.name+' › Overview';setDl('pdf/All_Papers.pdf','ME_CSE_Sem1_All.pdf','Download everything (PDF)');
+  const allT=SEM.subjects.flatMap(tkeys),allQ=SEM.subjects.flatMap(qkeys);const [d,n,p]=pct([...allT,...allQ]);
+  const th=SEM.subjects.filter(s=>s.kind==='theory'),labs=SEM.subjects.filter(s=>s.kind==='lab');
+  const last=LS.get('last',null),lf=last&&FLOW.find(f=>f.h===last);let h=`<div class="hero"><h2>${p}% of Semester I done</h2><p>${d} of ${n} checklist items ticked · topics ${pct(allT)[2]}% · questions ${pct(allQ)[2]}% · ticks are saved in this browser only</p>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div>`;
+  h+=`<div class="ov"><table class="lvl"><thead><tr><th>Subject</th>${COLS.map(c=>`<th>${c.replace('Assignment','Asg')}</th>`).join('')}<th>Topics revised</th><th>All questions</th></tr></thead><tbody>`;
+  for(const s of th){const pp=l=>s.papers.find(x=>x.label===l);
+    h+=`<tr><th scope="row"><a href="#${s.sid}-checklist">${s.abbr}</a><small>${s.name}</small><span class="secs">${seq(s).map(([k,l])=>`<a href="#${k}">${l.replace('Assignment','Asg').replace('Syllabus & notes','Notes')}</a>`).join('')}</span></th>${COLS.map(c=>{const x=pp(c);return x?cell(pkeys(x)).replace('<td>',`<td data-l="${c}">`):'<td class="na">—</td>'}).join('')}${cell(tkeys(s)).replace('<td>','<td data-l="Topics">')}${cell(qkeys(s)).replace('<td>','<td data-l="Questions">')}</tr>`}
+  h+=`<tr class="tot"><th scope="row">All theory</th>${COLS.map(c=>cell(th.flatMap(s=>{const x=s.papers.find(y=>y.label===c);return x?pkeys(x):[]})).replace('<td>',`<td data-l="${c}">`)).join('')}${cell(th.flatMap(tkeys)).replace('<td>','<td data-l="Topics">')}${cell(th.flatMap(qkeys)).replace('<td>','<td data-l="Questions">')}</tr></tbody></table></div>`;
+  h+=`<h3 class="sub">Labs</h3><div class="grid">`+labs.map(s=>`<a class="card" href="#${s.sid}-syllabus"><h3>${s.name}</h3><p class="c">${s.code}</p>${meter('Experiments done',tkeys(s))}</a>`).join('')+'</div>';
+  h+=`<p class="small key">Bar colours: <span style="color:#d9480f">started</span> · <span style="color:#2f7fbf">half way</span> · <span style="color:#1e7d46">complete</span>. Tick questions on each paper page, or tick topics on the Syllabus &amp; notes and Checklist pages.</p>`;
+  view.innerHTML=h;
+}
+function syllabus(s){
+  crumb.textContent=`${SEM.name} › ${s.name} › Syllabus & notes`;setDl('pdf/'+s.sylpdf,s.sylpdf,'Download '+s.abbr+' syllabus & notes (PDF)');
+  view.innerHTML=`<article class="doc">${D.syl[s.sid]}</article>`+prevNext();setPg(tkeys(s),s.kind==='lab'?'experiments':'topics');
+  view.querySelectorAll('input.tk').forEach(c=>{const k='t:'+c.dataset.k;c.dataset.k=k;c.checked=store.get(k);c.closest('.topic').classList.toggle('done',c.checked)});
+  wrapTables();
+}
+function checklist(s){setPg(null);
+  crumb.textContent=`${SEM.name} › ${s.name} › Checklist`;setDl(null);
+  let h=`<article class="doc cl"><h2>${s.name} — checklist</h2>${meter(s.kind==='lab'?'Experiments done':'Topics revised',tkeys(s))}${s.papers.length?meter('Questions answered',qkeys(s)):''}`;
+  s.units.forEach((u,ui)=>{h+=`<h3>${s.kind==='lab'?'':'Unit '+(ui+1)+': '}${u.title}</h3>`+u.names.map((n,ti)=>`<label><input type="checkbox" data-k="t:${s.sid}:${ui}:${ti}">${n}</label>`).join('')});
+  if(s.papers.length){h+='<h3>Papers — tick each question you have written or revised</h3>';
+    s.papers.forEach(p=>{h+=`<p style="margin:10px 0 0"><b>${p.label}</b> · ${pct(pkeys(p))[2]}% · <a href="#${p.pid}">open paper</a></p><div class="pp">`+p.qs.map(q=>`<label><input type="checkbox" data-k="q:${p.pid}:${q}">${q.replace(/^A\d |^A-I+ /,'')}</label>`).join('')+'</div>'})}
+  h+=`<p><button class="reset" id="reset">Clear ticks for ${s.abbr}</button></p></article>`+prevNext();
+  view.innerHTML=h;view.querySelectorAll('input[data-k]').forEach(c=>c.checked=store.get(c.dataset.k));
+  $('reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){[...tkeys(s),...qkeys(s)].forEach(k=>store.set(k,false));route()}else{b.dataset.c='1';b.textContent='Click again to clear all '+s.abbr+' ticks'}};
+}
+function paper(s,p){
+  crumb.textContent=`${SEM.name} › ${s.name} › ${p.label}`;setDl('pdf/'+p.pdf,p.pdf,'Download '+s.abbr+' '+p.label+' (PDF)');
+  view.innerHTML=`<article class="doc">${D.papers[p.pid]}</article>`+prevNext();setPg(pkeys(p),'questions');
+  view.querySelectorAll('.doc h3[data-q]').forEach(h=>{const k='q:'+p.pid+':'+h.dataset.q;const c=document.createElement('input');c.type='checkbox';c.dataset.k=k;c.setAttribute('aria-label','Mark answered');c.checked=store.get(k);h.prepend(c)});
+  wrapTables();
+}
+function route(keep){
+  const h=location.hash.slice(1)||'home';cur=h;msg.textContent='';side.classList.remove('open');menu.setAttribute('aria-expanded','false');
+  if(h==='report'){setPg(null);crumb.textContent=SEM.name+' › What was corrected';setDl('pdf/Checking_Report.pdf','Checking_Report.pdf','Download report (PDF)');view.innerHTML=`<article class="doc">${D.report}</article>`;wrapTables()}
+  else if(h==='home')home();
+  else{const m=h.match(/^([a-z]+)-(syllabus|checklist)$/);
+    if(m&&subj(m[1])){m[2]==='syllabus'?syllabus(subj(m[1])):checklist(subj(m[1]))}
+    else{let f=null;for(const s of SEM.subjects)for(const p of s.papers)if(p.pid===h)f=[s,p];if(f)paper(...f);else{cur='home';home()}}}
+  if(FLOW.some(f=>f.h===cur))LS.set('last',cur);
+  drawNav();
+  if(keep)return;
+  if(pendingGo){const el=document.getElementById(pendingGo);pendingGo=null;if(el){el.scrollIntoView();return}}
+  window.scrollTo(0,0);
+}
+menu.addEventListener('click',()=>{const o=side.classList.toggle('open');menu.setAttribute('aria-expanded',o)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-go]');if(a){pendingGo=a.dataset.go;if(location.hash==='#'+a.getAttribute('href').slice(1)){e.preventDefault();route()}}});
+document.addEventListener('change',e=>{const c=e.target;if(c.matches('input[type=checkbox][data-k]')){store.set(c.dataset.k,c.checked);const t=c.closest('.topic');if(t)t.classList.toggle('done',c.checked);
+  if(view.querySelector('.cl')){const y=scrollY;route(true);scrollTo(0,y)}else{drawNav();setPg(pgK,pgN)}}});
+async function save(a,name,e){if(!downloads)return;e.preventDefault();msg.textContent='Preparing '+name+'…';
+  try{const r=await fetch(a.getAttribute('href'));const b=await r.blob();await downloads.save({filename:name,data:b});msg.textContent='Saved '+name+'.'}
+  catch(err){msg.textContent=err&&err.code==='declined'?'Download cancelled.':'Could not save here; opening the file instead.';if(!err||err.code!=='declined')window.open(a.href,'_blank')}}
+dl.addEventListener('click',e=>save(dl,dl.dataset.f,e));
+$('dlall').addEventListener('click',e=>save($('dlall'),'ME_CSE_Sem1_All.pdf',e));
+window.addEventListener('hashchange',()=>route());route();
+/* ---------- PWA: install, offline, updates (works when served from GitHub Pages) ---------- */
+const pwaBox=$('pwa');let deferred=null,offMsg='';
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+function pwaUI(){let o='';
+  if(deferred&&!standalone)o+='<button id="inst">⤓ Install app</button>';
+  if('serviceWorker' in navigator&&navigator.serviceWorker.controller)o+=`<button id="offl">⇩ Save all PDFs for offline</button><small id="offs">${offMsg}</small>`;
+  pwaBox.innerHTML=o;
+  const i=$('inst');if(i)i.onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;pwaUI()};
+  const f=$('offl');if(f)f.onclick=async()=>{const st={set textContent(v){offMsg=v;const e=$('offs');if(e)e.textContent=v}};const list=['pdf/All_Papers.pdf','pdf/Checking_Report.pdf',...SEM.subjects.flatMap(s=>['pdf/'+s.sylpdf,...s.papers.map(p=>'pdf/'+p.pdf)])];
+    try{const c=await caches.open('mecse-pdf');let n=0;for(const u of list){if(!(await c.match(u))){const r=await fetch(u);if(r.ok)await c.put(u,r)}n++;st.textContent=`Saved ${n} of ${list.length} PDFs`}st.textContent='All PDFs available offline'}catch(e){st.textContent='Could not save PDFs offline here'}};
+}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;pwaUI()});
+addEventListener('appinstalled',()=>{deferred=null;pwaUI()});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude|claudeusercontent/.test(location.hostname)){
+  try{navigator.serviceWorker.register('sw.js').then(reg=>{
+    const ask=w=>{const t=document.createElement('div');t.className='toast';t.innerHTML='A new version is available <button>Reload</button>';t.querySelector('button').onclick=()=>{w.postMessage('skip');};document.body.appendChild(t)};
+    if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);
+    reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w)})});
+    navigator.serviceWorker.ready.then(pwaUI);
+  }).catch(()=>{});
+  let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});}catch(e){}
+}
+pwaUI();
+
+}
+</script>
+</body></html>'''
+page = page.replace('</style>\n<script type="application/json"', '</style>\n<style>' + css + '</style>\n<script type="application/json"', 1)
+OUTFILE=W + '/../docs/index.html'
+open(OUTFILE, 'w').write(page)
+print(len(page))
+import time, json as _j
+man={"name":"M.E. CSE study portal — VMKVEC","short_name":"ME CSE","description":"Syllabus notes, checklist, CAT and assignment answers with PDFs for M.E. CSE at VMKVEC.","start_url":"./","scope":"./","display":"standalone","orientation":"any","background_color":"#eef2f6","theme_color":"#0b3d6e",
+ "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
+OUTD=os.path.dirname(OUTFILE)
+open(os.path.join(OUTD,'manifest.webmanifest'),'w').write(_j.dumps(man,indent=1))
+VER=time.strftime('%Y%m%d%H%M%S')
+open(os.path.join(OUTD,'sw.js'),'w').write("""// Service worker for the M.E. CSE study portal. Version changes on every build.
+const V='mecse-shell-%s';
+const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/favicon.png'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mecse-shell-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
+  if(u.pathname.endsWith('.pdf')){e.respondWith(caches.open('mecse-pdf').then(async c=>{const hit=await c.match(e.request,{ignoreSearch:true});if(hit)return hit;const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r}));return}
+  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(V).then(c=>c.put('index.html',cp));return r}).catch(()=>caches.match('index.html')));return}
+  e.respondWith(caches.match(e.request).then(h=>h||fetch(e.request)));
+});
+""" % VER)
+print('pwa files written', VER)
