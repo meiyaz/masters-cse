@@ -179,8 +179,7 @@ const cloud={cfg:(()=>{try{return JSON.parse(localStorage.getItem(TK))||null}cat
   saveCfg(){try{this.cfg?localStorage.setItem(TK,JSON.stringify(this.cfg)):localStorage.removeItem(TK)}catch(e){}},
   async sql(stmts,token){const body={requests:stmts.map(([sql,args])=>({type:'execute',stmt:{sql,args:(args||[]).map(v=>({type:'text',value:String(v)}))}})).concat([{type:'close'}])};
     const r=await fetch(TURL+'/v2/pipeline',{method:'POST',cache:'no-store',headers:{'Authorization':'Bearer '+(token||this.cfg.token),'Content-Type':'application/json'},body:JSON.stringify(body)});
-    if(r.status===401||r.status===403){const e=new Error('auth');e.code=401;throw e}
-    if(!r.ok){const e=new Error('http '+r.status);e.code=r.status;throw e}
+    if(!r.ok){let t='';try{t=await r.text()}catch(x){}let m=t;try{m=JSON.parse(t).error||t}catch(x){}const auth=r.status===401||r.status===403||/jwt|token|auth|unauthori/i.test(t);const e=new Error(m||('HTTP '+r.status));e.code=auth?401:r.status;throw e}
     const j=await r.json();const bad=(j.results||[]).find(x=>x.type==='error');if(bad){const e=new Error(bad.error&&bad.error.message||'sql');e.code='sql';throw e}
     return j.results.filter(x=>x.type==='ok').map(x=>x.response&&x.response.result)},
   async connect(token){await this.sql([['CREATE TABLE IF NOT EXISTS progress (id TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL)']],token);
@@ -221,7 +220,7 @@ function authModal(){const w=document.createElement('div');w.className='modal';
   w.querySelector('[data-x]').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});f.tk.focus();
   f.onsubmit=async e=>{e.preventDefault();const tk=f.tk.value.trim();er.textContent='Connecting…';
     try{await cloud.connect(tk);close()}
-    catch(x){er.textContent=x.code===401?'Turso rejected that token. Use a database token for "masters" (not the platform API token).':x.code==='sql'?'Database error: '+x.message:'Could not reach Turso. Check your internet connection.'}}}
+    catch(x){er.textContent=x.code===401?'Turso rejected that token ('+x.message+'). Create a new database token for "masters" (read & write) and paste it here.':x.code==='sql'?'Database error: '+x.message:x.code?'Turso error '+x.code+': '+x.message:'Could not reach Turso. Check your internet connection.'}}}
 let downloads=null;try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{downloads=d}).catch(()=>{})}catch(e){}
 const subj=sid=>SEM.subjects.find(s=>s.sid===sid);
 const tkeys=s=>s.units.flatMap((u,ui)=>u.names.map((_,ti)=>`t:${s.sid}:${ui}:${ti}`));
