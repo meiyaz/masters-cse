@@ -173,9 +173,10 @@ const saveLocal=()=>{try{localStorage.setItem(CK,JSON.stringify(ST))}catch(e){}}
 const store={get(k){const e=ST.t[k];return !!(e&&e.v)},set(k,v){ST.t[k]={v:v?1:0,ts:Date.now()};saveLocal();cloud.push()}};
 const LS={get(k,d){return k in ST.ui?ST.ui[k]:d},set(k,v){ST.ui[k]=v;saveLocal();cloud.push(true)}};
 const TK='mecse.turso',TURL='https://masters-meiyaz.aws-ap-south-1.turso.io',ROW='me';
-const cloud={cfg:(()=>{try{return JSON.parse(localStorage.getItem(TK))||null}catch(e){return null}})(),status:'off',timer:null,busy:false,
+const TDEF='eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTc0NDUwMTYsImlkIjoiMDFhMjdmYjUtZjAwMS03Y2E5LTg0MGQtMDNjYjIyOTVmN2NkIiwia2lkIjoiUm1CTl9Hb2JFbDNuWlRRWUp5MUdOVGp5U0Z2R28xU21zN1ZQN0lyU1ZkYyIsInJpZCI6ImFiOWI4MTJkLTFhYjMtNDQ5MS1hYjljLWU2M2Y1MDY1NTAwMiJ9.CNEuK8sqvh3xSaRR9DnzN4vfVutY2z4ZUsjL03uUJHOt8WAFfzypfwU1KA7An6YXnsJSjmXauL4hYFdP3eBdAQ'; // built-in database token (public site: anyone can read it)
+const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}catch(e){}return c&&c.token?c:(c&&c.off?c:{token:TDEF,builtin:1})})(),status:'off',timer:null,busy:false,
   ok(){return !/claude|claudeusercontent/.test(location.hostname)},
-  get user(){return this.cfg&&this.cfg.token?this.cfg:null},
+  get user(){return this.cfg&&this.cfg.token&&!this.cfg.off?this.cfg:null},
   saveCfg(){try{this.cfg?localStorage.setItem(TK,JSON.stringify(this.cfg)):localStorage.removeItem(TK)}catch(e){}},
   async sql(stmts,token){const body={requests:stmts.map(([sql,args])=>({type:'execute',stmt:{sql,args:(args||[]).map(v=>({type:'text',value:String(v)}))}})).concat([{type:'close'}])};
     const r=await fetch(TURL+'/v2/pipeline',{method:'POST',cache:'no-store',headers:{'Authorization':'Bearer '+(token||this.cfg.token),'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -184,7 +185,7 @@ const cloud={cfg:(()=>{try{return JSON.parse(localStorage.getItem(TK))||null}cat
     return j.results.filter(x=>x.type==='ok').map(x=>x.response&&x.response.result)},
   async connect(token){await this.sql([['CREATE TABLE IF NOT EXISTS progress (id TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL)']],token);
     this.cfg={token};this.saveCfg();await this.pull()},
-  disconnect(){this.cfg=null;this.saveCfg();this.set('off')},
+  disconnect(){this.cfg={off:1};this.saveCfg();this.set('off')},
   init(){if(!this.ok()){acct();return}
     addEventListener('online',()=>this.pull());document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.pull()});
     if(this.user)this.pull();else acct()},
@@ -193,7 +194,7 @@ const cloud={cfg:(()=>{try{return JSON.parse(localStorage.getItem(TK))||null}cat
     ST.ui=Object.assign({},r.ui||{},ST.ui);return ch},
   fail(e){this.set(e&&e.code===401?'auth':'err')},
   async pull(){if(!this.user||this.busy||!navigator.onLine)return;this.busy=true;this.set('wait');
-    try{const [res]=await this.sql([['SELECT data FROM progress WHERE id = ?',[ROW]]]);
+    try{const [,res]=await this.sql([['CREATE TABLE IF NOT EXISTS progress (id TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL)'],['SELECT data FROM progress WHERE id = ?',[ROW]]]);
       const row=res&&res.rows&&res.rows[0];let data=null;if(row){const c=row[0];try{data=JSON.parse(c&&typeof c==='object'?c.value:c)}catch(e){}}
       const ch=this.merge(data);saveLocal();if(ch)route(true);this.busy=false;await this.write()}
     catch(e){this.busy=false;this.fail(e)}},
@@ -204,7 +205,7 @@ const cloud={cfg:(()=>{try{return JSON.parse(localStorage.getItem(TK))||null}cat
   set(st){this.status=st;acct()}};
 function acct(){const a=$('acct');if(!a)return;
   if(!cloud.ok()){a.innerHTML=`<span title="Cloud sync works in the GitHub Pages app."><span class="dot off"></span> Saved on this device</span>`;return}
-  if(!cloud.user){a.innerHTML=`<span><span class="dot off"></span> Not synced</span><button class="pri" id="si">Turn on sync</button>`;$('si').onclick=()=>authModal();return}
+  if(!cloud.user){a.innerHTML=`<span><span class="dot off"></span> Not synced</span><button class="pri" id="si">Turn on sync</button>`;$('si').onclick=()=>{cloud.connect(TDEF).catch(()=>authModal())};return}
   const m={ok:['','Synced'],wait:['wait','Syncing…'],err:['off','Offline - will sync later'],auth:['off','Token expired - reconnect']}[cloud.status]||['wait','Syncing…'];
   a.innerHTML=`<span title="Saved to your Turso database (masters)"><span class="dot ${m[0]}"></span> ${m[1]} · Turso</span>`+(cloud.status==='auth'?'<button class="pri" id="rc">Reconnect</button>':'')+`<button id="so">Turn off</button>`;
   if($('rc'))$('rc').onclick=()=>authModal();
