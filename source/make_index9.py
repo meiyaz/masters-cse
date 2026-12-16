@@ -1,6 +1,6 @@
 import os
-W = os.path.dirname(os.path.abspath(__file__))
 import json, re
+W = '/home/claude/work'
 D = json.load(open(W + '/data3.json'))
 css = open(W + '/site_style.css').read()
 css = re.sub(r'@page[^}]*}', '', css)
@@ -44,9 +44,21 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 aside{background:var(--navy);color:#dbe6f3;padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
 aside h1{font-size:20px;line-height:1.15;margin:0 0 4px;color:#fff;font-weight:650}
 aside .tag{font-size:12px;line-height:1.35;color:#a9c0da;margin:2px 0 10px}
-#pwa{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
-#pwa button{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;border-radius:8px;min-height:40px;padding:6px 10px;font-weight:600;cursor:pointer;text-align:left}
-#pwa small{color:#a9c0da;font-size:12px}
+#q{width:100%;margin:10px 0 2px;min-height:44px;border-radius:8px;border:0;padding:8px 12px;font-size:16px;background:#fff;color:#14202b}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}.topbar .crumb{margin:0}
+#acct{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+#acct button{min-height:40px;border-radius:8px;padding:6px 14px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#acct button.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#1e7d46}.dot.off{background:#d9480f}.dot.wait{background:#c9a400}
+.modal{position:fixed;inset:0;background:rgba(10,20,30,.55);display:grid;place-items:center;z-index:60;padding:16px}
+.modal form{background:var(--card);color:var(--ink);border-radius:14px;padding:22px;width:min(420px,100%);display:grid;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.modal h2{margin:0;font-size:22px}.modal p{margin:0;color:var(--mut);font-size:14px}
+.modal input{min-height:46px;border-radius:8px;border:1px solid var(--line);padding:8px 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.modal .row{display:flex;flex-wrap:wrap;gap:8px}.modal button{min-height:44px;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.modal button.pri{background:var(--navy);color:#fff;border-color:var(--navy)}.modal .err{color:#c0392b;font-size:14px;min-height:18px}
+.res{display:grid;gap:8px;max-width:1000px}.res a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none}.res a small{display:block;color:var(--mut);font-size:12px}.res mark{background:#ffe08a;color:inherit}
+.elx{background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:16px;margin-top:14px}.elx h3{margin:0 0 4px;font-size:18px}.elx p{margin:0;color:var(--mut)}
+@media(max-width:700px){.ov{border:0;background:transparent}.lvl{min-width:0!important}.lvl,.lvl tbody{display:block;width:100%}.lvl .secs{flex-wrap:wrap}.lvl thead{display:none}.lvl tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}.lvl tbody th{grid-column:1/-1;border:0;padding:0}.lvl td{border:0;padding:0}.lvl td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mut)}.lvl td.na{display:none}}
 .toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#14202b;color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center;z-index:50;box-shadow:0 4px 18px rgba(0,0,0,.3)}
 .toast button{background:#d9480f;color:#fff;border:0;border-radius:8px;min-height:40px;padding:6px 12px;font-weight:600;cursor:pointer}
 aside label{font-size:12px;color:#a9c0da;display:block;margin:10px 0 4px}
@@ -97,21 +109,24 @@ select.j{min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var
 .doc .topic{border-bottom:1px solid #e6ecf2;padding-bottom:6px}
 .doc .topic h4{display:flex;gap:10px;align-items:center;font-size:16px;border:0;margin-top:16px}
 .doc .syl{background:#f4f7fb;padding:6px 10px;border:1px solid #d3dfec}
+.doc .syltab{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}.doc .syltab th,.doc .syltab td{border:1px solid #c9d5e3;padding:6px 9px;text-align:left;vertical-align:top}.doc .syltab th{background:#eef3f9}.doc .map td,.doc .map th{text-align:center}
+.doc .cinfo{border:1px solid #d3dfec;border-radius:10px;padding:4px 16px 10px;margin:14px 0;background:#fbfcfe}.doc .cinfo summary{cursor:pointer;font-weight:600;padding:10px 0;color:#0b3d6e}.doc .glance li{margin:4px 0}
+.doc .notes-h{margin-top:26px;font-size:20px;border:0}
 .doc input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:#1e7d46;margin-top:1px;cursor:pointer}
 .doc .done{opacity:.75}
 .prac{font-size:14px}.prac a{display:inline-block;margin:2px 4px 2px 0;padding:3px 10px;border-radius:12px;background:#e8eef6;color:#0b3d6e;text-decoration:none;font-weight:600}
 </style>
 <div class="app">
-<aside id="side"><h1>M.E. CSE study portal</h1><p class="tag">VMKVEC — Vinayaka Mission's Kirupananda Variyar Engineering College, Salem</p><div id="pwa"></div>
-<label for="sem">Semester</label><select id="sem"></select>
+<aside id="side"><h1>M.E. CSE study portal</h1><p class="tag">VMKVEC — Vinayaka Mission's Kirupananda Variyar Engineering College, Salem</p><label for="sem">Semester</label><select id="sem"></select>
+<input id="q" type="search" placeholder="Search topics and questions" aria-label="Search topics and questions" autocomplete="off">
 <ul class="nav" id="nav"></ul></aside>
 <main class="content">
 <button id="menu" aria-controls="side" aria-expanded="false">☰ Subjects &amp; papers</button>
-<div class="crumb" id="crumb"></div>
+<div class="topbar"><div class="crumb" id="crumb"></div><div id="acct"></div></div>
 <div class="bar" id="bar"><span class="pgp" id="pgp"></span><a class="dl" id="dl" href="#" download>Download PDF</a></div>
 <div id="msg" role="status"></div>
 <section id="view"></section>
-<div class="bar" style="margin-top:18px"><a class="ghost" id="dlall" href="pdf/All_Papers.pdf" download>Everything in one PDF</a><a class="ghost" href="#report">What was corrected</a></div>
+<div class="bar" style="margin-top:18px"><a class="ghost" id="dlall" href="pdf/All_Papers.pdf" download>Everything in one PDF</a></div>
 </main></div>
 <style>
 .ov{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
@@ -145,7 +160,65 @@ const $=id=>document.getElementById(id);
 const sem=$('sem'),nav=$('nav'),view=$('view'),dl=$('dl'),pgp=$('pgp'),msg=$('msg'),bar=$('bar'),crumb=$('crumb'),side=$('side'),menu=$('menu');
 const SEM=D.sems[0];
 sem.innerHTML=D.sems.map(s=>`<option value="${s.id}">${s.name}</option>`).join('')+['II','III','IV'].map(r=>`<option disabled>Semester ${r} — not added yet</option>`).join('');
-const store={get(k){try{return localStorage.getItem('mecse.'+SEM.id+'.'+k)==='1'}catch(e){return false}},set(k,v){try{v?localStorage.setItem('mecse.'+SEM.id+'.'+k,'1'):localStorage.removeItem('mecse.'+SEM.id+'.'+k)}catch(e){}}};
+/* ---------- progress store: local cache + Turso cloud sync ---------- */
+const CK='mecse.state.v2';
+let ST=(()=>{try{return JSON.parse(localStorage.getItem(CK))||null}catch(e){return null}})()||{t:{},ui:{}};
+if(!ST.migrated){try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+  if(k.startsWith('mecse.s1.')&&localStorage.getItem(k)==='1')ST.t[k.slice(9)]={v:1,ts:Date.now()};
+  if(k.startsWith('mecse.ui.'))ST.ui[k.slice(9)]=JSON.parse(localStorage.getItem(k))}}catch(e){}ST.migrated=1}
+const saveLocal=()=>{try{localStorage.setItem(CK,JSON.stringify(ST))}catch(e){}};saveLocal();
+const store={get(k){const e=ST.t[k];return !!(e&&e.v)},set(k,v){ST.t[k]={v:v?1:0,ts:Date.now()};saveLocal();cloud.push()}};
+const LS={get(k,d){return k in ST.ui?ST.ui[k]:d},set(k,v){ST.ui[k]=v;saveLocal();cloud.push(true)}};
+const TK='mecse.turso',TURL='https://masters-meiyaz.aws-ap-south-1.turso.io',ROW='me';
+const cloud={cfg:(()=>{try{return JSON.parse(localStorage.getItem(TK))||null}catch(e){return null}})(),status:'off',timer:null,busy:false,
+  ok(){return !/claude|claudeusercontent/.test(location.hostname)},
+  get user(){return this.cfg&&this.cfg.token?this.cfg:null},
+  saveCfg(){try{this.cfg?localStorage.setItem(TK,JSON.stringify(this.cfg)):localStorage.removeItem(TK)}catch(e){}},
+  async sql(stmts,token){const body={requests:stmts.map(([sql,args])=>({type:'execute',stmt:{sql,args:(args||[]).map(v=>({type:'text',value:String(v)}))}})).concat([{type:'close'}])};
+    const r=await fetch(TURL+'/v2/pipeline',{method:'POST',cache:'no-store',headers:{'Authorization':'Bearer '+(token||this.cfg.token),'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(r.status===401||r.status===403){const e=new Error('auth');e.code=401;throw e}
+    if(!r.ok){const e=new Error('http '+r.status);e.code=r.status;throw e}
+    const j=await r.json();const bad=(j.results||[]).find(x=>x.type==='error');if(bad){const e=new Error(bad.error&&bad.error.message||'sql');e.code='sql';throw e}
+    return j.results.filter(x=>x.type==='ok').map(x=>x.response&&x.response.result)},
+  async connect(token){await this.sql([['CREATE TABLE IF NOT EXISTS progress (id TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL)']],token);
+    this.cfg={token};this.saveCfg();await this.pull()},
+  disconnect(){this.cfg=null;this.saveCfg();this.set('off')},
+  init(){if(!this.ok()){acct();return}
+    addEventListener('online',()=>this.pull());document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.pull()});
+    if(this.user)this.pull();else acct()},
+  merge(remote){const r=remote||{t:{},ui:{}};let ch=false;
+    for(const [k,e] of Object.entries(r.t||{})){const l=ST.t[k];if(!l||(e.ts||0)>(l.ts||0)){ST.t[k]=e;ch=true}}
+    ST.ui=Object.assign({},r.ui||{},ST.ui);return ch},
+  fail(e){this.set(e&&e.code===401?'auth':'err')},
+  async pull(){if(!this.user||this.busy||!navigator.onLine)return;this.busy=true;this.set('wait');
+    try{const [res]=await this.sql([['SELECT data FROM progress WHERE id = ?',[ROW]]]);
+      const row=res&&res.rows&&res.rows[0];let data=null;if(row){const c=row[0];try{data=JSON.parse(c&&typeof c==='object'?c.value:c)}catch(e){}}
+      const ch=this.merge(data);saveLocal();if(ch)route(true);this.busy=false;await this.write()}
+    catch(e){this.busy=false;this.fail(e)}},
+  push(quiet){if(!this.user)return;clearTimeout(this.timer);if(!quiet)this.set('wait');this.timer=setTimeout(()=>this.write(),1200)},
+  async write(){if(!this.user)return;if(!navigator.onLine){this.set('err');return}
+    try{const now=new Date().toISOString();await this.sql([['INSERT INTO progress (id, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at',[ROW,JSON.stringify({t:ST.t,ui:ST.ui}),now]]]);this.set('ok')}
+    catch(e){this.fail(e)}},
+  set(st){this.status=st;acct()}};
+function acct(){const a=$('acct');if(!a)return;
+  if(!cloud.ok()){a.innerHTML=`<span title="Cloud sync works in the GitHub Pages app."><span class="dot off"></span> Saved on this device</span>`;return}
+  if(!cloud.user){a.innerHTML=`<span><span class="dot off"></span> Not synced</span><button class="pri" id="si">Turn on sync</button>`;$('si').onclick=()=>authModal();return}
+  const m={ok:['','Synced'],wait:['wait','Syncing…'],err:['off','Offline — will sync later'],auth:['off','Token expired — reconnect']}[cloud.status]||['wait','Syncing…'];
+  a.innerHTML=`<span title="Saved to your Turso database (masters)"><span class="dot ${m[0]}"></span> ${m[1]} · Turso</span>`+(cloud.status==='auth'?'<button class="pri" id="rc">Reconnect</button>':'')+`<button id="so">Turn off</button>`;
+  if($('rc'))$('rc').onclick=()=>authModal();
+  $('so').onclick=()=>{if(window.confirm('Turn off sync on this device? Your progress stays in the Turso database and on this device.'))cloud.disconnect()}}
+function authModal(){const w=document.createElement('div');w.className='modal';
+  w.innerHTML=`<form><h2>Turn on cloud sync</h2>
+  <p>Ticks are saved to your Turso database <b>masters</b> (free tier). Paste its database token once on each device — phone and laptop then stay in step.</p>
+  <ol style="margin:0;padding-left:20px;font-size:14px;color:var(--mut)"><li>Turso dashboard → database <b>masters</b> → <b>Create token</b> (read &amp; write), or run <code>turso db tokens create masters</code>.</li><li>Copy it and paste below.</li></ol>
+  <input type="password" name="tk" placeholder="Paste database token (eyJ…)" required autocomplete="off" spellcheck="false">
+  <p style="font-size:13px">The token stays on this device and is sent only to your Turso database. It is never put in the website code.</p>
+  <div class="err" id="ae"></div><div class="row"><button class="pri" type="submit">Connect</button><button type="button" data-x>Cancel</button></div></form>`;
+  document.body.appendChild(w);const f=w.querySelector('form'),er=w.querySelector('#ae');const close=()=>w.remove();
+  w.querySelector('[data-x]').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});f.tk.focus();
+  f.onsubmit=async e=>{e.preventDefault();const tk=f.tk.value.trim();er.textContent='Connecting…';
+    try{await cloud.connect(tk);close()}
+    catch(x){er.textContent=x.code===401?'Turso rejected that token. Use a database token for "masters" (not the platform API token).':x.code==='sql'?'Database error: '+x.message:'Could not reach Turso. Check your internet connection.'}}}
 let downloads=null;try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{downloads=d}).catch(()=>{})}catch(e){}
 const subj=sid=>SEM.subjects.find(s=>s.sid===sid);
 const tkeys=s=>s.units.flatMap((u,ui)=>u.names.map((_,ti)=>`t:${s.sid}:${ui}:${ti}`));
@@ -155,7 +228,6 @@ const pct=ks=>{const n=ks.length,d=ks.filter(k=>store.get(k)).length;return [d,n
 const meter=(label,ks)=>{const [d,n,p]=pct(ks);return `<div class="meter">${label}: ${d}/${n} (${p}%)<div class="track"><i style="width:${p}%"></i></div></div>`};
 const cell=ks=>{if(!ks.length)return '<td class="na">—</td>';const [d,n,p]=pct(ks);return `<td><div class="lv"><b>${p}%</b><span>${d}/${n}</span></div><div class="track"><i style="width:${p}%;background:${p===100?'#1e7d46':p>=50?'#2f7fbf':p>0?'#d9480f':'transparent'}"></i></div></td>`};
 let pendingGo=null,cur='home';
-const LS={get(k,d){try{const v=localStorage.getItem('mecse.ui.'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mecse.ui.'+k,JSON.stringify(v))}catch(e){}}};
 let openG=new Set(LS.get('open',[]));
 const seq=s=>[[s.sid+'-syllabus','Syllabus & notes'],...(s.papers.length?[[s.sid+'-checklist','Checklist']]:[[s.sid+'-checklist','Checklist']]),...s.papers.map(p=>[p.pid,p.label])];
 const FLOW=SEM.subjects.flatMap(s=>seq(s).map(([h,l])=>({h,l,s})));
@@ -167,7 +239,7 @@ function drawNav(){
   for(const s of SEM.subjects){const isOpen=openG.has(s.sid);const [,,sp]=pct([...tkeys(s),...qkeys(s)]);
     o+=`<li class="grp${isOpen?' open':''}"><div class="gh"><a href="#${s.sid}-syllabus" ${own===s&&h===s.sid+'-syllabus'?'aria-current="page"':''}><span>${s.abbr}<small>${s.name}</small></span><span class="pc">${sp}%</span></a><button data-tg="${s.sid}" aria-expanded="${isOpen}" aria-label="Show ${s.abbr} sections">›</button></div>`;
     o+='<ul class="nav lv2">'+seq(s).map(([k,l])=>{const p=s.papers.find(x=>x.pid===k);const ks=k.endsWith('-syllabus')?tkeys(s):p?pkeys(p):null;return `<li><a href="#${k}" ${k===h?'aria-current="page"':''}>${l}${ks?` <span class="pc">${pct(ks)[2]}%</span>`:''}</a></li>`}).join('')+'</ul></li>'}
-  o+=`<li class="sep">More</li><li><a href="#report" ${h==='report'?'aria-current="page"':''}>What was corrected</a></li>`;
+  o+=`<li class="sep">Electives</li><li><a href="#electives" ${h==='electives'?'aria-current="page"':''}>Electives <span class="pc">to add</span></a></li>`;
   nav.innerHTML=o;LS.set('open',[...openG]);
 }
 nav.addEventListener('click',e=>{const t=e.target.closest('button[data-tg]');if(t){e.preventDefault();const id=t.dataset.tg;openG.has(id)?openG.delete(id):openG.add(id);LS.set('open',[...openG]);const g=t.closest('.grp');g.classList.toggle('open');t.setAttribute('aria-expanded',g.classList.contains('open'));return}
@@ -182,19 +254,20 @@ function home(){setPg(null);
   crumb.textContent=SEM.name+' › Overview';setDl('pdf/All_Papers.pdf','ME_CSE_Sem1_All.pdf','Download everything (PDF)');
   const allT=SEM.subjects.flatMap(tkeys),allQ=SEM.subjects.flatMap(qkeys);const [d,n,p]=pct([...allT,...allQ]);
   const th=SEM.subjects.filter(s=>s.kind==='theory'),labs=SEM.subjects.filter(s=>s.kind==='lab');
-  const last=LS.get('last',null),lf=last&&FLOW.find(f=>f.h===last);let h=`<div class="hero"><h2>${p}% of Semester I done</h2><p>${d} of ${n} checklist items ticked · topics ${pct(allT)[2]}% · questions ${pct(allQ)[2]}% · ticks are saved in this browser only</p>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div>`;
+  const last=LS.get('last',null),lf=last&&FLOW.find(f=>f.h===last);let h=`<div class="hero"><h2>${p}% of Semester I done</h2><p>${d} of ${n} checklist items ticked · topics ${pct(allT)[2]}% · questions ${pct(allQ)[2]}% · ${cloud.user?'synced to your account':'saved on this device — sign in to sync'}</p>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div>`;
   h+=`<div class="ov"><table class="lvl"><thead><tr><th>Subject</th>${COLS.map(c=>`<th>${c.replace('Assignment','Asg')}</th>`).join('')}<th>Topics revised</th><th>All questions</th></tr></thead><tbody>`;
   for(const s of th){const pp=l=>s.papers.find(x=>x.label===l);
     h+=`<tr><th scope="row"><a href="#${s.sid}-checklist">${s.abbr}</a><small>${s.name}</small><span class="secs">${seq(s).map(([k,l])=>`<a href="#${k}">${l.replace('Assignment','Asg').replace('Syllabus & notes','Notes')}</a>`).join('')}</span></th>${COLS.map(c=>{const x=pp(c);return x?cell(pkeys(x)).replace('<td>',`<td data-l="${c}">`):'<td class="na">—</td>'}).join('')}${cell(tkeys(s)).replace('<td>','<td data-l="Topics">')}${cell(qkeys(s)).replace('<td>','<td data-l="Questions">')}</tr>`}
   h+=`<tr class="tot"><th scope="row">All theory</th>${COLS.map(c=>cell(th.flatMap(s=>{const x=s.papers.find(y=>y.label===c);return x?pkeys(x):[]})).replace('<td>',`<td data-l="${c}">`)).join('')}${cell(th.flatMap(tkeys)).replace('<td>','<td data-l="Topics">')}${cell(th.flatMap(qkeys)).replace('<td>','<td data-l="Questions">')}</tr></tbody></table></div>`;
   h+=`<h3 class="sub">Labs</h3><div class="grid">`+labs.map(s=>`<a class="card" href="#${s.sid}-syllabus"><h3>${s.name}</h3><p class="c">${s.code}</p>${meter('Experiments done',tkeys(s))}</a>`).join('')+'</div>';
+  h+=`<a class="elx" href="#electives" style="display:block;text-decoration:none;color:inherit"><h3>Electives</h3><p>Not added yet. Send the elective syllabus and they will appear here with notes, checklist and papers.</p></a>`;
   h+=`<p class="small key">Bar colours: <span style="color:#d9480f">started</span> · <span style="color:#2f7fbf">half way</span> · <span style="color:#1e7d46">complete</span>. Tick questions on each paper page, or tick topics on the Syllabus &amp; notes and Checklist pages.</p>`;
   view.innerHTML=h;
 }
 function syllabus(s){
   crumb.textContent=`${SEM.name} › ${s.name} › Syllabus & notes`;setDl('pdf/'+s.sylpdf,s.sylpdf,'Download '+s.abbr+' syllabus & notes (PDF)');
   view.innerHTML=`<article class="doc">${D.syl[s.sid]}</article>`+prevNext();setPg(tkeys(s),s.kind==='lab'?'experiments':'topics');
-  view.querySelectorAll('input.tk').forEach(c=>{const k='t:'+c.dataset.k;c.dataset.k=k;c.checked=store.get(k);c.closest('.topic').classList.toggle('done',c.checked)});
+  view.querySelectorAll('.topic').forEach((t,i)=>t.id='tp-'+i);view.querySelectorAll('input.tk').forEach(c=>{const k='t:'+c.dataset.k;c.dataset.k=k;c.checked=store.get(k);c.closest('.topic').classList.toggle('done',c.checked)});
   wrapTables();
 }
 function checklist(s){setPg(null);
@@ -215,7 +288,7 @@ function paper(s,p){
 }
 function route(keep){
   const h=location.hash.slice(1)||'home';cur=h;msg.textContent='';side.classList.remove('open');menu.setAttribute('aria-expanded','false');
-  if(h==='report'){setPg(null);crumb.textContent=SEM.name+' › What was corrected';setDl('pdf/Checking_Report.pdf','Checking_Report.pdf','Download report (PDF)');view.innerHTML=`<article class="doc">${D.report}</article>`;wrapTables()}
+  if(h==='electives'){setPg(null);crumb.textContent=SEM.name+' › Electives';setDl(null);view.innerHTML=`<article class="doc"><h2>Electives</h2><p>No elective courses are in the syllabus file that was provided (it lists the 6 core theory courses and 2 labs of Semester I).</p><p>When you get your elective list or syllabus, share it and each elective will be added here like the other subjects: unit notes, checklist, CAT and assignment answers, and PDFs.</p></article>`}
   else if(h==='home')home();
   else{const m=h.match(/^([a-z]+)-(syllabus|checklist)$/);
     if(m&&subj(m[1])){m[2]==='syllabus'?syllabus(subj(m[1])):checklist(subj(m[1]))}
@@ -236,35 +309,35 @@ async function save(a,name,e){if(!downloads)return;e.preventDefault();msg.textCo
 dl.addEventListener('click',e=>save(dl,dl.dataset.f,e));
 $('dlall').addEventListener('click',e=>save($('dlall'),'ME_CSE_Sem1_All.pdf',e));
 window.addEventListener('hashchange',()=>route());route();
+/* ---------- search ---------- */
+const IDX=[];
+SEM.subjects.forEach(s=>{let i=0;s.units.forEach((u,ui)=>u.names.forEach(n=>{IDX.push({t:n,sub:s.abbr+' · '+(s.kind==='lab'?'Lab':'Unit '+(ui+1))+' · notes',h:s.sid+'-syllabus',go:'tp-'+(i++)})}))});
+{const dp=new DOMParser();for(const s of SEM.subjects)for(const p of s.papers){const d=dp.parseFromString(D.papers[p.pid],'text/html');d.querySelectorAll('h3[data-q]').forEach(h=>IDX.push({t:h.textContent.replace(/\s+/g,' ').trim(),sub:s.abbr+' · '+p.label,h:p.pid,go:h.id}))}}
+const qi=$('q');let qt=null;
+const esc=x=>x.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function search(q){const w=q.toLowerCase().split(/\s+/).filter(Boolean);const r=IDX.filter(x=>{const t=(x.t+' '+x.sub).toLowerCase();return w.every(k=>t.includes(k))}).slice(0,60);
+  setPg(null);setDl(null);crumb.textContent=`Search: “${q}” — ${r.length}${r.length===60?'+':''} results`;
+  const hl=t=>{let o='',i=0;const lt=t.toLowerCase();while(i<t.length){let hit=null;for(const k of w)if(lt.startsWith(k,i)&&(!hit||k.length>hit.length))hit=k;if(hit){o+='<mark>'+esc(t.substr(i,hit.length))+'</mark>';i+=hit.length}else{o+=esc(t[i]);i++}}return o};
+  view.innerHTML=r.length?`<div class="res">${r.map(x=>`<a href="#${x.h}" data-go="${x.go}"><small>${esc(x.sub)}</small>${hl(x.t)}</a>`).join('')}</div>`:'<p>No matches. Try fewer or different words.</p>'}
+qi.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{const q=qi.value.trim();if(q.length>=2)search(q);else route(true)},180)});
+document.addEventListener('click',e=>{if(e.target.closest('.res a')){qi.value=''}},true);
+
 /* ---------- PWA: install, offline, updates (works when served from GitHub Pages) ---------- */
-const pwaBox=$('pwa');let deferred=null,offMsg='';
-const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-function pwaUI(){let o='';
-  if(deferred&&!standalone)o+='<button id="inst">⤓ Install app</button>';
-  if('serviceWorker' in navigator&&navigator.serviceWorker.controller)o+=`<button id="offl">⇩ Save all PDFs for offline</button><small id="offs">${offMsg}</small>`;
-  pwaBox.innerHTML=o;
-  const i=$('inst');if(i)i.onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;pwaUI()};
-  const f=$('offl');if(f)f.onclick=async()=>{const st={set textContent(v){offMsg=v;const e=$('offs');if(e)e.textContent=v}};const list=['pdf/All_Papers.pdf','pdf/Checking_Report.pdf',...SEM.subjects.flatMap(s=>['pdf/'+s.sylpdf,...s.papers.map(p=>'pdf/'+p.pdf)])];
-    try{const c=await caches.open('mecse-pdf');let n=0;for(const u of list){if(!(await c.match(u))){const r=await fetch(u);if(r.ok)await c.put(u,r)}n++;st.textContent=`Saved ${n} of ${list.length} PDFs`}st.textContent='All PDFs available offline'}catch(e){st.textContent='Could not save PDFs offline here'}};
-}
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;pwaUI()});
-addEventListener('appinstalled',()=>{deferred=null;pwaUI()});
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude|claudeusercontent/.test(location.hostname)){
   try{navigator.serviceWorker.register('sw.js').then(reg=>{
     const ask=w=>{const t=document.createElement('div');t.className='toast';t.innerHTML='A new version is available <button>Reload</button>';t.querySelector('button').onclick=()=>{w.postMessage('skip');};document.body.appendChild(t)};
     if(reg.waiting&&navigator.serviceWorker.controller)ask(reg.waiting);
     reg.addEventListener('updatefound',()=>{const w=reg.installing;w&&w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)ask(w)})});
-    navigator.serviceWorker.ready.then(pwaUI);
   }).catch(()=>{});
   let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloaded){reloaded=true;location.reload()}});}catch(e){}
 }
-pwaUI();
+cloud.init();
 
 }
 </script>
 </body></html>'''
 page = page.replace('</style>\n<script type="application/json"', '</style>\n<style>' + css + '</style>\n<script type="application/json"', 1)
-OUTFILE=W + '/../docs/index.html'
+OUTFILE=W + '/site/index.html'
 open(OUTFILE, 'w').write(page)
 print(len(page))
 import time, json as _j
