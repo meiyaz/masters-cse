@@ -1,8 +1,6 @@
-import os
-W = os.path.dirname(os.path.abspath(__file__))
 import re, os, subprocess, json, html
-MD = W + '/md'
-OUT = W + '/../docs'
+MD = '/home/claude/work/md'
+OUT = '/home/claude/work/site'
 os.makedirs(OUT + '/pdf', exist_ok=True)
 
 SUBJ = {
@@ -107,7 +105,7 @@ def expand_ref(p, line):
             parts.append((last_paper, qid, qual))
     if not parts: return line
     out = ['<div class="ref">This part also appears in ' +
-           ', '.join(f'{pp} {q}' for pp, q, _ in parts) + ' — repeated here so this paper is complete.</div>', '']
+           ', '.join(f'{pp} {q}' for pp, q, _ in parts) + ' - repeated here so this paper is complete.</div>', '']
     seen = set()
     for pp, qid, qual in parts:
         if (pp, qid, qual) in seen: continue
@@ -126,7 +124,7 @@ def md2html(md):
     return r.stdout.decode()
 
 PAPER_LABEL = {'CAT-I': 'CAT-I', 'CAT-II': 'CAT-II', 'A-I': 'Assignment I', 'A-II': 'Assignment II', 'A-III': 'Assignment III'}
-CSS = open(W + '/site_style.css').read()
+CSS = open('/home/claude/work/site_style.css').read()
 
 nav = []; sections = []; pdfjobs = []
 for p in papers:
@@ -135,22 +133,22 @@ for p in papers:
     label = PAPER_LABEL[p['key']]
     # retitle the h2 to a clean, consistent header
     body_md = p['md'].split('\n', 1)[1]
-    head = f"## {sname}{' (' + scode + ')' if scode else ''} — {label}"
+    head = f"## {sname}{' (' + scode + ')' if scode else ''} - {label}"
     h = md2html(head + '\n\n' + body_md)
     fname = f"{sabbr}_{label.replace(' ', '_')}.pdf"
     p.update(pid=pid, label=label, html=h, pdf=fname, sname=sname, sabbr=sabbr)
     sections.append(p)
     # standalone html for pdf
     doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>{sabbr} {label}</title><style>{CSS}</style></head><body class="print">{h}</body></html>'
-    fp = f'{W}/tmp_{pid}.html'; open(fp, 'w').write(doc); pdfjobs.append((fp, f'{OUT}/pdf/{fname}'))
+    fp = f'/home/claude/work/tmp_{pid}.html'; open(fp, 'w').write(doc); pdfjobs.append((fp, f'{OUT}/pdf/{fname}'))
 
 # corrections report
 intro = open(MD + '/00_intro.md').read().split('<div class="pb"></div>')[1]
 rep_html = md2html(intro)
 doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Checking report</title><style>{CSS}</style></head><body class="print">{rep_html}</body></html>'
-open(W + '/tmp_report.html', 'w').write(doc); pdfjobs.append((W + '/tmp_report.html', f'{OUT}/pdf/Checking_Report.pdf'))
+open('/home/claude/work/tmp_report.html', 'w').write(doc); pdfjobs.append(('/home/claude/work/tmp_report.html', f'{OUT}/pdf/Checking_Report.pdf'))
 
-json.dump([(a, b) for a, b in pdfjobs], open(W + '/pdfjobs.json', 'w'))
-json.dump([dict(pid=p['pid'], sid=SUBJ[p['subj']][0], sname=p['sname'], sabbr=p['sabbr'], label=p['label'], pdf=p['pdf'], html=p['html']) for p in sections] + [dict(pid='report', html=rep_html)], open(W + '/sections.json', 'w'))
+json.dump([(a, b) for a, b in pdfjobs], open('/home/claude/work/pdfjobs.json', 'w'))
+json.dump([dict(pid=p['pid'], sid=SUBJ[p['subj']][0], sname=p['sname'], sabbr=p['sabbr'], label=p['label'], pdf=p['pdf'], html=p['html']) for p in sections] + [dict(pid='report', html=rep_html)], open('/home/claude/work/sections.json', 'w'))
 print(len(sections), 'papers')
 for p in sections: print(p['pid'], p['pdf'], len(p['html']))

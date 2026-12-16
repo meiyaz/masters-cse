@@ -1,7 +1,7 @@
 
 <div class="pb"></div>
 
-## DSA — Assignment I (Long Answers)
+## DSA - Assignment I (Long Answers)
 
 ### A-I Q1. Explain algorithms as a technology. Discuss the time and space complexity of algorithms and their importance in computing. <span class="m a">Assignment</span>
 
@@ -9,7 +9,7 @@
 
 **Algorithms as a technology:** even with infinitely fast computers and free memory we would still need correct algorithms; in reality time and space are limited resources, so efficiency decides what is practical. Example (Cormen): Computer A executes 10¹⁰ instructions/s and runs insertion sort coded as 2n² instructions; Computer B executes 10⁷ instructions/s (1000× slower) and runs merge sort coded as 50 n lg n. To sort n = 10⁷ numbers: A takes 2·(10⁷)²/10¹⁰ = **20 000 s (5.5 hours)**; B takes 50·10⁷·lg 10⁷/10⁷ ≈ **1163 s (< 20 min)**. The better algorithm beats 1000× faster hardware.
 
-**Importance in computing:** the Internet (routing, search engines), e-commerce (cryptography, digital signatures), manufacturing and logistics (linear programming, scheduling), genomics (dynamic programming for sequence alignment), databases (B-trees, hashing) — all depend on efficient algorithms.
+**Importance in computing:** the Internet (routing, search engines), e-commerce (cryptography, digital signatures), manufacturing and logistics (linear programming, scheduling), genomics (dynamic programming for sequence alignment), databases (B-trees, hashing) - all depend on efficient algorithms.
 
 ### A-I Q2. Explain asymptotic analysis and asymptotic notations. Discuss average-case and worst-case analysis of algorithms. <span class="m a">Assignment</span>
 
@@ -36,15 +36,15 @@ Example: Dijkstra with an array takes O(V²); with a binary heap O((V + E) log V
 
 <div class="ref">Write <b>CAT-I Q6 (A)</b> (substitution), <b>CAT-I Q6 (B)</b> (recursion tree) and <b>CAT-I Q8 (B)</b> (both methods). Add the introduction and Master method below.</div>
 
-**Recurrence:** an equation that describes a function in terms of its value on smaller inputs — arises naturally from recursive (divide-and-conquer) algorithms. Examples: merge sort T(n) = 2T(n/2) + Θ(n); binary search T(n) = T(n/2) + Θ(1); Tower of Hanoi T(n) = 2T(n − 1) + 1 = 2ⁿ − 1.
+**Recurrence:** an equation that describes a function in terms of its value on smaller inputs - arises naturally from recursive (divide-and-conquer) algorithms. Examples: merge sort T(n) = 2T(n/2) + Θ(n); binary search T(n) = T(n/2) + Θ(1); Tower of Hanoi T(n) = 2T(n − 1) + 1 = 2ⁿ − 1.
 
-**Methods:** (1) substitution — guess and prove by induction; (2) recursion tree — draw costs per level and sum; (3) iteration (unrolling); (4) **Master method** for T(n) = aT(n/b) + f(n):
+**Methods:** (1) substitution - guess and prove by induction; (2) recursion tree - draw costs per level and sum; (3) iteration (unrolling); (4) **Master method** for T(n) = aT(n/b) + f(n):
 
 - Case 1: f(n) = O(n<sup>log_b a − ε</sup>) → T(n) = Θ(n<sup>log_b a</sup>) (e.g., T = 8T(n/2) + n² → Θ(n³)).
 - Case 2: f(n) = Θ(n<sup>log_b a</sup>) → Θ(n<sup>log_b a</sup> log n) (e.g., merge sort → Θ(n log n)).
 - Case 3: f(n) = Ω(n<sup>log_b a + ε</sup>) and regularity a f(n/b) ≤ c f(n) → Θ(f(n)) (e.g., T = 3T(n/4) + n² → Θ(n²)).
 
-**Pitfall in substitution:** proving T(n) ≤ cn for T(n) = 2T(n/2) + n "gives" T(n) ≤ cn + n — this does **not** prove O(n); the exact form of the hypothesis must be obtained.
+**Pitfall in substitution:** proving T(n) ≤ cn for T(n) = 2T(n/2) + n "gives" T(n) ≤ cn + n - this does **not** prove O(n); the exact form of the hypothesis must be obtained.
 
 ### A-I Q5. Explain the following heap structures: Min-Max Heaps, Deaps, Leftist Heaps, and Binomial Heaps. Discuss their properties and applications. <span class="m a">Assignment</span>
 
@@ -59,13 +59,13 @@ Example: Dijkstra with an array takes O(V²); with a binary heap O((V + E) log V
 
 <div class="pb"></div>
 
-## DSA — Assignment II (Long Answers)
+## DSA - Assignment II (Long Answers)
 
 ### A-II Q1. Explain Binary Search Trees and AVL Trees. Describe their insertion, deletion and searching operations with suitable examples. <span class="m a">Assignment</span>
 
 <div class="ref">Write <b>CAT-II Q1</b> (expanded) and <b>CAT-II Q5 (A)</b> (AVL insertion). Add the BST operations and AVL deletion below.</div>
 
-**BST search(x, k):** if x = NIL or k = key[x] return x; if k < key[x] search left, else search right — O(h).
+**BST search(x, k):** if x = NIL or k = key[x] return x; if k < key[x] search left, else search right - O(h).
 **BST insert:** follow the search path to a NIL and attach the new node there.
 **BST delete z:** (1) z is a leaf → remove; (2) z has one child → link the child to z's parent; (3) z has two children → find its in-order successor y (minimum of right subtree), copy y's key into z, delete y (which has no left child).
 
@@ -73,7 +73,7 @@ Example: Dijkstra with an array takes O(V²); with a binary heap O((V + E) log V
 
 **AVL deletion:** delete as in a BST, then walk up to the root updating balance factors; at each node with |BF| = 2 apply the rotation by the balance factor of its *taller child*: R0/R1 → single rotation, R−1 → double rotation (L-cases symmetric). Unlike insertion, **several rotations may be needed** (up to O(log n)).
 
-*Example:* AVL from CAT-II Q5 (A) [50 (30 (20, 40), 60 (−, 70))]. Delete 70 → 60 has BF 0, 50 has BF +1 — balanced. Delete 60 next → 50 has BF +2 and left child 30 has BF 0 → single right rotation at 50 → root 30, left 20, right 50 (40, −).
+*Example:* AVL from CAT-II Q5 (A) [50 (30 (20, 40), 60 (−, 70))]. Delete 70 → 60 has BF 0, 50 has BF +1 - balanced. Delete 60 next → 50 has BF +2 and left child 30 has BF 0 → single right rotation at 50 → root 30, left 20, right 50 (40, −).
 
 **Complexities:** BST O(h), worst O(n); AVL O(log n) for search, insert, delete (height ≤ 1.44 log₂ n).
 
@@ -81,7 +81,7 @@ Example: Dijkstra with an array takes O(V²); with a binary heap O((V + E) log V
 
 <div class="ref">Write <b>CAT-II Q5 (B)</b> (2-3 trees) and <b>CAT-II Q6 (B)</b> (2-3-4 vs red-black). Add the 2-3-4 operations and the comparison below.</div>
 
-**2-3-4 tree:** nodes with 1, 2 or 3 keys (2, 3 or 4 children); all leaves at the same depth. **Top-down insertion:** while going down the search path, **split every 4-node encountered** (its middle key moves up to the parent, which is guaranteed not to be a 4-node). The new key is then inserted into a leaf that is not full — a single downward pass. **Deletion:** while going down, make sure every node visited has at least 2 keys (by borrowing from a sibling or merging with a sibling and a parent key), then delete from a leaf.
+**2-3-4 tree:** nodes with 1, 2 or 3 keys (2, 3 or 4 children); all leaves at the same depth. **Top-down insertion:** while going down the search path, **split every 4-node encountered** (its middle key moves up to the parent, which is guaranteed not to be a 4-node). The new key is then inserted into a leaf that is not full - a single downward pass. **Deletion:** while going down, make sure every node visited has at least 2 keys (by borrowing from a sibling or merging with a sibling and a parent key), then delete from a leaf.
 
 *Example:* insert 10, 20, 30 → [10 20 30] (4-node). Insert 40: the root 4-node is split first → [20] with children [10], [30]; then 40 goes into [30 40].
 
@@ -97,16 +97,16 @@ Example: Dijkstra with an array takes O(V²); with a binary heap O((V + E) log V
 
 <div class="ref">Write <b>CAT-II Q6 (A)</b> (red-black insertion) and <b>CAT-II Q8 (B)</b> (B-trees). Add red-black deletion and applications below.</div>
 
-**Red-black deletion:** delete as in a BST. If the removed node y was **black**, black-height is reduced on one path — the replacing node x carries an "extra black". **RB-DELETE-FIXUP** (x is a left child, sibling w; mirror for right):
+**Red-black deletion:** delete as in a BST. If the removed node y was **black**, black-height is reduced on one path - the replacing node x carries an "extra black". **RB-DELETE-FIXUP** (x is a left child, sibling w; mirror for right):
 
-1. **Case 1 — w red:** colour w black, parent red, left-rotate(parent) → converts to case 2, 3 or 4.
-2. **Case 2 — w black, both children of w black:** colour w red, move x up to its parent.
-3. **Case 3 — w black, w's left child red, right child black:** swap colours of w and its left child, right-rotate(w) → case 4.
-4. **Case 4 — w black, w's right child red:** w takes the parent's colour, parent black, w's right child black, left-rotate(parent); done.
+1. **Case 1 - w red:** colour w black, parent red, left-rotate(parent) → converts to case 2, 3 or 4.
+2. **Case 2 - w black, both children of w black:** colour w red, move x up to its parent.
+3. **Case 3 - w black, w's left child red, right child black:** swap colours of w and its left child, right-rotate(w) → case 4.
+4. **Case 4 - w black, w's right child red:** w takes the parent's colour, parent black, w's right child black, left-rotate(parent); done.
 
 At most **3 rotations**; O(log n).
 
-**Applications:** red-black trees — in-memory ordered maps (C++ STL map/set, Java TreeMap), Linux CFS scheduler, epoll; B-trees/B⁺-trees — database indexes and file systems, because a node fills one disk block and height is very small (a B-tree of order 200 with 3 levels holds about 8 million keys).
+**Applications:** red-black trees - in-memory ordered maps (C++ STL map/set, Java TreeMap), Linux CFS scheduler, epoll; B-trees/B⁺-trees - database indexes and file systems, because a node fills one disk block and height is very small (a B-tree of order 200 with 3 levels holds about 8 million keys).
 
 ### A-II Q4. Explain Splay Trees and Tries with suitable examples. Discuss their operations, characteristics and applications. <span class="m a">Assignment</span>
 
@@ -118,7 +118,7 @@ At most **3 rotations**; O(log n).
 
 <div class="pb"></div>
 
-## DSA — Assignment III (Long Answers)
+## DSA - Assignment III (Long Answers)
 
 ### A-III Q1. Explain the Job Sequencing with Deadlines problem with a suitable example. <span class="m a">Assignment</span>
 
@@ -130,7 +130,7 @@ At most **3 rotations**; O(log n).
 
 ### A-III Q3. Explain the Multistage Graph problem and 0/1 Knapsack problem using Dynamic Programming. <span class="m a">Assignment</span>
 
-**Dynamic programming:** solve a problem by combining solutions of overlapping sub-problems, storing each result once; based on the **principle of optimality** — an optimal sequence of decisions has optimal sub-sequences.
+**Dynamic programming:** solve a problem by combining solutions of overlapping sub-problems, storing each result once; based on the **principle of optimality** - an optimal sequence of decisions has optimal sub-sequences.
 
 **A. Multistage graph**
 
@@ -160,7 +160,7 @@ Edges: 1→2 (9), 1→3 (7), 1→4 (5); 2→5 (4), 2→6 (2); 3→5 (2), 3→6 (
 | 1 | min(9 + 7, 7 + 8, 5 + 12) = **15** | 3 |
 
 **Minimum-cost path: 1 → 3 → 5 → 8, cost 15.** Time Θ(V + E).
-(Backward approach computes bcost(i, j) from s forward — same answer.)
+(Backward approach computes bcost(i, j) from s forward - same answer.)
 
 **B. 0/1 Knapsack (DP)**
 
@@ -174,7 +174,7 @@ n objects, weights wᵢ, profits pᵢ, capacity m; choose xᵢ ∈ {0, 1} to max
 - S¹ = {(0, 0), (1, 2)}
 - S² = {(0, 0), (1, 2), (2, 3), (3, 5)}
 - S₁³ = S² + (5, 4) = {(5, 4), (6, 6), (7, 7), (8, 9)} → drop (7, 7), (8, 9) (weight > 6)
-- S³ = {(0, 0), (1, 2), (2, 3), (5, 4), (6, 6)} — (3, 5) removed (dominated by (5, 4))
+- S³ = {(0, 0), (1, 2), (2, 3), (5, 4), (6, 6)} - (3, 5) removed (dominated by (5, 4))
 
 Best pair (6, 6) → **maximum profit 6**. Trace back: (6, 6) ∉ S² → x₃ = 1; (6 − 5, 6 − 4) = (1, 2) ∈ S¹ and ∉ S⁰ → x₁ = 1, and (1, 2) ∈ S² came from S¹ → x₂ = 0. **Solution (x₁, x₂, x₃) = (1, 0, 1).**
 
@@ -217,7 +217,7 @@ NQueens(k, n): for i = 1 to n
 
 The state-space tree has 8⁸ leaves, but bounding (Place) prunes most branches.
 
-**One solution: (4, 6, 8, 2, 7, 1, 3, 5)** — rows 1 to 8.
+**One solution: (4, 6, 8, 2, 7, 1, 3, 5)** - rows 1 to 8.
 
 <pre>
    1 2 3 4 5 6 7 8

@@ -1,4 +1,4 @@
-# masters-cse — M.E. CSE study portal
+# masters-cse — Semora - M.E. CSE study companion
 
 Study app for M.E. Computer Science & Engineering at **Vinayaka Mission's Kirupananda Variyar Engineering College (VMKVEC)**, Salem. Semester I (2026–27) is filled in; later semesters get added as the course goes on.
 

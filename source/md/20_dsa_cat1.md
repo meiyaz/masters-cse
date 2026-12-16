@@ -3,11 +3,11 @@
 
 # 2. Data Structures and Algorithms (45125C03)
 
-## CAT-I Question Paper — Max. Marks 50
+## CAT-I Question Paper - Max. Marks 50
 
 <div class="paper">Date: 07-10-2026 · Part A: 4 × 2 = 8 · Part B: 3 × 6 = 18 · Part C: 2 × 12 = 24 · CO1: analysis & recurrences · CO2: heaps</div>
 
-<div class="part">PART A — Answer ALL (4 × 2 = 8 Marks)</div>
+<div class="part">PART A - Answer ALL (4 × 2 = 8 Marks)</div>
 
 ### Q1. Define an algorithm. Why is algorithm efficiency important as a technology? <span class="m">2 Marks</span>
 
@@ -26,16 +26,16 @@ Example: 3n² + 5n + 2 = O(n²) (c = 4, n₀ = 6) and = Ω(n²) (c = 3, n₀ = 1
 
 A **Min-Max heap** is a complete binary tree whose levels alternate between **min levels** (root level and every even level) and **max levels** (odd levels). A node on a min level has a key ≤ all keys in its subtree; a node on a max level has a key ≥ all keys in its subtree. It supports both delete-min and delete-max in O(log n).
 
-**Maximum element:** stored in one of the **two children of the root** (level 1, a max level) — the larger of them. (If the heap has only one element, the root.)
+**Maximum element:** stored in one of the **two children of the root** (level 1, a max level) - the larger of them. (If the heap has only one element, the root.)
 
 ### Q4. List the key properties of a Leftist heap. <span class="m">2 Marks</span>
 
 1. **Heap order:** key of every node ≤ keys of its children (min-leftist tree).
 2. **Leftist property:** for every node x, **npl(left(x)) ≥ npl(right(x))**, where npl (null path length / shortest distance to an external node) of null = −1 (or 0 with external nodes counted as 1).
-3. npl(x) = 1 + npl(right(x)); the **right path is the shortest** — at most ⌊log₂(n + 1)⌋ nodes.
+3. npl(x) = 1 + npl(right(x)); the **right path is the shortest** - at most ⌊log₂(n + 1)⌋ nodes.
 4. Merge, insert and delete-min all run in **O(log n)** by working on the right paths.
 
-<div class="part">PART B — Answer ALL (3 × 6 = 18 Marks)</div>
+<div class="part">PART B - Answer ALL (3 × 6 = 18 Marks)</div>
 
 ### Q5 (A). Explain average-case and worst-case analysis with an example. Why is worst-case analysis commonly preferred? <span class="m">6 Marks</span>
 
@@ -45,13 +45,13 @@ The running time of an algorithm depends on the particular input, not only its s
 - **Best-case time:** minimum time over all inputs of size n.
 - **Average-case time T<sub>avg</sub>(n):** expected time over all inputs of size n, assuming a probability distribution of inputs: T<sub>avg</sub>(n) = Σ P(I)·t(I).
 
-**Example 1 — linear search for key x in A[1..n]**
+**Example 1 - linear search for key x in A[1..n]**
 
 - Best case: x is A[1] → 1 comparison → Θ(1).
 - Worst case: x is last or absent → n comparisons → **Θ(n)**.
 - Average case (x present, equally likely in each position): (1 + 2 + … + n)/n = **(n + 1)/2** → Θ(n).
 
-**Example 2 — insertion sort**
+**Example 2 - insertion sort**
 
 - Best case (already sorted): n − 1 comparisons → Θ(n).
 - Worst case (reverse sorted): Σ (j − 1) = n(n − 1)/2 → **Θ(n²)**.
@@ -59,14 +59,14 @@ The running time of an algorithm depends on the particular input, not only its s
 
 **Why worst case is preferred**
 
-1. It is a **guarantee** — the algorithm will never take longer (important for real-time, safety-critical systems).
+1. It is a **guarantee** - the algorithm will never take longer (important for real-time, safety-critical systems).
 2. For many algorithms the worst case **occurs often** (e.g., searching for an absent key).
 3. The average case is often **as bad as the worst case** (insertion sort: both Θ(n²)).
 4. Average-case analysis needs an assumed **input distribution**, which may not hold in practice, and is mathematically harder.
 
 ### Q5 (B). Explain the time and space complexity of an algorithm. How are they measured in practice (program performance measurement)? <span class="m">6 Marks</span>
 
-**Space complexity S(P)** = memory needed to run the program = **fixed part c** (instruction space, simple variables, constants — independent of input) + **variable part S<sub>P</sub>(n)** (space depending on instance: dynamic arrays, recursion stack). Example: recursive sum of n elements needs a stack of depth n → S(n) = O(n); iterative sum needs O(1).
+**Space complexity S(P)** = memory needed to run the program = **fixed part c** (instruction space, simple variables, constants - independent of input) + **variable part S<sub>P</sub>(n)** (space depending on instance: dynamic arrays, recursion stack). Example: recursive sum of n elements needs a stack of depth n → S(n) = O(n); iterative sum needs O(1).
 
 **Time complexity T(P)** = compile time (ignored) + run time. Measured by **counting operations**:
 
@@ -76,8 +76,8 @@ The running time of an algorithm depends on the particular input, not only its s
 
 **Program performance measurement (in practice)**
 
-1. **Analytical** — operation/step counts and asymptotic notation (machine independent).
-2. **Experimental (timing)** — run the program on inputs of growing size and measure elapsed time with a clock, e.g., `clock()` / `System.nanoTime()`:
+1. **Analytical** - operation/step counts and asymptotic notation (machine independent).
+2. **Experimental (timing)** - run the program on inputs of growing size and measure elapsed time with a clock, e.g., `clock()` / `System.nanoTime()`:
 
 ```
 start = clock();
@@ -86,17 +86,17 @@ elapsed = (clock() - start) / repetitions;
 ```
 
    - Repeat runs because clock resolution is coarse; choose inputs for worst/average case (e.g., reverse-sorted, random); plot time vs n and compare with predicted growth.
-3. **Profilers and counters** — gprof, perf: time per function, cache misses; **memory profilers** (Valgrind) for space.
+3. **Profilers and counters** - gprof, perf: time per function, cache misses; **memory profilers** (Valgrind) for space.
 
-Factors affecting measured time: processor speed, compiler optimisation, cache, other processes — hence asymptotic analysis is used for comparing algorithms, measurement for tuning programs.
+Factors affecting measured time: processor speed, compiler optimisation, cache, other processes - hence asymptotic analysis is used for comparing algorithms, measurement for tuning programs.
 
 ### Q6 (A). Solve the recurrence T(n) = 2T(n/2) + n using the Substitution Method. <span class="m">6 Marks</span>
 
-**Step 1 — Guess:** T(n) = O(n log n), i.e., T(n) ≤ c·n log₂ n for a suitable constant c > 0 and n ≥ n₀.
+**Step 1 - Guess:** T(n) = O(n log n), i.e., T(n) ≤ c·n log₂ n for a suitable constant c > 0 and n ≥ n₀.
 
-**Step 2 — Induction hypothesis:** assume the bound holds for all m < n, in particular for m = ⌊n/2⌋: T(n/2) ≤ c(n/2) log₂(n/2).
+**Step 2 - Induction hypothesis:** assume the bound holds for all m < n, in particular for m = ⌊n/2⌋: T(n/2) ≤ c(n/2) log₂(n/2).
 
-**Step 3 — Substitute:**
+**Step 3 - Substitute:**
 
 T(n) = 2T(n/2) + n
 ≤ 2·c(n/2) log₂(n/2) + n
@@ -105,10 +105,10 @@ T(n) = 2T(n/2) + n
 = c·n log₂ n − (c − 1)n
 **≤ c·n log₂ n**, provided c ≥ 1.
 
-**Step 4 — Boundary condition:** take T(1) = 1. For n = 1, c·1·log 1 = 0 < T(1), so the bound fails at n = 1; we only need it for n ≥ n₀. Choose n₀ = 2: T(2) = 2T(1) + 2 = 4 ≤ c·2 log₂2 = 2c → c ≥ 2. T(3) = 2T(1) + 3 = 5 ≤ c·3 log₂3 ≈ 4.75c → true for c ≥ 2.
+**Step 4 - Boundary condition:** take T(1) = 1. For n = 1, c·1·log 1 = 0 < T(1), so the bound fails at n = 1; we only need it for n ≥ n₀. Choose n₀ = 2: T(2) = 2T(1) + 2 = 4 ≤ c·2 log₂2 = 2c → c ≥ 2. T(3) = 2T(1) + 3 = 5 ≤ c·3 log₂3 ≈ 4.75c → true for c ≥ 2.
 So with **c = 2, n₀ = 2**, T(n) ≤ 2n log₂ n for all n ≥ 2.
 
-**Step 5 — Lower bound (similarly):** assume T(n/2) ≥ d(n/2) log(n/2) → T(n) ≥ d·n log n − d·n + n ≥ d·n log n for d ≤ 1.
+**Step 5 - Lower bound (similarly):** assume T(n/2) ≥ d(n/2) log(n/2) → T(n) ≥ d·n log n − d·n + n ≥ d·n log n for d ≤ 1.
 
 **Result: T(n) = Θ(n log n).** (Agrees with Master theorem case 2: a = 2, b = 2, n<sup>log_b a</sup> = n = f(n).)
 
@@ -163,10 +163,10 @@ Since the root alone costs cn², T(n) = Ω(n²). **Hence T(n) = Θ(n²).**
 **Binomial heap H:** a set (root list) of binomial trees such that
 
 1. Each tree is **min-heap ordered** (key of node ≥ key of parent).
-2. There is **at most one binomial tree of each degree** k. Hence an n-node heap has at most ⌊log₂ n⌋ + 1 trees — they correspond to the 1-bits of n in binary (e.g., n = 13 = 1101₂ → B₃, B₂, B₀).
+2. There is **at most one binomial tree of each degree** k. Hence an n-node heap has at most ⌊log₂ n⌋ + 1 trees - they correspond to the 1-bits of n in binary (e.g., n = 13 = 1101₂ → B₃, B₂, B₀).
 3. Roots are kept in a linked **root list** in increasing order of degree. Each node stores key, degree, parent, child (leftmost), sibling.
 
-**Linking two trees of the same order (BINOMIAL-LINK(y, z))** — makes y a child of z, where key[z] ≤ key[y]:
+**Linking two trees of the same order (BINOMIAL-LINK(y, z))** - makes y a child of z, where key[z] ≤ key[y]:
 
 ```
 BINOMIAL-LINK(y, z)
@@ -178,13 +178,13 @@ BINOMIAL-LINK(y, z)
 
 Two B<sub>k−1</sub> trees become one B<sub>k</sub> in **O(1)** time; the root with the smaller key stays as root.
 
-**Operations:** Make-heap O(1); Find-min O(log n) (scan roots); **Union** O(log n) — merge root lists by degree and link equal-degree trees like binary addition with carries; Insert O(log n) (union with one-node heap); Extract-min O(log n) (remove min root, reverse its children into a new heap, union); Decrease-key O(log n) (bubble up); Delete O(log n).
+**Operations:** Make-heap O(1); Find-min O(log n) (scan roots); **Union** O(log n) - merge root lists by degree and link equal-degree trees like binary addition with carries; Insert O(log n) (union with one-node heap); Extract-min O(log n) (remove min root, reverse its children into a new heap, union); Decrease-key O(log n) (bubble up); Delete O(log n).
 
 ### Q7 (B). Compare Leftist heaps and Skew heaps with respect to structure, merge operation and amortized cost. <span class="m">6 Marks</span>
 
 | Basis | Leftist heap | Skew heap |
 |---|---|---|
-| Structure | Binary tree with heap order **and** leftist property npl(left) ≥ npl(right) | Binary tree with heap order only — **no structural condition** |
+| Structure | Binary tree with heap order **and** leftist property npl(left) ≥ npl(right) | Binary tree with heap order only - **no structural condition** |
 | Extra field | Each node stores **npl** (null path length) | No extra field |
 | Right path | Guaranteed short: ≤ log₂(n + 1) nodes | Can be long (up to O(n)) in a single operation |
 | Merge | Merge along right paths recursively; on the way back, **swap children only if npl(left) < npl(right)**; update npl | Merge along right paths; **always swap** left and right children of every node on the merge path (except possibly the last) |
@@ -197,13 +197,13 @@ Two B<sub>k−1</sub> trees become one B<sub>k</sub> in **O(1)** time; the root 
 
 **Amortized analysis of skew heap:** a node is *heavy* if its right subtree has more than half the nodes of its subtree. Potential Φ = number of heavy right nodes. A right path has at most log n light nodes; each heavy node on the path becomes light after the swap, paying for its own cost. So the amortized cost of merge ≤ 3 log n = **O(log n)**.
 
-<div class="part">PART C — Answer ALL (2 × 12 = 24 Marks)</div>
+<div class="part">PART C - Answer ALL (2 × 12 = 24 Marks)</div>
 
 ### Q8 (A). Explain asymptotic notations (Big-O, Omega, Theta) with graphs and examples. <span class="m">12 Marks</span>
 
 **Purpose:** describe the growth rate of running time for large n, ignoring constant factors and lower-order terms, so algorithms can be compared independent of machine.
 
-**1. Big-O — asymptotic upper bound**
+**1. Big-O - asymptotic upper bound**
 
 f(n) = O(g(n)) ⟺ ∃ c > 0, n₀ > 0 : 0 ≤ f(n) ≤ c·g(n) ∀ n ≥ n₀.
 
@@ -221,7 +221,7 @@ f(n) = O(g(n)) ⟺ ∃ c > 0, n₀ > 0 : 0 ≤ f(n) ≤ c·g(n) ∀ n ≥ n₀.
 
 *Example:* f(n) = 3n² + 5n + 2. For n ≥ 6, 5n + 2 ≤ n² → f(n) ≤ 4n². So f(n) = **O(n²)** with c = 4, n₀ = 6. Also f(n) = O(n³) (loose bound).
 
-**2. Big-Omega — asymptotic lower bound**
+**2. Big-Omega - asymptotic lower bound**
 
 f(n) = Ω(g(n)) ⟺ ∃ c > 0, n₀ : 0 ≤ c·g(n) ≤ f(n) ∀ n ≥ n₀.
 
@@ -238,7 +238,7 @@ f(n) = Ω(g(n)) ⟺ ∃ c > 0, n₀ : 0 ≤ c·g(n) ≤ f(n) ∀ n ≥ n₀.
 
 *Example:* 3n² + 5n + 2 ≥ 3n² for all n ≥ 1 → **Ω(n²)** with c = 3, n₀ = 1.
 
-**3. Big-Theta — tight bound**
+**3. Big-Theta - tight bound**
 
 f(n) = Θ(g(n)) ⟺ ∃ c₁, c₂ > 0, n₀ : 0 ≤ c₁g(n) ≤ f(n) ≤ c₂g(n) ∀ n ≥ n₀.
 
@@ -274,7 +274,7 @@ f(n) = Θ(g(n)) ⟺ ∃ c₁, c₂ > 0, n₀ : 0 ≤ c₁g(n) ≤ f(n) ≤ c₂g
 
 ### Q8 (B). Solve T(n) = T(n/3) + T(2n/3) + n using the Recursion-Tree and Substitution Methods. <span class="m">12 Marks</span>
 
-**Part 1 — Recursion tree**
+**Part 1 - Recursion tree**
 
 <pre>
  Level 0:                       n                                  -> n
@@ -295,7 +295,7 @@ f(n) = Θ(g(n)) ⟺ ∃ c₁, c₂ > 0, n₀ : 0 ≤ c₁g(n) ≤ f(n) ≤ c₂g
 
 **Guess:** T(n) = Θ(n log n).
 
-**Part 2 — Substitution (upper bound)**
+**Part 2 - Substitution (upper bound)**
 
 Hypothesis: T(m) ≤ d·m lg m for all m < n (lg = log₂).
 
@@ -333,11 +333,11 @@ So T(n) = O(n lg n).
 
 **Potential function:** Φ(H) = **t(H) + 2m(H)** (t = number of roots, m = number of marked nodes). Amortized cost = actual cost + ΔΦ.
 
-**1. Insert(x)** — create a one-node tree, add it to the root list, update min. Actual O(1); ΔΦ = +1 → **O(1) amortized**.
+**1. Insert(x)** - create a one-node tree, add it to the root list, update min. Actual O(1); ΔΦ = +1 → **O(1) amortized**.
 
-**2. Union(H₁, H₂)** — concatenate the two root lists, min = smaller of the two mins. ΔΦ = 0 → **O(1)**.
+**2. Union(H₁, H₂)** - concatenate the two root lists, min = smaller of the two mins. ΔΦ = 0 → **O(1)**.
 
-**3. Find-min** — return min[H] → O(1).
+**3. Find-min** - return min[H] → O(1).
 
 **4. Extract-min**
 
@@ -351,12 +351,12 @@ Actual cost O(D(n) + t(H)); after consolidation at most D(n) + 1 roots → amort
 
 1. key[x] ← k. If heap order with parent y is not violated, stop.
 2. Else **CUT(x, y):** remove x from y's child list, add x to root list, mark[x] = false.
-3. **CASCADING-CUT(y):** if y is unmarked, mark it (it has lost one child); if y is already marked, cut y too and continue with its parent — up to the first unmarked node or root.
+3. **CASCADING-CUT(y):** if y is unmarked, mark it (it has lost one child); if y is already marked, cut y too and continue with its parent - up to the first unmarked node or root.
 4. Update min.
 
 Actual cost O(c) for c cascading cuts; but each cut unmarks a node (−2 potential) and adds a root (+1) → amortized **O(1)**.
 
-**6. Delete(x)** — decrease-key(x, −∞), then extract-min → O(log n) amortized.
+**6. Delete(x)** - decrease-key(x, −∞), then extract-min → O(log n) amortized.
 
 **Why marks?** They ensure a node of degree k has at least F<sub>k+2</sub> ≥ φᵏ descendants, so maximum degree is O(log n).
 
@@ -389,7 +389,7 @@ Complete binary tree; root level (0) is a **min level**, level 1 a **max level**
 1. Let p be the parent of the new node.
 2. If p is on a **min level**: if x < p → swap x with p and then **VerifyMin** (move x up through min levels, i.e., compare with grandparents, while x < grandparent). Else → **VerifyMax** from the new position (move up through max levels while x > grandparent).
 3. If p is on a **max level**: if x > p → swap and VerifyMax upward via grandparents; else VerifyMin.
-4. Time O(log n) — only grandparents are compared.
+4. Time O(log n) - only grandparents are compared.
 
 *Example:* insert 5 into the heap above. The next free position is the right child of 10 (level 3). Its parent 10 is on a **min level** and 5 < 10 → swap (10 moves down to level 3). Now VerifyMin from 10's old position: grandparent is the root 7 and 5 < 7 → swap. **5 becomes the root**, 7 moves to level 2. Heap property holds.
 
@@ -397,7 +397,7 @@ Complete binary tree; root level (0) is a **min level**, level 1 a **max level**
 
 1. Remove root; take the last leaf x out (heap shrinks).
 2. Reinsert x at the root: if root has no children, done. Otherwise find **k = smallest among children and grandparents** of the root.
-3. If x ≤ key[k], place x at root. Else if k is a **child**, place k at root and x at k's position (done — k's position has no grandchildren on a min level). If k is a **grandchild**: move k to root; if x > parent of k, swap x with that parent (a max node); continue the trickle-down from k's position.
+3. If x ≤ key[k], place x at root. Else if k is a **child**, place k at root and x at k's position (done - k's position has no grandchildren on a min level). If k is a **grandchild**: move k to root; if x > parent of k, swap x with that parent (a max node); continue the trickle-down from k's position.
 4. O(log n). Delete-max is symmetric starting at the larger child of the root.
 
 **B. Deap (double-ended heap)**

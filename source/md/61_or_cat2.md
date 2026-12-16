@@ -1,31 +1,31 @@
 
 <div class="pb"></div>
 
-## OR — CAT-II Question Paper — Max. Marks 50
+## OR - CAT-II Question Paper - Max. Marks 50
 
 <div class="paper">Date: 30-11-2026 · Part A: 4 × 2 = 8 · Part B: 3 × 6 = 18 · Part C: 2 × 12 = 24 · Units: PERT/CPM and Dynamic Programming</div>
 
 <div class="fix">The original PDF answered only the Part A questions and Q5 (A) of this paper. All other answers below are new.</div>
 
-<div class="part">PART A — Answer ALL (4 × 2 = 8 Marks)</div>
+<div class="part">PART A - Answer ALL (4 × 2 = 8 Marks)</div>
 
 ### Q1. What are the three main phases of a project? <span class="m">2 Marks</span>
 
-1. **Planning** — define objectives, break the project into activities, estimate times and resources, draw the network.
-2. **Scheduling** — compute earliest/latest start and finish times, floats and the critical path; prepare a time chart and resource allocation.
-3. **Controlling** — monitor progress against the schedule, update the network, and take corrective action (re-scheduling, crashing) when there are deviations.
+1. **Planning** - define objectives, break the project into activities, estimate times and resources, draw the network.
+2. **Scheduling** - compute earliest/latest start and finish times, floats and the critical path; prepare a time chart and resource allocation.
+3. **Controlling** - monitor progress against the schedule, update the network, and take corrective action (re-scheduling, crashing) when there are deviations.
 
 ### Q2. What are the characteristics of a good network representing a project? <span class="m">2 Marks</span>
 
 1. Only **one initial event and one terminal event**.
 2. Each activity is represented by **exactly one arrow**; no two activities have the same head and tail events (use dummies).
-3. **No loops (cycles)** — the network flows from left to right.
-4. **No dangling** — every event except the last has an outgoing activity and every event except the first has an incoming one.
+3. **No loops (cycles)** - the network flows from left to right.
+4. **No dangling** - every event except the last has an outgoing activity and every event except the first has an incoming one.
 5. Events numbered so that tail number < head number (Fulkerson's rule); use the minimum number of dummy activities.
 
 ### Q3. Explain dangling in a project. <span class="m">2 Marks</span>
 
-**Dangling** occurs when an activity (or event) is **disconnected from the rest of the network** — an activity ends at an event that has no further activities and that is not the project's end event (or an activity starts without a link from the start). This violates the rule of a single end event. It is corrected by joining the dangling event to the final event (or the appropriate successor) by a **dummy activity**.
+**Dangling** occurs when an activity (or event) is **disconnected from the rest of the network** - an activity ends at an event that has no further activities and that is not the project's end event (or an activity starts without a link from the start). This violates the rule of a single end event. It is corrected by joining the dangling event to the final event (or the appropriate successor) by a **dummy activity**.
 
 <pre>
   1 ---A---> 2 ---B---> 4 (end)          1 ---A---> 2 ---B---> 4 (end)
@@ -35,9 +35,9 @@
 
 ### Q4. What is dynamic programming? <span class="m">2 Marks</span>
 
-**Dynamic programming (DP)** (Richard Bellman) is a mathematical technique for solving **multistage decision problems**: the problem is split into **stages**, each with **states** and **decisions**; the optimal decision at each stage is found recursively using **Bellman's principle of optimality** — whatever the initial state and decision, the remaining decisions must form an optimal policy for the state resulting from the first decision. Stage results are stored and reused.
+**Dynamic programming (DP)** (Richard Bellman) is a mathematical technique for solving **multistage decision problems**: the problem is split into **stages**, each with **states** and **decisions**; the optimal decision at each stage is found recursively using **Bellman's principle of optimality** - whatever the initial state and decision, the remaining decisions must form an optimal policy for the state resulting from the first decision. Stage results are stored and reused.
 
-<div class="part">PART B — Answer ALL (3 × 6 = 18 Marks)</div>
+<div class="part">PART B - Answer ALL (3 × 6 = 18 Marks)</div>
 
 ### Q5 (A). Distinguish between CPM and PERT. <span class="m">6 Marks</span>
 
@@ -47,9 +47,9 @@
 | Model | **Deterministic** | **Probabilistic** |
 | Time estimate | **One** time estimate per activity | **Three** estimates: optimistic t₀, most likely t<sub>m</sub>, pessimistic t<sub>p</sub>; t<sub>e</sub> = (t₀ + 4t<sub>m</sub> + t<sub>p</sub>)/6 (β-distribution) |
 | Orientation | **Activity-oriented** | **Event-oriented** |
-| Emphasis | Time **and cost** — time-cost trade-off (crashing) | Time only; probability of meeting a deadline |
+| Emphasis | Time **and cost** - time-cost trade-off (crashing) | Time only; probability of meeting a deadline |
 | Uncertainty | Not considered | Handled by variances, normal distribution |
-| Suitable for | **Repetitive** projects with known times — construction, maintenance | **Non-repetitive / research & development** projects with uncertain times |
+| Suitable for | **Repetitive** projects with known times - construction, maintenance | **Non-repetitive / research & development** projects with uncertain times |
 | Critical path | Path with zero total float | Path with zero slack; project duration T<sub>E</sub> with variance σ² |
 | Network | Activity-on-arrow, dummies may not be needed often | Event-on-node/arrow, dummies often used |
 | Output | Exact schedule, floats | Expected completion time, probability of completion |
@@ -64,7 +64,7 @@
 6. Compute **slack** of each event (T<sub>L</sub> − T<sub>E</sub>); the events with zero slack form the **critical path**; expected project length T<sub>E</sub> = length of the critical path.
 7. **Project variance** σ<sup>2</sup><sub>p</sub> = sum of variances of the critical activities; σ<sub>p</sub> = √σ<sup>2</sup><sub>p</sub>.
 8. **Probability** of completing within scheduled time T<sub>s</sub>: Z = (T<sub>s</sub> − T<sub>E</sub>) / σ<sub>p</sub>; read P(Z) from the **normal table**.
-9. Analyse results — if probability is low, re-plan (add resources, re-sequence).
+9. Analyse results - if probability is low, re-plan (add resources, re-sequence).
 
 ### Q6 (A). Draw the network and determine the critical path: 1-2 (6), 1-3 (5), 2-4 (10), 3-4 (3), 3-5 (4), 4-5 (6), 4-6 (2), 5-6 (9) days. <span class="m">6 Marks</span>
 
@@ -132,28 +132,28 @@
 
 ### Q7 (A). State the applications of dynamic programming. <span class="m">6 Marks</span>
 
-1. **Production planning and inventory control** — how much to produce/order in each period to meet demand at minimum production + holding cost.
-2. **Resource allocation** — distributing limited money, workers or machines among activities/regions to maximise return (e.g., salesmen to territories).
-3. **Shortest route / stage-coach problem** — minimum-cost path through a multistage network; network routing.
-4. **Capital budgeting / investment** — selecting projects under a budget.
-5. **Equipment replacement** — when to replace a machine to minimise cost over a planning horizon.
-6. **Cargo loading / knapsack problems** — choose items to load to maximise value within weight limit.
-7. **Reliability improvement** — how many parallel units at each stage to maximise system reliability under cost constraints.
+1. **Production planning and inventory control** - how much to produce/order in each period to meet demand at minimum production + holding cost.
+2. **Resource allocation** - distributing limited money, workers or machines among activities/regions to maximise return (e.g., salesmen to territories).
+3. **Shortest route / stage-coach problem** - minimum-cost path through a multistage network; network routing.
+4. **Capital budgeting / investment** - selecting projects under a budget.
+5. **Equipment replacement** - when to replace a machine to minimise cost over a planning horizon.
+6. **Cargo loading / knapsack problems** - choose items to load to maximise value within weight limit.
+7. **Reliability improvement** - how many parallel units at each stage to maximise system reliability under cost constraints.
 8. **Linear and non-linear programming problems** (solving LPP by DP).
 9. **Employment smoothing / workforce planning**, scheduling, and **optimal control** in engineering.
-10. **Computer science** — sequence alignment, matrix-chain multiplication, travelling salesman (small), speech recognition (Viterbi).
+10. **Computer science** - sequence alignment, matrix-chain multiplication, travelling salesman (small), speech recognition (Viterbi).
 
 ### Q7 (B). What are the essential characteristics of dynamic programming problems? <span class="m">6 Marks</span>
 
 1. **Stages:** the problem can be divided into stages, with a **policy decision** required at each stage (e.g., each year, each machine, each city).
-2. **States:** each stage has a number of states — the possible conditions of the system at that stage (e.g., stock level, budget left). The state contains all information needed for future decisions.
+2. **States:** each stage has a number of states - the possible conditions of the system at that stage (e.g., stock level, budget left). The state contains all information needed for future decisions.
 3. **Decision transforms state:** the decision at a stage transforms the current state into a state of the next stage (state transformation function).
 4. **Principle of optimality (Markovian property):** given the current state, the optimal policy for the remaining stages is **independent of the decisions taken in previous stages**.
 5. **Recursive relationship:** a recursive equation identifies the optimal policy for stage n given the optimal policy for stage n + 1 (backward) or n − 1 (forward): f<sub>n</sub>(s) = opt<sub>x</sub> { r<sub>n</sub>(s, x) + f<sub>n+1</sub>(T(s, x)) }.
 6. **Solution procedure:** start at the last (or first) stage, solve each stage for all states, move stage by stage until the optimal policy for the whole problem is found.
 7. The number of stages is finite, and the return function is **separable** (total return is a sum or product of stage returns).
 
-<div class="part">PART C — Answer ALL (2 × 12 = 24 Marks)</div>
+<div class="part">PART C - Answer ALL (2 × 12 = 24 Marks)</div>
 
 ### Q8 (A). Construct the network; compute (a) expected duration, (b) variance of each activity, (c) expected variance of the project length. <span class="m">12 Marks</span>
 
@@ -210,7 +210,7 @@ Events with zero slack: 1, 2, 4, 6, 7, 8, 10.
 | 5-7 | 1 | 4 | 7 | 4 | 1 |
 | 6-7 | 2 | 5 | 8 | 5 | 1 |
 
-<div class="small">Note: for 1-3 and 2-6 the given "most likely" value lies outside [a, b] — a misprint in the question. Used as printed; it does not affect the critical path.</div>
+<div class="small">Note: for 1-3 and 2-6 the given "most likely" value lies outside [a, b] - a misprint in the question. Used as printed; it does not affect the critical path.</div>
 
 **(i) Network**
 
@@ -263,7 +263,7 @@ f₁(21, 21) = max over 0 ≤ x₁ ≤ 3 of { 4x₁ + 14·min( (21 − 2x₁)/7 
 So the maximum value is **42**, attained for every x₁ in [0, 7/3]. Taking x₁ = 7/3: x₂ = min((21 − 14/3)/7, (21 − 49/3)/2) = min(7/3, 7/3) = **7/3**.
 
 **Optimal solution: x₁ = 7/3, x₂ = 7/3, Max Z = 4(7/3) + 14(7/3) = 126/3 = 42.**
-(Alternative optima exist — e.g., x₁ = 0, x₂ = 3 also gives Z = 42 — because the objective is parallel to the constraint 2x₁ + 7x₂ = 21.)
+(Alternative optima exist - e.g., x₁ = 0, x₂ = 3 also gives Z = 42 - because the objective is parallel to the constraint 2x₁ + 7x₂ = 21.)
 
 ### Q9 (B). Explain the concept of dynamic programming problem. <span class="m">12 Marks</span>
 
@@ -274,10 +274,10 @@ So the maximum value is **42**, attained for every x₁ in [0, 7/3]. Taking x₁
 | Term | Meaning | Example (shortest route) |
 |---|---|---|
 | Stage (n) | Point where a decision is made; problem divided into N stages | Each leg of the journey |
-| State (sₙ) | Condition of the system at a stage — all information needed for future decisions | City where the traveller is |
+| State (sₙ) | Condition of the system at a stage - all information needed for future decisions | City where the traveller is |
 | Decision (xₙ) | Choice made at a stage | Which city to go to next |
 | Return rₙ(sₙ, xₙ) | Immediate cost/profit of the decision | Distance of that leg |
-| Transformation | sₙ₊₁ = T(sₙ, xₙ) — next state | Arrival city |
+| Transformation | sₙ₊₁ = T(sₙ, xₙ) - next state | Arrival city |
 | Policy | Set of decisions for all stages | Full route |
 | Optimal policy | Policy giving the best total return | Shortest route |
 
@@ -302,8 +302,8 @@ f<sub>n</sub>*(s<sub>n</sub>) = opt over x<sub>n</sub> { r<sub>n</sub>(s<sub>n</
 5. Solve the last stage for all possible states; then move backward stage by stage, using the stored results.
 6. Trace forward from the initial state to read the optimal decision at each stage.
 
-**6. Small example — minimise y₁ + y₂ + … + yₙ subject to y₁·y₂·…·yₙ = b (Assignment-2 Q7)**
+**6. Small example - minimise y₁ + y₂ + … + yₙ subject to y₁·y₂·…·yₙ = b (Assignment-2 Q7)**
 
 f<sub>1</sub>(b) = b. f<sub>2</sub>(b) = min over 0 < z ≤ b { z + b/z } → derivative 1 − b/z² = 0 → z = √b → f₂(b) = 2√b. By induction f<sub>n</sub>(b) = n·b<sup>1/n</sup>, with **y₁ = y₂ = … = yₙ = b<sup>1/n</sup>**.
 
-**7. Advantages:** reduces a large problem to a series of small problems; gives optimal solutions for all states (sensitivity information); handles discrete, non-linear and integer problems. **Limitations:** no general algorithm — formulation needs insight; "curse of dimensionality" — computation grows rapidly with the number of state variables.
+**7. Advantages:** reduces a large problem to a series of small problems; gives optimal solutions for all states (sensitivity information); handles discrete, non-linear and integer problems. **Limitations:** no general algorithm - formulation needs insight; "curse of dimensionality" - computation grows rapidly with the number of state variables.

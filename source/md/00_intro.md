@@ -1,6 +1,6 @@
 <div class="cover">
 
-# M.E. Computer Science & Engineering — Semester I
+# M.E. Computer Science & Engineering - Semester I
 
 ### Checked & Corrected Solutions: CAT-I, CAT-II and Assignment Papers
 
@@ -12,7 +12,7 @@
 
 <div class="pb"></div>
 
-## Checking Report — What Was Wrong in the Original Solutions PDF
+## Checking Report - What Was Wrong in the Original Solutions PDF
 
 The theory answers for CNM, DSA, IoT, PCA and OOSE were mostly **correct but too short**: many 6-mark and 12-mark questions got only 3–5 lines, and several questions were not answered at all. The **Operations Research numericals had real errors**. Summary:
 
@@ -24,7 +24,7 @@ The theory answers for CNM, DSA, IoT, PCA and OOSE were mostly **correct but too
 | 4 | OR CAT-I 9A | Labelled "Assignment-1 Q8"; initial VAM cost 116 | It is Assignment-1 **Q9**. Proper VAM gives **112** (already optimal) |
 | 5 | OR CAT-I 9B | Invented data (supply 11, 13, 19), no solution | Real data: supply 4, 8, 9; demand 3, 3, 4, 5, 6. **NWCR = 153, LCM = 78, VAM = 68** |
 | 6 | OR CAT-I 5A, 5B, 6A, 6B | Not answered | Solved in this file (6A: Max Z = 1 at (5, 2); 6B: **unbounded**) |
-| 7 | OR Assignment-1 Q1, Q2, Q3, Q7, Q8, Q10 | Not answered | Solved in this file (Q8 is **unbalanced** — 195 vs 215) |
+| 7 | OR Assignment-1 Q1, Q2, Q3, Q7, Q8, Q10 | Not answered | Solved in this file (Q8 is **unbalanced** - 195 vs 215) |
 | 8 | OR Assignment-3 Q2 | Wrong matrix copied | Matrix [1 3 1; 0 −4 −3; 1 5 −1] → saddle point, **v = 1** |
 | 9 | OR Assignment-3 Q3 | Not answered | v = **−1/13**, A = (6/13, 3/13, 4/13), B = (6/13, 4/13, 3/13) |
 | 10 | OR Assignment-3 Q4 | Wrong matrix (2 rows × 5 cols) | Real matrix is 3×4 → saddle at (2, III), **v = 4** |
@@ -32,7 +32,7 @@ The theory answers for CNM, DSA, IoT, PCA and OOSE were mostly **correct but too
 | 12 | OR Assignment-3 Q6 | Wrong job data and sequence 3-1-2-5-4 | Data M1 = 3, 8, 5, 7, 4; M2 = 4, 10, 6, 5, 8 → sequence **1-5-3-2-4**, T = 36 h (totals matched only by chance) |
 | 13 | OR Assignment-3 Q7 | Sequence only, no time | T = **61 h**, idle M1 = 11 h, idle M2 = 2 h |
 | 14 | OR CAT-II (almost all) & Assignment-2 Q1–Q8 | Not answered | CPM: 25 weeks (1-2-4-6), 31 days (1-2-4-5-6); PERT: 29 weeks, σ² = 5/3; P(T ≤ 27) ≈ **0.637**; DP LP Max Z = 42 |
-| 15 | CNM CAT-II Q3 (IntServ components) | Listed "policy control" as a core component | Stallings: Background functions — reservation protocol, admission control, management agent, routing protocol; Forwarding functions — classifier & route selection, packet scheduler |
+| 15 | CNM CAT-II Q3 (IntServ components) | Listed "policy control" as a core component | Stallings: Background functions - reservation protocol, admission control, management agent, routing protocol; Forwarding functions - classifier & route selection, packet scheduler |
 | 16 | DSA Assignment-III Q3, Q4, Q5 | Not answered (multistage graph, 0/1 knapsack, flow shop, 8-queens, graph colouring) | Added |
 | 17 | PCA, IoT, OOSE several CAT 6/12-mark questions | Missing or one-line answers | Written in full below |
 

@@ -1,22 +1,22 @@
 
 <div class="pb"></div>
 
-## OOSE — CAT-II Question Paper — Max. Marks 50
+## OOSE - CAT-II Question Paper - Max. Marks 50
 
 <div class="paper">Date: 20-11-2026 · Part A: 4 × 2 = 8 · Part B: 3 × 6 = 18 · Part C: 2 × 12 = 24 · CO3: domain model, SSD, interaction diagrams, GRASP · CO4: GoF design patterns</div>
 
-<div class="part">PART A — Answer ALL (4 × 2 = 8 Marks)</div>
+<div class="part">PART A - Answer ALL (4 × 2 = 8 Marks)</div>
 
 ### Q1. What is a System Sequence Diagram (SSD)? State its purpose. <span class="m">2 Marks</span>
 
-An **SSD** is a UML sequence diagram that shows, for **one scenario of a use case**, the **events that external actors generate to the system** (treated as a **black box**), their order, and system responses — plus inter-system events.
+An **SSD** is a UML sequence diagram that shows, for **one scenario of a use case**, the **events that external actors generate to the system** (treated as a **black box**), their order, and system responses - plus inter-system events.
 
 **Purpose:** to identify the **system events / system operations** (e.g., `makeNewSale()`, `enterItem(id, qty)`, `endSale()`, `makePayment(amount)`) that the software must handle; these become the starting points for operation contracts and for object design (interaction diagrams).
 
 ### Q2. List any two GRASP patterns and state the purpose of each. <span class="m">2 Marks</span>
 
-1. **Information Expert** — assign a responsibility to the class that **has the information** needed to fulfil it (e.g., Sale computes its total because it knows its line items).
-2. **Creator** — assign class B the responsibility to **create** instances of class A if B contains/aggregates, records, closely uses, or has the initialising data for A (e.g., Sale creates SalesLineItem).
+1. **Information Expert** - assign a responsibility to the class that **has the information** needed to fulfil it (e.g., Sale computes its total because it knows its line items).
+2. **Creator** - assign class B the responsibility to **create** instances of class A if B contains/aggregates, records, closely uses, or has the initialising data for A (e.g., Sale creates SalesLineItem).
 (Others: Controller, Low Coupling, High Cohesion, Polymorphism, Pure Fabrication, Indirection, Protected Variations.)
 
 ### Q3. State the intent of the Singleton pattern. <span class="m">2 Marks</span>
@@ -25,27 +25,27 @@ An **SSD** is a UML sequence diagram that shows, for **one scenario of a use cas
 
 ### Q4. What is the Facade pattern? Give one use. <span class="m">2 Marks</span>
 
-**Facade** (structural GoF pattern) provides **a single unified, simplified interface to a set of interfaces in a subsystem**, so clients depend only on the facade instead of many subsystem classes — reducing coupling.
+**Facade** (structural GoF pattern) provides **a single unified, simplified interface to a set of interfaces in a subsystem**, so clients depend only on the facade instead of many subsystem classes - reducing coupling.
 
 **Use:** a `RuleEngineFacade` in the POS system through which all "pluggable business rules" (e.g., "no more than one gift certificate per sale") are checked; or a `HomeTheaterFacade.watchMovie()` that turns on projector, amplifier and player.
 
-<div class="part">PART B — Answer ALL (3 × 6 = 18 Marks)</div>
+<div class="part">PART B - Answer ALL (3 × 6 = 18 Marks)</div>
 
 ### Q5 (A). Explain how conceptual classes are identified for a domain model with a suitable example. <span class="m">6 Marks</span>
 
-**Domain model** — a visual representation of **conceptual classes (real-world things)** in a domain, with associations and attributes; drawn as a UML class diagram **without operations** (conceptual perspective). Also called a conceptual model.
+**Domain model** - a visual representation of **conceptual classes (real-world things)** in a domain, with associations and attributes; drawn as a UML class diagram **without operations** (conceptual perspective). Also called a conceptual model.
 
 A **conceptual class** = an idea, thing or object, described by its **symbol** (name), **intension** (definition) and **extension** (set of examples).
 
 **Three strategies to find conceptual classes**
 
-1. **Reuse or modify existing models** — published domain models and analysis patterns (e.g., for finance, inventory, health).
-2. **Use a category list** — check categories against the domain:
+1. **Reuse or modify existing models** - published domain models and analysis patterns (e.g., for finance, inventory, health).
+2. **Use a category list** - check categories against the domain:
 
 | Category | POS examples | Airline examples |
 |---|---|---|
 | Business transactions | Sale, Payment | Reservation |
-| Transaction line items | SalesLineItem | — |
+| Transaction line items | SalesLineItem | - |
 | Product/service related to a transaction | Item | Flight, Seat |
 | Where is the transaction recorded? | Register, Ledger | FlightManifest |
 | Roles of people/organisations | Cashier, Customer, Store | Passenger, Airline |
@@ -56,9 +56,9 @@ A **conceptual class** = an idea, thing or object, described by its **symbol** (
 | Catalogs | ProductCatalog | FlightCatalog |
 | Containers of things | Store, Bin | Airplane |
 | Other collaborating systems | CreditAuthorizationSystem | AirTrafficControl |
-| Financial instruments | Cash, Check | — |
+| Financial instruments | Cash, Check | - |
 
-3. **Noun phrase identification (linguistic analysis)** — underline nouns in the fully dressed use case text: "*Customer* arrives at *POS checkout* with *goods*… *Cashier* starts a new *sale*… enters *item identifier*… *System* records *sale line item* and presents *item description*, *price*, and *running total*… *payment*… *receipt*". Candidates are filtered (some nouns are attributes, e.g., price; some are synonyms).
+3. **Noun phrase identification (linguistic analysis)** - underline nouns in the fully dressed use case text: "*Customer* arrives at *POS checkout* with *goods*… *Cashier* starts a new *sale*… enters *item identifier*… *System* records *sale line item* and presents *item description*, *price*, and *running total*… *payment*… *receipt*". Candidates are filtered (some nouns are attributes, e.g., price; some are synonyms).
 
 **Resulting POS conceptual classes:** Sale, Cashier, CashPayment, Customer, Store, SalesLineItem, Item, ProductDescription, ProductCatalog, Register, Manager.
 
@@ -66,17 +66,17 @@ A **conceptual class** = an idea, thing or object, described by its **symbol** (
 
 ### Q5 (B). Explain adding associations and attributes to a domain model with an example. <span class="m">6 Marks</span>
 
-**Associations** — a relationship between classes indicating a meaningful, interesting connection that needs to be **remembered** for some duration ("need-to-know").
+**Associations** - a relationship between classes indicating a meaningful, interesting connection that needs to be **remembered** for some duration ("need-to-know").
 
 - **Notation:** line between classes with a **name** (verb phrase, e.g., *Records-current*), optional **reading direction arrow**, **multiplicity** (1, \*, 0..1, 1..\*), and optional **roles**.
-- **Common associations list:** A is a transaction related to B (CashPayment — Sale); A is a line item of B (SalesLineItem — Sale); A is a product for B (Item — SalesLineItem); A is recorded/logged/captured in B (Sale — Register); A is a member of B (Cashier — Store); A is described by B (Item — ProductDescription); A contains B; A uses or manages B; A is next to B.
+- **Common associations list:** A is a transaction related to B (CashPayment - Sale); A is a line item of B (SalesLineItem - Sale); A is a product for B (Item - SalesLineItem); A is recorded/logged/captured in B (Sale - Register); A is a member of B (Cashier - Store); A is described by B (Item - ProductDescription); A contains B; A uses or manages B; A is next to B.
 - **Guidelines:** focus on need-to-know associations; prefer conceptual relationships over implementation; avoid too many associations; name with TypeName-VerbPhrase-TypeName.
 
-**Attributes** — logical data values of an object (e.g., Sale.dateTime).
+**Attributes** - logical data values of an object (e.g., Sale.dateTime).
 
 - Show in the second compartment: `dateTime : DateTime`; derived attributes with `/` (e.g., `/quantity`).
 - Use **primitive data types** (number, string, boolean, date, time) or simple data types (Address, Color, Money, Quantity, PhoneNumber, UPC); a complex concept should be a **conceptual class with an association**, not an attribute.
-- **No foreign keys** as attributes (do not write Cashier.registerID — use an association).
+- **No foreign keys** as attributes (do not write Cashier.registerID - use an association).
 
 **POS example (partial domain model)**
 
@@ -104,7 +104,7 @@ A **conceptual class** = an idea, thing or object, described by its **symbol** (
 
 ### Q6 (A). Explain system sequence diagrams for a use case model with an example. <span class="m">6 Marks</span>
 
-**SSD** — for a particular scenario of a use case, shows the external actors, the **system as a black box** (`:System`), and the **system events** (messages) in time order. Created during requirements/early elaboration; one SSD for the main success scenario plus frequent or complex alternatives.
+**SSD** - for a particular scenario of a use case, shows the external actors, the **system as a black box** (`:System`), and the **system events** (messages) in time order. Created during requirements/early elaboration; one SSD for the main success scenario plus frequent or complex alternatives.
 
 **Steps to draw an SSD**
 
@@ -115,7 +115,7 @@ A **conceptual class** = an idea, thing or object, described by its **symbol** (
 5. Name system events at the **intent level** (e.g., `enterItem(itemID, quantity)`, not `scan()`); start names with a verb.
 6. Record the operations in the glossary; later write **operation contracts** for complex ones.
 
-**SSD — Process Sale scenario**
+**SSD - Process Sale scenario**
 
 <pre>
   :Cashier                               :System
@@ -137,7 +137,7 @@ A **conceptual class** = an idea, thing or object, described by its **symbol** (
 
 ### Q6 (B). Compare sequence diagrams and communication diagrams as interaction diagrams. <span class="m">6 Marks</span>
 
-**Interaction diagrams** show how objects interact by sending messages; UML has two main types — **sequence** and **communication** diagrams — that convey the same information in different layouts.
+**Interaction diagrams** show how objects interact by sending messages; UML has two main types - **sequence** and **communication** diagrams - that convey the same information in different layouts.
 
 **Sequence diagram (enterItem):**
 
@@ -168,7 +168,7 @@ A **conceptual class** = an idea, thing or object, described by its **symbol** (
 | Basis | Sequence diagram | Communication diagram |
 |---|---|---|
 | Layout | **Fence format**: objects in columns, time flows downwards along lifelines | **Network/graph format**: objects placed anywhere, linked by lines |
-| Ordering | Shown by vertical position — clear time order | Shown by **sequence numbers** (1, 1.1, 1.2, 2) |
+| Ordering | Shown by vertical position - clear time order | Shown by **sequence numbers** (1, 1.1, 1.2, 2) |
 | Strength | Easy to see message order, activation bars, frames (loop, alt, opt) | Space-efficient; easy to add new objects; shows **links (structural relationships)** |
 | Weakness | Uses horizontal space; adding objects on the right is awkward | Harder to follow sequence; fewer notation options |
 | Notation for conditions/loops | Interaction frames (loop, alt, opt, par) | Guards `[cond]` and iteration `*` on messages |
@@ -231,9 +231,9 @@ ITaxCalculatorAdapter t = ServicesFactory.getInstance().getTaxCalculatorAdapter(
 
 **Problem:** who should create objects when creation logic is complex (choosing among classes, reading configuration), and we want to keep **cohesion** high and hide creation details from clients?
 
-**Solution (Simple/Concrete Factory — Larman):** create a **Pure Fabrication** object called a **Factory** that handles creation. (GoF **Factory Method**: define an interface for creating an object, but let subclasses decide which class to instantiate.)
+**Solution (Simple/Concrete Factory - Larman):** create a **Pure Fabrication** object called a **Factory** that handles creation. (GoF **Factory Method**: define an interface for creating an object, but let subclasses decide which class to instantiate.)
 
-**Example — POS external services adapters:** the POS must use different tax calculators (TaxMaster, GoodAsGoldTaxPro) and accounting systems, chosen at run time.
+**Example - POS external services adapters:** the POS must use different tax calculators (TaxMaster, GoodAsGoldTaxPro) and accounting systems, chosen at run time.
 
 <pre>
         +---------------------------+
@@ -247,7 +247,7 @@ ITaxCalculatorAdapter t = ServicesFactory.getInstance().getTaxCalculatorAdapter(
                                    TaxMasterAdapter      GoodAsGoldTaxProAdapter
 </pre>
 
-**Code (payment example — Factory Method style):**
+**Code (payment example - Factory Method style):**
 
 ```java
 interface Payment { void pay(Money amount); }
@@ -274,11 +274,11 @@ p.pay(total);
 
 **Related:** Abstract Factory (families of related objects), Singleton (factory itself is often a singleton), Builder.
 
-<div class="part">PART C — Answer ALL (2 × 12 = 24 Marks)</div>
+<div class="part">PART C - Answer ALL (2 × 12 = 24 Marks)</div>
 
 ### Q8 (A). Explain the GRASP patterns (Information Expert, Creator, Controller, Low Coupling, High Cohesion) with use case realizations. <span class="m">12 Marks</span>
 
-**GRASP** (General Responsibility Assignment Software Patterns) — principles for assigning **responsibilities** (doing and knowing) to classes while designing interaction diagrams. A **use-case realisation** describes how a use case is realised in the design model using collaborating objects (interaction diagrams starting from system operations of the SSD).
+**GRASP** (General Responsibility Assignment Software Patterns) - principles for assigning **responsibilities** (doing and knowing) to classes while designing interaction diagrams. A **use-case realisation** describes how a use case is realised in the design model using collaborating objects (interaction diagrams starting from system operations of the SSD).
 
 **1. Creator**
 *Problem:* who creates an instance of A? *Solution:* B creates A if B **contains/aggregates** A, **records** A, **closely uses** A, or **has the initialising data** for A.
@@ -292,11 +292,11 @@ p.pay(total);
 *Problem:* what first object beyond the UI layer receives and coordinates a system operation? *Solution:* an object representing either the **overall system/device/subsystem** (**façade controller**, e.g., Register, POSSystem) or a **use-case scenario** (**use-case/session controller**, e.g., ProcessSaleHandler).
 *Guideline:* the UI should not contain business logic; the controller delegates work to domain objects. *Bloated controller* (too many responsibilities) → add more controllers.
 
-**4. Low Coupling** — assign responsibilities so that (unnecessary) coupling stays low. Coupling measures how strongly one element depends on others. *Example:* should Register create Payment and pass it to Sale, or should Sale create Payment? Letting **Sale create Payment** avoids coupling Register to Payment → lower coupling.
+**4. Low Coupling** - assign responsibilities so that (unnecessary) coupling stays low. Coupling measures how strongly one element depends on others. *Example:* should Register create Payment and pass it to Sale, or should Sale create Payment? Letting **Sale create Payment** avoids coupling Register to Payment → lower coupling.
 
-**5. High Cohesion** — keep each class's responsibilities focused and related. *Example:* if Register did payment creation, sale processing, and database saving, it would lose cohesion; delegating to Sale (and persistence to another class) keeps Register cohesive.
+**5. High Cohesion** - keep each class's responsibilities focused and related. *Example:* if Register did payment creation, sale processing, and database saving, it would lose cohesion; delegating to Sale (and persistence to another class) keeps Register cohesive.
 
-**Use-case realisations — Process Sale**
+**Use-case realisations - Process Sale**
 
 *(a) makeNewSale:*
 
@@ -335,9 +335,9 @@ p.pay(total);
 
 ### Q8 (B). Explain design class diagrams in each MVC layer and mapping design to code, with skeleton code for a case study. <span class="m">12 Marks</span>
 
-**Design Class Diagram (DCD)** — software (implementation/specification perspective) class diagram showing classes with **attributes, methods (with parameters and return types), associations with navigability, dependencies and interfaces**. Created in parallel with interaction diagrams: methods come from messages received.
+**Design Class Diagram (DCD)** - software (implementation/specification perspective) class diagram showing classes with **attributes, methods (with parameters and return types), associations with navigability, dependencies and interfaces**. Created in parallel with interaction diagrams: methods come from messages received.
 
-**DCDs in each MVC (logical) layer — POS case study**
+**DCDs in each MVC (logical) layer - POS case study**
 
 <pre>
  ---------------- VIEW / UI layer -----------------------------------------
@@ -367,7 +367,7 @@ Associations with arrows show **visibility**: Register → Sale (1), Register �
 1. **Class definitions from DCDs:** each class → Java class; attributes → fields; methods → method signatures; associations with navigability → **reference attributes** (role names become field names).
 2. **Collection classes for multi-valued associations:** `List<SalesLineItem> lineItems = new ArrayList<>();`
 3. **Method bodies from interaction diagrams:** messages sent in an interaction diagram become statements in the method (e.g., the enterItem diagram → code of `Register.enterItem`).
-4. **Order of implementation:** from **least coupled to most coupled** classes — Payment, ProductDescription, ProductCatalog, SalesLineItem, Sale, Register — with test-first development (unit tests).
+4. **Order of implementation:** from **least coupled to most coupled** classes - Payment, ProductDescription, ProductCatalog, SalesLineItem, Sale, Register - with test-first development (unit tests).
 5. **Exceptions and error handling** added as needed.
 
 **Skeleton code (Java)**
@@ -425,7 +425,7 @@ public class Register {                       // controller
 }
 ```
 
-UI code (view) only calls `register.enterItem(...)` and displays `sale.getTotal()` — Model–View separation is maintained.
+UI code (view) only calls `register.enterItem(...)` and displays `sale.getTotal()` - Model–View separation is maintained.
 
 ### Q9 (A). Explain the Pure Fabrication and Indirection patterns with suitable examples. <span class="m">12 Marks</span>
 
@@ -433,13 +433,13 @@ UI code (view) only calls `register.enterItem(...)` and displays `sale.getTotal(
 
 *Problem:* What object should have a responsibility when assigning it to a domain class (Information Expert) would **violate High Cohesion or Low Coupling**, or other goals?
 
-*Solution:* assign a highly cohesive set of responsibilities to an **artificial or convenience class that does not represent a problem-domain concept** — something "made up" (fabricated) to support high cohesion, low coupling and reuse.
+*Solution:* assign a highly cohesive set of responsibilities to an **artificial or convenience class that does not represent a problem-domain concept** - something "made up" (fabricated) to support high cohesion, low coupling and reuse.
 
-*Example — saving a Sale in a database:* by Information Expert, Sale has the data, so Sale could save itself. But then:
+*Example - saving a Sale in a database:* by Information Expert, Sale has the data, so Sale could save itself. But then:
 
 - Sale must contain **database-oriented code** (SQL/JDBC) → low cohesion;
 - Sale is **coupled** to the database interface;
-- saving objects is a general task — the same code would be duplicated in many classes.
+- saving objects is a general task - the same code would be duplicated in many classes.
 
 Solution: invent a **PersistentStorage** (or `SaleDAO`, `PersistenceFacade`) class.
 
@@ -464,7 +464,7 @@ storage.save(currentSale);
 
 *Other examples:* ServicesFactory, TaxCalculatorAdapter, Strategy objects, Observer subjects, **all GoF patterns that introduce helper objects** (Adapter, Strategy, Command) are pure fabrications.
 
-*Benefits:* high cohesion, reuse, low coupling. *Contraindication:* overuse leads to "function objects" — behaviour separated from the data in many tiny classes; use Expert by default and fabrications when there is a clear reason.
+*Benefits:* high cohesion, reuse, low coupling. *Contraindication:* overuse leads to "function objects" - behaviour separated from the data in many tiny classes; use Expert by default and fabrications when there is a clear reason.
 
 **B. Indirection (GRASP)**
 
@@ -472,16 +472,16 @@ storage.save(currentSale);
 
 *Solution:* assign the responsibility to an **intermediate object** that mediates between the other components or services so that they are not directly coupled. "Most problems in computer science can be solved by another level of indirection."
 
-*Example 1 — TaxCalculatorAdapter:* the POS needs taxes from different external tax products with different APIs. Instead of Sale calling each product directly, an adapter object acts as the intermediary:
+*Example 1 - TaxCalculatorAdapter:* the POS needs taxes from different external tax products with different APIs. Instead of Sale calling each product directly, an adapter object acts as the intermediary:
 
 <pre>
   :Sale --getTaxes(sale)--> :TaxMasterAdapter --TCP socket protocol--> TaxMaster system
    (Sale depends only on the ITaxCalculatorAdapter interface)
 </pre>
 
-*Example 2 — PersistentStorage* is also an indirection between Sale and the database.
-*Example 3 — Controller* — the UI does not talk directly to domain objects but via Register.
-*Example 4 — Observer/Event bus, Facade, Proxy, Mediator* — all add an intermediate object.
+*Example 2 - PersistentStorage* is also an indirection between Sale and the database.
+*Example 3 - Controller* - the UI does not talk directly to domain objects but via Register.
+*Example 4 - Observer/Event bus, Facade, Proxy, Mediator* - all add an intermediate object.
 
 *Benefits:* lower coupling between components; easier replacement of external services; supports **Protected Variations**. *Cost:* extra objects and calls (slight performance cost).
 
@@ -489,13 +489,13 @@ storage.save(currentSale);
 
 ### Q9 (B). Discuss the Facade and Publish-Subscribe patterns with suitable examples. <span class="m">12 Marks</span>
 
-**A. Facade (GoF — structural)**
+**A. Facade (GoF - structural)**
 
-*Context/Problem:* a common, unified interface to a **disparate set of implementations or interfaces** — such as a subsystem — is needed; there may be undesirable coupling to many things in the subsystem, or the implementation may change.
+*Context/Problem:* a common, unified interface to a **disparate set of implementations or interfaces** - such as a subsystem - is needed; there may be undesirable coupling to many things in the subsystem, or the implementation may change.
 
-*Solution:* define **a single point of contact** to the subsystem — a facade object that wraps the subsystem. The facade presents a simple interface and delegates to the internal components. Clients are coupled only to the facade.
+*Solution:* define **a single point of contact** to the subsystem - a facade object that wraps the subsystem. The facade presents a simple interface and delegates to the internal components. Clients are coupled only to the facade.
 
-**POS example — pluggable business rules:** stores may need rules such as "when a gift certificate is used, only one item can be bought", "a new sale may not exceed a limit for a particular customer". Rules are implemented in a rule-engine subsystem; domain objects call only the facade:
+**POS example - pluggable business rules:** stores may need rules such as "when a gift certificate is used, only one item can be bought", "a new sale may not exceed a limit for a particular customer". Rules are implemented in a rule-engine subsystem; domain objects call only the facade:
 
 <pre>
          :Sale                       +-------------------------------+
@@ -527,13 +527,13 @@ if (POSRuleEngineFacade.getInstance().isInvalid(sli, this)) return;
 
 *Benefits:* hides subsystem complexity; low coupling; the subsystem can change freely (protected variations); layering. *Note:* facades are often accessed via Singleton.
 
-**B. Publish–Subscribe / Observer (GoF — behavioural)**
+**B. Publish–Subscribe / Observer (GoF - behavioural)**
 
 *Problem:* different kinds of **subscriber objects** are interested in state changes or events of a **publisher object**, and want to react in their own way when the publisher generates an event. The publisher should maintain **low coupling** to the subscribers.
 
 *Solution:* define a **subscriber (listener) interface**. Subscribers implement it. The publisher can dynamically **register** subscribers interested in an event and **notifies** them when the event occurs.
 
-**POS example — updating the GUI when the sale total changes (Model–View separation):**
+**POS example - updating the GUI when the sale total changes (Model–View separation):**
 
 <pre>
   <<interface>> PropertyListener
@@ -572,7 +572,7 @@ public class SaleFrame1 extends JFrame implements PropertyListener {
 
 *Sequence:* (1) SaleFrame1 subscribes to Sale; (2) Sale's total changes; (3) Sale publishes event to all listeners through the interface; (4) the frame refreshes the display.
 
-*Variants:* **event channel / message broker** (publish–subscribe over a topic, e.g., JMS, Kafka, MQTT) — publisher and subscribers do not know each other at all; Java's listener model (ActionListener), C# events.
+*Variants:* **event channel / message broker** (publish–subscribe over a topic, e.g., JMS, Kafka, MQTT) - publisher and subscribers do not know each other at all; Java's listener model (ActionListener), C# events.
 
 *Benefits:* loose coupling (publisher knows only the interface), dynamic addition of subscribers, supports MVC and protected variations. *Liabilities:* unexpected update cascades, memory leaks if subscribers are not removed, harder debugging.
 

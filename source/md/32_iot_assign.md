@@ -1,7 +1,7 @@
 
 <div class="pb"></div>
 
-## IoT — Assignment I (Long Answers)
+## IoT - Assignment I (Long Answers)
 
 ### A-I Q1. Explain the evolution from M2M to IoT. Discuss the vision, global context, use-case example, and the differing characteristics of M2M and IoT. <span class="m a">Assignment</span>
 
@@ -15,7 +15,7 @@
 
 <div class="ref">Write sections 4 and 5 of <b>CAT-I Q8 (A)</b>. Add the points below.</div>
 
-**International-driven global value chain:** IoT products are designed in one country, chips fabricated in another, devices assembled elsewhere, connectivity provided by local operators, data processed in global clouds and services sold worldwide. Value is captured unequally — design, platforms and data services earn most; assembly earns least ("smile curve"). Countries and firms upgrade by moving toward platform and service activities.
+**International-driven global value chain:** IoT products are designed in one country, chips fabricated in another, devices assembled elsewhere, connectivity provided by local operators, data processed in global clouds and services sold worldwide. Value is captured unequally - design, platforms and data services earn most; assembly earns least ("smile curve"). Countries and firms upgrade by moving toward platform and service activities.
 
 **Information monopolies in the ecosystem:** a few platform owners control app stores, voice assistants, cloud platforms and mobile OS; they set the rules for device makers and developers, collect cross-domain data and capture most value. This raises concerns about competition, privacy, data sovereignty and resilience; policy responses include open standards, data portability, interoperability mandates and open data spaces.
 
@@ -23,17 +23,17 @@
 
 <div class="ref">Write <b>CAT-I Q9 (A)</b> sections 1–4 and the diagram of <b>CAT-I Q7 (A)</b>. Add the ETSI M2M overview below.</div>
 
-**ETSI M2M high-level architecture:** *Device & gateway domain* — M2M devices, M2M area network, M2M gateway (runs M2M applications and Service Capabilities); *Network domain* — access network, core network, **M2M Service Capabilities** (common functions exposed via open interfaces), M2M applications, network management and M2M management functions. Reference points **mIa** (application ↔ network SC), **dIa** (device/gateway application ↔ SC), **mId** (device/gateway SC ↔ network SC).
+**ETSI M2M high-level architecture:** *Device & gateway domain* - M2M devices, M2M area network, M2M gateway (runs M2M applications and Service Capabilities); *Network domain* - access network, core network, **M2M Service Capabilities** (common functions exposed via open interfaces), M2M applications, network management and M2M management functions. Reference points **mIa** (application ↔ network SC), **dIa** (device/gateway application ↔ SC), **mId** (device/gateway SC ↔ network SC).
 
 ### A-I Q5. Discuss the standards considerations and technology fundamentals of M2M and IoT. Explain their importance in developing interoperable IoT systems. <span class="m a">Assignment</span>
 
 <div class="ref">Write section 5 of <b>CAT-I Q9 (A)</b> (standards table) and <b>CAT-I Q9 (B)</b> (technology fundamentals). Add the interoperability levels below.</div>
 
-**Levels of interoperability:** *technical* (can devices exchange bits — PHY/link/network standards), *syntactic* (common data format — JSON, CBOR, SenML), *semantic* (common meaning — ontologies, units), *organisational* (common processes, business agreements). Standards at every level let devices and platforms from different vendors work together, reduce cost, avoid lock-in and protect long-term investments.
+**Levels of interoperability:** *technical* (can devices exchange bits - PHY/link/network standards), *syntactic* (common data format - JSON, CBOR, SenML), *semantic* (common meaning - ontologies, units), *organisational* (common processes, business agreements). Standards at every level let devices and platforms from different vendors work together, reduce cost, avoid lock-in and protect long-term investments.
 
 <div class="pb"></div>
 
-## IoT — Assignment II (Long Answers)
+## IoT - Assignment II (Long Answers)
 
 ### A-II Q1. Explain the introduction and state of the art of IoT. Discuss the evolution, key characteristics and applications of IoT. <span class="m a">Assignment</span>
 
@@ -73,7 +73,7 @@
 
 **Reference model:** a model that captures the essential concepts and relationships of a domain, independent of standards or technologies. The **IoT-A Architectural Reference Model (ARM)** consists of the **IoT reference model** (domain, information, functional, communication, trust/security/privacy models) and the **IoT reference architecture** (views and perspectives). It guides the design of concrete architectures and enables interoperability between them.
 
-**Security model (brief):** trust (trust model for interactions), security (communication security, service security), privacy (identity management, pseudonyms, access policies) — applied through the Security FG.
+**Security model (brief):** trust (trust model for interactions), security (communication security, service security), privacy (identity management, pseudonyms, access policies) - applied through the Security FG.
 
 ### A-II Q3. Describe the IoT Reference Architecture. Explain the Functional View, Information View, Deployment and Operational View, and other relevant architectural views. <span class="m a">Assignment</span>
 
@@ -91,15 +91,15 @@
 
 <div class="pb"></div>
 
-## IoT — Assignment III (Long Answers)
+## IoT - Assignment III (Long Answers)
 
 ### A-III Q1. Explain the concept of the Enterprise-Integrated Web of Things with suitable examples. <span class="m a">Assignment</span>
 
 <div class="ref">Write <b>CAT-II Q7 (B)</b> (SOCRADES realisation). Add the concept and examples below.</div>
 
-**Concept:** the Web of Things uses web standards (HTTP, REST, URIs, JSON) to make devices accessible like web pages. The **Enterprise-Integrated** WoT goes further: device services become part of enterprise IT, so **business processes consume real-world data directly** and can command devices — with enterprise qualities (security, reliability, management).
+**Concept:** the Web of Things uses web standards (HTTP, REST, URIs, JSON) to make devices accessible like web pages. The **Enterprise-Integrated** WoT goes further: device services become part of enterprise IT, so **business processes consume real-world data directly** and can command devices - with enterprise qualities (security, reliability, management).
 
-**Examples:** (1) Energy-aware production — ERP checks real-time energy consumption of machines and schedules energy-heavy jobs at off-peak tariff. (2) A smart welding robot reports each completed weld as an event; MES updates the work order automatically. (3) Asset tracking — RFID readers on gates update inventory in SAP without manual entry. (4) Maintenance — vibration sensor service triggers a maintenance order in the enterprise system when a threshold is exceeded.
+**Examples:** (1) Energy-aware production - ERP checks real-time energy consumption of machines and schedules energy-heavy jobs at off-peak tariff. (2) A smart welding robot reports each completed weld as an event; MES updates the work order automatically. (3) Asset tracking - RFID readers on gates update inventory in SAP without manual entry. (4) Maintenance - vibration sensor service triggers a maintenance order in the enterprise system when a threshold is exceeded.
 
 ### A-III Q2. Explain IMC-AESOP and its role in transforming the Web of Things into the Cloud of Things. <span class="m a">Assignment</span>
 
@@ -128,7 +128,7 @@
 
 ### A-III Q4. Explain the Phase One case study of Commercial Building Automation (Present Scenario). <span class="m a">Assignment</span>
 
-**Present scenario (Phase One — today's typical commercial building):**
+**Present scenario (Phase One - today's typical commercial building):**
 
 <pre>
   +---------+  +----------+  +----------+  +---------+
@@ -143,12 +143,12 @@
 
 **Characteristics**
 
-1. **Siloed subsystems** — HVAC, lighting, access control, fire alarm each from different vendors with their own protocols (BACnet, LonWorks, KNX, Modbus, proprietary).
+1. **Siloed subsystems** - HVAC, lighting, access control, fire alarm each from different vendors with their own protocols (BACnet, LonWorks, KNX, Modbus, proprietary).
 2. **Centralised, on-premise BMS** with limited integration through gateways; data mostly used for operations, not analytics.
-3. **Schedule-based control** — fixed timetables (HVAC on 8 am–6 pm) rather than actual occupancy; limited sensors (one thermostat per zone).
-4. **Manual maintenance** — periodic or after failure; alarms handled by on-site staff.
-5. **Limited energy visibility** — main meter only; monthly bills.
-6. **Wired installation** — costly retrofits, inflexible when spaces change.
+3. **Schedule-based control** - fixed timetables (HVAC on 8 am–6 pm) rather than actual occupancy; limited sensors (one thermostat per zone).
+4. **Manual maintenance** - periodic or after failure; alarms handled by on-site staff.
+5. **Limited energy visibility** - main meter only; monthly bills.
+6. **Wired installation** - costly retrofits, inflexible when spaces change.
 
 **Case example:** an office building with a BACnet HVAC system and separate lighting relay panels. The facility manager sets HVAC schedules weekly. Meeting rooms are cooled even when empty; lights stay on in unoccupied areas. Fault detection relies on occupant complaints.
 
@@ -156,7 +156,7 @@
 
 ### A-III Q5. Explain the Phase Two case study of Commercial Building Automation (Future Scenario) with suitable examples. <span class="m a">Assignment</span>
 
-**Future scenario (Phase Two — IoT-enabled smart building):**
+**Future scenario (Phase Two - IoT-enabled smart building):**
 
 <pre>
   Cloud / edge platform: analytics, digital twin, ML, apps, smart-grid link
@@ -168,13 +168,13 @@
 
 **Characteristics**
 
-1. **Converged IP network** — all subsystems on one IP/IoT infrastructure with open APIs (BACnet/IP, MQTT, REST, Project Haystack/Brick semantic tagging).
-2. **Dense, wireless, battery-free sensing** — occupancy, CO₂, light, temperature per desk/room.
-3. **Cloud and edge analytics** — fault detection and diagnostics, predictive maintenance, ML-based optimal control.
-4. **Occupant-centric services** — smartphone app to book rooms, set comfort, navigate; personalised lighting.
-5. **Grid interaction** — demand response, on-site solar and battery storage, EV charging management.
+1. **Converged IP network** - all subsystems on one IP/IoT infrastructure with open APIs (BACnet/IP, MQTT, REST, Project Haystack/Brick semantic tagging).
+2. **Dense, wireless, battery-free sensing** - occupancy, CO₂, light, temperature per desk/room.
+3. **Cloud and edge analytics** - fault detection and diagnostics, predictive maintenance, ML-based optimal control.
+4. **Occupant-centric services** - smartphone app to book rooms, set comfort, navigate; personalised lighting.
+5. **Grid interaction** - demand response, on-site solar and battery storage, EV charging management.
 6. **Digital twin** of the building for planning, simulation and visualisation.
-7. **Cyber-security by design** — authenticated devices, encrypted communication, segmentation.
+7. **Cyber-security by design** - authenticated devices, encrypted communication, segmentation.
 
 **Examples**
 

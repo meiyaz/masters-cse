@@ -1,0 +1,738 @@
+### 45125H01 | Research Methodology and IPR | FC-HS | 2 0 0 2
+PRE: Helps students formulate research problems, review literature, write proposals and understand the basics of intellectual property rights.
+REQ: Nil
+OBJ: Research problem formulation; Research proposal techniques; Technology and innovation trends; Role of IPR in growth and development; Recent developments in IPR
+CO: Understand research problem formulation [Understand]; Analyze research related information [Apply]; Summarize today's technology-driven world [Analyze]; Summarize the need for IPR awareness [Analyze]; Discover new developments in IPR [Analyze]
+MAP: S M M - - -; S M M - - -; S M M - - -; S M M - - -; S M M - - -
+U: Research problem and scope |
+U: Research proposal and literature study |
+U: Data analysis and report writing |
+U: Intellectual property rights - basics |
+U: IPR - patents, licensing and new developments |
+TB: Melville & Goddard, Research Methodology: An Introduction for Science & Engineering Students; Ranjit Kumar, Research Methodology: A Step by Step Guide for Beginners
+RF: Halbert, Resisting Intellectual Property; Mayall, Industrial Design; Niebel, Product Design; Asimov, Introduction to Design; Merges, Menell & Lemley, Intellectual Property in New Technological Age; Ramappa, Intellectual Property Rights Under WTO
+GAP: units
+
+### 45125C05 | Database Technology | CC-C | 3 0 0 3
+PRE: Covers distributed databases, object-oriented databases, client/server database design, emerging systems, design issues and recovery.
+REQ: Nil
+OBJ: Basics of distributed databases; Client/server database design; Object-oriented databases with SQL; Design issues and recovery
+CO: Illustrate distributed database design [Understand]; Build and manipulate object-oriented databases using SQL [Understand & Apply]; Develop the client/server model and discuss data warehousing [Apply]; Discuss database design issues and recovery [Understand & Apply]; Illustrate current issues in database design [Apply]
+MAP: S M M S M S; M M M S M S; M M S S M S; S M M S S S; S M M S M S
+U: Distributed databases |
+U: Object-oriented databases |
+U: Emerging systems |
+U: Database design issues |
+U: Current issues |
+TB:
+RF: Bertino et al., Object-Oriented Database Systems; Zaniolo et al., Advanced Database Systems; Özsu & Valduriez, Principles of Distributed Database Systems; Prabhu, Object-Oriented Database Systems; Tansel et al., Temporal Databases; Ramakrishnan & Gehrke, Database Management Systems; Korth, Silberschatz & Sudarshan, Database System Concepts; Elmasri & Navathe, Fundamentals of Database Systems
+GAP: units
+
+### 45125C06 | Advanced Operating System | CC-C | 3 0 0 3
+PRE: Covers operating system concepts, synchronization and deadlocks, distributed operating systems, resource management, fault tolerance and multiprocessor/database operating systems.
+REQ: Nil
+OBJ: OS types, critical sections and deadlock; Distributed OS algorithms; Distributed resource management; Failure recovery and fault tolerance; Multiprocessor and database operating systems
+CO: Explain OS types, critical sections and deadlock models [Understand]; Apply distributed algorithms and agreement protocols [Apply]; Apply memory allocation techniques [Apply]; Apply I/O subsystem concepts [Apply]; Design file management [Apply]
+MAP: S S M - - S; S S - - - S; S S - - - S; S M L - - S; S M L M - S
+U: Introduction, synchronization and deadlocks |
+U: Distributed operating systems |
+U: Distributed resource management |
+U: Failure recovery and fault tolerance |
+U: Multiprocessor and database operating systems |
+TB: Singhal & Shivaratri, Advanced Concepts in Operating Systems
+RF: Silberschatz, Galvin & Gagne, Operating System Concepts; Tanenbaum, Modern Operating Systems
+GAP: units
+
+### 45125C07 | Compiler Optimization Techniques | CC-C | 3 0 0 3
+PRE: Covers the phases of compiler design, symbol tables and code optimization algorithms, including parallelism and locality.
+REQ: High-level languages; computer architecture, data structures, virtual machines and system software
+OBJ: Language translation and compiler design; Parallel architectures; Optimization techniques; Identifying parallelism; Optimization algorithms
+CO: Design optimization techniques [Understand]; Modify architectures that support parallelism [Understand]; Modify data structures of an open-source optimizing compiler [Apply]; Design new data structures and algorithms [Apply]; Critically analyze compiler data structures [Apply]
+MAP: S M M M M M; S M M M S M; S M M M M M; S M M M M M; S M M M M M
+U: Introduction and basic blocks |
+U: Instruction-level parallelism |
+U: Parallelism and locality - theory |
+U: Parallelism and locality - applications |
+U: Interprocedural analysis |
+TB: Aho, Lam, Sethi & Ullman, Compilers: Principles, Techniques and Tools; Allen & Kennedy, Optimizing Compilers for Modern Architectures
+RF: Muchnick, Advanced Compiler Design and Implementation; Hopcroft, Motwani & Ullman, Introduction to Automata Theory; Mogensen, Basics of Compiler Design; Cooper & Torczon, Engineering a Compiler
+GAP: units
+
+### 45125C08 | Web Programming and Design | CC-C | 3 0 0 3
+PRE: Covers the full website production cycle with HTML, CSS and JavaScript, plus server-side technologies.
+REQ: -
+OBJ: Simple web pages with client-side validation; Dynamic server-side pages; JSP user interfaces; Middle-tier business logic; Transactions and security
+CO: Explain network and web page basics [Understand]; Use scripting to develop web pages [Apply]; Apply JSP concepts [Apply]; Develop ASP applications [Apply, Analyze]; Build web pages using all these technologies [Apply]
+MAP: S M M M S S; S M M M S M; S M M M S S; S M M M S M; S M M L S M
+U: Web essentials, markup and CSS |
+U: Client-side programming |
+U: Server-side programming |
+U: Database connectivity and XML |
+U: Web applications, sessions, PHP and MySQL |
+TB: Jackson, Web Technologies; Bates, Developing Web Applications
+RF: Forouzan, Data Communication and Networking; Jackson, Web Technologies; Sebesta, Programming the World Wide Web; Krishnamoorthy & Prabhu, Internet and Java Programming; Powell, The Complete Reference: HTML and XHTML
+GAP: units
+
+### 45125C10 | Managing Big Data | CC-C | 3 0 0 3
+PRE: Covers big data technologies, NoSQL, Hadoop, MapReduce and related tools.
+REQ: Nil
+OBJ: Big data basics; NoSQL data management; Hadoop basics; MapReduce applications; Hadoop tools - Pig, Hive, HBase, Cassandra
+CO: Outline big data concepts [Remember]; Categorize and summarize big data processing [Understand]; Simulate big data technologies [Apply]; Determine analysis tools and techniques [Analyze]; Discuss Hadoop-related tools [Create]
+MAP: - S - - S S; M S L M S S; L M S M M M; - M M - M -; L M - - S -
+U: Understanding big data |
+U: NoSQL data management |
+U: Basics of Hadoop |
+U: MapReduce applications |
+U: Hadoop-related tools |
+TB: Minelli, Chambers & Dhiraj, Big Data, Big Analytics
+RF: Sadalage & Fowler, NoSQL Distilled; White, Hadoop: The Definitive Guide; Sammer, Hadoop Operations; Capriolo et al., Programming Hive; George, HBase: The Definitive Guide; Hewitt, Cassandra: The Definitive Guide; Gates, Programming Pig
+GAP: units
+
+### 45125C83 | Advanced Operating Systems Lab | CC-C | 0 0 4 2
+PRE: Lab work on semaphores, multithreading, network OS, real-time OS, transactions and distributed OS.
+REQ: -
+OBJ: Semaphores; Multithreading; Network OS; Network transactions and concurrency; Distributed OS
+CO: Write semaphore programs [Apply]; Write multithreading programs [Apply]; Set up a network OS lab [Apply]; Implement network management protocols [Apply]; Apply RMI concepts [Apply]
+MAP: M M M M M M; M M M M M M; S M M M M M; M M S M M M; S M M M M M
+EX: Semaphore-based ordering of output from processes A, B and C; Cigarette smokers problem using a Java monitor; Multiple sleeping barbers simulation; Network OS lab setup and exercises; Alarm clock in C on Simple_OS with a GUI; Transactions and concurrency (ObjectStore, nested transactions); RMI lottery application and superimposed predicate detection with vector clocks
+TB: Singhal & Shivaratri, Advanced Concepts in Operating Systems
+RF: Silberschatz et al., Operating System Concepts; Tanenbaum, Modern Operating Systems
+
+### 45125C84 | Web Programming Lab | CC-C | 0 0 4 2
+PRE: Lab work on HTML/CSS, client and server scripting, JSP/ASP, servlets, XML and an open-source web application.
+REQ: -
+OBJ: Web pages with client-side validation; Server-side dynamic pages; JSP interfaces; Middle-tier logic; Transactions and security
+CO: Explain network and web page basics [Understand]; Use scripting to develop web pages [Apply]; Apply JSP [Apply]; Develop ASP applications [Apply, Analyze]; Develop web pages using all these technologies [Apply]
+MAP: M M M M M M; M M M M M M; M M S M M M; S M M M M S; S M M M M S
+EX: HTML pages with frames, links and tables; Internal and external CSS; Client-side JavaScript for date comparison and form validation; ASP/JSP online application with sessions and cookies; Servlet program using HttpServlet; Online application with database access; XML document for a specific domain; DTD or XML schema for that document; Parsing XML with DOM and SAX; Sample web application in an open-source environment
+TB: Jackson, Web Technologies; Bates, Developing Web Applications
+RF: Forouzan; Jackson; Sebesta; Krishnamoorthy & Prabhu; Powell
+
+### 45125P01 | Ad-Hoc Networks | EC-PS | 3 0 0 3
+PRE: Covers ad-hoc and wireless sensor networks - MAC, routing, transport, QoS and security.
+REQ: Computer networks
+OBJ: Ad-hoc network design issues; Protocols at each layer; Routing issues; Transport and QoS; Security
+CO: Understand ad-hoc and wireless sensor networks [Understand]; Analyze TCP challenges [Analyze]; Identify MAC issues [Analyze]; Identify transport and QoS issues [Analyze]; Identify and solve security and routing attacks [Analyze]
+MAP: S M L M S M; S M - M - M; S - L M - M; S - L M S -; S M L M - M
+U: Ad-hoc MAC |
+U: Ad-hoc routing and TCP |
+U: WSN MAC |
+U: WSN routing, localization and QoS |
+U: Mesh networks |
+TB: Murthy & Manoj, Ad Hoc Wireless Networks; Zhao & Guibas, Wireless Sensor Networks
+RF: Toh, Ad Hoc Mobile Wireless Networks; Krag & Buettrich, Wireless Mesh Networking
+GAP: units
+
+### 45125P02 | Advanced Artificial Intelligence | EC-PS | 3 0 0 3
+PRE: Covers intelligent agents, knowledge representation, planning, learning under uncertainty and higher-level agents.
+REQ: Artificial intelligence and expert systems
+OBJ: Types of AI problems; Problem-solving methods; Software agents; Algorithms for AI problems; Writing efficient code; Links between AI and other areas of computer science
+CO: Identify agents [Understand]; Apply problem-solving techniques [Understand]; Use normal forms and knowledge representation [Apply]; Apply conditional probability in real environments [Apply]; Apply information retrieval and speech recognition [Apply]
+MAP: M M M S M -; M M L S M M; M - S S - M; S M M S M M; S M M S M -
+U: Introduction and search |
+U: Knowledge representation and reasoning |
+U: Planning agents |
+U: Machine learning and uncertainty |
+U: Higher-level agents |
+TB: Russell & Norvig, Artificial Intelligence: A Modern Approach
+RF: Wooldridge, An Introduction to Multi Agent Systems; Winston, Artificial Intelligence; Nilsson, Artificial Intelligence: A New Synthesis
+GAP: units
+
+### 45125P03 | Advanced Databases | EC-PS | 3 0 0 3
+PRE: Covers parallel, distributed, object-relational, XML, mobile and multimedia databases.
+REQ: Database management systems
+OBJ: Relational and object-oriented databases; SQL; ER model and normalization; Storage and query issues; Database design
+CO: Design databases [Understand]; Use SQL and relational languages [Apply]; Design normalized databases [Apply]; Apply concurrency control and recovery [Apply]; Use indexes and hash tables [Apply]
+MAP: S M M S M S; M M M S M S; M M S S M S; S M M S S S; S M M S M S
+U: Parallel and distributed databases |
+U: Object and object-relational databases |
+U: XML databases |
+U: Mobile databases |
+U: Multimedia databases |
+TB:
+RF: Elmasri & Navathe, Fundamentals of Database Systems; Connolly & Begg, Database Systems; Korth et al., Database System Concepts; Date et al., An Introduction to Database Systems; Subramanian, Principles of Multimedia Database Systems; Kumar, Mobile Database Systems
+GAP: units
+
+### 45125P04 | Agent Based Intelligent Systems | EC-PS | 3 0 0 3
+PRE: Covers intelligent systems that sense, learn and act towards goals, with a focus on agents.
+REQ: Fuzzy logic
+OBJ: Agent development; Multi-agent and intelligent agents; Agents and security; Agent applications
+CO: Understand the history and applications of AI [Understand]; Understand knowledge representation and reasoning [Understand]; Understand how plans are constructed [Understand]; Analyze reasoning under uncertainty [Analyze]; Integrate AI techniques [Apply]
+MAP: M M M S M -; M M L S M M; M - S S - M; M M M S M M; M M M S M -
+U: Introduction and search |
+U: Knowledge representation and reasoning |
+U: Planning agents |
+U: Agents and uncertainty |
+U: Higher-level agents |
+TB: Russell & Norvig, Artificial Intelligence: A Modern Approach
+RF: Wooldridge, An Introduction to Multi Agent Systems; Winston, Artificial Intelligence; Nilsson, Artificial Intelligence: A New Synthesis
+GAP: units
+
+### 45125P05 | Bio Informatics | EC-PS | 3 0 0 3
+PRE: Introduces bioinformatics methods and tools.
+REQ: Nil
+OBJ: Genesis and models of bioinformatics; Sequence, structure and literature databases; Biological database tools; Similarity searching and 3D visualization; Applications and data mining
+CO: Explain the genesis of bioinformatics [Understand]; Describe biological databases [Understand]; Describe database development and retrieval tools [Understand]; Explain similarity searching and file formats [Understand]; Describe applications and statistical mining [Understand]
+MAP: M M M S L L; M M M S L L; M M M S L L; M M L M L L; M M L M L L
+U: Introductory concepts |
+U: Search engines and data visualization |
+U: Statistics and data mining |
+U: Pattern matching |
+U: Modeling and simulation |
+TB: Bergeron, Bioinformatics Computing
+RF: Attwood & Parry-Smith, Introduction to Bioinformatics
+GAP: units
+
+### 45125P06 | Advanced Cloud Computing | EC-PS | 3 0 0 3
+PRE: Studies cloud computing concepts and applies them in practice.
+REQ: Nil
+OBJ: Cloud concepts; Cloud services; Cloud with other services; Applying cloud services; Online cloud applications
+CO: Explain virtualization architecture and types [Understand]; Explain cloud storage models [Understand]; Apply cloud security and applications [Understand, Apply]; Design cloud architecture [Apply]; Develop in a cloud environment [Apply]
+MAP: M M M - M M; M M M M M M; M M S M M M; S M M M M M; S M M - M M
+U: Cloud-enabling technologies |
+U: Cloud architecture, services and storage |
+U: Resource management |
+U: Cloud infrastructure |
+U: Cloud technologies |
+TB: Hwang, Fox & Dongarra, Distributed and Cloud Computing; Rittinghouse & Ransome, Cloud Computing: Implementation, Management and Security
+RF: Velte et al., Cloud Computing: A Practical Approach; Buyya et al., Cloud Computing: Principles and Paradigms; Antonopoulos & Gillam, Cloud Computing; and others (ten references in all)
+GAP: units
+
+### 45125P07 | Cognitive Computing | EC-PS | 3 0 0 3
+PRE: Covers cognitive computing models, automation, big data, NLP and business applications.
+REQ: Nil
+OBJ: Innovation canvas for product success; Product idea development; Big data in cognitive computing; Business applications; Use cases
+CO: Explain types and steps of cognitive computing [Understand]; Analyze the role of NLP [Analyze]; Analyze future directions [Analyze]; Take a product to market [Apply]; Build applications in this domain [Apply]
+MAP: S S S S S S; S S S S S S; S S S S S S; S S S S S S; S S S S S S
+U: Foundations of cognitive computing |
+U: Natural language processing in cognitive systems |
+U: Big data and cognitive computing |
+U: Business implications of cognitive computing |
+U: Applications | healthcare, health and wellness, enhancing the electronic medical record, clinical teaching
+TB: Hurwitz, Kaufman & Bowles, Cognitive Computing and Big Data Analytics (2015); Wilson & Keil, MIT Encyclopedia of the Cognitive Sciences (1999); Goodman & Tenenbaum, Probabilistic Models of Cognition (2016)
+RF:
+GAP: units
+
+### 45125P08 | Component Based Technology | EC-PS | 3 0 0 3
+PRE: Introduces the basic concepts of component-based technology across platforms.
+REQ: Nil
+OBJ: Distinguish object-oriented concepts; Design with multithreading and generic classes; Build frameworks and applets with event handling; Develop JDBC and servlet programs; Create J2EE components with JSP and EJB
+CO: Distinguish OO concepts [Understand]; Apply multithreading and generics [Apply]; Apply frameworks, applets and events [Apply]; Apply JDBC and servlets [Apply]; Create J2EE components with JSP and EJB [Create]
+MAP: M L - L L M; M M L L - M; M M L L L -; M S S L - -; M S S L L -
+U: Introduction | software components, component fundamentals, interfaces, callbacks, middleware
+U: Java component technologies | threads, JavaBeans, introspection, JAR files, serialization, EJB, RMI and RMI-IIOP
+U: CORBA technologies | IDL, ORB, portable object adapter, CORBA services, CORBA component model, MDA
+U: COM and .NET technologies | COM, DCOM, interface versioning, ActiveX, .NET assemblies, AppDomains, remoting
+U: Component frameworks and development | connectors, containers, CLR contexts, black-box frameworks, development and testing tools
+TB: Szyperski, Component Software: Beyond Object-Oriented Programming (2003)
+RF: Roman, Mastering Enterprise JavaBeans, 3rd ed. (2004)
+
+### 45125P09 | Data Warehousing and Data Mining | EC-PS | 3 0 0 3
+PRE: Covers knowledge discovery from large databases using mathematics, statistics and information technology.
+REQ: Nil
+OBJ: Distinguish a data warehouse from an operational database; Describe the problems and processes of building a data warehouse; Explain the data mining process
+CO: Explain data warehousing and mining basics [Understand]; Explain preprocessing, architectures and concept description [Understand]; Explain association rules and algorithms [Understand]; Explain classification and clustering [Understand]; Describe the latest trends [Understand]
+MAP: S L - - M M; S M M - M M; S L - - M M; S M M - M M; S M M - M M
+U: Data warehousing and business analysis | warehouse components, building a warehouse, OLAP, metadata, reporting
+U: Data mining | functionalities, preprocessing, cleaning, integration, reduction, discretization, frequent itemsets, association rules
+U: Classification and prediction | decision trees, Bayesian classification, rule-based classification, backpropagation, SVM, ensembles, accuracy measures
+U: Cluster analysis | partitioning, hierarchical, density-based, grid-based and model-based methods, high-dimensional data, outliers
+U: Mining object, spatial, multimedia, text and web data | complex object analysis, spatial mining, multimedia mining, text mining, web mining
+TB: Han & Kamber, Data Mining: Concepts and Techniques, 2nd ed. (2008); Berson & Smith, Data Warehousing, Data Mining & OLAP (2007)
+RF: Soman et al., Insight into Data Mining (2006); Gupta, Introduction to Data Mining with Case Studies (2006); Tan, Steinbach & Kumar, Introduction to Data Mining (2007)
+
+### 45125P10 | Digital Imaging | EC-PS | 3 0 0 3
+PRE: Introduces the fundamentals of digital image processing and its real-time implementation.
+REQ: Nil
+OBJ: Digital image fundamentals; Enhancement techniques; Segmentation and feature analysis; Wavelet multiresolution analysis and compression; Applications
+CO: Explain image fundamentals [Understand]; Examine enhancement techniques [Analyze]; Carry out restoration and segmentation [Apply]; Demonstrate wavelets and compression [Apply]; Discuss applications [Understand]
+MAP: M - - M - -; L M - L M M; - M S M M -; L - S S M M; M - S - L L
+U: Fundamentals | sampling, quantization, pixel relationships, colour models, file formats, image operations
+U: Enhancement | grey-level transforms, histograms, spatial and frequency-domain filtering, homomorphic filtering
+U: Segmentation and feature analysis | edge operators, thresholding, region-based segmentation, watersheds, motion segmentation
+U: Multiresolution analysis and compression | image pyramids, wavelet transforms, compression models, information theory, standards
+U: Applications | classification, recognition, video motion analysis, image fusion, steganography, mosaics, colour image processing
+TB: Gonzalez & Woods, Digital Image Processing, 2nd ed. (2003)
+RF: Sonka, Hlavac & Boyle, Image Processing, Analysis and Machine Vision (2001); Jain, Fundamentals of Digital Image Processing (2003)
+
+### 45125P11 | Distributed System and Management | EC-PS | 3 0 0 3
+PRE: Covers the foundations and design of distributed systems, peer-to-peer services and resource management.
+REQ: Nil
+OBJ: Distributed application paradigms; Communication and distributed operating systems; Resource management models; Fault tolerance; Real-time applications
+CO: Explain distributed paradigms [Understand]; Explain communication and distributed OS [Understand & Apply]; Apply resource management models [Apply]; Apply fault tolerance [Apply]; Build real-time applications [Understand & Apply]
+MAP: L M L M - -; M M S S M -; M S M L M -; S S M - M -; S S - - M -
+U: Communication in distributed environments | paradigms, RPC, remote object invocation, message-oriented communication, group communication
+U: Distributed operating systems | threads, clock synchronization, causal ordering, global states, election, mutual exclusion, distributed transactions, deadlock, agreement
+U: Distributed resource management | distributed shared memory, consistency models, scheduling, distributed file systems, NFS
+U: Fault tolerance and consensus | commit protocols, Byzantine fault tolerance, impossibility results
+U: Case studies | CORBA, COM+, JINI
+TB: Coulouris, Dollimore & Kindberg, Distributed Systems: Concepts and Design, 3rd ed. (2002)
+RF: Attiya & Welch, Distributed Computing (2004); Singhal, Advanced Concepts in Operating Systems (1994); Tanenbaum & Van Steen, Distributed Systems (2004); Liu, Distributed Computing (2004)
+
+### 45125P12 | Embedded Systems | EC-PS | 3 0 0 3
+PRE: Supports embedded product design and the development of stand-alone embedded systems.
+REQ: Nil
+OBJ: Embedded systems and microcontroller concepts; Microcontroller components and how they interact; Embedded programming environments; Writing embedded programs; Main embedded components
+CO: Explain embedded and microcontroller concepts [Understand]; Explain components and their interactions [Understand]; Use the programming environment [Understand & Apply]; Program ARM microcontrollers [Apply]; Use I/O, timers, interrupts and peripherals [Understand & Analyze]
+MAP: S M - M - -; M M M - M -; M M M - M -; M L M S M -; M S M S - -
+U: Embedded computing | design challenges, design process, ARM architecture, ARM and Thumb instruction sets
+U: Embedded C programming | loops, registers, function calls, pointer aliasing, bit fields, endianness, inline assembly, portability
+U: Optimizing assembly code | profiling, cycle counting, instruction scheduling, register allocation, bit manipulation
+U: Processes and operating systems | tasks, context switching, scheduling, IPC, exceptions and interrupts, performance
+U: Embedded system development | real-time constraints, multi-state systems, development tools, emulators, debuggers, case studies
+TB: Wolf, Computers as Components, 2nd ed. (2008)
+RF: Sloss et al., ARM System Developer's Guide (2006); Pont, Embedded C (2007); Heath, Embedded System Design, 2nd ed. (2003)
+
+### 45125P13 | Expert Systems | EC-PS | 3 0 0 3
+PRE: Covers expert system design, development and applications, including explainable and neuro-symbolic AI.
+REQ: Basic AI and machine learning; algorithms and data structures
+OBJ: Fundamentals and history; Modern advances such as neuro-symbolic AI and knowledge graphs; Rule-based and probabilistic design; Ethics and challenges; Real-world applications
+CO: Explain architecture and components [Understand]; Design knowledge bases with ontologies and rules [Apply]; Apply XAI and neuro-symbolic reasoning [Apply]; Evaluate performance and accuracy [Evaluate]; Analyze advanced systems [Analyze]
+MAP: S S M S - -; S S S S S M; S M M S S -; M S M S M M; S M S S S S
+U: Introduction | characteristics, history, knowledge base, inference engine, user interface, shells
+U: Knowledge representation and reasoning | logic, forward and backward chaining, ontologies, Bayesian networks, fuzzy logic, knowledge graphs
+U: Advanced architectures | hybrid systems, ML-enhanced systems, explainable AI, neuro-symbolic AI, reinforcement learning
+U: Development, testing and deployment | CLIPS, Prolog, Python tools, knowledge elicitation and validation, debugging, maintenance
+U: Advanced expert systems | healthcare, cybersecurity, finance and education applications; ethics; scaling; cloud and automation
+TB: Jackson, Introduction to Expert Systems, 3rd ed.; Luger, Artificial Intelligence: Structures and Strategies
+RF: Russell & Norvig, Artificial Intelligence: A Modern Approach, 4th ed.; Klein, Ontologies for Knowledge Representation; recent IEEE and ACM papers
+
+### 45125P14 | Grid Computing | EC-PS | 3 0 0 3
+PRE: Provides knowledge of grid computing technology, applications and toolkits.
+REQ: Nil
+OBJ: Grid fundamentals; Grid architecture; Grid technologies; Grid toolkits; Advanced grid technologies
+CO: Explain fundamentals [Understand]; Explain architecture [Understand & Apply]; Apply grid technologies [Apply]; Use toolkits [Understand & Apply]; Explain advanced technologies [Understand]
+MAP: - M L M - -; M S M - M -; M S M L M -; L M M S - -; S M M - - -
+U: Introduction to grid computing | history, present and future, applications, organizational roles
+U: Grid computing architecture | anatomy of the grid, next-generation initiatives, merging the grid with web services
+U: Grid computing technologies | OGSA, OGSI, WSRF, OGSA basic services, security standards
+U: Grid computing toolkit | Globus Toolkit versions, architecture, programming model, a sample service
+U: High-level grid services | OGSI.NET middleware, mobile grid computing
+TB: Joseph & Fellenstein, Grid Computing (2003)
+RF: Berman, Fox & Hey, Grid Computing (2003); Abbas, Grid Computing: A Practical Guide (2003)
+
+### 45125P15 | Information Security | EC-PS | 3 0 0 3
+PRE: Covers the confidentiality, integrity and availability model of information security.
+REQ: Nil
+OBJ: Information security fundamentals; Security concepts; Types of components; Security in evolving technologies; Program security
+CO: Explain fundamentals [Understand]; Apply security concepts [Understand & Apply]; Prevent threats to components [Apply]; Apply security to emerging technologies [Analyze & Apply]; Apply program security [Apply]
+MAP: M M M M M M; M M M M M M; M M S M M M; S M M M M S; S M M M M S
+U: Introduction | computer security overview, access control matrix, security policies, confidentiality, integrity, hybrid policies
+U: Cryptography | key management, key exchange, certificate infrastructure, digital signatures, cipher techniques
+U: System design | design principles, identity, access control mechanisms, information flow, confinement
+U: Intrusion detection | malicious logic, vulnerability analysis, auditing, intrusion detection
+U: Security practice | network, system, user and program security
+TB: Bishop, Computer Security: Art and Science, 2nd ed.
+RF: Merkow & Breithaupt, Information Security: Principles and Practices; Whitman, Principles of Information Security, 2nd ed.; Stallings, Cryptography and Network Security, 3rd ed.; Pfleeger & Pfleeger, Security in Computing, 3rd ed.
+
+### 45125P16 | Mobile Application Design and Development | EC-PS | 3 0 0 3
+PRE: Teaches mobile application development for Android, iOS and Windows platforms.
+REQ: Nil
+OBJ: Mobile requirements; Designing with mobile frameworks; Mobile application design; Implementation; Marketplace deployment
+CO: Explain technology and business trends [Understand]; Gather enterprise requirements [Understand]; Use Android graphics [Apply]; Characterize and architect applications [Apply]; Design and develop with one framework [Analyze]
+MAP: S M M S M M; S M M S M M; S M L S M M; S M M S M M; S M M S M M
+U: Introduction | embedded systems, market drivers, publishing and delivery, requirements gathering
+U: Basic design | hardware and software constraints, architecture, user interface, touch and gestures, quality attributes
+U: Advanced design | multimedia, web access, GPS, social media, cloud access, design patterns
+U: Technology I - Android | environment, architecture, activities and views, SQLite, deployment, server integration, maps, social media
+U: Technology II - iOS | Objective-C, UI, touch frameworks, Core Data, location services, calendar and contacts integration
+TB: Collins, Galpin & Kappler, Android in Practice (2012)
+RF: Android developer documentation; McWherter & Gowell, Professional Mobile Application Development (2012); Dovey & Furrow, Beginning Objective-C (2012); Mark et al., Beginning iOS 6 Development (2013)
+
+### 45125P17 | Wireless Communications and Mobile Computing | EC-PS | 3 0 0 3
+PRE: Covers the standards and issues of mobile computing.
+REQ: Nil
+OBJ: Wireless transmission basics; Communication system architectures; Mobile network and transport protocols
+CO: Explain wireless transmission and signal processing [Understand]; Explain cellular networks [Understand & Apply]; Explain wireless LANs [Understand & Apply]; Explain the mobile network and transport layers [Understand & Apply]; Explain ad hoc wireless networks [Understand]
+MAP: M M M M S -; M S S M S -; M S S M S -; M S S M S -; M M M L M -
+U: Wireless communication fundamentals | transmission, frequencies, antennas, propagation, multiplexing, modulation, spread spectrum, multiple access, cellular networks
+U: Telecommunication systems | GSM architecture, protocols, handover, security, GPRS
+U: Wireless networks | IEEE 802.11, HIPERLAN, ad hoc networks, Bluetooth
+U: Network layer | Mobile IP, DHCP, routing protocols - DSDV, DSR, AODV, ZRP, ODMR
+U: Transport and application layers | TCP over wireless and its variants, transaction-oriented TCP, WAP architecture and protocols
+TB: Schiller, Mobile Communications, 2nd ed. (2003); Stallings, Wireless Communications and Networks (2002)
+RF: Pahlavan & Krishnamurthy, Principles of Wireless Networks (2003); Hansmann et al., Principles of Mobile Computing (2003); Toh, Ad Hoc Mobile Wireless Networks (2002); Burkhardt, Pervasive Computing (2003)
+
+### 45125P18 | Multimedia Systems | EC-PS | 3 0 0 3
+PRE: Provides knowledge of multimedia applications and tools.
+REQ: Nil
+OBJ: Multimedia concepts and I/O technologies; Creativity in multimedia; Multimedia operating system basics
+CO: Explain media characteristics and system design [Understand]; Use multimedia tools and compression [Apply & Analyze]; Apply multimedia OS operations [Apply]; Analyze reference models for synchronization [Analyze]; Model systems to application requirements [Apply]
+MAP: L - - L - -; L M - L - -; L - - L H -; L - - L - -; L - M L H -
+U: Introduction and QoS | QoS requirements, resources, establishment and run-time phases, management architectures
+U: Operating systems | real-time processing, scheduling, IPC, memory management, server architecture, disk management
+U: File systems and networks | multimedia file systems, caching, batching, Ethernet variants, token ring, FDDI, ATM, MAN/WAN
+U: Communication | transport subsystem, QoS protocols, CSCW, session management, MBone
+U: Synchronization | types and methods of presentation synchronization, case studies - MHEG, MODE, ACME
+TB: Steinmetz & Nahrstedt, Multimedia Systems (2004)
+RF: Steinmetz & Nahrstedt, Media Coding and Content Processing (2002); Vaughan, Multimedia: Making It Work (1999); Rao et al., Multimedia Communication Systems (2002); Li & Drew, Fundamentals of Multimedia (2004)
+NOTE: The official mapping uses "H", which is outside the S/M/L scale.
+
+### 45125P19 | Network Security | EC-PS | 3 0 0 3
+PRE: Covers protecting data and resources in networked systems.
+REQ: Nil
+OBJ: Network security basics; Securing messages over insecure channels; Maintaining confidentiality, integrity and availability; Network security protocols
+CO: Explain network security concepts [Understand]; Apply key encryption techniques [Apply]; Use message authentication for CIA [Understand & Apply]; Apply security in IP, web and email and against viruses [Understand & Apply]; Implement networking protocols [Apply]
+MAP: S M L - S M; - - M - M L; - M M - L M; - M M - S L; - - M - M L
+U: Introduction | attacks, services and mechanisms, conventional and modern encryption
+U: Public key encryption | RSA, elliptic curve cryptography, number theory
+U: Message authentication | hash functions, digital signatures, authentication protocols
+U: Network security practice | authentication applications, email security, IP security, web security
+U: System security | intruders, viruses, worms, firewalls, trusted systems
+TB: Stallings, Cryptography and Network Security, 3rd ed. (2002)
+RF: Schneier, Applied Cryptography (1996); Rhee, Internet Security (2003); Pfleeger & Pfleeger, Security in Computing, 3rd ed. (2003)
+
+### 45125P20 | Predictive Analysis | EC-PS | 3 0 0 3
+PRE: Introduces modern predictive analytics using statistical, machine learning and deep learning methods, including generative and explainable AI.
+REQ: Basic statistics, data structures, Python or R, machine learning
+OBJ: Advanced predictive techniques across domains; Modern large-scale analytics frameworks; Generative and explainable AI; Analysis of real-world datasets; Ethics of predictive analytics
+CO: Analyze and preprocess datasets [Understand]; Apply advanced ML, including deep and ensemble models [Apply]; Use generative AI for augmentation [Apply]; Use XAI tools [Evaluate]; Analyze advanced solutions [Analyze]
+MAP: S S S S S ?; S S S S S S; S M S S S S; M S S S M S; S M M S S M
+U: Introduction | evolution to AI-driven analytics, structured, unstructured and time-series data, tools, AutoML
+U: Data preparation and feature engineering | cleaning, dimensionality reduction, synthetic data, imbalanced data
+U: Advanced machine learning | gradient boosting, ensemble learning, RNN, CNN and transformers, transfer learning
+U: Generative AI and responsible analytics | GANs, diffusion models, LLM applications, SHAP, LIME, bias mitigation
+U: Advanced modeling and evaluation | ensembles, deep learning frameworks, time-series forecasting, evaluation metrics, bias–variance trade-off
+TB: Kuhn & Johnson, Applied Predictive Modeling; Hastie, Tibshirani & Friedman, The Elements of Statistical Learning
+RF: Bishop, Pattern Recognition and Machine Learning; Bonaccorso, Machine Learning Algorithms; H2O.ai and Google Vertex AI documentation; Zoph, Automated Machine Learning
+
+### 45125P21 | Performance Evaluation of Computer Systems and Networks | EC-PS | 3 0 0 3
+PRE: Covers modeling and performance evaluation of computer and communication networks - stochastic processes, measurement, simulation and queuing.
+REQ: Nil
+OBJ: Select evaluation techniques, metrics and workloads; Carry out correct performance measurements; Apply statistical comparison; Design experiments; Use simple queuing models
+CO: Explain evaluation techniques, metrics and workloads [Understand]; Use queuing models for networks [Understand & Apply]; Use FIFO queuing systems [Understand & Apply]; Maintain performance and optimize networks [Analyze]; Use simple queuing models for system performance [Analyze]
+MAP: M M M M - ?; L M M L M -; M M M M M -; - - S - - -; - S S - - -
+U: Introduction | performance characteristics, requirements analysis, flow analysis and models
+U: Fundamentals of queuing theory | random variables, stochastic processes, link delay, Little's theorem, birth–death processes, queue disciplines
+U: Queuing models and theorems | M/M/1, M/M/a, M/M/∞, M/G/1, networks of queues, Burke's and Jackson's theorems
+U: Capacity regions in multi-user networks | uplinks and downlinks, opportunistic scheduling, multi-hop routing, backpressure
+U: Lyapunov networking | energy optimality, energy–delay trade-offs, virtual cost queues, flow control, utility optimization
+TB: McCabe, Network Analysis, Architecture and Design, 2nd ed. (2003); Bertsekas & Gallager, Data Networks, 2nd ed. (2003); Ross, Introduction to Probability Models, 8th ed. (2003)
+RF: Bertsekas, Nedic & Ozdaglar, Convex Analysis and Optimization (2003); Mir, Computer and Communication Networks (2007); Fortier & Michel, Computer Systems Performance Evaluation and Prediction (2003)
+
+### 45125P22 | Principles of Cyber Security | EC-PS | 3 0 0 3
+PRE: Introduces the foundational concepts and practices of cyber security, including risk evaluation and mitigation.
+REQ: Nil
+OBJ: Core concepts; Types of cyber threats and attacks; Common security technologies and practices; Analysis of cyber security risks and vulnerabilities
+CO: Explain principles and goals [Remember, Understand]; Identify and classify threats and attacks [Remember, Understand]; Apply basic tools and techniques [Apply]; Analyze risks and recommend mitigation [Analyze, Evaluate]; Evaluate ethical, legal and regulatory aspects [Evaluate]
+MAP: S M - S M -; S M M S S M; M M S M S M; M M M S S S; M L L M M S
+U: Introduction to security trends | scope of the problem, targets and attacks, approaches, ethics, terminology, security models
+U: Operational and organizational security | policies, awareness and training, physical security, wireless security, people as a security factor
+U: Cryptography | historical perspectives, hashing, symmetric and asymmetric encryption, quantum cryptography
+U: Authentication and remote access | user and role management, password policies, single sign-on, data loss prevention, remote access
+U: Intrusion detection systems | IDS overview, network- and host-based IDS, intrusion prevention, honeypots, tools
+TB: Conklin & White, Principles of Computer Security, 4th ed. (2016); Stallings, Cryptography and Network Security, 7th ed.
+RF: Godbole, Web Technologies
+
+### 45125P23 | Project Management in Software Development | EC-PS | 3 0 0 3
+PRE: Explains software project management, including cost estimation and activity planning.
+REQ: Nil
+OBJ: Basic concepts of software project management; Process models and their uses; Umbrella activities; In-stream activities; Engineering and people issues
+CO: Explain basic concepts and the life cycle [Understand]; Illustrate process models [Understand & Apply]; Design umbrella activities [Apply]; Design in-stream activities [Apply]; Analyze engineering and people issues [Analyze]
+MAP: M M M M S -; M S S M S -; M S S M S -; M S S M S -; M M M L M -
+U: Basic concepts | importance of projects, methodologies, categorization, management control, portfolio management, risk evaluation, step-wise planning
+U: Formal process models | process definition, ISO 9001, CMM, People CMM
+U: Umbrella activities | metrics, configuration management, quality assurance, risk analysis
+U: In-stream activities | project initiation, planning, execution and tracking, wind-up, process databases
+U: Engineering and people issues | phases, management issues in each phase, working in India and across geographies
+TB: Ramesh, Managing Global Projects (2001)
+RF: Humphrey, Managing the Software Process (1986); Pressman, Software Engineering: A Practitioner's Approach (1997); Hughes & Cotterell, Software Project Management; Wheelwright & Clark, Revolutionizing Product Development (1993)
+
+### 45125P24 | Prompt Engineering | EC-PS | 3 0 0 3
+PRE: Equips students to design and refine prompts for LLMs and generative AI for text and image generation, with attention to ethics.
+REQ: Machine learning
+OBJ: LLM fundamentals and text-generation applications; Effective prompting techniques; AI tools for generating and refining text; Image-generation prompts with diffusion models; AI applications with ethical considerations
+CO: Understand LLMs in depth [Understand, Analyze]; Apply advanced prompting techniques [Apply]; Generate tailored text content [Apply]; Write image prompts for DALL·E, Midjourney and Stable Diffusion [Apply]; Develop AI applications ethically [Create]
+MAP: S S M S S M; M M S S S M; M S M S S M; S M S S M S; M M - M M M
+U: Introduction to LLMs and prompting | text generation models, history from RNNs to transformers, major LLM providers
+U: Prompting techniques | principles, zero-shot, few-shot, chain-of-thought, prompt components, automatic prompt engineering
+U: Text generation with generative AI | generation techniques, translation, feature extraction, role-based prompting
+U: Image generation with generative AI | diffusion models, prompt design principles, image and text-to-video models
+U: AI applications and ethics | blog-writing workflows, combining text and image generation, bias, intellectual property, responsible use
+TB:
+RF: Phoenix & Taylor, Prompt Engineering for Generative AI (O'Reilly); Mizrahi, Unlocking the Secrets of Prompt Engineering (2024); Ferguson, Prompt Engineering: The Future of Language Generation (2023); Prompt Engineering Guide (website)
+
+### 45125P25 | Quantum Computing | EC-PS | 3 0 0 3
+PRE: Introduces quantum computing foundations - quantum mechanics, circuits, algorithms and error correction.
+REQ: Nil
+OBJ: Fundamentals of qubits; Linear algebra for quantum computing; Principles of quantum mechanics; Circuit design and simulation; Quantum algorithms and error correction
+CO: Explain qubits, the Bloch sphere and multi-qubit systems [Understand]; Apply linear algebra [Apply]; Analyze the postulates of quantum mechanics [Analyze]; Design and simulate circuits [Create]; Implement algorithms and error correction in Qiskit [Analyze, Create]
+MAP: S M - S M W; M S M S S M; S S S S S M; M M S M S S; M S S M S S
+U: Introduction to quantum computing | quantum bits, Bloch sphere, multiple qubits
+U: Linear algebra revisited | complex numbers, vectors, scalar multiplication, addition, bases
+U: Quantum mechanics | postulates, EPR paradox, atoms and particles, Hilbert spaces, uncertainty
+U: Quantum circuits | single- and multi-qubit gates, circuit design and simulation
+U: Quantum computing with Qiskit | installation, circuits, gates, Deutsch and Deutsch–Jozsa, Grover, Shor, noise models, IBM Quantum Experience
+TB:
+RF: Bernhardt, Quantum Computing for Everyone (2019); Nielsen & Chuang, Quantum Computation and Quantum Information, 10th ed. (2010); Susskind & Friedman, Quantum Mechanics: The Theoretical Minimum (2015); Kasirajan, Fundamentals of Quantum Computing (2021); Kaye, Laflamme & Mosca, An Introduction to Quantum Computing (2007); Lay & Lay, Linear Algebra and Its Applications, 5th ed. (2015); Lala, Quantum Computing (2019)
+NOTE: The official mapping uses "W", which is outside the S/M/L scale.
+
+### 45125P26 | Soft Computing | EC-PS | 3 0 0 3
+PRE: Introduces soft computing, focusing on fuzzy logic and genetic algorithms, and contrasts traditional and genetic algorithms.
+REQ: Nil
+OBJ: Soft computing and neural networks; Genetic algorithms in machine learning; Advances in neural networks; Fuzzy logic; Neuro-fuzzy logic
+CO: Explain soft computing and neural networks [Understand]; Implement genetic algorithms in ML [Apply]; Explain neural networks in depth [Understand & Analyze]; Analyze fuzzy logic [Analyze]; Study and implement neuro-fuzzy logic [Understand & Apply]
+MAP: - M L M - -; M S M - M -; M S M L M -; L M M S - -; S M M - - -
+U: Introduction | evolution of computing, constituents of soft computing, from conventional AI to computational intelligence, machine learning basics
+U: Genetic algorithms | fundamentals, applications in machine learning, knowledge acquisition
+U: Neural networks | feed-forward, supervised, RBF, reinforcement and unsupervised learning, adaptive resonance architectures
+U: Fuzzy logic | fuzzy sets and operations, relations, membership functions, rules and reasoning, inference and expert systems, decision making
+U: Neuro-fuzzy modeling | ANFIS, CANFIS, classification and regression trees, clustering, rule-base identification, control, case studies
+TB: Jang, Sun & Mizutani, Neuro-Fuzzy and Soft Computing (2003); Klir & Yuan, Fuzzy Sets and Fuzzy Logic (1995); Freeman & Skapura, Neural Networks (2003)
+RF: Mitchell, An Introduction to Genetic Algorithms (1998); Goldberg, Genetic Algorithms in Search, Optimization and Machine Learning (1997); Sivanandam et al., Introduction to Fuzzy Logic using MATLAB (2007); Sivanandam & Deepa, Introduction to Genetic Algorithms (2007); Zurada, Introduction to Artificial Neural Systems (1992)
+
+### 45125P27 | Software Architecture | EC-PS | 3 0 0 3
+PRE: Covers software architecture principles, views and documentation, architectural styles, design and evaluation.
+REQ: Nil
+OBJ: Software architecture concepts; Views and UML documentation; Architectural styles; Architectural design; Architectural evaluation
+CO: Explain the concept of software architecture [Understand]; Document views using UML [Understand & Apply]; Analyze architectural styles [Analyze]; Explain architectural design [Understand]; Analyze the need for architectural evaluation [Analyze]
+MAP: M L M - - ?; M S M - M -; M S M L M -; L M M S - -; S M M - - -
+U: Architectural drivers | definitions, architecture business cycle, functional and technical requirements, quality attributes, QAW, six-part scenarios
+U: Architectural views and documentation | static, dynamic and physical perspectives, notations, UML documentation, ADLs such as ACME
+U: Architectural styles | data flow, call–return, shared information and event styles, case studies
+U: Architectural design | design approaches, system decomposition, attribute-driven design, performance, availability, security, conformance
+U: Architecture evaluation and special topics | scenario-based evaluation, ATAM, case studies, SOA and web services, cloud computing, adaptive structures
+TB: Bass, Clements & Kazman, Software Architecture in Practice, 2nd ed. (2003); Lattanze, Architecting Software Intensive Systems (2010)
+RF: Clements et al., Documenting Software Architectures, 2nd ed. (2010); Clements, Kazman & Klein, Evaluating Software Architectures (2001); Garlan & Shaw, Software Architecture (1996); Buyya, Broberg & Goscinski, Cloud Computing (2011); Hansen, SOA Using Java Web Services (2007); Garlan, Schmerl & Cheng, Software Architecture-Based Self-Adaptation (2009)
+
+### 45125P28 | Software Quality Assurance | EC-PS | 3 0 0 3
+PRE: Covers software development principles with emphasis on quality assurance processes and activities.
+REQ: Nil
+OBJ: SQA objectives and components; Software testing; Testing strategies; Software quality concepts; Role of project management in SQA
+CO: Explain SQA objectives and components [Understand]; Explain software testing [Understand]; Analyze testing strategies [Analyze]; Apply software quality concepts [Analyze & Apply]; Apply project management in SQA [Understand & Apply]
+MAP: - S - - S S; M S L M S S; L M S M M M; - M M - M -; L M - - S -
+U: Introduction | software quality, challenges, quality factors, SQA components, contract review, quality plans, defect removal, reviews
+U: Basics of software testing | test generation from requirements, finite-state models, combinatorial designs, regression test selection and prioritization, test adequacy
+U: Testing strategies | white-box and black-box, integration, system and acceptance, performance, regression, usability, accessibility, test management, automation
+U: Software quality | hierarchical quality models, metrics, function points, maintenance quality, CASE tools, certification, configuration management, documentation control
+U: Project management | progress control, costs, quality management standards, the SQA unit
+TB: Galin, Software Quality Assurance: From Theory to Implementation (2009)
+RF: Mathur, Foundations of Software Testing (2008); Desikan & Ramesh, Software Testing: Principles and Practices (2006); Patton, Software Testing, 2nd ed. (2007); Gillies, Software Quality: Theory and Management, 2nd ed. (2003)
+
+### 45125P29 | Theory of Computation and Automata | EC-PS | 3 0 0 3
+PRE: Covers models of computation and formal-language recognizers, with uses in compilers and pattern recognition.
+REQ: Nil
+OBJ: Automata concepts; Regular expressions and languages; Pushdown automata and context-free grammars; Properties of context-free languages; Decidability
+CO: Explain automata concepts [Understand]; Use regular expressions and languages [Understand & Apply]; Convert between pushdown automata and CFGs [Understand & Apply]; Analyze properties of context-free languages [Analyze]; Apply decidability [Understand & Apply]
+MAP: S M L - S M; - M - M L ?; - M M - L M; - M M - S L; - - M - M L
+U: Automata | formal proofs, inductive proofs, DFA, NFA, ε-transitions
+U: Regular expressions and languages | equivalence of regular expressions and finite automata, proving languages non-regular, closure properties, minimization
+U: Context-free grammars and pushdown automata | parse trees, ambiguity, PDA definition, equivalence of PDA and CFG, deterministic PDA
+U: Properties of context-free languages | normal forms, pumping lemma, closure properties, Turing machines and programming techniques
+U: Undecidability | non-recursively-enumerable languages, undecidable problems, Post's correspondence problem, classes P and NP
+TB: Hopcroft, Motwani & Ullman, Introduction to Automata Theory, Languages and Computation, 2nd ed. (2003)
+RF: Lewis & Papadimitriou, Elements of the Theory of Computation, 2nd ed. (2003); Martin, Introduction to Languages and the Theory of Computation, 3rd ed. (2003); Sipser, Introduction to the Theory of Computation (1997)
+
+### 45125P30 | Virtual Reality and Augmented Reality | EC-PS | 3 0 0 3
+PRE: Covers VR and AR fundamentals, development with Unity 3D, and industry applications.
+REQ: Nil
+OBJ: Foundations of VR and AR devices; AR techniques; VR concepts and applications; AR concepts and applications
+CO: Explain the fundamentals and taxonomy of AR, VR and MR [Understand]; Build AR/VR apps with Unity 3D [Apply]; Use VR development architectures and SDKs [Apply]; Analyze and evaluate AR systems [Apply]; Design domain-specific AR/VR applications [Analyze]
+MAP: M M M S M -; M S S S M M; M S S S - M; M S S S M M; M M M S M -
+U: Introduction | AR, VR and MR taxonomy and differences, AR systems, methods, visualization techniques
+U: Unity 3D toolkit | interface, creating AR and VR, assets, user interfaces, physics, publishing to mobile
+U: VR software development | architectures, cluster rendering, game engines, SDKs for HTC Vive, Oculus and Google VR
+U: Augmented reality | taxonomy, features, challenges, enhancing interactivity, evaluating AR systems
+U: Industry applications | healthcare, manufacturing, field service, retail, design considerations
+TB: Fowler, Beginning iOS AR Game Development (2018); Schmalstieg & Höllerer, Augmented Reality: Principles and Practice (2016); Burdea & Coiffet, Virtual Reality Technology, 2nd ed.
+RF:
+NOTE: The printed preamble in the official PDF describes an AI course, so a one-line summary of this course is shown instead.
+
+### 45125P31 | Visualization Techniques | EC-PS | 3 0 0 3
+PRE: Covers visualization fundamentals, data classification, computer and multidimensional visualization, data mapping and case studies.
+REQ: Nil
+OBJ: Visualization concepts; Data visualization in depth; Computer visualization concepts and applications; Multidimensional visualization; Case studies
+CO: Explain visualization concepts [Understand]; Explain data visualization [Understand]; Apply computer visualization [Understand & Apply]; Apply multidimensional visualization [Understand & Apply]; Analyze case studies [Analyze]
+MAP: M M M M S -; M S S M S -; M S S M S -; M S S M S -; M M M L M -
+U: Visualization | issues, data representation and presentation, interaction
+U: Foundations | stages of visualization, perceptual processing, affordance theory, data types
+U: Computer visualization | fisheye views, non-linear magnification, abstraction in graphics and interfaces
+U: Multidimensional visualization | one to many dimensions, trees, web works, data mapping, document visualization, workspaces
+U: Case studies | interactive calendars, selection, web browsing, communication and archival analysis
+TB: Ware, Information Visualization: Perception for Design, 2nd ed. (2004); Spence, Information Visualization: Design for Interaction, 2nd ed. (2007)
+RF: Card, Mackinlay & Shneiderman, Readings in Information Visualization
+
+### 45125P32 | XML and Web Services | EC-PS | 3 0 0 3
+PRE: Covers the fundamental building blocks of distributed computing on the Internet.
+REQ: Nil
+OBJ: Distributed versus conventional databases; Object-oriented databases; Emerging systems; Database design issues; Current issues
+CO: Compare distributed and conventional databases [Understand]; Use object-oriented databases [Understand & Apply]; Explain emerging systems [Understand]; Handle database design issues [Understand & Apply]; Analyze current issues [Analyze]
+MAP: S M S S ? ?; M S L M S S; L M S M M M; M M M - M -; L M - - S -
+U: Introduction | distributed database architecture, fragmentation, query and transaction processing, concurrency control, recovery
+U: Object-oriented databases | approaches, modeling, persistence, query languages, transactions, multiversion locks, recovery
+U: Emerging systems | enhanced data models, client/server, data warehousing and mining, web and mobile databases
+U: Database design issues | ER model, normalization, security, integrity, tuning, temporal and spatial databases
+U: Current issues | semantic web, metadata, RDF and RDF Schema, semantic web architecture, XLANG, WSFL, BPEL4WS
+TB: Bequet & Kunnumpurath, Beginning Java Web Services (2004)
+RF: Schmelzer et al., XML and Web Services Unleashed (2002); Chatterjee & Webber, Developing Enterprise Web Services (2004); Coyle, XML, Web Services and the Data Revolution (2002); Ballinger, .NET Web Services: Architecture and Implementation (2003); Basiura & Batongbacal, Professional ASP.NET Web Services (2003)
+
+### 43425O01 | Biomedical Product Design and Development | OE-EA | 3 0 0 3
+PRE: Covers product design basics, features and architecture so that students can build common product features into their designs. Offered by BME.
+REQ: Nil
+OBJ: Global trends and development methods; Conceptualize, prototype and plan new products; Requirements engineering; System modeling and specifications; Documentation, testing and end-of-life support
+CO: Define, formulate and analyze product design problems [Apply]; Apply domain knowledge and regulatory requirements [Apply]; Apply manufacturing, testing and validation for scalable development [Apply]; Apply innovation and product development in business [Apply]; Apply economics and business strategy [Apply]
+MAP: S S M S L M; S S M S L M; S S M S L M; S S S S L M; S S S S L M
+U: Product design | product life cycle, medical device challenges, innovation cycle, user needs, concept generation and screening
+U: Product development and regulatory aspects | development processes, prototyping, medical device standards, quality systems, classification, clinical trials, regulatory pathways
+U: Design for manufacturability | design for manufacturing, assembly, serviceability and usability, verification and validation, certification
+U: Manufacturing and business strategies | lean manufacturing, GMP, product strategy, opportunity identification, product planning, market platforms
+U: Product economics and market | sales forecasting, pricing, cost analysis, break-even, NPV/IRR, business model canvas, post-commercialization
+TB:
+RF: Jones, Design Methods (1981); Cross, Engineering Design Methods (1994); Pahl & Beitz, Engineering Design (1984); McGrath, Product Strategy for High-Technology Companies; Ulrich & Eppinger, Product Design and Development; Ehrlenspiel & Lindemann, Cost-Efficient Design (2007); King et al., Design of Biomedical Devices and Systems; Ogrodnik, Medical Device Design (2012); Zenios et al., Biodesign (2009)
+
+### 41025O01 | Agro-Food Systems | OE-EA | 3 0 0 3
+PRE: Brings together agriculture, food processing and technology - food safety, post-harvest management, sustainable farming and legal requirements. Offered by BTE.
+REQ: Nil
+OBJ: Agriculture and sustainable development; Farming systems and modern technology; Food processing and packaging; Sustainability challenges and innovations; Food safety standards and regulation
+CO: Classify agricultural practices and their impact [Understand]; Explain AI, sensors and drones in agriculture [Apply]; Apply processing and packaging techniques [Apply]; Apply sustainable practices, waste management and entrepreneurship [Apply]; Evaluate food safety and packaging regulations [Evaluate]
+MAP: M M S S M -; M S M M - -; M M S M - M; S M M S - ?; M M M S M M
+U: Introduction | agriculture–food–water–energy links, economic role, global and Indian food systems, SDGs, farm-to-fork model
+U: Agricultural practices and technologies | vertical farming, hydroponics, aquaponics, aeroponics, automation, RTK, farm software, ICT, AI, drones, sensors
+U: Food processing and packaging | freeze-drying, HTST, decaffeination, fortification, irradiation, packaging materials, smart and edible packaging
+U: Sustainability and innovations | climate-smart agriculture, biodiversity, farm waste, food waste and circular economy, biotechnology, alternative proteins, start-ups
+U: Food safety, quality and IPR | contamination, quality parameters, FSSAI, HACCP, ISO and international standards, labelling, IPR
+TB: Parker, Introduction to Food Science and Food Systems, 2nd ed. (2016); Vijayalakshmi & Barbhai, Food Safety and Standards (2023)
+RF: Gupta, The Food Safety and Standards Act, 2006, 18th ed. (2025); Pandi & Kalaimegam, chapter on post-harvest management (2024)
+
+### 48125O01 | Waste to Energy | OE-EA | 3 0 0 3
+PRE: Covers waste management options that reduce disposal and use waste as a resource for alternative energy. Offered by BTE.
+REQ: Nil
+OBJ: Concept of waste to energy; Waste production and characterization; Legal, technical and management principles; Best available technologies; Case studies of successes and failures
+CO: Explain how waste-to-energy plants operate [Understand]; Explain waste sources and characterization [Understand]; Analyze management aspects of waste to energy [Analyze]; Assess techno-economic feasibility [Apply]; Evaluate centralized and decentralized planning [Evaluate]
+MAP: M - - L - -; M M L L - -; S M S M L -; S M S M L -; L L - L - -
+U: Introduction | principles of waste management, waste hierarchy, 3R principle, waste as an energy source
+U: Waste sources and characterization | sector-wise waste production, classification, characterization for energy, selection criteria
+U: Technologies for waste to energy | biochemical conversion; combustion, incineration with heat recovery, pyrolysis, gasification, plasma arc; landfill gas recovery; refuse-derived fuel; alternative fuels; energy from plastic waste
+U: Case studies and planning | global and Indian waste-to-energy plants, the government's role, waste collection and siting, in-house industrial use, centralized vs decentralized energy systems
+TB: Lee, Biochemical Engineering (PHI, 1992); Yeh, Yang & Lee, Enzyme Technologies (2010)
+RF: Blanch & Clark, Biochemical Engineering (1997); Palmer, Enzymes (2008)
+NOTE: Part of this syllabus is cut off in the official PDF, and the listed books are biochemical-engineering titles.
+
+### 40925O01 | Environmental Impact Assessment | OE-EA | 3 0 0 3
+PRE: Covers EIA principles, legal frameworks, assessment methods, environmental management plans and sector-specific applications. Offered by Civil.
+REQ: Nil
+OBJ: Understand EIA principles, processes and methods; Analyze legal and policy frameworks; Assess impacts with qualitative and quantitative methods; Apply EIA techniques to real case studies; Develop environmental management and sustainability planning skills
+CO: Explain EIA concepts, legal frameworks and policy [Understand]; Use checklists, matrices and GIS tools to predict impacts [Apply]; Design mitigation, monitoring and compliance measures [Analyze]; Prepare EIA reports for industrial, infrastructure, mining and urban projects [Evaluate]; Bring in LCA, climate impact assessment and circular economy [Create]
+MAP: S M - ? ? ?; S S M M M -; M M S - S -; M M - M - ?; S M - S - ?
+U: Introduction and legal framework | history and objectives of EIA, EMS components, global and Indian legislation, role of MoEF&CC, Environment Protection Act 1986, 2006 and 2020 notifications
+U: EIA process and methods | screening, scoping, baseline study, impact prediction, mitigation, monitoring, RIAM, air/water/noise models, cumulative and social impact assessment, risk and disaster management
+U: Environmental management plan and monitoring | EMP structure, mitigation alternatives, post-project monitoring and audit, environmental clearance, public consultation, strategic environmental assessment
+U: Sector-specific applications | thermal power, cement, steel, chemicals, highways, railways, airports, ports, mining, dams, irrigation, hydropower, smart cities, SEZs, real estate, case studies
+U: Advanced trends | life cycle assessment, climate change and carbon footprint, remote sensing and GIS, circular economy, future challenges
+TB:
+RF: Noble, Environmental Impact Assessment: A Guide to Best Practice; MoEF&CC, EIA Guidelines, Government of India
+NOTE: The official PDF prints a preamble and text books from a pharmaceutical-engineering course here; they are left out.
+
+### 44725O01 | Solar and Energy Storage Systems | OE-EA | 3 0 0 3
+PRE: Covers the general concepts of solar and energy storage systems and their applications. Offered by EEE.
+REQ: Nil
+OBJ: Basics of solar PV and energy storage; Stand-alone system concepts and components; Grid-connected PV systems; Designing PV-interconnected systems; Applications of solar systems
+CO: Describe the basics of solar systems [Understand]; Recognize stand-alone PV concepts [Analyze]; Design grid-connected systems [Analyze]; Select suitable storage systems [Analyze]; Recognize applications of solar systems [Create]
+MAP: S M - M - M; S S - L - L; S S L M L L; S M L M - -; S M L M - M
+U: Introduction | solar radiation and irradiance data, greenhouse effect, semiconductors and PN junctions, solar cell efficiency and losses, cell designs, module interconnection, environmental protection
+U: Stand-alone PV systems | modules, storage (lead–acid batteries), power conditioning - diodes, regulators, inverters, balance of system, protection, sizing and reliability
+U: Grid-connected PV systems | building-integrated and utility PV, central station design, safety, economics, performance, international programmes, PV–wind integration, Indian standards
+U: Energy storage systems | intermittency and cycling impacts, battery storage, solar thermal storage, pumped hydro, hybrid storage, super- and ultracapacitors
+U: Applications and case studies | water pumping, battery chargers, solar cars, direct-drive uses, space and telecom applications, solar-plus-storage case studies, environment and policy
+TB: Sukhatme, Solar Energy (2017); Wenham, Green, Watt & Corkish, Applied Photovoltaics (2011)
+RF: Barnes & Levine, Large Energy Storage Systems Handbook (2017)
+
+### 43325O01 | Bio MEMS | OE-EA | 3 0 0 3
+PRE: Introduces Bio-MEMS technology and its applications in therapeutics and diagnostics. Offered by ECE.
+REQ: Nil
+OBJ: Design of Bio-MEMS devices; Principles of Bio-MEMS and microfluidic manufacturing; Bio-MEMS versus conventional methods in medicine; Micro sensor and actuator mechanisms
+CO: Explain microfluidic principles and applications [Understand]; Explain micro total analysis principles and applications [Understand]; Discuss MEMS applications in biomedical engineering [Understand]; Classify micro actuators and drug delivery principles [Apply]; Use MEMS concepts for biological applications [Analyze]
+MAP: S L L - - -; S L L - - -; S L M - L -; S M M L L -; S S M L L -
+U: Introduction | drivers of biomedical applications, biocompatibility, reliability, silicon and soft microfabrication, Bio-MEMS education
+U: Microfluidic principles | transport processes, electrokinetics, microvalves, micromixers, micropumps
+U: Sensors | fabrication, optical fibres, piezoelectric and SAW devices, electrochemical detection, medical applications
+U: Actuators and drug delivery | activation methods, micro actuators for microfluidics, equivalent circuits, drug delivery systems
+U: Micro total analysis | lab-on-chip, capillary electrophoresis arrays, cell and particle handling, surface modification, detection, packaging, power and RF safety, biocompatibility standards
+TB: Saliterman, Fundamentals of BioMEMS and Medical Microdevices (2006); Folch, Introduction to BioMEMS (2012)
+RF: Urban, BioMEMS (2006); Wang & Soper, Bio-MEMS (2006); Madou, Fundamentals of Microfabrication (2002); Kovacs, Micromachined Transducers Sourcebook (1998)
+
+### 41125O01 | Industrial Safety | OE-EA | 3 0 0 3
+PRE: Covers safety in industrial design, handling and operation, and the laws that govern industrial safety. Offered by Mech-ISE.
+REQ: Nil
+OBJ: Safety management and its aspects; Safety procedures for different machines; Safe handling of equipment and materials; Emergencies, accidents and health monitoring; Laws on health and personnel safety
+CO: Explain safety concepts and the role of safety management [Understand]; Discuss safety for boilers, pressure vessels and workshop machinery [Understand]; Apply safety measures in industry [Apply]; Illustrate accident-prevention strategies [Analyze]; Outline safety standards and laws on safety, health and welfare [Analyze]
+MAP: S L L L - -; S L L L - -; S M M L - -; S M M L - -; S M M L - -
+U: Safety management | modern safety concepts, safety organization, committees, audits, performance measurement, employee participation, safety and productivity
+U: Operational safety | hot and cold metal operations, boilers, pressure vessels, heat treatment, furnaces, electroplating, welding and cutting, machine shop, grinding, painting, power presses
+U: Safety measures | layout and material handling, electrical safety, toxic gases, fire prevention, road and urban safety, sewage safety, pollution control, emergency and major-hazard management
+U: Accident prevention | human factors, PPE, causes and costs of accidents, prevention programmes, HAZOP, training, first aid, firefighting, accident reporting and investigation
+U: Safety, health and laws | safety and health standards, industrial hygiene, occupational disease prevention, welfare facilities, Pressure Vessels Act, Indian Boilers Act, Environment Protection Act, Electricity Act, Explosives Act
+TB: Krishnan, Safety Management in Industry; Handlin, Industrial Handbook (2000)
+RF: Heinrich, Industrial Accident Prevention (1980); Rudenko, Material Handling Equipment (1981); Lees, Loss Prevention in the Process Industries (1986); NSC, Accident Prevention Manual for Industrial Operations (1982)
+
+### 40225O01 | Metal Additive Manufacturing | OE-EA | 3 0 0 3
+PRE: Gives fundamental and advanced knowledge of metal additive manufacturing and its industrial applications. Offered by Mech-MFE.
+REQ: Nil
+OBJ: AM processes, advantages, applications and limits compared with conventional methods; Powder-based AM; Directed energy deposition; Post-processing; Advances in metal AM
+CO: Explain metal AM and compare it with other processes [Understand]; Explain powder-bed AM, including 3D printing and laser sintering [Apply]; Describe directed energy deposition [Apply]; Explain post-processing [Understand]; Describe advanced AM systems [Apply]
+MAP: M L - - - -; M L M M M M; M L M M M M; M L M M M M; M L L - - -
+U: Introduction | classification and feedstock, applications, technology landscape, comparison with casting, forming and CNC machining, challenges, case studies
+U: Powder bed fusion | working principles, equipment, process parameters, solidification, DMLS, SLS, SLM, EBM
+U: Directed energy deposition | classification, heat sources, feedstock, EB-DED, arc-DED, laser-DED, microstructure and defects, comparison with PBF
+U: Post-processing | quality control, characterization - XRD, XRM, FESEM, AFM, STM, TEM, particle size, zeta potential, BET surface area
+U: Advances | composite and bio 3D printing, printing in space, hybrid AM, 4D printing, health and safety, part certification
+TB: Gibson, Rosen & Stucker, Additive Manufacturing Technologies, 2nd ed. (2015); Venuvinod & Ma, Rapid Prototyping (2004)
+RF: Chua, Leong & Lim, Rapid Prototyping (2010); Pham & Dimov, Rapid Manufacturing (2001); Kamrani & Nasr, Rapid Prototyping (2006); Gebhardt, Rapid Prototyping (2003)
+
+### 45125RP1 | Project Work Phase I | EE-P | 0 0 12 6
+PRE: Builds an understanding of software engineering practice so that students can manage larger projects later.
+REQ: Nil
+OBJ: Develop quality software solutions; Take part in every stage of the SDLC; Understand software engineering principles; Gain exposure to one or more application areas; Prepare to manage large engineering projects
+CO: Describe the SDLC [Apply]; Design modules [Apply]; Write the code [Apply]; Apply testing techniques and prepare documentation [Apply]
+MAP: S M L M M M; S S M S S S; L M L M M M; S S M M M M
+EX: Individual project - you take part in every phase, and the title stays the same throughout; Report: title page, certificate, work-allocation matrix, bill of materials, process charts, testing details, cost estimate, troubleshooting notes, references and log book; Format: A4, Arial, with the specified margins and headers
+
+### 45125RP2 | Project Work Phase II | EE-P | 0 0 24 12
+PRE: Applies the skills learned to a new problem, with planning, resource control, leadership and supervision.
+REQ: Nil
+OBJ: Develop quality software solutions; Take part in every stage of the SDLC; Understand software engineering principles; Gain exposure to one or more application areas; Prepare to manage large engineering projects
+CO: Describe the SDLC [Apply]; Design modules [Apply]; Write the code [Apply]; Apply testing techniques and prepare documentation [Apply]
+MAP: S M L M M M; S S M S S S; L M L M M M; S S M M M M
+EX: Individual project - you take part in every phase; Same report structure as Phase I; Learning resources: library, handbooks, journals and industry visits
+
+### 45125D81 | Research Presentation Skills | EE-RS | 0 0 2 1
+PRE: Trains postgraduate students to plan, structure and deliver research presentations with digital tools.
+REQ: Nil
+OBJ: Structure and deliver professional research presentations; Use visual aids and digital tools; Build confidence in front of academic and industry audiences; Practise critical listening and Q&A; Strengthen professional communication for publishing and collaboration
+CO: Design and organize research presentations [Understand]; Apply communication principles to technical content [Apply]; Use digital tools and multimedia [Analyze]; Show confidence in oral defence and Q&A [Create]; Evaluate peer presentations constructively [Evaluate]
+MAP: S S S S M M; S S S S M M; S S S S M M; S S S S M M; S S S S S S
+U: Research communication | why it matters, types of presentations, audience analysis
+U: Presentation design | structure - introduction, methods, results, discussion, conclusion - storytelling, slide design
+U: Delivery skills | verbal and non-verbal communication, voice, body language, managing stage fear
+U: Tools | PowerPoint, LaTeX Beamer, Prezi, Canva, animations, video, online conferencing tools
+U: Advanced practice | handling Q&A, research ethics and citation, peer review, mock presentations
+TB:
+RF:
+
+### 44125Z81 | English for Research Paper Writing | MC | 0 0 2 1
+PRE: Builds academic writing skills so that researchers can present ideas and findings clearly in well-organized papers.
+REQ: Nil
+OBJ: Write high-quality research papers with academic precision; Learn academic conventions and formal style; Organize research content effectively; Write with clarity, coherence and grammatical accuracy; Use appropriate vocabulary, grammar and citation styles
+CO: Write well-structured research papers [Understand]; Apply academic conventions and formal style [Understand]; Organize content logically [Apply]; Write with clarity, coherence and correct grammar [Apply]; Use vocabulary, grammar and citation styles [Apply]
+MAP: S S M M - M; S M - - - -; S S L S - M; M L S - - -; S M S - S -
+U: Foundations | role of scholarly writing, types of research paper, academic integrity, plagiarism detection, defining a research problem
+U: Structuring for publication | titles, abstracts, keywords, introductions, literature reviews, research questions and hypotheses
+U: Core sections | methodology, presenting data, tables and figures, critical discussion, limitations, hedging and cautious claims
+U: Academic style | discipline vocabulary, sentence variety, cohesion and coherence, editing, proofreading for peer review
+U: Citation and publication | paraphrasing and citing sources, supplementary sections, journal formatting, peer review and revision
+TB: Booth, Colomb & Williams, The Craft of Research, 4th ed. (2016)
+RF: Wallwork, English for Writing Research Papers, 2nd ed. (2016); Belcher, Writing Your Journal Article in Twelve Weeks, 2nd ed. (2019)
+
+### 44125Z82 | Personality Development Through Life Enlighten Skills | MC | 0 0 2 1
+PRE: Builds life skills - self-awareness, communication, goal setting, ethics and stress management.
+REQ: Nil
+OBJ: Develop self-awareness and emotional intelligence; Improve communication, interpersonal and decision-making skills; Build positive attitudes, values and ethical thinking; Learn stress management, goal setting and time management; Explore inner potential through mindfulness and self-reflection
+CO: Show better self-awareness and emotional control [Understand]; Communicate effectively in groups and presentations [Understand]; Apply positive thinking and problem solving [Apply]; Show ethical behaviour and time management [Apply]; Practise mindfulness, goal setting and self-motivation [Apply]
+MAP: M - - S - -; - M - - S -; S S M S - S; M - - S - -; S - - - S -
+U: Self-awareness and emotional intelligence | self-concept, self-esteem, empathy, self-reflection and journaling
+U: Communication and interpersonal skills | verbal and non-verbal communication, active listening, group discussion, public speaking, conflict resolution
+U: Goal setting and time management | SMART goals, prioritization, beating procrastination, work–life balance
+U: Values, ethics and positive thinking | moral values, integrity, growth mindset, resilience, affirmations, gratitude
+U: Stress management and mindful living | causes of stress, breathing, meditation, visualization, self-care, emotional regulation, purposeful living
+TB: Carnegie, How to Win Friends and Influence People
+RF: Sharma, Who Will Cry When You Die?; Covey, The 7 Habits of Highly Effective People; Goleman, Emotional Intelligence; Vivekananda, Personality Development

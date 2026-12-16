@@ -1,8 +1,8 @@
 @unit HIGH SPEED NETWORKS
 @topic Network hardware and network software
-- **Hardware view:** by transmission — broadcast links vs point-to-point links; by scale — PAN, LAN, MAN, WAN, internetwork. Devices: NIC, hub/repeater (layer 1), switch/bridge (layer 2), router (layer 3), gateway.
+- **Hardware view:** by transmission - broadcast links vs point-to-point links; by scale - PAN, LAN, MAN, WAN, internetwork. Devices: NIC, hub/repeater (layer 1), switch/bridge (layer 2), router (layer 3), gateway.
 - **Software view:** protocols organised as **layers**; each layer offers **services** to the layer above through an **interface**; peers talk using a **protocol**; data passes down with headers added (encapsulation).
-- Service types: **connection-oriented** (setup, transfer, release — like a phone call) vs **connectionless** (each packet independent — like post); reliable vs unreliable.
+- Service types: **connection-oriented** (setup, transfer, release - like a phone call) vs **connectionless** (each packet independent - like post); reliable vs unreliable.
 
 @topic OSI and TCP/IP reference models | c1:Q8 (A); a1:A-I Q1
 - OSI 7 layers: physical, data link, network, transport, session, presentation, application. TCP/IP 4 layers: link, internet (IP), transport (TCP/UDP), application.
@@ -28,7 +28,7 @@
 @unit CONGESTION AND TRAFFIC MANAGEMENT
 @topic Queuing analysis and queuing models | c1:Q4; c1:Q7 (B); a1:A-I Q4
 - Parameters λ, Tₛ, ρ = λTₛ; Kendall notation; M/M/1, M/D/1, M/G/1, M/M/N.
-- **Little's law** r = λTᵣ. M/M/1: Tᵣ = Tₛ/(1 − ρ) — delay explodes as ρ → 1.
+- **Little's law** r = λTᵣ. M/M/1: Tᵣ = Tₛ/(1 − ρ) - delay explodes as ρ → 1.
 
 @topic Single-server queues | c1:Q7 (B)
 - One server, FIFO, infinite buffer; ρ < 1 for stability; L = ρ/(1 − ρ), W = 1/(μ − λ).
