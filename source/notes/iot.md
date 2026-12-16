@@ -1,8 +1,8 @@
-@unit M2M TO IOT — THE GLOBAL CONTEXT
+@unit M2M TO IOT - THE GLOBAL CONTEXT
 @topic The vision: introduction, from M2M to IoT | c1:Q1; c1:Q8 (B); a1:A-I Q1
 - M2M: device-to-server automation in vertical silos. IoT: open, IP-based, horizontal, data shared across applications.
 
-@topic M2M towards IoT — the global context | c1:Q5 (A); a1:A-I Q1
+@topic M2M towards IoT - the global context | c1:Q5 (A); a1:A-I Q1
 - Drivers: cheap sensors and radios, IPv6, cloud and analytics; societal challenges (urbanisation, energy, ageing, climate); standards (ETSI, oneM2M, IETF, 3GPP).
 
 @topic A use case example and differing characteristics | c1:Q5 (B); c1:Q8 (B)
@@ -17,7 +17,7 @@
 @topic International global value chain and global information monopolies | c1:Q8 (A); a1:A-I Q3
 - Value is spread across countries; platform owners gain network effects and lock-in; responses: open standards, data portability, competition law.
 
-@unit M2M TO IOT — AN ARCHITECTURAL OVERVIEW
+@unit M2M TO IOT - AN ARCHITECTURAL OVERVIEW
 @topic Building an architecture; design principles and needed capabilities | c1:Q3; c1:Q7 (A); c1:Q9 (A); a1:A-I Q4
 - Principles: interoperability, scalability, security by design, loose coupling, abstraction, energy awareness, reuse. Capabilities: device and data management, discovery, security, analytics, semantics.
 
@@ -30,7 +30,7 @@
 @topic Data management, business processes, XaaS, analytics, knowledge management | c1:Q4; c1:Q9 (B)
 - Data life cycle; real-world events driving ERP processes; Sensing/Data/Analytics-as-a-Service; descriptive to prescriptive analytics; ontologies for knowledge.
 
-@unit IOT ARCHITECTURE — STATE OF THE ART
+@unit IOT ARCHITECTURE - STATE OF THE ART
 @topic Introduction and state of the art | a2:A-II Q1
 - IoT-A ARM, ITU-T Y.2060, oneM2M; current platforms, protocols, edge/AI.
 

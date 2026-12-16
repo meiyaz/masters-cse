@@ -1,11 +1,11 @@
 
 <div class="pb"></div>
 
-## OR — Assignment 1: Linear Programming & Transportation <span class="m a">Assignment</span>
+## OR - Assignment 1: Linear Programming & Transportation <span class="m a">Assignment</span>
 
 <div class="paper">Announced 24.09.2026 · Submit 30.09.2026 · Treat each as a long answer.</div>
 
-### A1 Q1. Hens problem — formulate as LPP. <span class="m a">Assignment</span>
+### A1 Q1. Hens problem - formulate as LPP. <span class="m a">Assignment</span>
 
 <div class="fix">Not answered in the original PDF.</div>
 
@@ -24,7 +24,7 @@ subject to
 
 *(With 30 paise per egg: Z = −0.1x₁ + 0.5x₂, profit constraint 0.5x₂ − 0.1x₁ ≥ 6.)* For the printed data, the optimum is x₁ = 0, x₂ = 16, profit ₹15.20/week.
 
-### A1 Q2. Products P1 (₹2) and P2 (₹3) on machines G and H — formulate and solve graphically. <span class="m a">Assignment</span>
+### A1 Q2. Products P1 (₹2) and P2 (₹3) on machines G and H - formulate and solve graphically. <span class="m a">Assignment</span>
 
 <div class="ref">Formulation identical to <b>CAT-I Q5 (A)</b> (G = M1, H = M2). Graphical solution below.</div>
 
@@ -84,7 +84,7 @@ Lines: x₁ − x₂ = 2 through (2, 0), (0, −2); x₁ + x₂ = 4 through (4, 
 </pre>
 
 The feasible region (above x₁ + x₂ = 4, left/above x₁ − x₂ = 2) is **unbounded**: e.g., the points (0, k) for any k ≥ 4 are feasible and Z = 3k → ∞. Corner points (0, 4) → 12 and (3, 1) → 9 do not give a maximum.
-**Conclusion: unbounded solution — Z has no finite maximum.**
+**Conclusion: unbounded solution - Z has no finite maximum.**
 
 ### A1 Q4. Simplex: Minimise Z = x₁ − 3x₂ + 2x₃ subject to 3x₁ − x₂ + 2x₃ ≤ 7, −2x₁ + 4x₂ ≤ 12, −4x₁ + 3x₂ + 8x₃ ≤ 10, x ≥ 0. <span class="m a">Assignment</span>
 
@@ -96,7 +96,7 @@ Convert: Max Z* = −Z = −x₁ + 3x₂ − 2x₃. Add slacks s₁, s₂, s₃.
 
 | Basis | c<sub>B</sub> | x₁ (−1) | x₂ (3) | x₃ (−2) | s₁ | s₂ | s₃ | b | Ratio |
 |---|---|---|---|---|---|---|---|---|---|
-| s₁ | 0 | 3 | −1 | 2 | 1 | 0 | 0 | 7 | — |
+| s₁ | 0 | 3 | −1 | 2 | 1 | 0 | 0 | 7 | - |
 | s₂ | 0 | −2 | **4** | 0 | 0 | 1 | 0 | 12 | 3 ← |
 | s₃ | 0 | −4 | 3 | 8 | 0 | 0 | 1 | 10 | 3.33 |
 | Z<sub>j</sub>−C<sub>j</sub> | | 1 | **−3** ↑ | 2 | 0 | 0 | 0 | 0 | |
@@ -108,8 +108,8 @@ x₂ enters, s₂ leaves (pivot 4).
 | Basis | c<sub>B</sub> | x₁ | x₂ | x₃ | s₁ | s₂ | s₃ | b | Ratio |
 |---|---|---|---|---|---|---|---|---|---|
 | s₁ | 0 | **5/2** | 0 | 2 | 1 | 1/4 | 0 | 10 | 4 ← |
-| x₂ | 3 | −1/2 | 1 | 0 | 0 | 1/4 | 0 | 3 | — |
-| s₃ | 0 | −5/2 | 0 | 8 | 0 | −3/4 | 1 | 1 | — |
+| x₂ | 3 | −1/2 | 1 | 0 | 0 | 1/4 | 0 | 3 | - |
+| s₃ | 0 | −5/2 | 0 | 8 | 0 | −3/4 | 1 | 1 | - |
 | Z<sub>j</sub>−C<sub>j</sub> | | **−1/2** ↑ | 0 | 2 | 0 | 3/4 | 0 | 9 | |
 
 x₁ enters, s₁ leaves (pivot 5/2).
@@ -161,7 +161,7 @@ Cost = 0 + 20 + 150 + 40 + 100 + 70 + 180 + 200 = **₹760** (8 allocations ✔)
 | 1 | 2, 1, 1, 1, 2 | 1, 2, 4, **7** | (O4, D4) cost 0 | 10 |
 | 2 | 5, 3, 1, **6**, 2 | 1, 2, 4 | (O4, D3) cost 1 | 20 |
 | 3 | **10**, 4, 1, 7, 9 | 1, 2 | (O1, D1) cost 10 | 10 |
-| 4 | —, 4, 1, 7, **9** | 1, 2 | (O5, D1) cost 3 | 50 (D1 and O5 both exhausted → ε at (O3, D1)) |
+| 4 | -, 4, 1, 7, **9** | 1, 2 | (O5, D1) cost 3 | 50 (D1 and O5 both exhausted → ε at (O3, D1)) |
 | 5 | only D2 left | | (O2, D2), (O3, D2), (O4, D2) | 20, 30, 10 |
 
 Cost = 0×10 + 1×20 + 10×10 + 3×50 + 9×20 + 5×30 + 7×10 = 0 + 20 + 100 + 150 + 180 + 150 + 70 = **₹670** (optimal).
@@ -215,7 +215,7 @@ Cost = 0 + 35×1 + 50×2 + 35×3 + 10×7 + 5×11 + 60×10 = 35 + 100 + 105 + 70 
 | C | 10 | 7 | 3 | 2 |
 | D | 5 | 11 | 9 | 7 |
 
-**Step 1 — row reduction** (subtract row minimum 5, 3, 2, 5):
+**Step 1 - row reduction** (subtract row minimum 5, 3, 2, 5):
 
 | | I | II | III | IV |
 |---|---|---|---|---|
@@ -224,7 +224,7 @@ Cost = 0 + 35×1 + 50×2 + 35×3 + 10×7 + 5×11 + 60×10 = 35 + 100 + 105 + 70 
 | C | 8 | 5 | 1 | 0 |
 | D | 0 | 6 | 4 | 2 |
 
-**Step 2 — column reduction** (column minima 0, 0, 1, 0):
+**Step 2 - column reduction** (column minima 0, 0, 1, 0):
 
 | | I | II | III | IV |
 |---|---|---|---|---|
@@ -233,7 +233,7 @@ Cost = 0 + 35×1 + 50×2 + 35×3 + 10×7 + 5×11 + 60×10 = 35 + 100 + 105 + 70 
 | C | 8 | 5 | **[0]** | ×0 |
 | D | **[0]** | 6 | 3 | 2 |
 
-**Step 3 — assignment:** Row A has a single zero → A–II; row D single zero → D–I (cross out B–I); column III single zero → C–III (cross out C–IV); B–IV. Four assignments = order of matrix → optimal.
+**Step 3 - assignment:** Row A has a single zero → A–II; row D single zero → D–I (cross out B–I); column III single zero → C–III (cross out C–IV); B–IV. Four assignments = order of matrix → optimal.
 
 | Machine | Operator | Cost |
 |---|---|---|
@@ -246,7 +246,7 @@ Cost = 0 + 35×1 + 50×2 + 35×3 + 10×7 + 5×11 + 60×10 = 35 + 100 + 105 + 70 
 
 <div class="pb"></div>
 
-## OR — Assignment 2: PERT/CPM & Dynamic Programming <span class="m a">Assignment</span>
+## OR - Assignment 2: PERT/CPM & Dynamic Programming <span class="m a">Assignment</span>
 
 <div class="paper">Announced 23.11.2026 · Submit 30.11.2026</div>
 
@@ -258,7 +258,7 @@ Cost = 0 + 35×1 + 50×2 + 35×3 + 10×7 + 5×11 + 60×10 = 35 + 100 + 105 + 70 
 
 <div class="ref">Same as <b>CAT-II Q6 (A)</b>: critical path <b>1-2-4-5-6</b>, duration <b>31 days</b>.</div>
 
-### A2 Q3. Three time estimates — expected duration, variance, project variance. <span class="m a">Assignment</span>
+### A2 Q3. Three time estimates - expected duration, variance, project variance. <span class="m a">Assignment</span>
 
 <div class="ref">Same as <b>CAT-II Q8 (A)</b>: critical path 1-2-4-6-7-8-10, T<sub>E</sub> = 29 weeks, project variance = 5/3.</div>
 
@@ -312,7 +312,7 @@ Expected time t<sub>e</sub> = (t₀ + 4t<sub>m</sub> + t<sub>p</sub>)/6; standar
 4. By the **central limit theorem**, the project duration (sum of many independent times) is **normally distributed** with mean = Σ t<sub>e</sub> and variance = Σ σ² of the critical activities.
 5. Estimates are made by experienced people independently of the schedule.
 
-**(iii) CPM vs PERT** — see the table in **CAT-II Q5 (A)**.
+**(iii) CPM vs PERT** - see the table in **CAT-II Q5 (A)**.
 
 ### A2 Q10. Explain the PERT procedure. <span class="m a">Assignment</span>
 
@@ -320,7 +320,7 @@ Expected time t<sub>e</sub> = (t₀ + 4t<sub>m</sub> + t<sub>p</sub>)/6; standar
 
 <div class="pb"></div>
 
-## OR — Assignment 3: Game Theory & Sequencing <span class="m a">Assignment</span>
+## OR - Assignment 3: Game Theory & Sequencing <span class="m a">Assignment</span>
 
 <div class="paper">Announced 09.12.2026 · Submit 15.12.2026 · Questions 1–7 (A3-1) and 8 (A3-2)</div>
 
@@ -408,7 +408,7 @@ adj A (transpose of cofactor matrix):
 
 **No saddle point:** row minima −3, −3, −4 → maximin −3; column maxima 3, 3, 3 → minimax 3.
 
-**Row oddments** — subtract each column from the next (C1 − C2, C2 − C3) in every row:
+**Row oddments** - subtract each column from the next (C1 − C2, C2 − C3) in every row:
 
 | Row | C1 − C2 | C2 − C3 |
 |---|---|---|
@@ -421,7 +421,7 @@ Oddment of R2 = |det of rows R1, R3| = |(4)(−6) − (2)(−1)| = |−24 + 2| =
 Oddment of R3 = |det of rows R1, R2| = |(4)(4) − (2)(−6)| = |16 + 12| = **28**
 Sum = 90.
 
-**Column oddments** — subtract each row from the next (R1 − R2, R2 − R3) in every column:
+**Column oddments** - subtract each row from the next (R1 − R2, R2 − R3) in every column:
 
 | Column | R1 − R2 | R2 − R3 |
 |---|---|---|
@@ -476,7 +476,7 @@ Idle time of M1 = 36 − 27 = **9 hours** (after it finishes at 27). Idle time o
 **Johnson's rule**
 
 - Min 2 (A on M1) → position 1.
-- Min 3 (E and G on M2) → last two positions: G 8th, E 9th (tie — either order gives the same total).
+- Min 3 (E and G on M2) → last two positions: G 8th, E 9th (tie - either order gives the same total).
 - Min 4: C and I on M1 → positions 2, 3; D on M2 → position 7.
 - Min 5: B and H on M1 → positions 4, 5.
 - Remaining F (8, 9): min 8 on M1 → position 6.
@@ -532,4 +532,4 @@ Idle time of M1 = 36 − 27 = **9 hours** (after it finishes at 27). Idle time o
 **Minimum total elapsed time = 59 hours.**
 Idle M1 = 59 − 46 = **13 h**; idle M2 = 59 − 22 = **37 h**; idle M3 = 59 − 52 = **7 h** (7 h at the start; no gaps afterwards).
 
-<div style="margin-top:20px" class="small">— End of document —</div>
+<div style="margin-top:20px" class="small">- End of document -</div>

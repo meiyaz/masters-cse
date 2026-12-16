@@ -3,11 +3,11 @@
 
 # 6. Operations Research
 
-## CAT-I Question Paper — Max. Marks 50
+## CAT-I Question Paper - Max. Marks 50
 
 <div class="paper">Date: 05-10-2026 · Part A: 4 × 2 = 8 · Part B: 3 × 6 = 18 · Part C: 2 × 12 = 24 · Units: LPP (formulation, graphical, simplex) and Transportation</div>
 
-<div class="part">PART A — Answer ALL (4 × 2 = 8 Marks)</div>
+<div class="part">PART A - Answer ALL (4 × 2 = 8 Marks)</div>
 
 ### Q1. Write the working procedure for the graphical method. <span class="m">2 Marks</span>
 
@@ -33,7 +33,7 @@
 
 A transportation problem is **balanced** when **total supply = total demand**, i.e., Σ aᵢ = Σ bⱼ. Only then does a feasible solution exist with all constraints as equalities. If unbalanced, add a **dummy source** (if demand > supply) or a **dummy destination** (if supply > demand) with zero transportation cost for the difference.
 
-<div class="part">PART B — Answer ALL (3 × 6 = 18 Marks)</div>
+<div class="part">PART B - Answer ALL (3 × 6 = 18 Marks)</div>
 
 ### Q5 (A). Product A (profit ₹2) and B (profit ₹3); A needs 1 min on M1 and 2 min on M2; B needs 1 min on M1 and 1 min on M2; M1 available 6 h 40 min, M2 available 10 h. Formulate as LPP. <span class="m">6 Marks</span>
 
@@ -144,9 +144,9 @@ x₁ enters (most negative), s₁ leaves; pivot = 1. R₂ ← R₂ − R₁.
 | s₂ | 0 | 0 | −1 | −1 | 1 | 1 |
 | Z<sub>j</sub> − C<sub>j</sub> | | 0 | **−4** ↑ | 5 | 0 | Z = 35 |
 
-x₂ has Z<sub>j</sub> − C<sub>j</sub> = −4 < 0, so it should enter; but **all entries of the x₂ column are ≤ 0** (0 and −1) — no ratio can be formed.
+x₂ has Z<sub>j</sub> − C<sub>j</sub> = −4 < 0, so it should enter; but **all entries of the x₂ column are ≤ 0** (0 and −1) - no ratio can be formed.
 
-**Conclusion:** the LPP has an **unbounded solution** — Z can be made arbitrarily large (x₁ = 7 and x₂ → ∞ satisfies x₁ − x₂ ≤ 8). Graphically, the feasible region is unbounded in the direction of increasing x₂.
+**Conclusion:** the LPP has an **unbounded solution** - Z can be made arbitrarily large (x₁ = 7 and x₂ → ∞ satisfies x₁ − x₂ ≤ 8). Graphically, the feasible region is unbounded in the direction of increasing x₂.
 
 ### Q7 (A). Find the initial basic feasible solution by VAM. <span class="m">6 Marks</span>
 
@@ -181,7 +181,7 @@ Tie at **2** (row S1 and column D1), both least costs = 4 → choose the cell th
 
 Number of allocations = 6 = m + n − 1 = 3 + 4 − 1 → non-degenerate.
 
-**Total cost = 4×6 + 10×4 + 1×8 + 15×2 + 1×4 + 4×2 = 24 + 40 + 8 + 30 + 4 + 8 = ₹114.** (This is also the optimal cost — checked by MODI/LP.)
+**Total cost = 4×6 + 10×4 + 1×8 + 15×2 + 1×4 + 4×2 = 24 + 40 + 8 + 30 + 4 + 8 = ₹114.** (This is also the optimal cost - checked by MODI/LP.)
 
 ### Q7 (B). Find the initial basic feasible solution by VAM. <span class="m">6 Marks</span>
 
@@ -206,7 +206,7 @@ Number of allocations = 6 = m + n − 1 = 3 + 4 − 1 → non-degenerate.
 
 **Step 1:** Row penalties: S1 = 2, S2 = 4, S3 = 3, S4 = 0. Column penalties: D1 = 11 − 0 = 11, D2 = 13 − 0 = **13**, D3 = 13 − 0 = **13**, D4 = 10 − 0 = 10. Tie (D2, D3); both least cost 0 with 50 units → take D2: allocate **50** to (S4, D2). S4 exhausted; D2 left 175.
 
-**Step 2:** Row: S1 = 13 − 11 = 2, S2 = 14 − 10 = 4, S3 = 13 − 10 = 3. Column: D1 = 16 − 11 = 5, D2 = 18 − 13 = 5, D3 = 14 − 13 = 1, D4 = 10 − 10 = 0. Tie 5 (D1, D2) → least cost 11 at (S1, D1) → allocate **200**. S1 and D1 both exhausted (degenerate — strike both).
+**Step 2:** Row: S1 = 13 − 11 = 2, S2 = 14 − 10 = 4, S3 = 13 − 10 = 3. Column: D1 = 16 − 11 = 5, D2 = 18 − 13 = 5, D3 = 14 − 13 = 1, D4 = 10 − 10 = 0. Tie 5 (D1, D2) → least cost 11 at (S1, D1) → allocate **200**. S1 and D1 both exhausted (degenerate - strike both).
 
 **Step 3:** Row: S2 = 14 − 10 = 4, S3 = 13 − 10 = 3. Column: D2 = 24 − 18 = **6**, D3 = 1, D4 = 0. → (S2, D2) = 18, allocate **175**. D2 done; S2 left 125.
 
@@ -228,13 +228,13 @@ Allocations = 6 but m + n − 1 = 7 → **degenerate**; put ε (a very small qua
 **Total cost = 200×11 + 175×18 + 125×10 + 275×13 + 125×10 + 50×0 = 2200 + 3150 + 1250 + 3575 + 1250 = ₹11,425.**
 Interpretation: D2 receives 50 units less than required (supplied by the dummy). This IBFS is also optimal.
 
-<div class="part">PART C — Answer ALL (2 × 12 = 24 Marks)</div>
+<div class="part">PART C - Answer ALL (2 × 12 = 24 Marks)</div>
 
 ### Q8 (A). Solve graphically: Minimise Z = 3x₁ + 5x₂ subject to −3x₁ + 4x₂ ≤ 12; x₁ ≤ 4; 2x₁ − x₂ ≥ −2; x₂ ≥ 2; 2x₁ + 3x₂ ≥ 12; x₁, x₂ ≥ 0. <span class="m">12 Marks</span>
 
 <div class="ok">The original answer (Min Z = 19 at (3, 2)) is correct. Full working below.</div>
 
-**Step 1 — Lines**
+**Step 1 - Lines**
 
 | Constraint | Line | Intercepts / points | Feasible side |
 |---|---|---|---|
@@ -244,7 +244,7 @@ Interpretation: D2 receives 50 units less than required (supplied by the dummy).
 | x₂ ≥ 2 | x₂ = 2 | horizontal | above |
 | 2x₁ + 3x₂ ≥ 12 | 2x₁ + 3x₂ = 12 | (6, 0), (0, 4) | away from origin |
 
-**Step 2 — Graph and feasible region**
+**Step 2 - Graph and feasible region**
 
 <pre>
  x2 ^
@@ -263,7 +263,7 @@ Interpretation: D2 receives 50 units less than required (supplied by the dummy).
   Short left edge E-D lies on 2x1 - x2 = -2.  Pentagon A-B-C-D-E.
 </pre>
 
-**Step 3 — Corner points**
+**Step 3 - Corner points**
 
 - A: 2x₁ + 3x₂ = 12, x₂ = 2 → 2x₁ = 6 → **A(3, 2)**
 - B: x₁ = 4, x₂ = 2 → **B(4, 2)**
@@ -271,7 +271,7 @@ Interpretation: D2 receives 50 units less than required (supplied by the dummy).
 - D: −3x₁ + 4x₂ = 12 and 2x₁ − x₂ = −2 → x₂ = 2x₁ + 2 → −3x₁ + 8x₁ + 8 = 12 → x₁ = 0.8, x₂ = 3.6 → **D(0.8, 3.6)**
 - E: 2x₁ − x₂ = −2 and 2x₁ + 3x₂ = 12 → subtract: 4x₂ = 14 → x₂ = 3.5, x₁ = 0.75 → **E(0.75, 3.5)**
 
-**Step 4 — Evaluate Z = 3x₁ + 5x₂**
+**Step 4 - Evaluate Z = 3x₁ + 5x₂**
 
 | Point | Z |
 |---|---|
@@ -285,7 +285,7 @@ Interpretation: D2 receives 50 units less than required (supplied by the dummy).
 
 ### Q8 (B). Solve by simplex: Maximise Z = x₁ + 2x₂ + x₃ subject to 2x₁ + x₂ − x₃ ≤ 2, −2x₁ + x₂ − 5x₃ ≥ −6, 4x₁ + x₂ + x₃ ≤ 6, x₁, x₂, x₃ ≥ 0. <span class="m">12 Marks</span>
 
-<div class="fix">The original answer (Max Z = 10 at (0, 4, 2)) is correct, but it wrongly said the third RHS is 68 — it is <b>6</b>. The tie in the second ratio test (degeneracy) was not mentioned.</div>
+<div class="fix">The original answer (Max Z = 10 at (0, 4, 2)) is correct, but it wrongly said the third RHS is 68 - it is <b>6</b>. The tie in the second ratio test (degeneracy) was not mentioned.</div>
 
 **Standard form:** second constraint × (−1): 2x₁ − x₂ + 5x₃ ≤ 6. Add slacks:
 2x₁ + x₂ − x₃ + s₁ = 2; 2x₁ − x₂ + 5x₃ + s₂ = 6; 4x₁ + x₂ + x₃ + s₃ = 6.
@@ -295,7 +295,7 @@ Interpretation: D2 receives 50 units less than required (supplied by the dummy).
 | Basis | c<sub>B</sub> | x₁ (1) | x₂ (2) | x₃ (1) | s₁ | s₂ | s₃ | b | Ratio |
 |---|---|---|---|---|---|---|---|---|---|
 | s₁ | 0 | 2 | **1** | −1 | 1 | 0 | 0 | 2 | 2 ← |
-| s₂ | 0 | 2 | −1 | 5 | 0 | 1 | 0 | 6 | — |
+| s₂ | 0 | 2 | −1 | 5 | 0 | 1 | 0 | 6 | - |
 | s₃ | 0 | 4 | 1 | 1 | 0 | 0 | 1 | 6 | 6 |
 | Z<sub>j</sub>−C<sub>j</sub> | | −1 | **−2** ↑ | −1 | 0 | 0 | 0 | 0 | |
 
@@ -305,12 +305,12 @@ x₂ enters, s₁ leaves. R₂ ← R₂ + R₁; R₃ ← R₃ − R₁.
 
 | Basis | c<sub>B</sub> | x₁ | x₂ | x₃ | s₁ | s₂ | s₃ | b | Ratio |
 |---|---|---|---|---|---|---|---|---|---|
-| x₂ | 2 | 2 | 1 | −1 | 1 | 0 | 0 | 2 | — |
+| x₂ | 2 | 2 | 1 | −1 | 1 | 0 | 0 | 2 | - |
 | s₂ | 0 | 4 | 0 | **4** | 1 | 1 | 0 | 8 | 8/4 = 2 ← |
 | s₃ | 0 | 2 | 0 | 2 | −1 | 0 | 1 | 4 | 4/2 = 2 (tie) |
 | Z<sub>j</sub>−C<sub>j</sub> | | 3 | 0 | **−3** ↑ | 2 | 0 | 0 | Z = 4 | |
 
-x₃ enters. Tie in ratios (degeneracy) — choose s₂ to leave (pivot 4). R₂ ← R₂/4; R₁ ← R₁ + R₂(new); R₃ ← R₃ − 2R₂(new).
+x₃ enters. Tie in ratios (degeneracy) - choose s₂ to leave (pivot 4). R₂ ← R₂/4; R₁ ← R₁ + R₂(new); R₃ ← R₃ − 2R₂(new).
 
 **Iteration 2**
 
@@ -343,9 +343,9 @@ Check: 2(0) + 4 − 2 = 2 ≤ 2 ✔; −0 + 4 − 10 = −6 ≥ −6 ✔; 0 + 4 
 | 1 | 3, 2, 2, 0 | A 0, B 2, C 2, D 4, E 1, **F 5** | col F → (F2, F) cost 5 | **2** (F done; F2 left 4) |
 | 2 | 3, 2, 2, 0 | A 0, B 2, C 2, **D 4**, E 1 | col D → (F4, D) cost 2 | **2** (D done; F4 left 7) |
 | 3 | 0, 2, 2, **4** | A 0, B 2, C 2, E 1 | row F4 → (F4, E) cost 2 | **4** (E done; F4 left 3) |
-| 4 | 0, **4**, 1, 2 | A 0, B 2, C 2 | row F2 → (F2, B) cost 3 | **4** (B done and F2 done — degenerate) |
-| 5 | 0, —, 3, **5** | A 0, C 0 | row F4 → (F4, A) cost 6 | **3** (F4 done; A left 1) |
-| 6 | 0, —, **3**, — | **A 3**, C 0 | (F3, A) cost 6 | **1** (A done; F3 left 1) |
+| 4 | 0, **4**, 1, 2 | A 0, B 2, C 2 | row F2 → (F2, B) cost 3 | **4** (B done and F2 done - degenerate) |
+| 5 | 0, -, 3, **5** | A 0, C 0 | row F4 → (F4, A) cost 6 | **3** (F4 done; A left 1) |
+| 6 | 0, -, **3**, - | **A 3**, C 0 | (F3, A) cost 6 | **1** (A done; F3 left 1) |
 | 7 | Only column C left | | (F1, C) cost 9, (F3, C) cost 9 | **5** and **1** |
 
 **Final allocation**
@@ -407,8 +407,8 @@ Cost = 6×1 + 2×1 + 1×2 + 3×3 + 4×4 + 2×8 + 3×9 = 6 + 2 + 2 + 9 + 16 + 16 
 |---|---|---|---|---|
 | 1 | 1, 0, 1 | 1, 5, 3, 1, **6** | col E → (Q, E) cost 1 | **6** (E done, Q = 2) |
 | 2 | 1, 1, 1 | 1, **5**, 3, 1 | col B → (Q, B) cost 4 | **2** (Q done, B = 1) |
-| 3 | 1, —, 1 | 1, 2, **6**, 5 | col C → (R, C) cost 4 | **4** (C done, R = 5) |
-| 4 | 1, —, **5** | 1, 2, —, **5** | tie: row R → (R, A) cost 3 [3 units]; col D → (P, D) cost 3 [4 units] → take (P, D) | **4** (P done, D = 1) |
+| 3 | 1, -, 1 | 1, 2, **6**, 5 | col C → (R, C) cost 4 | **4** (C done, R = 5) |
+| 4 | 1, -, **5** | 1, 2, -, **5** | tie: row R → (R, A) cost 3 [3 units]; col D → (P, D) cost 3 [4 units] → take (P, D) | **4** (P done, D = 1) |
 | 5 | only row R left | | (R, A), (R, B), (R, D) | **3, 1, 1** |
 
 | | A | B | C | D | E |

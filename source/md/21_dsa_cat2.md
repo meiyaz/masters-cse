@@ -1,23 +1,23 @@
 
 <div class="pb"></div>
 
-## DSA — CAT-II Question Paper — Max. Marks 50
+## DSA - CAT-II Question Paper - Max. Marks 50
 
 <div class="paper">Date: 18-11-2026 · Part A: 4 × 2 = 8 · Part B: 3 × 6 = 18 · Part C: 2 × 12 = 24 · CO3: search trees · CO4: algorithm design</div>
 
-<div class="part">PART A — Answer ALL (4 × 2 = 8 Marks)</div>
+<div class="part">PART A - Answer ALL (4 × 2 = 8 Marks)</div>
 
 ### Q1. Define a binary search tree. State its worst-case search time. <span class="m">2 Marks</span>
 
 A **binary search tree (BST)** is a binary tree in which, for every node x, all keys in the **left subtree are less than** key[x] and all keys in the **right subtree are greater than** key[x]; both subtrees are themselves BSTs. (In-order traversal gives sorted order.)
 
-**Worst-case search time: O(n)** — when the tree degenerates into a chain (e.g., keys inserted in sorted order) and height = n − 1. In general search is O(h); for a balanced tree h = O(log n).
+**Worst-case search time: O(n)** - when the tree degenerates into a chain (e.g., keys inserted in sorted order) and height = n − 1. In general search is O(h); for a balanced tree h = O(log n).
 
 ### Q2. What is the balance factor of an AVL tree? List the rotations used to restore balance. <span class="m">2 Marks</span>
 
 **Balance factor BF(x) = height(left subtree) − height(right subtree)**; in an AVL tree every node must have BF ∈ {−1, 0, +1}.
 
-**Rotations:** (1) **LL** — single right rotation; (2) **RR** — single left rotation; (3) **LR** — left rotation at child then right rotation at node (double); (4) **RL** — right rotation at child then left rotation at node (double).
+**Rotations:** (1) **LL** - single right rotation; (2) **RR** - single left rotation; (3) **LR** - left rotation at child then right rotation at node (double); (4) **RL** - right rotation at child then left rotation at node (double).
 
 ### Q3. Define the job sequencing with deadlines problem. <span class="m">2 Marks</span>
 
@@ -25,10 +25,10 @@ Given n jobs, each job i has a **deadline dᵢ** and a **profit pᵢ > 0** that 
 
 ### Q4. State the worst-case and average-case time complexity of Quicksort. <span class="m">2 Marks</span>
 
-- **Worst case: Θ(n²)** — when partitioning is always maximally unbalanced (e.g., sorted input with first/last element as pivot): T(n) = T(n − 1) + Θ(n).
+- **Worst case: Θ(n²)** - when partitioning is always maximally unbalanced (e.g., sorted input with first/last element as pivot): T(n) = T(n − 1) + Θ(n).
 - **Average case: Θ(n log n)** (≈ 1.39 n log₂ n comparisons); best case also Θ(n log n).
 
-<div class="part">PART B — Answer ALL (3 × 6 = 18 Marks)</div>
+<div class="part">PART B - Answer ALL (3 × 6 = 18 Marks)</div>
 
 ### Q5 (A). Explain AVL tree insertion with all four rotations. Insert 20, 30, 40, 50, 60, 70 into an empty AVL tree. <span class="m">6 Marks</span>
 
@@ -55,7 +55,7 @@ Given n jobs, each job i has a **deadline dᵢ** and a **profit pᵢ > 0** that 
 
 | Step | Insert | Tree before fixing (BF) | Action | Tree after |
 |---|---|---|---|---|
-| 1 | 20 | 20 | — | 20 |
+| 1 | 20 | 20 | - | 20 |
 | 2 | 30 | 20(−1) → 30 | balanced | 20 → right 30 |
 | 3 | 40 | 20(−2), 30(−1), 40 | **RR at 20** (left rotation) | 30 (20, 40) |
 | 4 | 50 | 30(−1), 40(−1), 50 | balanced | 30 (20, 40 → right 50) |
@@ -99,13 +99,13 @@ Final AVL tree: root **50**; height 2; BF(50) = 0, BF(30) = 0, BF(60) = −1. (O
 2. If the leaf still has a key (was a 3-node) → done.
 3. If the leaf becomes empty (**underflow**):
    - **Redistribute (borrow):** if an adjacent sibling is a 3-node, move the separating key from the parent down and the sibling's nearest key up.
-   - **Merge:** if the sibling is a 2-node, combine the sibling and the separating key from the parent into one 3-node; the parent loses a key and may underflow — repeat upward. If the root becomes empty, remove it (height decreases).
+   - **Merge:** if the sibling is a 2-node, combine the sibling and the separating key from the parent into one 3-node; the parent loses a key and may underflow - repeat upward. If the root becomes empty, remove it (height decreases).
 
 *Example:* from tree [20 40] with leaves [10], [30], [50]: delete 50 → leaf empty; sibling [30] is a 2-node → merge [30 40]; parent becomes [20] with children [10], [30 40]. Delete 10 next → sibling [30 40] is a 3-node → borrow: 20 comes down, 30 goes up → root [30], leaves [20], [40].
 
 ### Q6 (A). Explain the properties of a red-black tree and its insertion procedure with an example. <span class="m">6 Marks</span>
 
-**Red-black tree** — a BST with one extra bit per node (colour) satisfying:
+**Red-black tree** - a BST with one extra bit per node (colour) satisfying:
 
 1. Every node is **red or black**.
 2. The **root is black**.
@@ -119,9 +119,9 @@ Final AVL tree: root **50**; height 2; BF(50) = 0, BF(30) = 0, BF(60) = −1. (O
 
 1. Insert z as in a BST and colour it **red** (does not change black-height).
 2. If z's parent is black → done. If the parent is red, property 4 is violated → **RB-INSERT-FIXUP** (parent p is a left child of grandparent g; mirror cases for right):
-   - **Case 1 — uncle y is red:** recolour p and y black, g red; move z to g and repeat.
-   - **Case 2 — uncle black, z is a right child (triangle):** z = p; **left-rotate(z)** → becomes Case 3.
-   - **Case 3 — uncle black, z is a left child (line):** colour p black, g red; **right-rotate(g)**.
+   - **Case 1 - uncle y is red:** recolour p and y black, g red; move z to g and repeat.
+   - **Case 2 - uncle black, z is a right child (triangle):** z = p; **left-rotate(z)** → becomes Case 3.
+   - **Case 3 - uncle black, z is a left child (line):** colour p black, g red; **right-rotate(g)**.
 3. Finally colour the root black. At most 2 rotations per insertion.
 
 **Example: insert 10, 20, 30, 15**
@@ -163,7 +163,7 @@ A **2-3-4 tree** (B-tree of order 4) has 2-nodes, 3-nodes and 4-nodes (1, 2 or 3
 | Height | ≤ log₂(n + 1) | ≤ 2 log₂(n + 1) (black height = 2-3-4 height) |
 | Insertion | Split full 4-nodes (top-down or bottom-up) | Recolouring (= split) and rotations |
 | Split of 4-node | Middle key moves up | Colour flip: parent red, children black |
-| Memory | Wastes space — every node sized for 3 keys/4 pointers | Compact uniform nodes |
+| Memory | Wastes space - every node sized for 3 keys/4 pointers | Compact uniform nodes |
 | Implementation | Complex (different node types) | Simpler code, uses standard BST search |
 | Use | Teaching model; basis of B-trees for disks | Libraries: C++ std::map, Java TreeMap, Linux kernel |
 
@@ -171,7 +171,7 @@ A **2-3-4 tree** (B-tree of order 4) has 2-nodes, 3-nodes and 4-nodes (1, 2 or 3
 
 ### Q7 (A). Explain the Quicksort algorithm with an example. Analyse its time complexity. <span class="m">6 Marks</span>
 
-**Divide and conquer:** *Divide* — partition A[p..r] around a pivot x so that A[p..q−1] ≤ x ≤ A[q+1..r]; *Conquer* — sort both parts recursively; *Combine* — nothing (in place).
+**Divide and conquer:** *Divide* - partition A[p..r] around a pivot x so that A[p..q−1] ≤ x ≤ A[q+1..r]; *Conquer* - sort both parts recursively; *Combine* - nothing (in place).
 
 ```
 QUICKSORT(A, p, r)
@@ -199,7 +199,7 @@ j scans: 2 ≤ 4 → i=1 [2 …]; 8, 7 skip; 1 ≤ 4 → swap with 8 → [2 1 7 
 
 ### Q7 (B). Explain Strassen's matrix multiplication and derive its time complexity. <span class="m">6 Marks</span>
 
-**Ordinary divide and conquer:** split A, B, C (n × n, n a power of 2) into four n/2 × n/2 blocks: C₁₁ = A₁₁B₁₁ + A₁₂B₂₁, etc. → 8 multiplications + 4 additions: T(n) = 8T(n/2) + Θ(n²) = Θ(n³) — no gain.
+**Ordinary divide and conquer:** split A, B, C (n × n, n a power of 2) into four n/2 × n/2 blocks: C₁₁ = A₁₁B₁₁ + A₁₂B₂₁, etc. → 8 multiplications + 4 additions: T(n) = 8T(n/2) + Θ(n²) = Θ(n³) - no gain.
 
 **Strassen's idea:** use only **7 multiplications** of n/2 × n/2 matrices (with 18 additions/subtractions):
 
@@ -226,13 +226,13 @@ T(n) = cn² [1 + 7/4 + (7/4)² + … + (7/4)<sup>k−1</sup>] + 7ᵏ T(1), with 
 
 (Master theorem: a = 7, b = 2, f(n) = n² = O(n<sup>log₂7 − ε</sup>) → case 1.) Practical only for large n because of the extra additions and numerical stability issues.
 
-<div class="part">PART C — Answer ALL (2 × 12 = 24 Marks)</div>
+<div class="part">PART C - Answer ALL (2 × 12 = 24 Marks)</div>
 
 ### Q8 (A). Explain splay trees: splaying operations (zig, zig-zig, zig-zag) with examples. Add a note on Tries. <span class="m">12 Marks</span>
 
-**Splay tree** — a self-adjusting BST (Sleator & Tarjan). After every access (search, insert, delete) the accessed node x is moved to the root by **splaying**. No balance information is stored. Frequently used items stay near the root. Any sequence of m operations costs **O(m log n)**, i.e., **O(log n) amortized** per operation (single operation may be O(n)).
+**Splay tree** - a self-adjusting BST (Sleator & Tarjan). After every access (search, insert, delete) the accessed node x is moved to the root by **splaying**. No balance information is stored. Frequently used items stay near the root. Any sequence of m operations costs **O(m log n)**, i.e., **O(log n) amortized** per operation (single operation may be O(n)).
 
-**Splaying steps** — let p = parent of x and g = parent of p:
+**Splaying steps** - let p = parent of x and g = parent of p:
 
 **1. Zig (p is the root):** one rotation of x over p.
 
@@ -268,9 +268,9 @@ T(n) = cn² [1 + 7/4 + (7/4)² + … + (7/4)<sup>k−1</sup>] + 7ᵏ T(1), with 
     B   C
 </pre>
 
-Repeat until x is the root (a final zig if needed). Zig-zig roughly halves the depth of nodes on the access path — this gives the amortized bound.
+Repeat until x is the root (a final zig if needed). Zig-zig roughly halves the depth of nodes on the access path - this gives the amortized bound.
 
-**Example — search 1 in a left chain 5-4-3-2-1:**
+**Example - search 1 in a left chain 5-4-3-2-1:**
 
 <pre>
        5              5            1
@@ -286,7 +286,7 @@ Repeat until x is the root (a final zig if needed). Zig-zig roughly halves the d
 
 The depth of the path is roughly halved; repeated accesses become cheap.
 
-**Operations:** *Search* — BST search, then splay the found node (or last node visited). *Insert* — BST insert, splay the new node. *Delete* — splay x to root, remove it, splay the maximum of the left subtree to its root and attach the right subtree. *Split/Join* — easy using splay.
+**Operations:** *Search* - BST search, then splay the found node (or last node visited). *Insert* - BST insert, splay the new node. *Delete* - splay x to root, remove it, splay the maximum of the left subtree to its root and attach the right subtree. *Split/Join* - easy using splay.
 
 **Amortized analysis:** potential Φ = Σ log(size of subtree of each node); amortized cost of splaying x ≤ 3(rank(root) − rank(x)) + 1 = O(log n).
 
@@ -295,7 +295,7 @@ The depth of the path is roughly halved; repeated accesses become cheap.
 **Note on Tries (digital search trees)**
 
 - A **trie** stores strings; each edge is labelled with a character; each node represents a **prefix**; a special end marker ($ or a flag) marks complete words.
-- Search/insert/delete of a word of length m takes **O(m)** time — independent of number of words n.
+- Search/insert/delete of a word of length m takes **O(m)** time - independent of number of words n.
 
 <pre>
  Words: CAT, CAR, CART, DOG
@@ -316,17 +316,17 @@ The depth of the path is roughly halved; repeated accesses become cheap.
 
 ### Q8 (B). Explain B-trees of order 5 with insertion and deletion operations on a suitable example. <span class="m">12 Marks</span>
 
-**B-tree of order m** (here **m = 5**) — a balanced multi-way search tree used for disk-based storage:
+**B-tree of order m** (here **m = 5**) - a balanced multi-way search tree used for disk-based storage:
 
 1. Every node has at most **m = 5 children** and **m − 1 = 4 keys**.
 2. Every non-root internal node has at least **⌈m/2⌉ = 3 children** (**2 keys**).
-3. The root has at least 2 children (if not a leaf) — at least 1 key.
+3. The root has at least 2 children (if not a leaf) - at least 1 key.
 4. All leaves are at the **same level**.
 5. Keys in a node are sorted; the subtree between keys kᵢ and kᵢ₊₁ holds keys between them.
 
 Height ≈ log<sub>⌈m/2⌉</sub> n → few disk reads per search.
 
-**Insertion** — find the leaf; insert the key in order. If the leaf has 5 keys (overflow), **split** it: the **median (3rd key)** goes up to the parent, left 2 and right 2 keys form two nodes. Splits may propagate up; a root split creates a new root.
+**Insertion** - find the leaf; insert the key in order. If the leaf has 5 keys (overflow), **split** it: the **median (3rd key)** goes up to the parent, left 2 and right 2 keys form two nodes. Splits may propagate up; a root split creates a new root.
 
 **Example: insert 1, 7, 6, 2, 11, 4, 8, 13, 10, 5, 19, 9, 18, 24, 3, 12, 14, 20, 21, 16**
 
@@ -352,8 +352,8 @@ Height ≈ log<sub>⌈m/2⌉</sub> n → few disk reads per search.
 
 1. **Key in a leaf with more than 2 keys** → simply remove. *Delete 20:* [19 20 21 24] → [19 21 24].
 2. **Key in an internal node** → replace by its in-order predecessor or successor (from a leaf) and delete that from the leaf. *Delete 13:* replace by successor 14 → parent [14 18], leaf [16] now has only 1 key → underflow → step 3.
-3. **Underflow — borrow** from an adjacent sibling with more than 2 keys through the parent: leaf [16] borrows from right sibling [19 21 24]: 18 comes down, 19 goes up → parent [14 19], leaves [16 18], [21 24].
-4. **Underflow — merge** when both siblings have exactly 2 keys: combine the node, the sibling and the separating parent key into one node. *Delete 5:* leaf [4] underflows; siblings [1 2] and [7 8 9]; borrow from [7 8 9] (has 3 keys): 6 comes down, 7 goes up → parent [3 7], leaves [4 6], [8 9]. If later 4 is deleted, [6] with siblings [1 2] and [8 9] (both minimum) → **merge** [1 2] + 3 + [6] = [1 2 3 6]; parent loses 3 → [7]; parent underflows → borrow/merge at the next level; if the root becomes empty, the tree height shrinks.
+3. **Underflow - borrow** from an adjacent sibling with more than 2 keys through the parent: leaf [16] borrows from right sibling [19 21 24]: 18 comes down, 19 goes up → parent [14 19], leaves [16 18], [21 24].
+4. **Underflow - merge** when both siblings have exactly 2 keys: combine the node, the sibling and the separating parent key into one node. *Delete 5:* leaf [4] underflows; siblings [1 2] and [7 8 9]; borrow from [7 8 9] (has 3 keys): 6 comes down, 7 goes up → parent [3 7], leaves [4 6], [8 9]. If later 4 is deleted, [6] with siblings [1 2] and [8 9] (both minimum) → **merge** [1 2] + 3 + [6] = [1 2 3 6]; parent loses 3 → [7]; parent underflows → borrow/merge at the next level; if the root becomes empty, the tree height shrinks.
 
 **Complexities:** search, insert, delete O(log n) time and O(log<sub>m</sub> n) disk accesses. **Applications:** database indexes, file systems (B⁺-trees in NTFS, ext4, MySQL InnoDB).
 
@@ -363,11 +363,11 @@ Height ≈ log<sub>⌈m/2⌉</sub> n → few disk reads per search.
 
 **Divide-and-conquer algorithm (merge hull)**
 
-1. **Pre-process:** sort points by x-coordinate — O(n log n).
+1. **Pre-process:** sort points by x-coordinate - O(n log n).
 2. **Divide:** split into left half L and right half R by a vertical line through the median x.
-3. **Conquer:** recursively find Hull(L) and Hull(R) (stop at ≤ 3 points — hull is the triangle/segment).
+3. **Conquer:** recursively find Hull(L) and Hull(R) (stop at ≤ 3 points - hull is the triangle/segment).
 4. **Merge:** find the **upper tangent** and **lower tangent** joining the two hulls; discard the points between them on the inner sides.
-   - *Upper tangent:* start with a = rightmost point of Hull(L), b = leftmost of Hull(R). Repeat: while the line ab is not tangent to L, move a **counter-clockwise** (up) on L; while not tangent to R, move b **clockwise** (up) on R — until neither moves.
+   - *Upper tangent:* start with a = rightmost point of Hull(L), b = leftmost of Hull(R). Repeat: while the line ab is not tangent to L, move a **counter-clockwise** (up) on L; while not tangent to R, move b **clockwise** (up) on R - until neither moves.
    - *Lower tangent:* symmetric (a clockwise, b counter-clockwise).
    - Tangency tested with the **orientation (cross product)** of three points.
 
@@ -381,13 +381,13 @@ Height ≈ log<sub>⌈m/2⌉</sub> n → few disk reads per search.
    result: walk L from a2 up to a1, cross to b1, walk R to b2, back to a2
 </pre>
 
-**Analysis:** merge takes O(n) (each pointer moves around a hull at most once) → T(n) = 2T(n/2) + O(n) = **O(n log n)** — optimal for comparison-based hull algorithms.
+**Analysis:** merge takes O(n) (each pointer moves around a hull at most once) → T(n) = 2T(n/2) + O(n) = **O(n log n)** - optimal for comparison-based hull algorithms.
 
-**Alternative D&C — QuickHull:** take leftmost A and rightmost B; the line AB divides points into upper and lower sets; in each set find the point C farthest from AB (it is on the hull); points inside triangle ABC are discarded; recurse on segments AC and CB. Average O(n log n), worst O(n²).
+**Alternative D&C - QuickHull:** take leftmost A and rightmost B; the line AB divides points into upper and lower sets; in each set find the point C farthest from AB (it is on the hull); points inside triangle ABC are discarded; recurse on segments AC and CB. Average O(n log n), worst O(n²).
 
-**Note on Tree-Vertex Splitting Problem (TVSP)** — greedy method
+**Note on Tree-Vertex Splitting Problem (TVSP)** - greedy method
 
-- **Problem:** a directed tree T (e.g., a power/oil distribution network) with weighted edges (losses/delays). A signal starting at the root loses strength along edges; the received value at a node must not go below a tolerance — equivalently, **path delay must not exceed δ**. We may place **boosters** (split a vertex) to reset delay to 0. Find the **minimum number of boosters**.
+- **Problem:** a directed tree T (e.g., a power/oil distribution network) with weighted edges (losses/delays). A signal starting at the root loses strength along edges; the received value at a node must not go below a tolerance - equivalently, **path delay must not exceed δ**. We may place **boosters** (split a vertex) to reset delay to 0. Find the **minimum number of boosters**.
 - **Greedy algorithm (post-order):** for each node u compute
 
   d(u) = max over children v of { d(v) + w(u, v) }  (0 for a leaf).
@@ -447,4 +447,4 @@ Order of processing: **J4 then J1**; maximum profit = **127**.
 
 Optimal order (3, 1, 2) = increasing length; MRT = 29/3 ≈ **9.67**.
 
-**Multiple tapes (m tapes):** sort by length and assign programs to tapes in round-robin order (program i to tape i mod m) — also optimal.
+**Multiple tapes (m tapes):** sort by length and assign programs to tapes in round-robin order (program i to tape i mod m) - also optimal.

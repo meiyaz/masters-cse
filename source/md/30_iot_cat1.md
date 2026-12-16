@@ -3,11 +3,11 @@
 
 # 3. IoT Architecture (45125C09)
 
-## CAT-I Question Paper — Max. Marks 50
+## CAT-I Question Paper - Max. Marks 50
 
 <div class="paper">Date: 08-10-2026 · Part A: 4 × 2 = 8 · Part B: 3 × 6 = 18 · Part C: 2 × 12 = 24 · CO1: M2M to IoT, market view · CO2: architecture & technology fundamentals</div>
 
-<div class="part">PART A — Answer ALL (4 × 2 = 8 Marks)</div>
+<div class="part">PART A - Answer ALL (4 × 2 = 8 Marks)</div>
 
 ### Q1. Define Machine-to-Machine (M2M) communication. List its key characteristics. <span class="m">2 Marks</span>
 
@@ -17,25 +17,25 @@
 
 ### Q2. What is an IoT value chain? Mention its main stages. <span class="m">2 Marks</span>
 
-An **IoT value chain** is the sequence of activities and actors through which raw data from physical "things" is turned into information, knowledge and finally business value — and where each actor adds value and earns revenue.
+An **IoT value chain** is the sequence of activities and actors through which raw data from physical "things" is turned into information, knowledge and finally business value - and where each actor adds value and earns revenue.
 
-**Stages:** (1) **Inputs** — sensors, devices, open/closed data sources; (2) **Production/processing** — data collection, storage, cleaning and analysis; (3) **Packaging** — combining data from many sources into information products/services (data brokers, platforms); (4) **Distribution & marketing** — delivering applications and insights to end users who act on them.
+**Stages:** (1) **Inputs** - sensors, devices, open/closed data sources; (2) **Production/processing** - data collection, storage, cleaning and analysis; (3) **Packaging** - combining data from many sources into information products/services (data brokers, platforms); (4) **Distribution & marketing** - delivering applications and insights to end users who act on them.
 
 ### Q3. List any four main design principles of an IoT architecture. <span class="m">2 Marks</span>
 
 1. **Interoperability** through open, standard protocols and data formats.
 2. **Scalability** to billions of devices and data streams.
 3. **Security and privacy by design** (end-to-end).
-4. **Modularity / loose coupling** — horizontal layers (devices, gateways, network, platform, applications) that can evolve independently.
+4. **Modularity / loose coupling** - horizontal layers (devices, gateways, network, platform, applications) that can evolve independently.
 (Others: abstraction of heterogeneity, energy efficiency, re-use of data across applications, support for constrained devices and intermittent connectivity.)
 
 ### Q4. What is Everything as a Service (XaaS)? Give one example. <span class="m">2 Marks</span>
 
-**XaaS** is the model in which **any capability** — infrastructure, platform, software, data, sensing or even devices — is delivered **on demand over the network as a metered service**, instead of being owned. In IoT, sensors, data and analytics are exposed as services (via APIs) so many applications can reuse them.
+**XaaS** is the model in which **any capability** - infrastructure, platform, software, data, sensing or even devices - is delivered **on demand over the network as a metered service**, instead of being owned. In IoT, sensors, data and analytics are exposed as services (via APIs) so many applications can reuse them.
 
-**Example:** **Sensing-as-a-Service** — a city sells access to its traffic-camera and air-quality sensor data through cloud APIs; also IoT-PaaS such as AWS IoT Core / Azure IoT Hub.
+**Example:** **Sensing-as-a-Service** - a city sells access to its traffic-camera and air-quality sensor data through cloud APIs; also IoT-PaaS such as AWS IoT Core / Azure IoT Hub.
 
-<div class="part">PART B — Answer ALL (3 × 6 = 18 Marks)</div>
+<div class="part">PART B - Answer ALL (3 × 6 = 18 Marks)</div>
 
 ### Q5 (A). Explain the evolution from M2M to IoT in the global context. <span class="m">6 Marks</span>
 
@@ -43,10 +43,10 @@ An **IoT value chain** is the sequence of activities and actors through which ra
 
 **Drivers of change in the global context**
 
-1. **Technology push** — cheap sensors and microcontrollers, low-power radios (BLE, Zigbee, LoRa, NB-IoT), IPv6 with huge address space, cloud computing and big-data analytics, smartphones.
-2. **Global challenges / societal pull** — population growth and urbanisation, ageing societies, climate change, energy efficiency, water and food security. Solutions such as smart grids, smart cities, precision agriculture and remote health need many interconnected sensors.
-3. **Business pull** — move from selling products to selling services; data as a new asset; reduced operating cost.
-4. **Standardisation** — ETSI M2M, oneM2M, IETF (6LoWPAN, CoAP, RPL), IEEE 802.15.4, 3GPP MTC.
+1. **Technology push** - cheap sensors and microcontrollers, low-power radios (BLE, Zigbee, LoRa, NB-IoT), IPv6 with huge address space, cloud computing and big-data analytics, smartphones.
+2. **Global challenges / societal pull** - population growth and urbanisation, ageing societies, climate change, energy efficiency, water and food security. Solutions such as smart grids, smart cities, precision agriculture and remote health need many interconnected sensors.
+3. **Business pull** - move from selling products to selling services; data as a new asset; reduced operating cost.
+4. **Standardisation** - ETSI M2M, oneM2M, IETF (6LoWPAN, CoAP, RPL), IEEE 802.15.4, 3GPP MTC.
 
 **Evolution stages**
 
@@ -72,12 +72,12 @@ The IoT vision: an Internet in which physical objects are first-class participan
 | Data use | Used by one application only | Shared, combined with other data sources (big data, AI) |
 | Devices | Specialised, few types | Very large number of heterogeneous devices, incl. consumer devices |
 | Integration | Point solutions | Integration with enterprise systems, cloud, web |
-| Users/stakeholders | Single company (B2B) | Many stakeholders — B2B, B2C, public sector |
+| Users/stakeholders | Single company (B2B) | Many stakeholders - B2B, B2C, public sector |
 | Business model | Sell connectivity/hardware | Sell services, data and insights (XaaS) |
 | Scalability | Limited | Designed for billions of things |
 | Example | Remote meter reading by a utility | Smart city combining meters, traffic, weather and citizen apps |
 
-**Relation:** M2M is a subset and foundation of IoT — IoT extends M2M with Internet technologies, data sharing and cross-domain applications.
+**Relation:** M2M is a subset and foundation of IoT - IoT extends M2M with Internet technologies, data sharing and cross-domain applications.
 
 ### Q6 (A). Explain the M2M and IoT value chains with diagrams. <span class="m">6 Marks</span>
 
@@ -92,7 +92,7 @@ The IoT vision: an Internet in which physical objects are first-class participan
 
 - **Inputs:** sensors, modules, devices, embedded SIMs.
 - **Production:** connectivity (mobile operators), M2M platforms that collect data.
-- **Processing:** data is aggregated and made usable — still tied to one solution.
+- **Processing:** data is aggregated and made usable - still tied to one solution.
 - **Packaging:** the data is packed into an application (e.g., fleet tracking dashboard).
 - **Distribution/marketing:** sold to the customer, usually as one bundled product.
 
@@ -108,7 +108,7 @@ The IoT vision: an Internet in which physical objects are first-class participan
  +-----------------+   +--------------------+   +--------------------+   +-----------------------+
 </pre>
 
-**Differences:** M2M value chain creates value mainly from connectivity and one application; IoT value chain treats **data as the product**, combines inputs from many sources (open, private, sensor, web), and has new actors — **data brokers, platform providers, application developers** — so value is created at each step and the same data is reused by many applications.
+**Differences:** M2M value chain creates value mainly from connectivity and one application; IoT value chain treats **data as the product**, combines inputs from many sources (open, private, sensor, web), and has new actors - **data brokers, platform providers, application developers** - so value is created at each step and the same data is reused by many applications.
 
 ### Q6 (B). Describe the emerging industrial structure for IoT. <span class="m">6 Marks</span>
 
@@ -131,17 +131,17 @@ The IoT market is moving from **vertical integration** (one company provides dev
 
 **Features of the emerging structure**
 
-1. **Horizontalisation** — common platforms serve many industries; lower cost per application.
+1. **Horizontalisation** - common platforms serve many industries; lower cost per application.
 2. **New actors:** platform providers (AWS, Azure, Google, Siemens MindSphere), data brokers, analytics firms, app stores for things.
 3. **Ecosystems and partnerships** instead of single suppliers; open-source communities (Eclipse IoT).
 4. **Information marketplaces** where data from different owners is traded or shared.
-5. **Role of governments** — open data initiatives, smart-city programmes, regulation of privacy and spectrum.
+5. **Role of governments** - open data initiatives, smart-city programmes, regulation of privacy and spectrum.
 6. **Network operators** move up the stack (platforms, managed services) as connectivity margins fall.
 7. **Competition based on data and platforms**, with network effects that can create dominant global players (information monopolies).
 
 ### Q7 (A). Explain the IoT architecture outline and its needed capabilities. <span class="m">6 Marks</span>
 
-**Architecture outline (layered/domain view — Holler et al.)**
+**Architecture outline (layered/domain view - Holler et al.)**
 
 <pre>
  +------------------------------------------------------------------+
@@ -157,15 +157,15 @@ The IoT market is moving from **vertical integration** (one company provides dev
 
 **Needed capabilities**
 
-1. **Device management** — provisioning, configuration, firmware updates, monitoring of millions of devices.
-2. **Connectivity & communication** — support for many link technologies; IP end-to-end; store-and-forward for sleepy devices.
-3. **Data management** — collection, storage, time-series and event streams, metadata, data quality.
-4. **Abstraction & virtualisation** — devices represented as resources/services (virtual entities) so applications do not depend on hardware.
-5. **Discovery & lookup** — find devices, resources and services by type, location or attributes.
-6. **Security, privacy & trust** — authentication, encryption, access control, data ownership.
-7. **Analytics & business process integration** — rules, complex event processing, ML, links to enterprise systems.
-8. **Scalability, reliability and self-management** — handle growth, failures and changing topologies automatically.
-9. **Semantic interoperability** — common information models/ontologies.
+1. **Device management** - provisioning, configuration, firmware updates, monitoring of millions of devices.
+2. **Connectivity & communication** - support for many link technologies; IP end-to-end; store-and-forward for sleepy devices.
+3. **Data management** - collection, storage, time-series and event streams, metadata, data quality.
+4. **Abstraction & virtualisation** - devices represented as resources/services (virtual entities) so applications do not depend on hardware.
+5. **Discovery & lookup** - find devices, resources and services by type, location or attributes.
+6. **Security, privacy & trust** - authentication, encryption, access control, data ownership.
+7. **Analytics & business process integration** - rules, complex event processing, ML, links to enterprise systems.
+8. **Scalability, reliability and self-management** - handle growth, failures and changing topologies automatically.
+9. **Semantic interoperability** - common information models/ontologies.
 
 ### Q7 (B). Explain the role of devices and gateways in M2M and IoT. <span class="m">6 Marks</span>
 
@@ -186,23 +186,23 @@ The IoT market is moving from **vertical integration** (one company provides dev
 
 **Gateway functions**
 
-1. **Protocol translation** — e.g., Zigbee/Modbus to IP/MQTT/CoAP.
-2. **Data aggregation and filtering** — reduce traffic; edge analytics.
-3. **Local intelligence** — act even when cloud connectivity is lost (edge/fog computing).
-4. **Security** — firewall, VPN termination, authentication of devices.
-5. **Device management proxy** — firmware update, configuration of devices behind it.
+1. **Protocol translation** - e.g., Zigbee/Modbus to IP/MQTT/CoAP.
+2. **Data aggregation and filtering** - reduce traffic; edge analytics.
+3. **Local intelligence** - act even when cloud connectivity is lost (edge/fog computing).
+4. **Security** - firewall, VPN termination, authentication of devices.
+5. **Device management proxy** - firmware update, configuration of devices behind it.
 6. **Address translation / IPv4–IPv6**, caching for sleeping devices.
 
 **M2M vs IoT view:** in M2M, devices often have a direct cellular link to a single server, or a simple gateway in a closed system; in IoT, many devices speak IP directly (6LoWPAN), and gateways become **smart edge nodes** hosting containers/apps, supporting multiple applications and open APIs.
 
-<div class="part">PART C — Answer ALL (2 × 12 = 24 Marks)</div>
+<div class="part">PART C - Answer ALL (2 × 12 = 24 Marks)</div>
 
 ### Q8 (A). Explain the M2M to IoT market perspective: definitions, M2M and IoT value chains and global information monopolies. <span class="m">12 Marks</span>
 
 **1. Definitions (market view)**
 
-- **Value chain:** a series of activities that a firm performs to deliver a product or service — each step adds value (Porter).
-- **Global value chain (GVC):** the value chain is spread across firms and countries — inputs, production, packaging and marketing happen in different places by different actors.
+- **Value chain:** a series of activities that a firm performs to deliver a product or service - each step adds value (Porter).
+- **Global value chain (GVC):** the value chain is spread across firms and countries - inputs, production, packaging and marketing happen in different places by different actors.
 - **M2M market:** connectivity-centred; revenue from modules, SIMs, connectivity, and a specific application.
 - **IoT market:** information-centred; revenue from data, platforms, analytics and services across many sectors.
 
@@ -230,14 +230,14 @@ Inputs are sensors, modules and SIMs; production is the network and platform tha
 - **Packaging:** information products combining several sources (e.g., a traffic app using road sensors, GPS from phones and weather).
 - **Distribution & marketing:** to end users through apps, dashboards, APIs, data marketplaces.
 
-**4. Information-driven global value chain** — five types of actors:
+**4. Information-driven global value chain** - five types of actors:
 
-1. **Inputs to devices** — chipset and sensor makers (global supply chains).
-2. **Devices** — module and device manufacturers.
-3. **Gateways and networks** — network operators.
-4. **Data factories / platforms** — cloud and data-processing companies.
-5. **Information service providers** — create value-added services and sell them globally.
-6. **End users** — consume information and also provide data (prosumers).
+1. **Inputs to devices** - chipset and sensor makers (global supply chains).
+2. **Devices** - module and device manufacturers.
+3. **Gateways and networks** - network operators.
+4. **Data factories / platforms** - cloud and data-processing companies.
+5. **Information service providers** - create value-added services and sell them globally.
+6. **End users** - consume information and also provide data (prosumers).
 
 **5. Global information monopolies**
 
@@ -250,7 +250,7 @@ Inputs are sensors, modules and SIMs; production is the network and platform tha
 
 ### Q8 (B). Describe the M2M to IoT vision with a use-case example and the differing characteristics. <span class="m">12 Marks</span>
 
-**Vision:** IoT extends today's Internet into the physical world: billions of uniquely identified objects that **sense, communicate, compute and act**, are integrated with information systems, and can be discovered and used by many applications — turning raw data into **smart services** that improve efficiency, sustainability and quality of life.
+**Vision:** IoT extends today's Internet into the physical world: billions of uniquely identified objects that **sense, communicate, compute and act**, are integrated with information systems, and can be discovered and used by many applications - turning raw data into **smart services** that improve efficiency, sustainability and quality of life.
 
 Key elements of the vision:
 
@@ -258,9 +258,9 @@ Key elements of the vision:
 2. **Horizontal platforms** shared across applications instead of silos.
 3. **Data and services reusable** across organisations (open APIs, marketplaces).
 4. **Real-time integration** of physical events with business processes.
-5. **Context awareness and autonomy** — systems that adapt automatically.
+5. **Context awareness and autonomy** - systems that adapt automatically.
 
-**Use-case example — Remote patient/elderly monitoring (or smart metering)**
+**Use-case example - Remote patient/elderly monitoring (or smart metering)**
 
 *Scenario:* an elderly person living alone; a hospital wants to monitor health and a family wants alerts.
 
@@ -274,7 +274,7 @@ Key elements of the vision:
 
 **M2M-style solution:** a single vendor supplies a panic-button device that calls one monitoring centre over a dedicated line or SMS. Data is used for one purpose only; adding a new sensor or partner is hard.
 
-**IoT-style solution:** many sensors from different vendors connect via a gateway to a horizontal platform. Data is combined (activity patterns + vital signs + energy use) and analysed to detect anomalies (e.g., no kitchen activity in the morning). The same data feeds the hospital's records, the family's phone app, an insurance service and research — each through controlled APIs with consent. New services (medication reminders, video calls) are added easily.
+**IoT-style solution:** many sensors from different vendors connect via a gateway to a horizontal platform. Data is combined (activity patterns + vital signs + energy use) and analysed to detect anomalies (e.g., no kitchen activity in the morning). The same data feeds the hospital's records, the family's phone app, an insurance service and research - each through controlled APIs with consent. New services (medication reminders, video calls) are added easily.
 
 **Differing characteristics**
 
@@ -298,34 +298,34 @@ Key points:
 
 ### Q9 (A). Explain how an IoT architecture is built: design principles, capabilities, outline and standards. <span class="m">12 Marks</span>
 
-**1. Building an architecture — approach**
+**1. Building an architecture - approach**
 
 An IoT architecture is built from **requirements** (functional: what the system must do; non-functional: scalability, security, availability, energy), using a **reference model** (common concepts: domain, information, functional, communication models) and a **reference architecture** (views and perspectives) that is then instantiated for the concrete system.
 
 **2. Design principles:**
 
 1. Interoperability through standards and open interfaces.
-2. Scalability (devices, data, users) — horizontal scaling, distributed processing.
+2. Scalability (devices, data, users) - horizontal scaling, distributed processing.
 3. Security and privacy by design.
 4. Loose coupling and modular, layered design.
-5. Abstraction of heterogeneity — devices as resources/services.
+5. Abstraction of heterogeneity - devices as resources/services.
 6. Energy and resource awareness for constrained devices.
 7. Reuse of data and functions across applications (horizontal platform).
 8. Support for evolution and long device lifetimes (remote updates).
 
 **3. Needed capabilities**
 
-- **Device management** — provisioning, configuration, firmware updates for millions of devices.
-- **Connectivity** — many link technologies, IP end to end, support for sleeping devices.
-- **Data management** — collection, time-series storage, metadata, data quality.
-- **Abstraction** — devices exposed as resources/services (virtual entities).
-- **Discovery and lookup** — find devices and services by type, location, attributes.
-- **Security, privacy, trust** — authentication, encryption, access control.
-- **Analytics and business integration** — rules, event processing, ML, ERP links.
-- **Self-management and scalability** — automatic recovery and growth.
-- **Semantic interoperability** — shared information models.
+- **Device management** - provisioning, configuration, firmware updates for millions of devices.
+- **Connectivity** - many link technologies, IP end to end, support for sleeping devices.
+- **Data management** - collection, time-series storage, metadata, data quality.
+- **Abstraction** - devices exposed as resources/services (virtual entities).
+- **Discovery and lookup** - find devices and services by type, location, attributes.
+- **Security, privacy, trust** - authentication, encryption, access control.
+- **Analytics and business integration** - rules, event processing, ML, ERP links.
+- **Self-management and scalability** - automatic recovery and growth.
+- **Semantic interoperability** - shared information models.
 
-**4. Architecture outline** — three domains:
+**4. Architecture outline** - three domains:
 
 <pre>
  +---------------------------------------------------------------+
@@ -363,7 +363,7 @@ and the functional layers:
 
 ### Q9 (B). Discuss M2M and IoT technology fundamentals: networking, data management, business processes, XaaS and analytics. <span class="m">12 Marks</span>
 
-**1. Devices and gateways** — sensors, actuators, microcontrollers; gateways for protocol translation (e.g., Zigbee → MQTT/IP), data aggregation and filtering, local (edge) intelligence, security (firewall, VPN) and acting as a management proxy for devices behind them.
+**1. Devices and gateways** - sensors, actuators, microcontrollers; gateways for protocol translation (e.g., Zigbee → MQTT/IP), data aggregation and filtering, local (edge) intelligence, security (firewall, VPN) and acting as a management proxy for devices behind them.
 
 **2. Local and wide-area networking**
 
@@ -391,12 +391,12 @@ and the functional layers:
 
 **6. M2M and IoT analytics**
 
-- **Types:** descriptive (what happened — dashboards), diagnostic (why), predictive (what will happen — e.g., predictive maintenance), prescriptive (what to do).
+- **Types:** descriptive (what happened - dashboards), diagnostic (why), predictive (what will happen - e.g., predictive maintenance), prescriptive (what to do).
 - **Where:** at the edge (low latency, less bandwidth), in the cloud (big data, ML training).
 - **Techniques:** stream processing, complex event processing (CEP), machine learning, anomaly detection, digital twins.
 - **Purpose:** convert data into actionable knowledge and value.
 
-**7. Knowledge management and security** — linking data to context and domain knowledge (ontologies); security across all layers (device identity, secure communication, access control, privacy).
+**7. Knowledge management and security** - linking data to context and domain knowledge (ontologies); security across all layers (device identity, secure communication, access control, privacy).
 
 <pre>
   Devices --> Networks --> Data mgmt --> Analytics --> Business processes --> Value

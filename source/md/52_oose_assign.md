@@ -1,13 +1,13 @@
 
 <div class="pb"></div>
 
-## OOSE — Assignment I (Long Answers)
+## OOSE - Assignment I (Long Answers)
 
 ### A-I Q1. Explain OOAD. Discuss its typical activities, workflows and disciplines. <span class="m a">Assignment</span>
 
 <div class="ref">Write <b>CAT-I Q1</b> (expanded) and sections 1–2 of <b>CAT-I Q8 (B)</b>. Add the introduction below.</div>
 
-**Why OOAD:** systems are built from objects that combine data and behaviour, matching real-world concepts — giving low representational gap between the domain and software, better modularity, reuse and maintainability. **Key OO concepts:** object, class, encapsulation, inheritance, polymorphism, abstraction, message passing. **Analysis** emphasises *investigation of the problem and requirements* ("do the right thing"); **design** emphasises *a conceptual solution that satisfies the requirements* ("do the thing right").
+**Why OOAD:** systems are built from objects that combine data and behaviour, matching real-world concepts - giving low representational gap between the domain and software, better modularity, reuse and maintainability. **Key OO concepts:** object, class, encapsulation, inheritance, polymorphism, abstraction, message passing. **Analysis** emphasises *investigation of the problem and requirements* ("do the right thing"); **design** emphasises *a conceptual solution that satisfies the requirements* ("do the thing right").
 
 ### A-I Q2. Explain iterative development and the Unified Process. Discuss the role of UML and its mapping to different OOAD disciplines and artifacts. <span class="m a">Assignment</span>
 
@@ -17,10 +17,10 @@
 
 <div class="ref">Write <b>CAT-I Q6 (B)</b> (goals + patterns) and <b>CAT-I Q6 (A)</b> (MVC). Add the case study below.</div>
 
-**MVC case study — Library Management web application**
+**MVC case study - Library Management web application**
 
 - **Model:** Book {isbn, title, available}, Member {id, name}, Loan {dueDate}; LibraryService with `issueBook(memberId, isbn)`, business rule "max 3 books per member".
-- **View:** `BookList.jsp` (catalogue), `IssueForm.html`, mobile app screen — all read the same model.
+- **View:** `BookList.jsp` (catalogue), `IssueForm.html`, mobile app screen - all read the same model.
 - **Controller:** `LoanController` receives POST /issue, validates input, calls `LibraryService.issueBook()`, chooses the success or error view.
 - Flow: Librarian submits form → LoanController → LibraryService updates Book.available and creates Loan → controller returns view → view shows updated availability. A new Android view can be added without changing Model or Controller.
 
@@ -28,7 +28,7 @@
 
 <div class="ref">Write the inception part of <b>CAT-I Q9 (A)</b> (artifacts table) and <b>CAT-I Q7 (A)</b> (FURPS+). Add the points below.</div>
 
-**Inception — purpose:** "Envision the product scope, vision and business case" — answer *Do the stakeholders have basic agreement on the vision, and is it worth investing in serious investigation?* It is **not** the requirements phase; it is a short **feasibility** step (a few days to two weeks) with one requirements workshop.
+**Inception - purpose:** "Envision the product scope, vision and business case" - answer *Do the stakeholders have basic agreement on the vision, and is it worth investing in serious investigation?* It is **not** the requirements phase; it is a short **feasibility** step (a few days to two weeks) with one requirements workshop.
 
 **Activities in inception:** short requirements workshop; identify most actors, goals and use cases; write ~10–20% of use cases in detail; identify the most influential quality requirements; build business case; prepare development environment; recommend what to do in elaboration.
 
@@ -40,7 +40,7 @@
 
 <div class="ref">Write <b>CAT-I Q4</b> (definition), <b>CAT-I Q7 (B)</b> (goals, scope, actors), <b>CAT-I Q9 (A)</b> (formats and elements) and the diagram of <b>CAT-I Q9 (B)</b>. Add the use case diagram construction steps below.</div>
 
-**Use case types:** *black-box* (what the system does) vs *white-box* (internal workings — avoid in requirements); *essential* (UI-free intentions) vs *concrete* (UI details); by level — summary, user-goal, sub-function.
+**Use case types:** *black-box* (what the system does) vs *white-box* (internal workings - avoid in requirements); *essential* (UI-free intentions) vs *concrete* (UI details); by level - summary, user-goal, sub-function.
 
 **Constructing a use case diagram**
 
@@ -49,17 +49,17 @@
 3. Name each use case with a **verb phrase** (Process Sale, Handle Returns) and draw ovals inside the boundary.
 4. Draw **associations** between actors and use cases; place primary actors on the left, supporting actors (external systems, shown with `<<actor>>` stereotype) on the right.
 5. Add relationships only where helpful: `<<include>>` (common mandatory sub-function), `<<extend>>` (optional conditional behaviour), generalisation.
-6. Keep the diagram simple — it is a context diagram; the **text** is the real requirement.
+6. Keep the diagram simple - it is a context diagram; the **text** is the real requirement.
 
 <div class="pb"></div>
 
-## OOSE — Assignment II (Long Answers)
+## OOSE - Assignment II (Long Answers)
 
 ### A-II Q1. Explain System Sequence Diagrams for Use Case Models. Describe the steps involved in identifying system events and developing SSDs with a suitable example. <span class="m a">Assignment</span>
 
 <div class="ref">Write <b>CAT-II Q1</b> and <b>CAT-II Q6 (A)</b> (steps and Process Sale SSD). Add the second example below.</div>
 
-**Second example — ATM: Withdraw Cash SSD**
+**Second example - ATM: Withdraw Cash SSD**
 
 <pre>
   :Customer                         :ATM System                 :Bank System
@@ -80,7 +80,7 @@ System events: `insertCard`, `enterPIN`, `selectWithdraw`, `takeCard`.
 
 <div class="ref">Write <b>CAT-II Q5 (A)</b> (identifying concepts) and <b>CAT-II Q5 (B)</b> (associations and attributes, with POS diagram). Add the library case study below.</div>
 
-**Case study — Library system domain model**
+**Case study - Library system domain model**
 
 - *Concepts (category list + nouns):* Library, Book (copy), BookTitle (description class), Member, Librarian, Loan, Reservation, Fine.
 - *Associations:* Library **Holds** 1..\* Book; Book **Is-copy-of** 1 BookTitle; Member **Borrows** 0..3 Book via Loan; Loan **Records** 1 Book; Member **Places** \* Reservation **For** 1 BookTitle; Librarian **Issues** \* Loan; Loan **Incurs** 0..1 Fine.
@@ -98,9 +98,9 @@ System events: `insertCard`, `enterPIN`, `selectWithdraw`, `takeCard`.
 
 <div class="ref">Write <b>CAT-II Q6 (B)</b> (interaction diagrams) and <b>CAT-II Q8 (A)</b> (GRASP with realisations). Add the remaining GRASP patterns and importance below.</div>
 
-**Other GRASP patterns:** **Polymorphism** — when behaviour varies by type, assign it to the types using polymorphic operations (e.g., different tax adapters implement `getTaxes()`); **Pure Fabrication** and **Indirection** (CAT-II Q9 A); **Protected Variations** — identify points of predicted variation and create a stable interface around them.
+**Other GRASP patterns:** **Polymorphism** - when behaviour varies by type, assign it to the types using polymorphic operations (e.g., different tax adapters implement `getTaxes()`); **Pure Fabrication** and **Indirection** (CAT-II Q9 A); **Protected Variations** - identify points of predicted variation and create a stable interface around them.
 
-**Importance:** GRASP gives a **methodical, explainable way** to assign responsibilities — the hardest step of object design; leads to designs with low coupling and high cohesion; forms the foundation for understanding GoF patterns; provides a shared vocabulary for design discussions; reduces "God classes" and fragile code.
+**Importance:** GRASP gives a **methodical, explainable way** to assign responsibilities - the hardest step of object design; leads to designs with low coupling and high cohesion; forms the foundation for understanding GoF patterns; provides a shared vocabulary for design discussions; reduces "God classes" and fragile code.
 
 ### A-II Q4. Explain Use Case Realizations using GRASP Patterns. Describe Design Class Diagrams in each MVC layer and explain the process of mapping design models to source code. <span class="m a">Assignment</span>
 
@@ -110,7 +110,7 @@ System events: `insertCard`, `enterPIN`, `selectWithdraw`, `takeCard`.
 
 <div class="ref">Write <b>CAT-II Q9 (A)</b> (Pure Fabrication, Indirection) and <b>CAT-II Q7 (A)</b> (Singleton). Then add the combined case study below.</div>
 
-**Case study — Hospital appointment system using all three patterns**
+**Case study - Hospital appointment system using all three patterns**
 
 <pre>
  +------------------+        +----------------------+       <<interface>>
@@ -170,7 +170,7 @@ Appointment, Patient and Doctor remain clean domain classes (high cohesion); the
 
 <div class="pb"></div>
 
-## OOSE — Assignment III (Long Answers)
+## OOSE - Assignment III (Long Answers)
 
 ### A-III Q1. Explain the Facade and Publish-Subscribe design patterns with suitable examples. <span class="m a">Assignment</span>
 
@@ -178,11 +178,11 @@ Appointment, Patient and Doctor remain clean domain classes (high cohesion); the
 
 ### A-III Q2. Explain State-Chart diagrams and Activity diagrams with suitable examples. <span class="m a">Assignment</span>
 
-**A. State-chart (state machine) diagram** — shows the **life cycle of an object**: its states, the **events** that cause **transitions**, and actions. Used for objects with state-dependent behaviour (Sale, Order, Phone, use-case/session controllers).
+**A. State-chart (state machine) diagram** - shows the **life cycle of an object**: its states, the **events** that cause **transitions**, and actions. Used for objects with state-dependent behaviour (Sale, Order, Phone, use-case/session controllers).
 
 **Elements:** initial pseudo-state (filled circle), states (rounded rectangles), transitions labelled `event [guard] / action`, final state (bull's-eye), entry/exit/do activities, composite (nested) states, history states.
 
-**Example — Order object**
+**Example - Order object**
 
 <pre>
    (*) --> [ New ] --pay [amount ok] / sendInvoice--> [ Paid ] --ship--> [ Shipped ]
@@ -192,13 +192,13 @@ Appointment, Patient and Doctor remain clean domain classes (high cohesion); the
           [ Cancelled ] -----------------------------> (o)            [ Delivered ] --> (o)
 </pre>
 
-**Example — telephone:** Idle --off hook--> Active {nested: PlayingDialTone → Dialling → Connecting → Talking} --on hook--> Idle.
+**Example - telephone:** Idle --off hook--> Active {nested: PlayingDialTone → Dialling → Connecting → Talking} --on hook--> Idle.
 
-**B. Activity diagram** — shows **sequential and parallel activities** in a process — business workflows, use-case flows, algorithms. Like a flowchart with concurrency.
+**B. Activity diagram** - shows **sequential and parallel activities** in a process - business workflows, use-case flows, algorithms. Like a flowchart with concurrency.
 
 **Elements:** start node, action (rounded rectangle), decision/merge (diamond with guards), **fork/join** (thick bars for parallel flows), **swimlanes (partitions)** for responsibility, object nodes (data flowing), end node, signals.
 
-**Example — Process Sale / order fulfilment with swimlanes**
+**Example - Process Sale / order fulfilment with swimlanes**
 
 <pre>
  | Customer          | Cashier/System            | Warehouse            |
@@ -213,11 +213,11 @@ Appointment, Patient and Doctor remain clean domain classes (high cohesion); the
  |       (o)         |                           |                      |
 </pre>
 
-**Comparison:** state machine — one object, event-driven, focus on states; activity diagram — many objects or a process, flow-driven, focus on actions and parallelism.
+**Comparison:** state machine - one object, event-driven, focus on states; activity diagram - many objects or a process, flow-driven, focus on actions and parallelism.
 
 ### A-III Q3. Explain Component diagrams, Deployment diagrams and Object diagrams with neat diagrams. <span class="m a">Assignment</span>
 
-**A. Component diagram** — shows **modular, replaceable parts** of a system and their dependencies through **provided interfaces** (lollipop ○) and **required interfaces** (socket ⊂). Used for architecture and organising code (JARs, DLLs, services).
+**A. Component diagram** - shows **modular, replaceable parts** of a system and their dependencies through **provided interfaces** (lollipop ○) and **required interfaces** (socket ⊂). Used for architecture and organising code (JARs, DLLs, services).
 
 <pre>
   +-------------------+  IPayment   +------------------+
@@ -233,7 +233,7 @@ Appointment, Patient and Doctor remain clean domain classes (high cohesion); the
                                        +------------------+
 </pre>
 
-**B. Deployment diagram** — shows the **physical architecture**: **nodes** (devices — hardware; execution environments — OS, JVM, web server), **artifacts** (files: .jar, .war, .exe, database schema) deployed on them, and **communication paths** (protocols).
+**B. Deployment diagram** - shows the **physical architecture**: **nodes** (devices - hardware; execution environments - OS, JVM, web server), **artifacts** (files: .jar, .war, .exe, database schema) deployed on them, and **communication paths** (protocols).
 
 <pre>
  +------------------------+     HTTP/TLS     +----------------------------+    JDBC    +-------------------+
@@ -244,7 +244,7 @@ Appointment, Patient and Doctor remain clean domain classes (high cohesion); the
                                                                                        +-------------------+
 </pre>
 
-**C. Object diagram** — a **snapshot of instances** and links at a specific moment; uses class-diagram notation with underlined `objectName : ClassName` and attribute values. Used to illustrate examples, test cases, and to validate class diagrams.
+**C. Object diagram** - a **snapshot of instances** and links at a specific moment; uses class-diagram notation with underlined `objectName : ClassName` and attribute values. Used to illustrate examples, test cases, and to validate class diagrams.
 
 <pre>
  +--------------------+        +-------------------------+
@@ -258,13 +258,13 @@ Appointment, Patient and Doctor remain clean domain classes (high cohesion); the
 
 ### A-III Q4. Explain Use Case relationships and Generalisation in OOAD with suitable examples. <span class="m a">Assignment</span>
 
-**1. Include relationship (`<<include>>`)** — a base use case **always** incorporates the behaviour of another (inclusion) use case at a specified point; used to factor out **common, mandatory sub-functions** shared by several use cases and avoid duplication.
+**1. Include relationship (`<<include>>`)** - a base use case **always** incorporates the behaviour of another (inclusion) use case at a specified point; used to factor out **common, mandatory sub-functions** shared by several use cases and avoid duplication.
 *Example:* Process Sale, Process Rental and Process Return all `<<include>>` **Handle Credit Payment**. In text: "Customer pays. Include *Handle Credit Payment*."
 
-**2. Extend relationship (`<<extend>>`)** — an extending use case **adds optional/conditional behaviour** to a base use case at an **extension point**, **without the base text referring to it**. Used when the base use case should not be modified (e.g., third-party additions).
+**2. Extend relationship (`<<extend>>`)** - an extending use case **adds optional/conditional behaviour** to a base use case at an **extension point**, **without the base text referring to it**. Used when the base use case should not be modified (e.g., third-party additions).
 *Example:* **Handle Gift Certificate Payment** extends Process Sale at extension point "Payment" when the customer presents a gift certificate. Base use case declares `Extension Points: Payment in step 7`.
 
-**3. Generalisation** — a child use case **inherits** the behaviour and meaning of a parent use case and specialises it; similarly, a child **actor** inherits the associations of the parent actor.
+**3. Generalisation** - a child use case **inherits** the behaviour and meaning of a parent use case and specialises it; similarly, a child **actor** inherits the associations of the parent actor.
 *Example (use case):* Make Payment ← Pay by Cash, Pay by Card, Pay by UPI.
 *Example (actor):* Cashier and Manager both specialise Store Employee; Manager can do everything a Cashier can plus overrides.
 
@@ -292,12 +292,12 @@ Appointment, Patient and Doctor remain clean domain classes (high cohesion); the
 
 **A. Domain model refinements** (in later elaboration iterations)
 
-1. **Generalisation–specialisation (conceptual superclasses/subclasses)** — e.g., Payment ← CashPayment, CreditPayment, CheckPayment. Rules: **100% rule** (subclass conforms to all of the superclass's attributes and associations) and **Is-a rule**. Create subclasses when they have additional attributes/associations or are handled differently.
-2. **Abstract conceptual classes** (italic name) — every member must also be a member of a subclass (e.g., *Payment*).
-3. **Modelling changing states** — do not model states as subclasses; use a separate state hierarchy (PaymentState ← Unauthorized, Authorized).
-4. **Association classes** — when an association has attributes, e.g., Store — AuthorizationService with association class **ServiceContract** {merchantID}.
-5. **Aggregation and composition** — composition (filled diamond): whole–part with lifetime dependence (Sale ◆— SalesLineItem); aggregation (hollow) for weaker whole–part.
-6. **Time intervals and product prices** — model price history with ProductPrice {price, dateRange}.
+1. **Generalisation–specialisation (conceptual superclasses/subclasses)** - e.g., Payment ← CashPayment, CreditPayment, CheckPayment. Rules: **100% rule** (subclass conforms to all of the superclass's attributes and associations) and **Is-a rule**. Create subclasses when they have additional attributes/associations or are handled differently.
+2. **Abstract conceptual classes** (italic name) - every member must also be a member of a subclass (e.g., *Payment*).
+3. **Modelling changing states** - do not model states as subclasses; use a separate state hierarchy (PaymentState ← Unauthorized, Authorized).
+4. **Association classes** - when an association has attributes, e.g., Store - AuthorizationService with association class **ServiceContract** {merchantID}.
+5. **Aggregation and composition** - composition (filled diamond): whole–part with lifetime dependence (Sale ◆- SalesLineItem); aggregation (hollow) for weaker whole–part.
+6. **Time intervals and product prices** - model price history with ProductPrice {price, dateRange}.
 7. **Association role names, qualified associations** (ProductCatalog [itemID] → ProductDescription), **reflexive associations**, **derived elements** (/total).
 
 **B. Software architecture (logical architecture and layers)**
@@ -326,7 +326,7 @@ Appointment, Patient and Doctor remain clean domain classes (high cohesion); the
 
 **C. Packaging of model elements (UML packages)**
 
-- A **package** (tabbed folder icon) groups related elements — classes, use cases, diagrams — and provides a **namespace**. Packages can be nested; dependencies drawn as dashed arrows.
+- A **package** (tabbed folder icon) groups related elements - classes, use cases, diagrams - and provides a **namespace**. Packages can be nested; dependencies drawn as dashed arrows.
 
 <pre>
  +---------+          +-----------+          +-------------------+

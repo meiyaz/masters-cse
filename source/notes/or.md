@@ -19,7 +19,7 @@
 - **Big-M method:** artificial variables get cost −M in Max (or +M in Min). **Two-phase method:** Phase I minimises the sum of artificials; if it is 0, Phase II solves the original objective from that basis.
 
 @topic Revised simplex method
-- Works with the **basis inverse B⁻¹** instead of the whole tableau — fewer computations for large, sparse problems (used in software).
+- Works with the **basis inverse B⁻¹** instead of the whole tableau - fewer computations for large, sparse problems (used in software).
 - Each iteration: (1) compute simplex multipliers π = c_B B⁻¹; (2) reduced cost of each non-basic column dⱼ = πaⱼ − cⱼ; choose the most negative to enter; (3) compute the entering column B⁻¹aⱼ and the ratio test with B⁻¹b to find the leaving variable; (4) update B⁻¹ (product form of inverse) and repeat until all dⱼ ≥ 0.
 - Gives the same sequence of bases as the ordinary simplex method.
 
@@ -32,12 +32,12 @@
 @topic Duality theory
 - Every LP (**primal**) has a **dual**. For primal Max Z = cx, Ax ≤ b, x ≥ 0 the dual is **Min W = bᵀy, Aᵀy ≥ cᵀ, y ≥ 0**.
 - Rules: number of dual variables = number of primal constraints; RHS ↔ objective coefficients; matrix transposed; ≤ ↔ ≥; an equality constraint gives an unrestricted dual variable.
-- **Duality theorems:** weak duality Z ≤ W for any feasible pair; strong duality — optimal values are equal; complementary slackness — if a primal constraint has slack, its dual variable is 0.
+- **Duality theorems:** weak duality Z ≤ W for any feasible pair; strong duality - optimal values are equal; complementary slackness - if a primal constraint has slack, its dual variable is 0.
 - Dual values (**shadow prices**) = value of one more unit of each resource.
 - *Example:* Max Z = 3x₁ + 5x₂; x₁ ≤ 4, 2x₂ ≤ 12, 3x₁ + 2x₂ ≤ 18. Dual: Min W = 4y₁ + 12y₂ + 18y₃; y₁ + 3y₃ ≥ 3, 2y₂ + 2y₃ ≥ 5. Primal optimum (2, 6), Z = 36; dual optimum y = (0, 3/2, 1), W = 36.
 
 @topic Dual simplex method
-- Used when the starting table is **optimal (all Zⱼ − Cⱼ ≥ 0) but infeasible** (some b < 0) — typical for Min problems with ≥ constraints after multiplying by −1.
+- Used when the starting table is **optimal (all Zⱼ − Cⱼ ≥ 0) but infeasible** (some b < 0) - typical for Min problems with ≥ constraints after multiplying by −1.
 - **Leaving variable:** the basic variable with the most negative b. **Entering variable:** among columns with negative entries in that row, the smallest |(Zⱼ − Cⱼ) / aᵢⱼ|. Pivot as usual; stop when all b ≥ 0.
 - *Example:* Min Z = 2x₁ + x₂; 3x₁ + x₂ ≥ 3, 4x₁ + 3x₂ ≥ 6, x₁ + 2x₂ ≤ 3. Optimum x₁ = 3/5, x₂ = 6/5, Z = 12/5.
 
@@ -136,7 +136,7 @@
 @topic n jobs through m machines | a3:A3 Q8
 - Convert to two fictitious machines G = M1 + … + Mₘ₋₁ and H = M2 + … + Mₘ if **min M1 ≥ max of middle machines** or **min Mₘ ≥ max of middle machines**; then apply Johnson's rule.
 
-@topic Two jobs through m machines — graphical method
+@topic Two jobs through m machines - graphical method
 - Draw job 1's processing times along the x-axis and job 2's along the y-axis, in their machine orders; shade the rectangles where both jobs would need the same machine.
 - Draw a path from the origin to the far corner using horizontal (only job 1 working), vertical (only job 2) and 45° lines (both working), avoiding shaded blocks.
 - The best path has the **longest 45° part**; elapsed time = job 1's total time + total vertical (idle-for-job-1) length.

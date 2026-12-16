@@ -1,6 +1,6 @@
 {
- "name": "M.E. CSE study portal \u2014 VMKVEC",
- "short_name": "ME CSE",
+ "name": "Semora - M.E. CSE study companion",
+ "short_name": "Semora",
  "description": "Syllabus notes, checklist, CAT and assignment answers with PDFs for M.E. CSE at VMKVEC.",
  "start_url": "./",
  "scope": "./",

@@ -75,7 +75,7 @@ print('missing refs:', missing)
 def syl_html(s, for_pdf=False):
     O = OFFICIAL[s['sid']]
     e = H.escape
-    o = [f"<h2>{e(s['name'])} ({s['code']}) — Syllabus &amp; class notes</h2>",
+    o = [f"<h2>{e(s['name'])} ({s['code']}) - Syllabus &amp; class notes</h2>",
          f"<div class='paper'>Category {s['cat']} · L T P C: {s['ltpc']} · {'Laboratory course' if s['kind']=='lab' else 'Theory course'} · Semester I, 2026–27 · Prerequisite: {e(O['prereq'])}</div>"]
     info = [f"<h4>Preamble</h4><p>{e(O['preamble'])}</p>",
             '<h4>Course objectives</h4><ol>' + ''.join(f'<li>{e(x)}</li>' for x in O['objectives']) + '</ol>',
@@ -86,11 +86,11 @@ def syl_html(s, for_pdf=False):
             "<table class='syltab map'><thead><tr><th>CO</th><th>PO1</th><th>PO2</th><th>PO3</th><th>PSO1</th><th>PSO2</th><th>PSO3</th></tr></thead><tbody>" +
             ''.join(f'<tr><td>CO{i+1}</td>' + ''.join(f'<td>{v}</td>' for v in r) + '</tr>' for i, r in enumerate(O['mapping'])) +
             "</tbody></table><p class='small'>S – Strong · M – Medium · L – Low · – not mapped</p>",
-            "<h4>Syllabus at a glance</h4><ol class='glance'>" + ''.join(f'<li><b>{e(t)}</b> — {e(x)}</li>' for t, x in O['units']) + '</ol>']
+            "<h4>Syllabus at a glance</h4><ol class='glance'>" + ''.join(f'<li><b>{e(t)}</b> - {e(x)}</li>' for t, x in O['units']) + '</ol>']
     if for_pdf:
         o.append("<h3 class='unit'>Course information</h3>" + ''.join(info))
     else:
-        o.append("<details class='cinfo' open><summary>Course information — objectives, outcomes, CO–PO mapping</summary>" + ''.join(info) + '</details>')
+        o.append("<details class='cinfo' open><summary>Course information - objectives, outcomes, CO–PO mapping</summary>" + ''.join(info) + '</details>')
     o.append("<h3 class='unit' style='margin-top:18px'>Class notes</h3>" if for_pdf else "<h3 class='notes-h'>Class notes, unit by unit</h3>")
     for ui, u in enumerate(s['units']):
         lbl = f"Unit {ui+1}: " if s['kind'] == 'theory' else ''
