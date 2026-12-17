@@ -170,46 +170,67 @@ if(!ST.migrated){try{for(let i=0;i<localStorage.length;i++){const k=localStorage
   if(k.startsWith('mecse.s1.')&&localStorage.getItem(k)==='1')ST.t[k.slice(9)]={v:1,ts:Date.now()};
   if(k.startsWith('mecse.ui.'))ST.ui[k.slice(9)]=JSON.parse(localStorage.getItem(k))}}catch(e){}ST.migrated=1}
 const saveLocal=()=>{try{localStorage.setItem(CK,JSON.stringify(ST))}catch(e){}};saveLocal();
-const store={get(k){const e=ST.t[k];return !!(e&&e.v)},set(k,v){ST.t[k]={v:v?1:0,ts:Date.now()};saveLocal();cloud.push()}};
-const LS={get(k,d){return k in ST.ui?ST.ui[k]:d},set(k,v){ST.ui[k]=v;saveLocal();cloud.push(true)}};
+ST.uts=ST.uts||{};ST.act=ST.act||{};if(!ST.v3){const n=Date.now();for(const k of Object.keys(ST.ui))if(!['open','events','circulars'].includes(k))ST.uts[k]=ST.uts[k]||n;['events','circulars'].forEach(k=>{(ST.ui[k]||[]).forEach(e=>{e.ts=e.ts||n})});ST.lp=0;ST.v3=1}
+const DEV=(()=>{try{let d=localStorage.getItem('mecse.dev');if(!d){d='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);localStorage.setItem('mecse.dev',d)}return d}catch(e){return 'dx'}})();
+const dayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const store={get(k){const e=ST.t[k];return !!(e&&e.v)},set(k,v){const now=Date.now();ST.t[k]={v:v?1:0,ts:now};if(v){const a=ST.act[dayKey()]||{n:0};a.n++;a.ts=now;ST.act[dayKey()]=a}saveLocal();cloud.push()}};
+const LOCAL_KEYS=new Set(['open']);
+const LS={get(k,d){return k in ST.ui?ST.ui[k]:d},set(k,v){ST.ui[k]=v;if(!LOCAL_KEYS.has(k))ST.uts[k]=Date.now();saveLocal();if(!LOCAL_KEYS.has(k))cloud.push(true)}};
 const TK='mecse.turso',TURL='https://masters-meiyaz.aws-ap-south-1.turso.io',ROW='me';
 const TDEF='eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTc0NDUwMTYsImlkIjoiMDFhMjdmYjUtZjAwMS03Y2E5LTg0MGQtMDNjYjIyOTVmN2NkIiwia2lkIjoiUm1CTl9Hb2JFbDNuWlRRWUp5MUdOVGp5U0Z2R28xU21zN1ZQN0lyU1ZkYyIsInJpZCI6ImFiOWI4MTJkLTFhYjMtNDQ5MS1hYjljLWU2M2Y1MDY1NTAwMiJ9.CNEuK8sqvh3xSaRR9DnzN4vfVutY2z4ZUsjL03uUJHOt8WAFfzypfwU1KA7An6YXnsJSjmXauL4hYFdP3eBdAQ'; // built-in database token (public site: anyone can read it)
-const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}catch(e){}return c&&c.token?c:(c&&c.off?c:{token:TDEF,builtin:1})})(),status:'off',timer:null,busy:false,
+const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}catch(e){}return c&&c.token&&!c.off?c:{token:TDEF,builtin:1}})(),status:'off',timer:null,busy:false,
   ok(){return !/claude|claudeusercontent/.test(location.hostname)},
-  get user(){return this.cfg&&this.cfg.token&&!this.cfg.off?this.cfg:null},
+  get user(){return this.cfg&&this.cfg.token?this.cfg:null},
   saveCfg(){try{this.cfg?localStorage.setItem(TK,JSON.stringify(this.cfg)):localStorage.removeItem(TK)}catch(e){}},
   async sql(stmts,token){const body={requests:stmts.map(([sql,args])=>({type:'execute',stmt:{sql,args:(args||[]).map(v=>({type:'text',value:String(v)}))}})).concat([{type:'close'}])};
     const r=await fetch(TURL+'/v2/pipeline',{method:'POST',cache:'no-store',headers:{'Authorization':'Bearer '+(token||this.cfg.token),'Content-Type':'application/json'},body:JSON.stringify(body)});
     if(!r.ok){let t='';try{t=await r.text()}catch(x){}let m=t;try{m=JSON.parse(t).error||t}catch(x){}const auth=r.status===401||r.status===403||/jwt|token|auth|unauthori/i.test(t);const e=new Error(m||('HTTP '+r.status));e.code=auth?401:r.status;throw e}
     const j=await r.json();const bad=(j.results||[]).find(x=>x.type==='error');if(bad){const e=new Error(bad.error&&bad.error.message||'sql');e.code='sql';throw e}
     return j.results.filter(x=>x.type==='ok').map(x=>x.response&&x.response.result)},
-  async connect(token){await this.sql([['CREATE TABLE IF NOT EXISTS progress (id TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL)']],token);
-    this.cfg={token};this.saveCfg();await this.pull()},
-  disconnect(){this.cfg={off:1};this.saveCfg();this.set('off')},
+  async connect(token){this.cfg={token};this.saveCfg();await this.pull()},
+  disconnect(){},
   init(){if(!this.ok()){acct();return}
     addEventListener('online',()=>this.pull());document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.pull()});
     if(this.user)this.pull();else acct()},
-  merge(remote){const r=remote||{t:{},ui:{}};let ch=false;
-    for(const [k,e] of Object.entries(r.t||{})){const l=ST.t[k];if(!l||(e.ts||0)>(l.ts||0)){ST.t[k]=e;ch=true}}
-    ST.ui=Object.assign({},r.ui||{},ST.ui);return ch},
-  fail(e){this.set(e&&e.code===401?'auth':'err')},
+  schema:[
+    'CREATE TABLE IF NOT EXISTS ticks (key TEXT PRIMARY KEY, done INTEGER NOT NULL, ts INTEGER NOT NULL)',
+    'CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT, ts INTEGER NOT NULL)',
+    'CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, title TEXT, type TEXT, date TEXT, time TEXT, notes TEXT, source TEXT, deleted INTEGER DEFAULT 0, ts INTEGER NOT NULL)',
+    'CREATE TABLE IF NOT EXISTS circulars (id TEXT PRIMARY KEY, title TEXT, read_on TEXT, dates_added INTEGER, summary TEXT, read_by TEXT, file TEXT, text TEXT, deleted INTEGER DEFAULT 0, ts INTEGER NOT NULL)',
+    'CREATE TABLE IF NOT EXISTS activity (day TEXT, device TEXT, ticks INTEGER, ts INTEGER, PRIMARY KEY (day, device))',
+    'CREATE TABLE IF NOT EXISTS devices (id TEXT PRIMARY KEY, agent TEXT, screen TEXT, first_seen TEXT, last_seen TEXT)',
+    'CREATE TABLE IF NOT EXISTS progress (id TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL)'],
+  rows(res){return ((res&&res.rows)||[]).map(r=>r.map(c=>c&&typeof c==='object'?(c.type==='null'?null:c.value):c))},
+  mergeList(key,remote){const loc=LS.get(key,[])||[];const m=Object.fromEntries(loc.map(e=>[e.id,e]));let ch=false;
+    for(const r of remote){const l=m[r.id];if(!l||(r.ts||0)>(l.ts||0)){m[r.id]=r;ch=true}}
+    if(ch)ST.ui[key]=Object.values(m);return ch},
   async pull(){if(!this.user||this.busy||!navigator.onLine)return;this.busy=true;this.set('wait');
-    try{const [,res]=await this.sql([['CREATE TABLE IF NOT EXISTS progress (id TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at TEXT NOT NULL)'],['SELECT data FROM progress WHERE id = ?',[ROW]]]);
-      const row=res&&res.rows&&res.rows[0];let data=null;if(row){const c=row[0];try{data=JSON.parse(c&&typeof c==='object'?c.value:c)}catch(e){}}
-      const ch=this.merge(data);saveLocal();if(ch)route(true);this.busy=false;await this.write()}
+    try{const res=await this.sql([...this.schema.map(q=>[q]),['SELECT key, done, ts FROM ticks'],['SELECT key, value, ts FROM settings'],['SELECT id,title,type,date,time,notes,source,deleted,ts FROM events'],['SELECT id,title,read_on,dates_added,summary,read_by,file,text,deleted,ts FROM circulars'],['SELECT data FROM progress WHERE id = ?',[ROW]]]);
+      const n=this.schema.length;const [T,S,E,C,P]=[res[n],res[n+1],res[n+2],res[n+3],res[n+4]].map(x=>this.rows(x));let ch=false;
+      if(P[0]&&!ST.legacyMerged){try{const d=JSON.parse(P[0][0]);for(const [k,e] of Object.entries(d.t||{})){const l=ST.t[k];if(!l||(e.ts||0)>(l.ts||0)){ST.t[k]=e;ch=true}}for(const [k,v] of Object.entries(d.ui||{}))if(!(k in ST.ui)){ST.ui[k]=v;ST.uts[k]=1;ch=true}}catch(e){}ST.legacyMerged=1}
+      for(const [k,d,ts] of T){const l=ST.t[k];if(!l||(+ts)>(l.ts||0)){ST.t[k]={v:+d,ts:+ts};ch=true}}
+      for(const [k,v,ts] of S){if(LOCAL_KEYS.has(k)||k==='events'||k==='circulars')continue;if(!ST.uts[k]||(+ts)>ST.uts[k]){try{ST.ui[k]=JSON.parse(v)}catch(e){ST.ui[k]=v}ST.uts[k]=+ts;ch=true}}
+      ch=this.mergeList('events',E.map(([id,title,type,date,time,notes,source,deleted,ts])=>({id,title,type,date,time:time||'',notes:notes||'',src:source||'',deleted:+deleted||0,ts:+ts})))||ch;
+      ch=this.mergeList('circulars',C.map(([id,title,at,nd,sum,by,file,text,deleted,ts])=>({id,title,at,n:+nd||0,sum:sum||'',by:by||'',file:file||'',text:text||'',deleted:+deleted||0,ts:+ts})))||ch;
+      saveLocal();if(ch){route(true);if(typeof setTheme==='function'&&ST.ui.theme)setTheme(ST.ui.theme)}this.busy=false;await this.write(true)}
     catch(e){this.busy=false;this.fail(e)}},
   push(quiet){if(!this.user)return;clearTimeout(this.timer);if(!quiet)this.set('wait');this.timer=setTimeout(()=>this.write(),1200)},
-  async write(){if(!this.user)return;if(!navigator.onLine){this.set('err');return}
-    try{const now=new Date().toISOString();await this.sql([['INSERT INTO progress (id, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at',[ROW,JSON.stringify({t:ST.t,ui:ST.ui}),now]]]);this.set('ok')}
+  async write(force){if(!this.user)return;if(!navigator.onLine){this.set('err');return}
+    const since=ST.lp||0,start=Date.now(),q=[];
+    for(const [k,e] of Object.entries(ST.t))if((e.ts||0)>since)q.push(['INSERT INTO ticks (key, done, ts) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET done = excluded.done, ts = excluded.ts WHERE excluded.ts > ticks.ts',[k,e.v?1:0,e.ts||start]]);
+    for(const [k,ts] of Object.entries(ST.uts))if(ts>since&&!LOCAL_KEYS.has(k)&&k!=='events'&&k!=='circulars')q.push(['INSERT INTO settings (key, value, ts) VALUES (?, ?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value, ts = excluded.ts WHERE excluded.ts > settings.ts',[k,JSON.stringify(ST.ui[k]===undefined?null:ST.ui[k]),ts]]);
+    for(const e of (ST.ui.events||[]))if((e.ts||start)>since)q.push(['INSERT INTO events (id,title,type,date,time,notes,source,deleted,ts) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,type=excluded.type,date=excluded.date,time=excluded.time,notes=excluded.notes,source=excluded.source,deleted=excluded.deleted,ts=excluded.ts WHERE excluded.ts > events.ts',[e.id,e.title||'',e.type||'',e.date||'',e.time||'',e.notes||'',e.src||'',e.deleted?1:0,e.ts||start]]);
+    for(const c of (ST.ui.circulars||[]))if((c.ts||start)>since)q.push(['INSERT INTO circulars (id,title,read_on,dates_added,summary,read_by,file,text,deleted,ts) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET title=excluded.title,read_on=excluded.read_on,dates_added=excluded.dates_added,summary=excluded.summary,read_by=excluded.read_by,file=excluded.file,text=excluded.text,deleted=excluded.deleted,ts=excluded.ts WHERE excluded.ts > circulars.ts',[c.id,c.title||'',c.at||'',c.n||0,c.sum||'',c.by||'',c.file||'',c.text||'',c.deleted?1:0,c.ts||start]]);
+    for(const [d,a] of Object.entries(ST.act))if((a.ts||0)>since)q.push(['INSERT INTO activity (day, device, ticks, ts) VALUES (?, ?, ?, ?) ON CONFLICT(day, device) DO UPDATE SET ticks = excluded.ticks, ts = excluded.ts',[d,DEV,a.n,a.ts]]);
+    const nowIso=new Date().toISOString();q.push(['INSERT INTO devices (id, agent, screen, first_seen, last_seen) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET agent = excluded.agent, screen = excluded.screen, last_seen = excluded.last_seen',[DEV,navigator.userAgent.slice(0,200),screen.width+'x'+screen.height,nowIso,nowIso]]);
+    try{if(!ST.schemaOk){await this.sql(this.schema.map(x=>[x]));ST.schemaOk=1}
+      for(let i=0;i<q.length;i+=200)await this.sql(q.slice(i,i+200));
+      ST.lp=start;saveLocal();this.set('ok')}
     catch(e){this.fail(e)}},
   set(st){this.status=st;acct()}};
 function acct(){const a=$('acct');if(!a)return;
-  if(!cloud.ok()){a.innerHTML=`<span title="Cloud sync works in the GitHub Pages app."><span class="dot off"></span> Saved on this device</span>`;return}
-  if(!cloud.user){a.innerHTML=`<span><span class="dot off"></span> Not synced</span><button class="pri" id="si">Turn on sync</button>`;$('si').onclick=()=>{cloud.connect(TDEF).catch(()=>authModal())};return}
-  const m={ok:['','Synced'],wait:['wait','Syncing…'],err:['off','Offline - will sync later'],auth:['off','Token expired - reconnect']}[cloud.status]||['wait','Syncing…'];
-  a.innerHTML=`<span title="Saved to your Turso database (masters)"><span class="dot ${m[0]}"></span> ${m[1]} · Turso</span>`+(cloud.status==='auth'?'<button class="pri" id="rc">Reconnect</button>':'')+`<button id="so">Turn off</button>`;
-  if($('rc'))$('rc').onclick=()=>authModal();
-  $('so').onclick=()=>{if(window.confirm('Turn off sync on this device? Your progress stays in the Turso database and on this device.'))cloud.disconnect()}}
+  const bad=cloud.ok()&&{err:'Offline - changes will sync later',auth:'Sync stopped - database token not accepted'}[cloud.status];
+  a.innerHTML=bad?`<span class="syncwarn"><span class="dot off"></span> ${bad}</span>`:''}
 function authModal(){const w=document.createElement('div');w.className='modal';
   w.innerHTML=`<form><h2>Turn on cloud sync</h2>
   <p>Ticks are saved to your Turso database <b>masters</b> (free tier). Paste its database token once on each device - phone and laptop then stay in step.</p>
@@ -263,7 +284,7 @@ function home(){setPg(null);
   crumb.textContent=SEM.name+' › Overview';setDl('pdf/All_Papers.pdf','ME_CSE_Sem1_All.pdf','Download everything (PDF)');
   const allT=SEM.subjects.flatMap(tkeys),allQ=SEM.subjects.flatMap(qkeys);const [d,n,p]=pct([...allT,...allQ]);
   const th=SEM.subjects.filter(s=>s.kind==='theory'),labs=SEM.subjects.filter(s=>s.kind==='lab');
-  const last=LS.get('last',null),lf=last&&FLOW.find(f=>f.h===last);let h=`<div class="hero"><div class="ring" style="--p:${p}" role="img" aria-label="${p}% done"><b>${p}%</b></div><div class="hx"><h2>${p===0?'Let’s start Semester I':p===100?'Semester I complete 🎉':'Semester I in progress'}</h2><p>${d} of ${n} checklist items ticked</p><div class="chips"><span>Topics ${pct(allT)[2]}%</span><span>Questions ${pct(allQ)[2]}%</span><span>${cloud.user?'☁ Synced':'Saved on this device'}</span></div>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div></div>`;
+  const last=LS.get('last',null),lf=last&&FLOW.find(f=>f.h===last);let h=`<div class="hero"><div class="ring" style="--p:${p}" role="img" aria-label="${p}% done"><b>${p}%</b></div><div class="hx"><h2>${p===0?'Let’s start Semester I':p===100?'Semester I complete 🎉':'Semester I in progress'}</h2><p>${d} of ${n} checklist items ticked</p><div class="chips"><span>Topics ${pct(allT)[2]}%</span><span>Questions ${pct(allQ)[2]}%</span></div>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div></div>`;
   const sc=s=>{const t=tkeys(s),q=qkeys(s),[,,pp]=pct([...t,...q]),[td,tn]=pct(t),[qd,qn]=pct(q);
     return `<div class="sc" style="${scs(s)}"><div class="sct"><a href="#${s.sid}-syllabus"><b>${s.abbr}</b><small>${s.name}</small></a><span class="scp">${pp}%</span></div>
     <div class="track"><i style="width:${pp}%"></i></div>
@@ -317,7 +338,7 @@ function landing(){setPg(null);setDl(null);crumb.textContent='Home';
   const last=LS.get('last',null),lf=last&&FLOW.find(f=>f.h===last);
   const today=new Date();today.setHours(0,0,0,0);
   const cd=upcoming().slice(0,4).map(e=>({l:e.title,days:daysTo(e.date),v:e.date}));const si=semInfo();
-  let h=`<div class="hero"><div class="ring" style="--p:${p}" role="img" aria-label="${p}% done"><b>${p}%</b></div><div class="hx"><h2>${g}${pf.name?', '+esc(pf.name.split(' ')[0]):''}</h2><p>M.E. CSE${pf.stream?' ('+esc(pf.stream)+')':''} · ${semName(si.n)}${pf.batch?' · Batch '+esc(pf.batch):''} · VMKVEC</p><div class="chips"><span>${d} of ${n} done</span><span>${cloud.user?'☁ Synced':'Saved on this device'}</span>${cd[0]?`<span>${cd[0].l} in ${cd[0].days} day${cd[0].days===1?'':'s'}</span>`:''}</div>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div></div>`;
+  let h=`<div class="hero"><div class="ring" style="--p:${p}" role="img" aria-label="${p}% done"><b>${p}%</b></div><div class="hx"><h2>${g}${pf.name?', '+esc(pf.name.split(' ')[0]):''}</h2><p>M.E. CSE${pf.stream?' ('+esc(pf.stream)+')':''} · ${semName(si.n)}${pf.batch?' · Batch '+esc(pf.batch):''} · VMKVEC</p><div class="chips"><span>${d} of ${n} done</span>${cd[0]?`<span>${cd[0].l} in ${cd[0].days} day${cd[0].days===1?'':'s'}</span>`:''}</div>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div></div>`;
   h+=alertBanner();if(si.n>1)h+=`<div class="elx" style="margin:0 0 14px"><h3>${semName(si.n)}</h3><p>Notes and papers for ${semName(si.n)} aren't added yet - showing Semester I. Tell me your ${semName(si.n)} courses to add them.</p></div>`;if(!pf.name)h+=`<a class="elx" href="#profile" style="display:block;text-decoration:none;color:inherit;margin:0 0 14px"><h3>Set up your profile</h3><p>Name, register number and batch.</p></a>`;
   h+='<div class="lgrid"><section class="lbox"><h3>Up next</h3>';
   const un=upNext(6);h+=un.length?'<div class="cl">'+un.map(x=>`<label><input type="checkbox" data-k="${x.k}"><span>${esc(x.t)}<small class="small" style="display:block"><a href="#${x.h}">${esc(x.w)}</a></small></span></label>`).join('')+'</div>':'<p>Everything is ticked - well done!</p>';
@@ -374,8 +395,12 @@ const ETYPES=['CAT-I','CAT-II','Model exam','Semester exam','Assignment','Lab / 
 const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const daysTo=iso=>{const t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(iso+'T00:00:00')-t)/864e5)};
 const fmtD=iso=>new Date(iso+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
-function getEvents(){let ev=LS.get('events',null);if(!ev){ev=[];const pf=LS.get('profile',{})||{};[['cat1','CAT-I'],['cat2','CAT-II'],['sem','Semester exam']].forEach(([k,l])=>{if(pf[k])ev.push({id:'m'+k,title:l,type:l,date:pf[k],src:'profile'})});LS.set('events',ev)}return ev}
-const saveEvents=ev=>{ev.sort((a,b)=>a.date.localeCompare(b.date));LS.set('events',ev)};
+function getEvents(){let ev=LS.get('events',null);if(!ev){ev=[];const pf=LS.get('profile',{})||{};[['cat1','CAT-I'],['cat2','CAT-II'],['sem','Semester exam']].forEach(([k,l])=>{if(pf[k])ev.push({id:'m'+k,title:l,type:l,date:pf[k],src:'profile',ts:Date.now()})});LS.set('events',ev)}return ev.filter(e=>!e.deleted)}
+function keepList(key,list){const now=Date.now();const raw=LS.get(key,[])||[];const old=Object.fromEntries(raw.map(e=>[e.id,e]));const ids=new Set(list.map(e=>e.id));const out=[];
+  for(const e of list){const o=old[e.id];const strip=x=>JSON.stringify(Object.assign({},x,{ts:0}));out.push(o&&strip(o)===strip(e)?o:Object.assign({},e,{ts:now,deleted:0}))}
+  for(const o of raw)if(!ids.has(o.id))out.push(o.deleted?o:Object.assign({},o,{deleted:1,ts:now}));LS.set(key,out)}
+const getCircs=()=>(LS.get('circulars',[])||[]).filter(c=>!c.deleted);const saveCircs=l=>keepList('circulars',l);
+const saveEvents=ev=>{ev.sort((a,b)=>a.date.localeCompare(b.date));keepList('events',ev)};
 const upcoming=()=>getEvents().filter(e=>daysTo(e.date)>=0);
 const alertCfg=()=>Object.assign({days:[7,3,1,0]},LS.get('alerts',{})||{});
 const soonEvents=()=>{const mx=Math.max(...alertCfg().days);return upcoming().filter(e=>daysTo(e.date)<=mx)};
@@ -406,7 +431,7 @@ function dates(){setPg(null);setDl(null);crumb.textContent='Profile › Dates & 
 
 /* ---------- circulars: read (PDF text / OCR) + find dates (rules or AI) ---------- */
 let CIRC={text:'',name:'',found:[]};
-function circulars(){setPg(null);setDl(null);crumb.textContent='Profile › Circulars';const list=LS.get('circulars',[])||[];const ai=aiCfg();
+function circulars(){setPg(null);setDl(null);crumb.textContent='Profile › Circulars';const list=getCircs();const ai=aiCfg();
   view.innerHTML=hubTabs('circulars')+`<article class="doc"><h2>Read a circular</h2>
   <div class="drop" id="drop"><input type="file" id="cf" accept="image/*,application/pdf" hidden><button class="cont" id="pick">Choose photo or PDF</button><span class="small">or drop it here</span></div>
   <div class="prog" id="cp" hidden><i></i><span></span></div>
@@ -420,7 +445,7 @@ function circulars(){setPg(null);setDl(null);crumb.textContent='Profile › Circ
   $('ct').oninput=e=>{CIRC.text=e.target.value};
   $('fr').onclick=()=>{CIRC.text=$('ct').value;CIRC.found=ruleFind(CIRC.text);CIRC.by='rules';showFound()};
   if($('fa'))$('fa').onclick=async()=>{CIRC.text=$('ct').value;if(!CIRC.text.trim()){$('cres').innerHTML='<p class="err">Add the circular text first.</p>';return}$('cres').innerHTML='<p class="small">Asking AI…</p>';try{const r=await aiFind(CIRC.text);CIRC.found=r.events;CIRC.title=r.title;CIRC.sum=r.summary;CIRC.by='AI';showFound()}catch(x){$('cres').innerHTML=`<p class="err">AI request failed: ${esc(x.message)}. Rules-based reading still works.</p>`}};
-  view.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{LS.set('circulars',(LS.get('circulars',[])||[]).filter(c=>c.id!==b.dataset.cdel));circulars()});
+  view.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{saveCircs(getCircs().filter(c=>c.id!==b.dataset.cdel));circulars()});
   if(CIRC.found.length)showFound()}
 function prog(p,t){const c=$('cp');if(!c)return;c.hidden=false;c.querySelector('i').style.width=Math.round(p*100)+'%';c.querySelector('span').textContent=t}
 let _tess=null,_pdf=null;
@@ -470,7 +495,7 @@ function showFound(){const f=CIRC.found;const r=$('cres');if(!r)return;
   r.querySelectorAll('[data-fi]').forEach(c=>c.onchange=()=>{f[+c.dataset.fi].sel=c.checked});
   r.querySelectorAll('[data-ff]').forEach(c=>c.oninput=()=>{f[+c.dataset.fi2][c.dataset.ff]=c.value});
   $('addf').onclick=()=>{const pick=f.filter(e=>e.sel);if(!pick.length)return;const cid=uid();const ev=getEvents();pick.forEach(e=>ev.push({id:uid(),title:e.title,type:e.type,date:e.date,time:e.time||'',notes:e.notes||'',src:cid}));saveEvents(ev);
-    const cl=LS.get('circulars',[])||[];cl.push({id:cid,title:$('cti').value.trim()||'Circular',at:todayISO(),n:pick.length,sum:CIRC.sum||'',by:CIRC.by==='AI'?'read with AI':''});LS.set('circulars',cl.slice(-50));CIRC={text:'',name:'',found:[]};drawNav();location.hash='#dates'}}
+    const cl=getCircs();cl.push({id:cid,title:$('cti').value.trim()||'Circular',at:todayISO(),n:pick.length,sum:CIRC.sum||'',by:CIRC.by==='AI'?'read with AI':'',text:(CIRC.text||'').slice(0,20000),file:CIRC.name||''});saveCircs(cl);CIRC={text:'',name:'',found:[]};drawNav();location.hash='#dates'}}
 
 
 
@@ -816,6 +841,8 @@ a.brand{text-decoration:none}
 .ppills a[aria-current=page]{background:rgba(255,255,255,.2)!important;color:#fff!important;border-color:#f59f6b!important;box-shadow:inset 0 -2px 0 #f59f6b}
 .ppills a{padding:7px 2px}
 .nav>.grp:first-child{border-top:0!important}
+
+.syncwarn{font-size:13px;color:var(--mut)}#acct:empty{display:none}
 </style>
 </body></html>'''
 page = page.replace('</style>\n<script type="application/json"', '</style>\n<style>' + css + '</style>\n<script type="application/json"', 1)
