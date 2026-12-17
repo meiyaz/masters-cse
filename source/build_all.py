@@ -9,5 +9,5 @@ run('site_build.py')
 for src, dst in json.load(open(os.path.join(W, 'pdfjobs.json'))):
     subprocess.run([CHROME, '--headless', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', '--print-to-pdf=' + dst, src], capture_output=True)
 run('build3.py')
-run('make_index20.py')
+run('make_index21.py')
 print('Done: open docs/index.html')
