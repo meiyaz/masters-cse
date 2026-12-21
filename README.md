@@ -2,12 +2,13 @@
 
 Study app for M.E. Computer Science & Engineering at **Vinayaka Mission's Kirupananda Variyar Engineering College (VMKVEC)**, Salem. Semester I (2026–27) is filled in; later semesters get added as the course goes on.
 
-- **Syllabus & class notes:** unit-wise revision notes for every subject, with links to the questions that practise each topic.
+- **Syllabus tab:** the official course information, unit-wise syllabus, topic list, books and designers for every subject.
+- **Notes tab:** detailed notes for every topic (explanation, worked examples, exam tip), with tick boxes and links to the questions that practise each topic. Labs have a lab manual: aim, concept, algorithm, tested program, sample output and viva questions per experiment.
 - **Checklist:** tick topics revised and questions answered. Turn on sync to keep ticks in your Turso database across devices; otherwise they stay on the device.
 - **Search:** the sidebar search finds any topic or question.
 - **Papers:** CAT-I, CAT-II and Assignment I–III with checked, full answers. Each answer's length matches its marks.
-- **PDFs:** one per paper, a syllabus-and-notes PDF per subject, and one combined PDF.
-- **Courses:** CNM, DSA, IoT, PCA, OOSE, OR, plus the ADS Lab and NP Lab experiment lists.
+- **PDFs:** one per paper, a syllabus PDF and a notes (or lab manual) PDF per subject, and one combined PDF.
+- **Courses:** CNM, DSA, IoT, PCA, OOSE, OR, plus the ADS Lab and NP Lab manuals.
 
 Live site (after GitHub Pages is enabled): https://meiyaz.github.io/masters-cse/
 
@@ -36,7 +37,7 @@ Tables in the `masters` database (Mumbai):
 | activity | items ticked per day, per device |
 | devices | each device and when it last synced |
 
-The AI key for circulars stays on the device only. To lock the database down, revoke the token in Turso and put a new one in `TDEF` in `source/make_index21.py`.
+The AI key for circulars stays on the device only. To lock the database down, revoke the token in Turso and put a new one in `TDEF` in `source/make_index22.py`.
 
 ## Folder layout
 
@@ -44,7 +45,8 @@ The AI key for circulars stays on the device only. To lock the database down, re
 |---|---|
 | `docs/` | The published site: `index.html` and `pdf/`. GitHub Pages serves this folder. |
 | `source/md/` | Answers in Markdown: one file per subject and paper type. |
-| `source/notes/` | Syllabus class notes (`@unit` / `@topic` blocks, with `\| c1:Q8 (A); a1:...` practice links). |
+| `source/labs/` | Lab programs used in the lab manuals (C++ for ADS Lab, Java for NP Lab), all compiled and run. |
+| `source/notes/` | Class notes (`@unit` / `@topic` blocks, with `\| c1:Q8 (A); a1:...` practice links). |
 | `source/question_papers/` | Original question papers and the syllabus PDF. |
 | `source/*.py` | Build scripts. |
 

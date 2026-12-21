@@ -227,6 +227,7 @@ const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}cat
       for(let i=0;i<q.length;i+=200)await this.sql(q.slice(i,i+200));
       ST.lp=start;saveLocal();this.set('ok')}
     catch(e){this.fail(e)}},
+  fail(e){this.set(e&&e.code===401?'auth':'err')},
   set(st){this.status=st;acct()}};
 function acct(){const a=$('acct');if(!a)return;
   const bad=cloud.ok()&&{err:'Offline - changes will sync later',auth:'Sync stopped - database token not accepted'}[cloud.status];
@@ -253,7 +254,7 @@ const meter=(label,ks)=>{const [d,n,p]=pct(ks);return `<div class="meter">${labe
 const cell=ks=>{if(!ks.length)return '<td class="na">-</td>';const [d,n,p]=pct(ks);return `<td><div class="lv"><b>${p}%</b><span>${d}/${n}</span></div><div class="track"><i style="width:${p}%;background:${p===100?'#0d9488':p>=50?'#6366f1':p>0?'#f59e0b':'transparent'}"></i></div></td>`};
 let pendingGo=null,cur='home';
 let openG=new Set(LS.get('open',[]));
-const seq=s=>[[s.sid+'-syllabus','Syllabus & notes'],...(s.papers.length?[[s.sid+'-checklist','Checklist']]:[[s.sid+'-checklist','Checklist']]),...s.papers.map(p=>[p.pid,p.label])];
+const seq=s=>[[s.sid+'-syllabus','Syllabus'],[s.sid+'-notes',s.kind==='lab'?'Lab manual':'Notes'],...(s.papers.length?[[s.sid+'-checklist','Checklist']]:[[s.sid+'-checklist','Checklist']]),...s.papers.map(p=>[p.pid,p.label])];
 const SC={cnm:'#3b82f6',dsa:'#8b5cf6',iot:'#06b6d4',pca:'#ec4899',oose:'#f97316',or:'#10b981',adslab:'#a855f7',nplab:'#0ea5e9'};const scs=s=>`--sc:${SC[s.sid]||'#818cf8'}`;
 const FLOW=SEM.subjects.flatMap(s=>seq(s).map(([h,l])=>({h,l,s})));
 const ownerOf=h=>SEM.subjects.find(s=>h.startsWith(s.sid+'-'));
@@ -263,7 +264,7 @@ function drawNav(){
   const pf=LS.get('profile',{})||{};const si=semInfo();$('semtag').innerHTML=`${semName(si.n)}${si.auto?' · auto':''} <a href="#profile">change</a>`;$('me').innerHTML=`<a href="#profile" class="me" ${['profile','dates','circulars'].includes(h)?'aria-current="page"':''}><span class="av">${esc(((pf.name||'Me').trim()[0]||'M').toUpperCase())}</span><span>${esc(pf.name||'Set up your profile')}<small>${esc(pf.reg?'Reg. '+pf.reg:'Profile & settings')}</small></span>${soonEvents().length?`<span class="bdg" title="Dates coming up">${soonEvents().length}</span>`:''}</a>`;const ne=(LS.get('electives',[])||[]).length;$('prog').innerHTML=`<a href="#programme" ${h==='programme'?'aria-current="page"':''}>Curriculum</a><a href="#electives" ${h==='electives'?'aria-current="page"':''}>Electives${ne?' · '+ne:''}</a>`;let o='';
   for(const s of SEM.subjects){const isOpen=openG.has(s.sid);const [,,sp]=pct([...tkeys(s),...qkeys(s)]);
     o+=`<li class="grp${isOpen?' open':''}" style="${scs(s)}"><div class="gh"><a href="#${s.sid}-syllabus" role="button" aria-expanded="${isOpen}" ${own===s?'data-own="1"':''}><span>${s.abbr}<small>${s.name}</small></span><span class="pc">${sp}%</span></a><button data-tg="${s.sid}" aria-expanded="${isOpen}" aria-label="Show ${s.abbr} sections">›</button></div>`;
-    o+='<ul class="nav lv2">'+seq(s).map(([k,l])=>{const p=s.papers.find(x=>x.pid===k);const ks=k.endsWith('-syllabus')?tkeys(s):p?pkeys(p):null;return `<li><a href="#${k}" ${k===h?'aria-current="page"':''}>${l}${ks?` <span class="pc">${pct(ks)[2]}%</span>`:''}</a></li>`}).join('')+'</ul></li>'}
+    o+='<ul class="nav lv2">'+seq(s).map(([k,l])=>{const p=s.papers.find(x=>x.pid===k);const ks=k.endsWith('-notes')?tkeys(s):p?pkeys(p):null;return `<li><a href="#${k}" ${k===h?'aria-current="page"':''}>${l}${ks?` <span class="pc">${pct(ks)[2]}%</span>`:''}</a></li>`}).join('')+'</ul></li>'}
   const chosen=(LS.get('electives',[])||[]).filter(c=>RC[c]);if(chosen.length)o+=`<li class="sep">My electives</li>`+chosen.map(c=>`<li><a href="#c-${c}" ${h==='c-'+c?'aria-current="page"':''}><span>${RC[c].title}</span> <span class="pc">${pct(ukeys(RC[c]))[2]}%</span></a></li>`).join('');
   nav.innerHTML=o;LS.set('open',[...openG]);setTimeout(()=>{const a=nav.querySelector('[aria-current=page]');if(!a)return;const sc=$('sscroll');const r=a.getBoundingClientRect(),sr=sc.getBoundingClientRect();if(r.bottom>sr.bottom||r.top<sr.top)sc.scrollTop+=r.top-sr.top-sr.height/3},60);
 }
@@ -279,7 +280,7 @@ function subjCard(s){const t=tkeys(s),q=qkeys(s),[,,pp]=pct([...t,...q]),[td,tn]
     return `<div class="sc" style="${scs(s)}"><div class="sct"><a href="#${s.sid}-syllabus"><b>${s.abbr}</b><small>${s.name}</small></a><span class="scp">${pp}%</span></div>
     <div class="track"><i style="width:${pp}%"></i></div>
     <div class="scs"><span>${s.kind==='lab'?'Experiments':'Topics'} <b>${td}/${tn}</b></span>${qn?`<span>Questions <b>${qd}/${qn}</b></span>`:''}</div>
-    <div class="scl"><a href="#${s.sid}-syllabus">Notes</a>${qn?`<a href="#${s.sid}-checklist">Checklist</a>`:''}</div></div>`}
+    <div class="scl"><a href="#${s.sid}-syllabus">Syllabus</a><a href="#${s.sid}-notes">${s.kind==='lab'?'Manual':'Notes'}</a>${qn?`<a href="#${s.sid}-checklist">Checklist</a>`:''}</div></div>`}
 function home(){setPg(null);
   crumb.textContent=SEM.name+' › Overview';setDl('pdf/All_Papers.pdf','ME_CSE_Sem1_All.pdf','Download everything (PDF)');
   const allT=SEM.subjects.flatMap(tkeys),allQ=SEM.subjects.flatMap(qkeys);const [d,n,p]=pct([...allT,...allQ]);
@@ -289,14 +290,21 @@ function home(){setPg(null);
     return `<div class="sc" style="${scs(s)}"><div class="sct"><a href="#${s.sid}-syllabus"><b>${s.abbr}</b><small>${s.name}</small></a><span class="scp">${pp}%</span></div>
     <div class="track"><i style="width:${pp}%"></i></div>
     <div class="scs"><span>${s.kind==='lab'?'Experiments':'Topics'} <b>${td}/${tn}</b></span>${qn?`<span>Questions <b>${qd}/${qn}</b></span>`:''}</div>
-    <div class="scl"><a href="#${s.sid}-syllabus">Notes</a>${qn?`<a href="#${s.sid}-checklist">Checklist</a>`:''}</div></div>`};
+    <div class="scl"><a href="#${s.sid}-syllabus">Syllabus</a><a href="#${s.sid}-notes">${s.kind==='lab'?'Manual':'Notes'}</a>${qn?`<a href="#${s.sid}-checklist">Checklist</a>`:''}</div></div>`};
   h+=`<h3 class="sub">Subjects</h3><div class="sgrid">${th.map(sc).join('')}</div><h3 class="sub">Labs</h3><div class="sgrid">${labs.map(sc).join('')}</div>`;
   view.innerHTML=h;
 }
 function syllabus(s){
-  crumb.textContent=`${SEM.name} › ${s.name} › Syllabus & notes`;setDl('pdf/'+s.sylpdf,s.sylpdf,'Download '+s.abbr+' syllabus & notes (PDF)');
-  view.innerHTML=`<article class="doc" style="${scs(s)}">${D.syl[s.sid]}</article>`+prevNext();setPg(tkeys(s),s.kind==='lab'?'experiments':'topics');
-  view.querySelectorAll('.topic').forEach((t,i)=>{t.id='tp-'+i});addVerifiedRefs(s);view.querySelectorAll('input.tk').forEach(c=>{const k='t:'+c.dataset.k;c.dataset.k=k;c.checked=store.get(k);c.closest('.topic').classList.toggle('done',c.checked)});
+  crumb.textContent=`${SEM.name} › ${s.name} › Syllabus`;setDl('pdf/'+s.sylpdf,s.sylpdf,'Download '+s.abbr+' syllabus (PDF)');
+  view.innerHTML=`<article class="doc" style="${scs(s)}">${D.syl[s.sid]}</article>`+prevNext();setPg(null);
+  addVerifiedRefs(s,false);wrapTables();
+}
+function notes(s){const lab=s.kind==='lab';
+  crumb.textContent=`${SEM.name} › ${s.name} › ${lab?'Lab manual':'Notes'}`;setDl('pdf/'+s.notespdf,s.notespdf,'Download '+s.abbr+(lab?' lab manual':' notes')+' (PDF)');
+  const toc=s.units.map((u,ui)=>`<li><a href="#${s.sid}-notes" data-go="n-${ui}-0">${lab?'':'Unit '+(ui+1)+': '}${esc(u.title)}</a> <small>${u.n} ${lab?'experiments':'topics'}</small></li>`).join('');
+  view.innerHTML=`<article class="doc" style="${scs(s)}">${D.notes[s.sid]}</article>`+prevNext();setPg(tkeys(s),lab?'experiments':'topics');
+  const doc=view.querySelector('.doc'),pp=doc.querySelector('.paper');if(pp&&!lab&&s.units.length>1){const n=document.createElement('nav');n.className='ntoc';n.innerHTML='<ol>'+toc+'</ol>';pp.after(n)}
+  addVerifiedRefs(s,true);view.querySelectorAll('input.tk').forEach(c=>{const k='t:'+c.dataset.k;c.dataset.k=k;c.checked=store.get(k);c.closest('.topic').classList.toggle('done',c.checked)});
   wrapTables();
 }
 function checklist(s){setPg(null);
@@ -329,7 +337,7 @@ const OE=[['43425O01','Biomedical Product Design and Development','BME'],['41025
 /* ---------- landing + profile ---------- */
 const EXAMS=[['cat1','CAT-I'],['cat2','CAT-II'],['sem','Semester exam']];
 function upNext(n){const last=LS.get('last',null),ls=last&&ownerOf(last);const order=ls?[ls,...SEM.subjects.filter(x=>x!==ls)]:SEM.subjects;const out=[];
-  for(const s of order){s.units.forEach((u,ui)=>u.names.forEach((nm,ti)=>{const k=`t:${s.sid}:${ui}:${ti}`;if(!store.get(k))out.push({k,t:nm,w:`${s.abbr} · ${s.kind==='lab'?'Lab':'Unit '+(ui+1)}`,h:s.sid+'-syllabus'})}));
+  for(const s of order){s.units.forEach((u,ui)=>u.names.forEach((nm,ti)=>{const k=`t:${s.sid}:${ui}:${ti}`;if(!store.get(k))out.push({k,t:nm,w:`${s.abbr} · ${s.kind==='lab'?'Lab':'Unit '+(ui+1)}`,h:s.sid+'-notes',g:`n-${ui}-${ti}`})}));
     s.papers.forEach(p=>p.qs.forEach(q=>{const k=`q:${p.pid}:${q}`;if(!store.get(k))out.push({k,t:`${p.label} - ${q}`,w:`${s.abbr} · question`,h:p.pid})}));if(out.length>=n)break}
   return out.slice(0,n)}
 function landing(){setPg(null);setDl(null);crumb.textContent='Home';
@@ -341,7 +349,7 @@ function landing(){setPg(null);setDl(null);crumb.textContent='Home';
   let h=`<div class="hero"><div class="ring" style="--p:${p}" role="img" aria-label="${p}% done"><b>${p}%</b></div><div class="hx"><h2>${g}${pf.name?', '+esc(pf.name.split(' ')[0]):''}</h2><p>M.E. CSE${pf.stream?' ('+esc(pf.stream)+')':''} · ${semName(si.n)}${pf.batch?' · Batch '+esc(pf.batch):''} · VMKVEC</p><div class="chips"><span>${d} of ${n} done</span>${cd[0]?`<span>${cd[0].l} in ${cd[0].days} day${cd[0].days===1?'':'s'}</span>`:''}</div>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div></div>`;
   h+=alertBanner();if(si.n>1)h+=`<div class="elx" style="margin:0 0 14px"><h3>${semName(si.n)}</h3><p>Notes and papers for ${semName(si.n)} aren't added yet - showing Semester I. Tell me your ${semName(si.n)} courses to add them.</p></div>`;if(!pf.name)h+=`<a class="elx" href="#profile" style="display:block;text-decoration:none;color:inherit;margin:0 0 14px"><h3>Set up your profile</h3><p>Name, register number and batch.</p></a>`;
   h+='<div class="lgrid"><section class="lbox"><h3>Up next</h3>';
-  const un=upNext(6);h+=un.length?'<div class="cl">'+un.map(x=>`<label><input type="checkbox" data-k="${x.k}"><span>${esc(x.t)}<small class="small" style="display:block"><a href="#${x.h}">${esc(x.w)}</a></small></span></label>`).join('')+'</div>':'<p>Everything is ticked - well done!</p>';
+  const un=upNext(6);h+=un.length?'<div class="cl">'+un.map(x=>`<label><input type="checkbox" data-k="${x.k}"><span>${esc(x.t)}<small class="small" style="display:block"><a href="#${x.h}"${x.g?` data-go="${x.g}"`:''}>${esc(x.w)}</a></small></span></label>`).join('')+'</div>':'<p>Everything is ticked - well done!</p>';
   h+='</section><section class="lbox"><h3>Coming up <a class="small" href="#dates" style="float:right;font-weight:600">All dates →</a></h3>';
   h+=cd.length?'<ul class="cdl">'+cd.map(c=>`<li><b>${c.days===0?'Today':c.days}</b><span>${c.days===0?'':'day'+(c.days===1?'':'s')+' to '}${c.l}<small>${new Date(c.v+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</small></span></li>`).join('')+'</ul>':'<p class="small">No upcoming dates. <a href="#dates">Add one</a> or <a href="#circulars">read a circular</a>.</p>';
   h+=`<div class="bar2" style="margin:12px 0 0"><a class="ghostb" href="#dates">＋ Add a date</a><a class="ghostb" href="#circulars">📄 Read a circular</a></div></section></div>`;
@@ -519,10 +527,10 @@ const UREFS={or:{4:[['Game theory (week 8), Kusum Deep','https://archive.nptel.a
  cnm:{3:[['Internet QoS lectures','https://archive.nptel.ac.in/courses/106105183']],4:[['Internet QoS lectures','https://archive.nptel.ac.in/courses/106105183']]},
  pca:{0:[['Pipelining (weeks 1-2)','https://onlinecourses.nptel.ac.in/noc21_cs47/preview']],1:[['Tomasulo and speculation (week 3)','https://onlinecourses.nptel.ac.in/noc21_cs47/preview']],2:[['Compiler techniques for ILP (week 3)','https://onlinecourses.nptel.ac.in/noc21_cs47/preview']],3:[['Multicore architecture','https://onlinecourses.nptel.ac.in/noc24_cs93/preview']]},
  oose:{2:[['GRASP patterns (week 10)','https://onlinecourses.nptel.ac.in/noc26_cs46/preview']],3:[['Design patterns (weeks 9-12)','https://onlinecourses.nptel.ac.in/noc26_cs46/preview']],4:[['UML diagrams','https://nptel.ac.in/courses/106105153']]}};
-function addVerifiedRefs(s){const R=REFS[s.sid];const doc=view.querySelector('.doc');if(!doc)return;
-  if(R&&R.length){const box=document.createElement('div');box.className='vrefs';box.innerHTML='<h4>References</h4><ul>'+R.map(([t,u,n])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>${n?`<small>${esc(n)}</small>`:''}</li>`).join('')+'</ul>';
+function addVerifiedRefs(s,watch){const R=REFS[s.sid];const doc=view.querySelector('.doc');if(!doc)return;
+  if(!watch&&R&&R.length){const box=document.createElement('div');box.className='vrefs';box.innerHTML='<h4>References</h4><ul>'+R.map(([t,u,n])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>${n?`<small>${esc(n)}</small>`:''}</li>`).join('')+'</ul>';
     const at=doc.querySelector('.notes-h')||doc.querySelector('h3.unit');at?at.before(box):doc.appendChild(box)}
-  const U=UREFS[s.sid]||{};doc.querySelectorAll('h3.unit').forEach((h,i)=>{const L=U[i];if(!L||h.nextElementSibling&&h.nextElementSibling.classList.contains('urefs'))return;const p=document.createElement('p');p.className='urefs';p.innerHTML='Watch: '+L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' ');const syl=h.nextElementSibling&&h.nextElementSibling.classList.contains('syl')?h.nextElementSibling:h;syl.after(p)})}
+  if(!watch)return;const U=UREFS[s.sid]||{};doc.querySelectorAll('h3.unit').forEach((h,i)=>{const L=U[i];if(!L||h.nextElementSibling&&h.nextElementSibling.classList.contains('urefs'))return;const p=document.createElement('p');p.className='urefs';p.innerHTML='Watch: '+L.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' ');const syl=h.nextElementSibling&&h.nextElementSibling.classList.contains('syl')?h.nextElementSibling:h;syl.after(p)})}
 /* ---------- other R2025 courses ---------- */
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const GRP=c=>c.cat.startsWith('EC')?'Professional elective':c.cat.startsWith('OE')?'Open elective':c.cat.startsWith('EE')?'Project & skills':c.cat==='MC'?'Mandatory course':c.cat.startsWith('FC')?'Foundation course':'Professional core';
@@ -573,8 +581,8 @@ function route(keep){
   else if(h==='profile')profile();
   else if(h==='dates')dates();
   else if(h==='circulars')circulars();
-  else{const m=h.match(/^([a-z]+)-(syllabus|checklist)$/);
-    if(m&&subj(m[1])){m[2]==='syllabus'?syllabus(subj(m[1])):checklist(subj(m[1]))}
+  else{const m=h.match(/^([a-z]+)-(syllabus|notes|checklist)$/);
+    if(m&&subj(m[1])){const S=subj(m[1]);m[2]==='syllabus'?syllabus(S):m[2]==='notes'?notes(S):checklist(S)}
     else{let f=null;for(const s of SEM.subjects)for(const p of s.papers)if(p.pid===h)f=[s,p];if(f)paper(...f);else{cur='home';home()}}}
   if(FLOW.some(f=>f.h===cur))LS.set('last',cur);
   drawNav();
@@ -843,6 +851,14 @@ a.brand{text-decoration:none}
 .nav>.grp:first-child{border-top:0!important}
 
 .syncwarn{font-size:13px;color:var(--mut)}#acct:empty{display:none}
+/* syllabus and notes tabs */
+.doc .tlist{margin:4px 0 12px;padding-left:22px}.doc .tlist li{margin:3px 0}.doc .tlist a{text-decoration:none}.doc .tlist a:hover{text-decoration:underline}
+.doc .tl-h{margin:8px 0 2px;color:#5a6b7d!important}
+.doc .ntoc{background:#f4f7fb;border:1px solid #d3dfec;border-radius:6px;padding:8px 12px;margin:10px 0 4px}.doc .ntoc ol{margin:0;padding-left:20px}.doc .ntoc li{margin:3px 0}.doc .ntoc small{color:#5a6b7d}
+.doc .topic pre{font-size:12.5px;line-height:1.4;max-height:none;overflow-x:auto;white-space:pre}
+.doc .topic pre code{font-family:Consolas,"Liberation Mono","DejaVu Sans Mono",monospace}
+.doc .topic>h4{scroll-margin-top:70px}.doc .topic{scroll-margin-top:70px}
+@media (max-width:640px){.doc .topic pre{font-size:11.5px}}
 </style>
 </body></html>'''
 page = page.replace('</style>\n<script type="application/json"', '</style>\n<style>' + css + '</style>\n<script type="application/json"', 1)

@@ -71,11 +71,14 @@ for s in SUBJ:
     s['papers'] = [dict(pid=pid, label=papers[pid]['label'], pdf=papers[pid]['pdf'], qs=papers[pid]['qs']) for pid in papers if pid.startswith(s['sid'] + '-')]
 print('missing refs:', missing)
 
-# ---------- syllabus HTML (shared by page and PDF) ----------
+# ---------- syllabus page and notes page (shared by site and PDF) ----------
+def unit_label(s, ui):
+    return f"Unit {ui+1}: " if s['kind'] == 'theory' else ''
+
 def syl_html(s, for_pdf=False):
     O = OFFICIAL[s['sid']]
     e = H.escape
-    o = [f"<h2>{e(s['name'])} ({s['code']}) - Syllabus &amp; class notes</h2>",
+    o = [f"<h2>{e(s['name'])} ({s['code']}) - Syllabus</h2>",
          f"<div class='paper'>Category {s['cat']} · L T P C: {s['ltpc']} · {'Laboratory course' if s['kind']=='lab' else 'Theory course'} · Semester I, 2026–27 · Prerequisite: {e(O['prereq'])}</div>"]
     info = [f"<h4>Preamble</h4><p>{e(O['preamble'])}</p>",
             '<h4>Course objectives</h4><ol>' + ''.join(f'<li>{e(x)}</li>' for x in O['objectives']) + '</ol>',
@@ -85,28 +88,21 @@ def syl_html(s, for_pdf=False):
             "<h4>Mapping with programme outcomes (PO) and programme specific outcomes (PSO)</h4>"
             "<table class='syltab map'><thead><tr><th>CO</th><th>PO1</th><th>PO2</th><th>PO3</th><th>PSO1</th><th>PSO2</th><th>PSO3</th></tr></thead><tbody>" +
             ''.join(f'<tr><td>CO{i+1}</td>' + ''.join(f'<td>{v}</td>' for v in r) + '</tr>' for i, r in enumerate(O['mapping'])) +
-            "</tbody></table><p class='small'>S – Strong · M – Medium · L – Low · – not mapped</p>",
-            "<h4>Syllabus at a glance</h4><ol class='glance'>" + ''.join(f'<li><b>{e(t)}</b> - {e(x)}</li>' for t, x in O['units']) + '</ol>']
+            "</tbody></table><p class='small'>S - Strong · M - Medium · L - Low · - not mapped</p>"]
     if for_pdf:
         o.append("<h3 class='unit'>Course information</h3>" + ''.join(info))
     else:
-        o.append("<details class='cinfo' open><summary>Course information - objectives, outcomes, CO–PO mapping</summary>" + ''.join(info) + '</details>')
-    o.append("<h3 class='unit' style='margin-top:18px'>Class notes</h3>" if for_pdf else "<h3 class='notes-h'>Class notes, unit by unit</h3>")
+        o.append("<details class='cinfo' open><summary>Course information - objectives, outcomes, CO-PO mapping</summary>" + ''.join(info) + '</details>')
+    o.append("<h3 class='notes-h'>" + ('List of experiments' if s['kind'] == 'lab' else 'Syllabus, unit by unit') + "</h3>")
     for ui, u in enumerate(s['units']):
-        lbl = f"Unit {ui+1}: " if s['kind'] == 'theory' else ''
-        o.append(f"<h3 class='unit'>{lbl}{e(u['title'])}</h3>")
-        off = O['units'][ui][1] if ui < len(O['units']) else ' – '.join(t['name'] for t in u['topics'])
-        o.append("<p class='small syl'><b>Official syllabus:</b> " + e(off) + '</p>')
-        for ti, t in enumerate(u['topics']):
-            key = f"{s['sid']}:{ui}:{ti}"
-            chk = '' if for_pdf else f"<input type='checkbox' class='tk' data-k='{key}' aria-label='Mark revised'>"
-            o.append(f"<div class='topic'><h4>{chk}{e(t['name'])}</h4>{t['html']}")
-            if t['links']:
-                if for_pdf:
-                    o.append("<p class='small'>Practise: " + ', '.join(l['t'] for l in t['links']) + '</p>')
-                else:
-                    o.append("<p class='prac'>Practise: " + ' '.join(f"<a href='#{l['pid']}' data-go='{l['id']}'>{e(l['t'])}</a>" for l in t['links']) + '</p>')
-            o.append('</div>')
+        o.append(f"<h3 class='unit'>{unit_label(s, ui)}{e(u['title'])}</h3>")
+        if s['kind'] == 'theory' and ui < len(O['units']):
+            o.append("<p class='syl'>" + e(O['units'][ui][1]) + '</p>')
+        if for_pdf:
+            o.append('<ol class="tlist">' + ''.join(f"<li>{e(t['name'])}</li>" for t in u['topics']) + '</ol>')
+        else:
+            o.append('<p class="small tl-h">Topics in the notes:</p><ol class="tlist">' + ''.join(
+                f"<li><a href='#{s['sid']}-notes' data-go='n-{ui}-{ti}'>{e(t['name'])}</a></li>" for ti, t in enumerate(u['topics'])) + '</ol>')
     if O['text'] or O['refs']:
         o.append('<h3 class="unit">Books</h3>')
         if O['text']: o.append('<h4>Text books</h4><ol>' + ''.join(f'<li>{e(b)}</li>' for b in O['text']) + '</ol>')
@@ -115,22 +111,51 @@ def syl_html(s, for_pdf=False):
              ''.join(f'<tr><td>{i+1}</td><td>{e(n)}</td><td>{e(d)}</td><td>{c}</td></tr>' for i, (n, d, c) in enumerate(O['designers'])) + '</tbody></table>')
     return '\n'.join(o)
 
-EXTRA = '.syltab{border-collapse:collapse;width:100%;margin:6px 0;font-size:10pt}.syltab th,.syltab td{border:1px solid #c9d5e3;padding:4px 7px;text-align:left;vertical-align:top}.syltab th{background:#eef3f9}.map td,.map th{text-align:center}.glance li{margin:3px 0}.unit{background:#0b3d6e!important;color:#fff!important;border:0!important}.topic h4{font-size:11pt}.syl{background:#f4f7fb;padding:6px 10px;border:1px solid #d3dfec}'
+def notes_html(s, for_pdf=False):
+    O = OFFICIAL[s['sid']]
+    e = H.escape
+    nt = sum(len(u['topics']) for u in s['units'])
+    o = [f"<h2>{e(s['name'])} ({s['code']}) - " + ('Lab manual' if s['kind'] == 'lab' else 'Class notes') + "</h2>",
+         f"<div class='paper'>{nt} {'experiments' if s['kind']=='lab' else 'topics'} · " +
+         ('aim, concept, algorithm, tested program, sample output and viva questions for each experiment' if s['kind'] == 'lab'
+          else 'each topic explained with worked examples and an exam tip') + "</div>"]
+    for ui, u in enumerate(s['units']):
+        o.append(f"<h3 class='unit'>{unit_label(s, ui)}{e(u['title'])}</h3>")
+        if s['kind'] == 'theory' and ui < len(O['units']):
+            o.append("<p class='small syl'><b>Official syllabus:</b> " + e(O['units'][ui][1]) + '</p>')
+        for ti, t in enumerate(u['topics']):
+            key = f"{s['sid']}:{ui}:{ti}"
+            chk = '' if for_pdf else f"<input type='checkbox' class='tk' data-k='{key}' aria-label='Mark revised'>"
+            o.append(f"<div class='topic' id='n-{ui}-{ti}'><h4>{chk}{e(t['name'])}</h4>{t['html']}")
+            if t['links']:
+                if for_pdf:
+                    o.append("<p class='small'>Practise: " + ', '.join(l['t'] for l in t['links']) + '</p>')
+                else:
+                    o.append("<p class='prac'>Practise: " + ' '.join(f"<a href='#{l['pid']}' data-go='{l['id']}'>{e(l['t'])}</a>" for l in t['links']) + '</p>')
+            o.append('</div>')
+    return '\n'.join(o)
+
+EXTRA = '.syltab{border-collapse:collapse;width:100%;margin:6px 0;font-size:10pt}.syltab th,.syltab td{border:1px solid #c9d5e3;padding:4px 7px;text-align:left;vertical-align:top}.syltab th{background:#eef3f9}.map td,.map th{text-align:center}.glance li{margin:3px 0}.unit{background:#0b3d6e!important;color:#fff!important;border:0!important}.topic h4{font-size:11pt}.syl{background:#f4f7fb;padding:6px 10px;border:1px solid #d3dfec}pre{white-space:pre-wrap;page-break-inside:auto}.topic{page-break-inside:auto}.tlist li{margin:2px 0}'
+def to_pdf(html, name, fn):
+    doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}{EXTRA}</style></head><body class="print">{html}</body></html>'
+    open(f'{W}/tmp_{name}.html', 'w').write(doc)
+    subprocess.run(['google-chrome', '--headless', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', f'--print-to-pdf={W}/site/pdf/{fn}', f'{W}/tmp_{name}.html'], capture_output=True)
+
 for s in SUBJ:
-    s['syl'] = syl_html(s)
-    fn = f"{s['abbr'].replace(' ', '_')}_Syllabus_Notes.pdf"; s['sylpdf'] = fn
-    doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}{EXTRA}</style></head><body class="print">{syl_html(s, True)}</body></html>'
-    open(f'{W}/tmp_syl_{s["sid"]}.html', 'w').write(doc)
-    subprocess.run(['google-chrome', '--headless', '--no-sandbox', '--disable-gpu', '--no-pdf-header-footer', f'--print-to-pdf={W}/site/pdf/{fn}', f'{W}/tmp_syl_{s["sid"]}.html'], capture_output=True)
+    s['syl'] = syl_html(s); s['notes'] = notes_html(s)
+    ab = s['abbr'].replace(' ', '_')
+    s['sylpdf'] = f"{ab}_Syllabus.pdf"; s['notespdf'] = f"{ab}_{'Manual' if s['kind']=='lab' else 'Notes'}.pdf"
+    to_pdf(syl_html(s, True), f"syl_{s['sid']}", s['sylpdf'])
+    to_pdf(notes_html(s, True), f"notes_{s['sid']}", s['notespdf'])
 
 # combined PDF
 order = []
 for s in SUBJ:
-    order.append(f"{W}/site/pdf/{s['sylpdf']}")
+    order.append(f"{W}/site/pdf/{s['sylpdf']}"); order.append(f"{W}/site/pdf/{s['notespdf']}")
     order += [f"{W}/site/pdf/{p['pdf']}" for p in s['papers']]
 subprocess.run(['pdfunite'] + order + [f'{W}/site/pdf/All_Papers.pdf'], check=True)
 
-data = dict(sems=[dict(id='s1', name='Semester I (2026–27)', subjects=[{k: s[k] for k in ('sid', 'abbr', 'name', 'code', 'kind', 'sylpdf', 'papers')} | dict(units=[dict(title=u['title'], n=len(u['topics']), names=[t['name'] for t in u['topics']]) for u in s['units']]) for s in SUBJ])],
-            syl={s['sid']: s['syl'] for s in SUBJ}, papers={pid: p['html'] for pid, p in papers.items()})
+data = dict(sems=[dict(id='s1', name='Semester I (2026–27)', subjects=[{k: s[k] for k in ('sid', 'abbr', 'name', 'code', 'kind', 'sylpdf', 'notespdf', 'papers')} | dict(units=[dict(title=u['title'], n=len(u['topics']), names=[t['name'] for t in u['topics']]) for u in s['units']]) for s in SUBJ])],
+            syl={s['sid']: s['syl'] for s in SUBJ}, notes={s['sid']: s['notes'] for s in SUBJ}, papers={pid: p['html'] for pid, p in papers.items()})
 json.dump(data, open(W + '/data3.json', 'w'))
 print('ok', os.path.getsize(W + '/data3.json'))
