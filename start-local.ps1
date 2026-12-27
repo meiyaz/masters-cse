@@ -16,6 +16,20 @@ while ($server.IsListening) {
   $c = $server.GetContext()
   $r = $c.Response
   try {
+    # The only thing this server can write: the prepared Semora lessons, and only from this site's own page
+    if ($c.Request.HttpMethod -eq 'POST') {
+      $r.StatusCode = 403
+      if ($c.Request.Url.AbsolutePath -cmatch '^/save/(lessons-(en|ta)\.json)$') {
+        $name = $Matches[1]
+        if ($c.Request.Headers['Origin'] -eq "http://localhost:$port" -and $c.Request.ContentLength64 -gt 2 -and $c.Request.ContentLength64 -lt 20MB) {
+          $ms = New-Object IO.MemoryStream
+          $c.Request.InputStream.CopyTo($ms)
+          [IO.File]::WriteAllBytes((Join-Path $root $name), $ms.ToArray())
+          $r.StatusCode = 200
+        }
+      }
+      continue
+    }
     $rel = [Uri]::UnescapeDataString($c.Request.Url.AbsolutePath).TrimStart('/')
     $file = [IO.Path]::GetFullPath((Join-Path $root $rel))
     if (Test-Path -LiteralPath $file -PathType Container) { $file = Join-Path $file 'index.html' }

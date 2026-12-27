@@ -976,7 +976,12 @@ a.brand{text-decoration:none}
 </style>
 </body></html>'''
 page = page.replace('</style>\n<script type="application/json"', '</style>\n<style>' + css + '</style>\n<script type="application/json"', 1)
-page = page.replace('/*TUTOR*/', open(W+'/tutor.js').read(), 1).replace('</body></html>', '<style>'+open(W+'/tutor.css').read()+'</style></body></html>', 1)
+import hashlib as _h, os as _o
+def _v(f): return _h.md5(open(f,'rb').read()).hexdigest()[:8] if _o.path.exists(f) else '0'
+PACKV=_h.md5((_v(W+'/site/lessons-en.json')+_v(W+'/site/lessons-ta.json')).encode()).hexdigest()[:8]
+AVV=_v(W+'/vendor_x/semora-avatar.js')
+_tj=open(W+'/tutor.js').read().replace('/*PACKV*/',PACKV); _tj=re.sub(r"semora-avatar\.js\?v=\w+",'semora-avatar.js?v='+AVV,_tj)
+page = page.replace('/*TUTOR*/', _tj, 1).replace('</body></html>', '<style>'+open(W+'/tutor.css').read()+'</style></body></html>', 1)
 OUTFILE=W + '/site/index.html'
 open(OUTFILE, 'w').write(page)
 print(len(page))
@@ -989,16 +994,18 @@ VER=time.strftime('%Y%m%d%H%M%S')
 open(os.path.join(OUTD,'sw.js'),'w').write("""// Service worker for the M.E. CSE study portal. Version changes on every build.
 const V='mecse-shell-%s';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/favicon.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)))});
+const MORE=['vendor/semora-avatar.js?v=__AVV__'];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL).then(()=>Promise.all(MORE.map(u=>c.add(u).catch(()=>{})).concat(['lessons-en.json','lessons-ta.json'].map(async f=>{try{const r=await fetch(f,{cache:'no-cache'});if(r.ok)await(await caches.open('mecse-lessons')).put(new URL(f,location.href).pathname,r)}catch(x){}}))))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mecse-shell-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
   if(u.pathname.endsWith('.pdf')){e.respondWith(caches.open('mecse-pdf').then(async c=>{try{const r=await fetch(e.request,{cache:'no-cache'});if(r.ok)c.put(e.request,r.clone());return r}catch(x){const hit=await c.match(e.request,{ignoreSearch:true});if(hit)return hit;throw x}}));return}
   if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(V).then(c=>c.put('index.html',cp));return r}).catch(()=>caches.match('index.html')));return}
-  if(u.pathname.includes('/vendor/')){e.respondWith(caches.open('mecse-vendor').then(async c=>{const hit=await c.match(e.request);if(hit)return hit;const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r}));return}
+  if(/lessons-(en|ta)[.]json$/.test(u.pathname)&&e.request.cache!=='reload'){e.respondWith(caches.open('mecse-lessons').then(async c=>{const k=u.pathname,hit=await c.match(k);const net=fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok)c.put(k,r.clone());return r});if(hit){net.catch(()=>{});return hit}return net}));return}
+  if(u.pathname.includes('/vendor/')){e.respondWith(caches.open('mecse-vendor').then(async c=>{const hit=await caches.match(e.request);if(hit)return hit;const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r}));return}
   e.respondWith(caches.match(e.request).then(h=>h||fetch(e.request)));
 });
-""" % VER)
+""".replace("__AVV__",AVV).replace("__PACKV__",PACKV) % VER)
 print('pwa files written', VER)
 import shutil as _sh
 _vd=os.path.join(OUTD,'vendor')

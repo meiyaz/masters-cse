@@ -11,7 +11,7 @@ rem Old combined syllabus-and-notes PDFs, replaced by separate Syllabus and Note
 for %%f in (CNM DSA IoT PCA OOSE OR ADS_Lab NP_Lab) do if exist docs\pdf\%%f_Syllabus_Notes.pdf del /q docs\pdf\%%f_Syllabus_Notes.pdf
 if not exist .git git init -b main
 git add -A
-git commit -m "Add Semora AI tutor"
+git commit -m "Semora: 3D tutor, voice talk, Tamil and offline lessons"
 git remote get-url origin || git remote add origin https://github.com/meiyaz/masters-cse.git
 git push -u origin main
 pause
