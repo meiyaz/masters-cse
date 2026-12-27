@@ -3,3 +3,5 @@ source/sections.json
 source/data3.json
 source/pdfjobs.json
 __pycache__/
+# Private AI key for the local site. Never commit.
+local-key.json

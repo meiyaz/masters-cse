@@ -348,9 +348,8 @@ function unitPage(s,ui,qv){const u=s.units[ui],items=BK(s).filter(x=>x.u===ui),b
   if(!qv){const nf=s.abbr+'_Unit_'+(ui+1)+'_Notes.pdf';setDl('pdf/'+nf,nf,'Download Unit '+(ui+1)+' notes (PDF)');
     view.innerHTML=`<article class="doc w3 un" style="${scs(s)}">${D.notes[s.sid]}</article>`;addVerifiedRefs(s,true);
     const doc=view.querySelector('.doc'),hs=[...doc.querySelectorAll('h3.unit')],keep=document.createElement('div');let n=hs[ui].nextElementSibling;while(n&&n!==hs[ui+1]){const x=n.nextElementSibling;keep.appendChild(n);n=x}
-    doc.innerHTML=head+`<nav class="ntoc"><ol>${u.names.map((nm,ti)=>`<li><a href="#${base}" data-go="n-${ui}-${ti}">${esc(nm)}</a>${asked(ti)>1?` <small>asked ${asked(ti)} times</small>`:''}</li>`).join('')}</ol><a class="small" href="#${base}" data-go="abl">Abbreviations in this unit</a></nav>`;
+    doc.innerHTML=head+`<nav class="ntoc"><ol>${u.names.map((nm,ti)=>`<li><a href="#${base}" data-go="n-${ui}-${ti}">${esc(nm)}</a>${asked(ti)>1?` <small>asked ${asked(ti)} times</small>`:''}</li>`).join('')}</ol></nav>`;
     while(keep.firstChild)doc.appendChild(keep.firstChild);
-    const ab=doc.querySelector('.abl');if(ab)ab.id='abl';
     const syl=doc.querySelector('p.syl');if(syl){const dt=document.createElement('details');dt.className='sylx';dt.innerHTML='<summary>Official syllabus for this unit</summary>';syl.before(dt);dt.appendChild(syl)}
     doc.querySelectorAll('.topic').forEach((t,ti)=>{const c=t.querySelector('input.tk'),k='t:'+c.dataset.k;c.dataset.k=k;c.checked=store.get(k);t.classList.toggle('done',c.checked);const pr=t.querySelector('.prac');if(pr)pr.remove();
       const L=(u.links||[])[ti]||[];if(L.length){const nq=items.filter(x=>x.ti===ti).length;const p=document.createElement('p');p.className='askd';p.innerHTML=`<b>Asked in:</b> ${L.map(([pid,q])=>{const P=s.papers.find(x=>x.pid===pid);return `<span>${esc(P.label.replace('Semester Exam','Jan 2026 exam'))} ${esc(q.replace(/^(A-I+|A[0-9]) /,''))}</span>`}).join('')} <a href="#${base}q" data-go="tq-${ui}-${ti}">See questions and answers →</a>`;t.appendChild(p)}});
@@ -968,9 +967,7 @@ a.brand{text-decoration:none}
 .dlbox{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 12px;background:var(--card)}.dlbox div,.dlu{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .dlx{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #04AA6D;border-radius:8px;text-decoration:none!important;font-weight:600;font-size:14px;color:inherit!important}
 .ab{font-weight:400;font-style:normal;color:var(--mut)}
-.abl{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:16px 0;background:var(--card)}.abl summary{cursor:pointer;font-weight:700;padding:4px 0}
-.abl dl{margin:8px 0 0;columns:2;column-gap:26px}.abl dl div{break-inside:avoid;margin:4px 0;font-size:14.5px}.abl dt{display:inline;font-weight:700}.abl dd{display:inline;margin:0 0 0 8px}
-@media (max-width:640px){.abl dl{columns:1}}
+.abk{font-size:14px;color:var(--mut);margin:2px 0 12px}
 .doc .topic>h4{scroll-margin-top:70px}.doc .topic{scroll-margin-top:70px}
 @media (max-width:640px){.doc .topic pre{font-size:11.5px}}
 </style>

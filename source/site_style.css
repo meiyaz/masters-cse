@@ -28,3 +28,4 @@ p { margin: 4px 0 7px 0; }
 .stk .sr>div{background:#e8f4fd;border:1.2px solid #2b6cb0;border-radius:4px;padding:6px 8px;font-size:13px;color:#1a202c;text-align:center}
 .stk .sr:nth-child(even)>div{background:#e6fffa;border-color:#2c7a7b}
 .ab{font-weight:400;font-style:normal;color:#445}
+.abk{font-size:9pt;color:#445;margin:2px 0 10px}

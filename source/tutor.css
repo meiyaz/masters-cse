@@ -1,0 +1,40 @@
+.tutb{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:6px 0 10px;padding:4px 14px 4px 6px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:inherit;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tutb:hover{border-color:#04AA6D}.tutb .logo{width:26px;height:26px;font-size:14px;border-radius:50%;flex:none}
+.un .topic>h4+.tutb+p{background:color-mix(in srgb,#04AA6D 11%,var(--card));border-left:6px solid #04AA6D;padding:10px 14px;border-radius:0 4px 4px 0}
+.tut{position:fixed;top:0;right:0;bottom:0;width:420px;max-width:100vw;z-index:40;display:flex;flex-direction:column;background:var(--card);color:inherit;border-left:1px solid var(--line);box-shadow:-6px 0 24px rgba(10,20,30,.14);font-size:16px}
+.tut[hidden]{display:none}
+.tut header{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tut .tt{flex:1;min-width:0;display:flex;flex-direction:column}.tut .ttl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mut)}
+.tut .tlogo{border-radius:50%;flex:none}.tut.speaking .tlogo{animation:tpulse 1.1s ease-in-out infinite}
+@keyframes tpulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,#04AA6D 35%,transparent)}}
+@media (prefers-reduced-motion:reduce){.tut.speaking .tlogo{animation:none;box-shadow:0 0 0 4px #04AA6D}}
+.ti{display:inline-grid;place-items:center;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:50%;background:transparent;color:inherit;cursor:pointer}.ti[hidden]{display:none}
+.tut .tvo,.tut .tx{border-color:transparent}.tsend{background:#04794e!important;color:#fff!important;border-color:#04794e!important}.ti:disabled{opacity:.45;cursor:default}
+.tmic[aria-pressed=true]{background:#c53030;color:#fff;border-color:#c53030}
+.tplan{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;flex:none}.tplan:empty{display:none}
+.tplan button{flex:none;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:18px;background:transparent;color:inherit;font:inherit;font-size:13.5px;cursor:pointer}
+.tplan .d{color:var(--mut)}.tplan .c{background:#04794e;color:#fff;border-color:#04794e;font-weight:600}
+.tbrd{flex:none;max-height:38vh;overflow:auto;margin:0 12px 8px;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1a202c;text-align:center}.tbrd[hidden]{display:none}
+.tbrd .diag{border:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff}.tbrd svg{max-width:100%;height:auto}.tcap{font-size:13.5px;font-weight:600;margin:0 0 6px}
+.tbrd table{border-collapse:collapse;margin:auto;font-size:14px;text-align:left}.tbrd th{background:#04794e;color:#fff}.tbrd td,.tbrd th{border:1px solid #cbd5e0;padding:5px 9px}
+.tbrd .thl{background:#fff3bf!important;border-color:#e8590c!important;border-width:2.5px!important;font-weight:700}
+.tmsg{flex:1;min-height:0;overflow-y:auto;padding:6px 12px;display:flex;flex-direction:column;gap:10px}
+.tm{max-width:92%;padding:10px 13px;border-radius:14px;line-height:1.55;overflow-wrap:anywhere}.tm.a{align-self:flex-start;background:color-mix(in srgb,#04AA6D 11%,var(--card))}.tm.u{align-self:flex-end;background:color-mix(in srgb,var(--mut) 18%,var(--card))}
+.tm.e{align-self:stretch;max-width:none;background:color-mix(in srgb,#f0b429 20%,var(--card))}.tac{display:flex;gap:14px;margin-top:4px}
+.tl{border:0;background:none;color:inherit;font:inherit;font-size:13.5px;text-decoration:underline;cursor:pointer;padding:6px 0;min-height:32px}.tl:disabled{opacity:.6;cursor:default}
+.tnote{margin:0;padding:4px 14px;font-size:14px;color:var(--mut)}
+.tchips{display:flex;gap:8px;overflow-x:auto;padding:8px 12px;flex:none}.tchips:empty{display:none}.tchips button{flex:none;min-height:40px;padding:4px 14px;border:1px solid var(--line);border-radius:20px;background:transparent;color:inherit;font:inherit;font-size:14.5px;cursor:pointer}.tchips button[hidden]{display:none}.tchips .p{background:#04794e;color:#fff;border-color:#04794e;font-weight:600}.tchips button:disabled{opacity:.5}
+.tin{display:flex;gap:8px;align-items:center;padding:8px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.tin textarea{flex:1;min-width:0;resize:none;height:44px;box-sizing:border-box;padding:10px 14px;border:1px solid var(--line);border-radius:22px;background:transparent;color:inherit;font:inherit;font-size:16px}
+.tset h3{margin:6px 0}.tset label{display:block;font-weight:600;margin:10px 0}.tset input{display:block;width:100%;box-sizing:border-box;min-height:44px;margin-top:6px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font:inherit}
+@media (min-width:1200px){.tuton .app{padding-right:420px}}
+@media (max-width:640px){.tut{width:100vw;top:auto;height:92dvh;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0}.tbrd{max-height:32dvh}}
+@media print{.tutb,.tut{display:none!important}}
+.tutb .logo,.tut .tlogo{display:inline-grid;place-items:center;background:#d9480f;color:#fff;font-weight:700;line-height:1}
+.tut .tlogo{width:36px;height:36px;font-size:18px}
+.tut header .ttl{color:#d5e3f3}.tut header b{color:#fff}
+.tset .cont{border:0}
+.tset .small,.tnote{color:inherit;opacity:.8}.tset a{color:inherit}
+.tplan,.tchips,.tin textarea{scrollbar-width:none}.tplan::-webkit-scrollbar,.tchips::-webkit-scrollbar,.tin textarea::-webkit-scrollbar{display:none}
+.tplan,.tchips{flex-wrap:nowrap}.tmsg,.tbrd{scrollbar-width:thin}
+@media (hover:hover) and (min-width:641px){.tplan,.tchips{flex-wrap:wrap;overflow:visible}}

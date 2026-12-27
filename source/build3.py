@@ -136,10 +136,9 @@ def notes_html(s, for_pdf=False, only=None):
                 else:
                     o.append("<p class='prac'>Practise: " + ' '.join(f"<a href='#{l['pid']}' data-go='{l['id']}'>{e(l['t'])}</a>" for l in t['links']) + '</p>')
             o.append('</div>')
-        import abbr; o.append(abbr.listing(s['sid'], ' '.join(x['html'] for x in u['topics'])))
     return '\n'.join(o)
 
-EXTRA = '.ab{font-weight:400;font-style:normal;color:#445}.abl{border:1px solid #c9d5e3;border-radius:6px;padding:8px 12px;margin:14px 0}.abl summary{font-weight:700;list-style:none}.abl dl{margin:6px 0 0;columns:2}.abl dl div{break-inside:avoid;margin:2px 0;font-size:9.5pt}.abl dt{display:inline;font-weight:700}.abl dd{display:inline;margin:0 0 0 6px}.tip{background:#fff8e1;border-left:5px solid #f0b429;padding:8px 12px}.syltab{border-collapse:collapse;width:100%;margin:6px 0;font-size:10pt}.syltab th,.syltab td{border:1px solid #c9d5e3;padding:4px 7px;text-align:left;vertical-align:top}.syltab th{background:#eef3f9}.map td,.map th{text-align:center}.glance li{margin:3px 0}.unit{background:#0b3d6e!important;color:#fff!important;border:0!important}.topic h4{font-size:11pt}.syl{background:#f4f7fb;padding:6px 10px;border:1px solid #d3dfec}pre{white-space:pre-wrap;page-break-inside:auto}.topic{page-break-inside:auto}.tlist li{margin:2px 0}'
+EXTRA = '.ab{font-weight:400;font-style:normal;color:#445}.abk{font-size:9pt;color:#445;margin:2px 0 10px}.tip{background:#fff8e1;border-left:5px solid #f0b429;padding:8px 12px}.syltab{border-collapse:collapse;width:100%;margin:6px 0;font-size:10pt}.syltab th,.syltab td{border:1px solid #c9d5e3;padding:4px 7px;text-align:left;vertical-align:top}.syltab th{background:#eef3f9}.map td,.map th{text-align:center}.glance li{margin:3px 0}.unit{background:#0b3d6e!important;color:#fff!important;border:0!important}.topic h4{font-size:11pt}.syl{background:#f4f7fb;padding:6px 10px;border:1px solid #d3dfec}pre{white-space:pre-wrap;page-break-inside:auto}.topic{page-break-inside:auto}.tlist li{margin:2px 0}'
 def to_pdf(html, name, fn):
     doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}{EXTRA}</style></head><body class="print">{html}</body></html>'
     open(f'{W}/tmp_{name}.html', 'w').write(doc)

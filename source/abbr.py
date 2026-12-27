@@ -26,7 +26,8 @@ UNI=user-network interface;NNI=network-network interface;VPC=virtual path connec
 WLAN=wireless local area network;AP=access point;STA=station;BSS=basic service set;ESS=extended service set;IBSS=independent basic service set;DIFS=distributed inter-frame space;SIFS=short inter-frame space;PIFS=point coordination inter-frame space;DCF=distributed coordination function;PCF=point coordination function;NAV=network allocation vector;WEP=Wired Equivalent Privacy;WPA=Wi-Fi Protected Access;SSID=service set identifier;BSSID=basic service set identifier;OFDM=orthogonal frequency division multiplexing;OFDMA=orthogonal frequency division multiple access;MIMO=multiple input, multiple output;ISM=industrial, scientific and medical;MSDU=MAC service data unit;PHY=physical layer
 CSMA/CD=carrier sense multiple access with collision detection;CSMA/CA=carrier sense multiple access with collision avoidance;RTS/CTS=request to send / clear to send;UTP=unshielded twisted pair;SCSI=Small Computer System Interface;SAN=storage area network;ISDN=Integrated Services Digital Network;ANSI=American National Standards Institute;HDLC=High-level Data Link Control;PPP=Point-to-Point Protocol;RPC=remote procedure call;SSH=Secure Shell
 SACK=selective acknowledgement;MSS=maximum segment size;MTU=maximum transmission unit;MSL=maximum segment lifetime;AIMD=additive increase, multiplicative decrease;BBR=bottleneck bandwidth and round-trip propagation time;ERICA=Explicit Rate Indication for Congestion Avoidance;EPRCA=Enhanced Proportional Rate Control Algorithm;CoDel=controlled delay;TOS=type of service;IGMP=Internet Group Management Protocol;BGP=Border Gateway Protocol;NTP=Network Time Protocol''')
-S['dsa']=COM|D('''BST=binary search tree;AVL=Adelson-Velsky and Landis;BF=balance factor;LL=left-left;RR=right-right;LR=left-right;RL=right-left;MRT=mean retrieval time;ADT=abstract data type;DP=dynamic programming;MST=minimum spanning tree;BFS=breadth-first search;HBLT=height-biased leftist tree;WBLT=weight-biased leftist tree;CFS=Completely Fair Scheduler;TVSP=tree vertex splitting problem;NP=nondeterministic polynomial time;IP=Internet Protocol;NTFS=New Technology File System''')
+S['cnm']|=D('W3C=World Wide Web Consortium;SONET/SDH=Synchronous Optical Network / Synchronous Digital Hierarchy;TCA=traffic conditioning agreement;GbE=Gigabit Ethernet;WiMAX=Worldwide Interoperability for Microwave Access;LIB=label information base;LFIB=label forwarding information base')
+S['dsa']=COM|D('''CDS=Campbell, Dudek and Smith;NEH=Nawaz, Enscore and Ham;BST=binary search tree;AVL=Adelson-Velsky and Landis;BF=balance factor;LL=left-left;RR=right-right;LR=left-right;RL=right-left;MRT=mean retrieval time;ADT=abstract data type;DP=dynamic programming;MST=minimum spanning tree;BFS=breadth-first search;HBLT=height-biased leftist tree;WBLT=weight-biased leftist tree;CFS=Completely Fair Scheduler;TVSP=tree vertex splitting problem;NP=nondeterministic polynomial time;IP=Internet Protocol;NTFS=New Technology File System''')
 S['iot']=COM|NET|D('''IoT=Internet of Things;M2M=machine-to-machine;IoT-A=Internet of Things Architecture project;VE=virtual entity;PE=physical entity;FG=functionality group;FC=functional component;ERP=enterprise resource planning;MES=manufacturing execution system;CRM=customer relationship management;BPEL=Business Process Execution Language
 CoAP=Constrained Application Protocol;MQTT=Message Queuing Telemetry Transport;MQTT-SN=MQTT for Sensor Networks;REST=Representational State Transfer;SOAP=Simple Object Access Protocol;AMQP=Advanced Message Queuing Protocol;DPWS=Devices Profile for Web Services;OPC UA=Open Platform Communications Unified Architecture;RPL=Routing Protocol for Low-power and lossy networks;LwM2M=Lightweight Machine-to-Machine
 SOA=service-oriented architecture;SOCRADES=Service-Oriented Cross-layer Infrastructure for Distributed smart Embedded devices;IMC-AESOP=ArchitecturE for Service-Oriented Process monitoring and control;SIA=SOCRADES Integration Architecture;WoT=Web of Things
@@ -36,8 +37,8 @@ BLE=Bluetooth Low Energy;LPWAN=low-power wide area network;LoRaWAN=Long Range Wi
 ETSI=European Telecommunications Standards Institute;ITU-T=International Telecommunication Union, Telecommunication sector;OMA=Open Mobile Alliance;GDPR=General Data Protection Regulation;EU=European Union;GVC=global value chain;IIRA=Industrial Internet Reference Architecture;RAMI=Reference Architectural Model Industrie
 PLC=programmable logic controller;SCADA=supervisory control and data acquisition;DCS=distributed control system;HMI=human-machine interface;ISA-95=International Society of Automation standard 95
 HVAC=heating, ventilation and air conditioning;BMS=building management system;BAS=building automation system;BA=building automation;BACnet=Building Automation and Control networks;DALI=Digital Addressable Lighting Interface;LonWorks=Local Operating Network;PIR=passive infrared;LED=light-emitting diode;EV=electric vehicle;CCTV=closed-circuit television;BIM=building information modelling;ECG=electrocardiogram;BP=blood pressure;VAV=variable air volume;VLAN=virtual local area network;IT=information technology''')
-S['iot'].pop('CBR',0)
-S['pca']=COM|D('''IF=instruction fetch;ID=instruction decode;EX=execute;MEM=memory access;WB=write back;FP=floating point;ALU=arithmetic logic unit;PC=program counter;NPC=next program counter;IR=instruction register;NOP=no operation
+S['iot'].pop('CBR',0);S['iot'].pop('RED',0);S['iot']|=D('W3C=World Wide Web Consortium')
+S['pca']=COM|D('''FIT=failures in time;ACC=accumulator;IF=instruction fetch;ID=instruction decode;EX=execute;MEM=memory access;WB=write back;FP=floating point;ALU=arithmetic logic unit;PC=program counter;NPC=next program counter;IR=instruction register;NOP=no operation
 ILP=instruction-level parallelism;TLP=thread-level parallelism;DLP=data-level parallelism;SISD=single instruction, single data;SIMD=single instruction, multiple data;MISD=multiple instruction, single data;MIMD=multiple instruction, multiple data;CPI=clock cycles per instruction;IPC=instructions per clock cycle;IC=instruction count;AMAT=average memory access time;MR=miss rate
 ISA=instruction set architecture;RISC=reduced instruction set computer;GPR=general-purpose register;VLIW=very long instruction word;EPIC=explicitly parallel instruction computing;IA-64=Intel Architecture 64-bit
 RAW=read after write;WAR=write after read;WAW=write after write;RAR=read after read;ROB=reorder buffer;RS=reservation station;CDB=common data bus;BTB=branch target buffer;BHT=branch history table;TAGE=tagged geometric history length;ALAT=advanced load address table;GCD=greatest common divisor
@@ -55,18 +56,26 @@ def rx(sid):
     ks=sorted(S[sid],key=len,reverse=True)
     return re.compile(r"(?<![\w/\-+.&#])("+'|'.join(map(re.escape,ks))+r")(s?)(?![\w/\-+])")
 RX={k:rx(k) for k in S}
+def rxl(sid):
+    ks=sorted(S[sid],key=len,reverse=True)
+    return re.compile(r"(?<![\w\-+.&#])("+'|'.join(map(re.escape,ks))+r")(s?)(?![\w\-+])")
+RXL={k:rxl(k) for k in S}
 norm=lambda t:re.sub(r'[^a-z0-9]+',' ',html.unescape(t).lower().replace('isation','ization').replace('ised','ized').replace('queueing','queuing').replace('time out','timeout').replace('behavior','behaviour')).strip()
 MATH=set('=×+−*≤≥<>·^|÷≈∑Σ←→⇒√')
-SKIPTAG={'pre','code','h1','h2','h3','h4','a','sub','sup','th','svg'}
+SKIPTAG={'pre','code','h1','h2','h4','a','sub','sup','svg'}
 TOK=re.compile(r'(<[^>]+>)')
 def plural(w): return w if w.endswith('s') and not w.endswith(('class','access')) else w[:-1]+'ies' if re.search('[^aeiou]y$',w) else w+('es' if w.endswith(('ss','x','ch')) else 's')
 def expand(sid,h):
     if sid not in S or not h: return h
-    d=S[sid];hold=[]
+    d=dict(S[sid]);hold=[]
+    # same letters, different meaning in this topic
+    if sid=='cnm' and re.search(r'802\.11|\bBSS\b',h): d['DS']='distribution system'
+    if sid=='cnm' and 'MPLS' in h: d['TC']='traffic class'
+    if sid=='iot' and re.search(r'(Wi-Fi|Ethernet),?\s*PLC\b',re.sub(r'<[^>]+>','',h)): d['PLC']='power line communication'
     def keep(m): hold.append(m[0]);return f'<hold {len(hold)-1}>'
     x=re.sub(r'<svg.*?</svg>|<div class="stk">.*?</div>\s*</div>\s*</div>|<pre.*?</pre>',keep,h,flags=re.S)
     toks=TOK.split(x);seen=set();out=[];stack=[];flat=''
-    cells=[]
+    grid=False
     for i,t in enumerate(toks):
         if i%2:
             m=re.match(r'<(/?)(\w+)([^>]*)>',t)
@@ -77,8 +86,10 @@ def expand(sid,h):
                         if a[0]==m[2]: break
                 elif not t.endswith('/>'):
                     cls=m[3];bad=m[2] in SKIPTAG or bool(re.search(r'class=["\'](paper|m|ref|stt|part|prac|small syl|syl|small)\b',cls))
-                    if m[2]=='td':
-                        c=re.match(r'.*?</td>',''.join(toks[i:i+60]),re.S);bad=bad or not c or len(re.sub(r'<[^>]+>','',c[0]))<28
+                    if m[2]=='tr':
+                        c=re.match(r'.*?</tr>',''.join(toks[i:i+400]),re.S);grid=bool(c) and len(re.findall(r'<t[dh]\b',c[0]))>5
+                    if m[2] in('td','th'):
+                        c=re.match(r'.*?</t[dh]>',''.join(toks[i:i+60]),re.S);bad=bad or grid and (not c or len(re.sub(r'<[^>]+>','',c[0]))<14)
                     stack.append((m[2],bad))
             out.append(t);flat+=' ' if not re.match(r'</?(strong|em|b|i|span|sub|sup)\b',t) else '';continue
         if any(b for _,b in stack) or not t.strip(): out.append(t);flat+=t;continue
@@ -94,12 +105,18 @@ def expand(sid,h):
             p1=pre.rstrip()[-1:];n1=post.lstrip()[:1]
             if re.match(r'\s*\w+\s*=',post) or re.search(r'\w\((?:[^()]*,\s*)?$',pre[-40:]): continue   # formula or function call
             if post[:1].isalnum() or (k in('PC','IT') and m[2]): continue
-            if n1=='(' : seen.add(k);continue
+            q=re.match(r'\s*\(([^)]*)',post)
+            if q and not re.fullmatch(r'[ivx]+|\w',q[1].strip()):
+                fw=full.split();gw=norm(q[1]).split()
+                if sum(w in gw for w in fw)*2>len(fw): seen.add(k);continue
+                g=re.match(r'\s*\(',t[m.end():])
+                if g:   # join with the bracket that is already there
+                    res+=t[last:m.end()]+' (<span class="ab">'+html.escape(plural(d[k]) if m[2] else d[k],quote=False)+'; </span>';last=m.end()+g.end();seen.add(k);continue
             if p1 in MATH or n1 in MATH or html.unescape(post.lstrip()[:5])[:1] in '<>' : continue
             if p1=='(' and n1==')':
                 # "(ABC)" straight after its own words
                 w=before.split()[-len(full.split())-2:];ini=k.replace('-','').replace('/','').lower()
-                if full.split()[0][:4] in ' '.join(w) or ''.join(a[0] for a in w).endswith(ini): seen.add(k);continue
+                if sum(z in w for z in full.split())*2>len(full.split()) or ''.join(a[0] for a in w).endswith(ini): seen.add(k);continue
             depth=n=0
             for ch in reversed(re.sub(r'(?:^|(?<=\s))\w{1,2}\)','',pre[-200:])):
                 if ch==')': n+=1
@@ -110,12 +127,49 @@ def expand(sid,h):
             res+=t[last:m.end()]+f'<span class="ab"> {o}{html.escape(plural(d[k]) if m[2] else d[k],quote=False)}{c}</span>';last=m.end();seen.add(k)
         out.append(res+t[last:]);flat+=t
     y=''.join(out)
-    return re.sub(r'<hold (\d+)>',lambda m:hold[int(m[1])],y)
-def used(sid,h):
-    if sid not in S: return []
-    t=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<style.*?</style>','',h,flags=re.S)))
-    return sorted(((k,S[sid][k]) for k in {m[1] for m in RX[sid].finditer(t)}),key=lambda a:a[0].lower())
-def listing(sid,h):
-    u=used(sid,h)
-    if not u: return ''
-    return '<details class="abl" open><summary>Abbreviations in this unit</summary><dl>'+''.join(f'<div><dt>{html.escape(k)}</dt><dd>{html.escape(v,quote=False)}</dd></div>' for k,v in u)+'</dl></details>'
+    unh=lambda z:re.sub(r'<hold (\d+)>',lambda m:hold[int(m[1])],z)
+    done=set(seen)
+    def note(txt,cls):
+        txt=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(style|pre|code)\b.*?</\1>','',txt,flags=re.S)))
+        ks=[]
+        for m in RXL[sid].finditer(txt):
+            k=m[1]
+            if k in done or k in('IT','PC') and m[2]: continue
+            done.add(k);ks.append(k)
+        if not ks: return ''
+        s=', '.join(f'{k} ({html.escape(d[k],quote=False)})' for k in ks)
+        return f'<p class="abk">{s}</p>' if cls=='p' else f'<span class="ab"> [{s}]</span>'
+    WORD=re.compile(r"(?<![\w\-+.&#/])[A-Za-z0-9]+(?:[-/][A-Za-z0-9]+)*(?![\w/+])")
+    tk=TOK.split(y);st=[];o2=[]
+    BAD=SKIPTAG|{'table','style','title'};acc=''
+    for i,x2 in enumerate(tk):
+        if i%2:
+            m=re.match(r'<(/?)(\w+)([^>]*)>',x2)
+            if m and m[2] not in('hold','br','hr','img','input','col') and not x2.endswith('/>'):
+                if m[1]:
+                    while st:
+                        if st.pop()[0]==m[2]: break
+                else: st.append((m[2],m[2] in BAD or bool(re.search(r'class=["\'](paper|m|ref|stt|part|prac|small syl|syl|small|ab|abk)\b',m[3]))))
+                if m[2] in('p','li','h3','h4','div'): acc=''
+            o2.append(x2);continue
+        if any(z for _,z in st) or not x2.strip(): o2.append(x2);acc+=x2;continue
+        nxt=''.join(re.sub(r'<[^>]+>','',q) for q in tk[i+1:i+6])
+        r='';l=0
+        for m in WORD.finditer(x2):
+            w=m[0];parts=[w] if w in d else [w[:-1]] if w[-1:]=='s' and w[:-1] in d else w.split('/') if '/' in w else []
+            parts=[q if q in d else q[:-1] if q[-1:]=='s' and q[:-1] in d else q for q in parts]
+            new=[q for q in parts if q in d and q not in done]
+            pre=acc+x2[:m.start()];post=x2[m.end():]+nxt
+            if not new or post[:1]=='-' or re.search(r'\w\((?:[^()]*,\s*)?$',pre[-40:]) or w in('PCs','ITs'): continue
+            done.update(new)
+            full=' / '.join(d[q] for q in parts) if all(q in d for q in parts) else ', '.join(f'{q}: {d[q]}' for q in new)
+            dep=len(re.sub(r'\([^()]*\)','',re.sub(r'\([^()]*\)','',pre)).split('('))>1
+            op,cl=('[',']') if dep else ('(',')')
+            r+=x2[l:m.end()]+f'<span class="ab"> {op}{html.escape(full,quote=False)}{cl}</span>';l=m.end()
+        o2.append(r+x2[l:]);acc+=x2
+    y=''.join(o2)
+    # under a diagram or table only when the text never explains it
+    y=re.sub(r'<hold (\d+)>(\s*</div>)?',lambda m:m[0]+('' if hold[int(m[1])].startswith('<pre') else note(hold[int(m[1])],'p')),y)
+    y=re.sub(r'<table\b.*?</table>',lambda m:m[0]+note(m[0],'p'),y,flags=re.S)
+    y=re.sub(r'<h3\b.*?</h3>',lambda m:re.sub(r'<span class="ab">(.*?)</span>',r'\1',m[0]),y,flags=re.S)   # headings: plain text
+    return unh(y)
