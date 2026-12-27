@@ -83,6 +83,23 @@ Limit test: if lim f(n)/g(n) = 0 then f = o(g); if it is a positive constant the
 
 **Common mistake.** O gives only an upper bound; saying "insertion sort is O(n³)" is true but useless. Use Θ when the bound is tight.
 
+**Diagrams.**
+
+```plot
+n=np.linspace(0.2,10,200);ax.plot(n,1.5*n+1,label='c·g(n)');ax.plot(n,0.15*n**1.6+0.5*np.sin(n*2)+2,label='f(n)')
+ax.axvline(2.2,ls=':',color='gray');ax.set_xticks([2.2]);ax.set_xticklabels(['n₀']);ax.set_yticks([]);ax.set_xlabel('n');ax.set_title('f(n) = O(g(n))',fontsize=10);ax.legend(frameon=False)
+```
+
+```plot
+n=np.linspace(0.2,10,200);ax.plot(n,0.8*n,label='c·g(n)');ax.plot(n,1.2*n+0.4*np.sin(2*n)+0.3,label='f(n)')
+ax.axvline(1.5,ls=':',color='gray');ax.set_xticks([1.5]);ax.set_xticklabels(['n₀']);ax.set_yticks([]);ax.set_xlabel('n');ax.set_title('f(n) = Ω(g(n))',fontsize=10);ax.legend(frameon=False)
+```
+
+```plot
+n=np.linspace(0.2,10,200);ax.plot(n,1.6*n,label='c₂·g(n)');ax.plot(n,1.2*n+0.4*np.sin(2*n),label='f(n)');ax.plot(n,0.8*n,label='c₁·g(n)')
+ax.axvline(1.5,ls=':',color='gray');ax.set_xticks([1.5]);ax.set_xticklabels(['n₀']);ax.set_yticks([]);ax.set_xlabel('n');ax.set_title('f(n) = Θ(g(n))',fontsize=10);ax.legend(frameon=False)
+```
+
 **Exam tip.** Give the three main definitions with a sketch of f(n) between c₁g and c₂g, one worked proof, and the growth ordering.
 
 @topic Average-case and worst-case analysis; importance of efficient algorithms | c1:Q5 (A)
@@ -152,6 +169,20 @@ Unequal splits: T(n) = T(n/3) + T(2n/3) + cn. Each level costs at most cn, and t
 
 Examples: T(n) = 9T(n/3) + n is case 1, Θ(n²). T(n) = T(2n/3) + 1 is case 2, Θ(lg n). T(n) = 3T(n/4) + n lg n is case 3, Θ(n lg n). Binary search T(n) = T(n/2) + 1 is Θ(lg n); merge sort is Θ(n lg n); Strassen T(n) = 7T(n/2) + n² is Θ(n^2.81).
 
+**Diagram.**
+
+*Recursion tree for T(n) = 3T(n/4) + cn²*
+
+```dot
+rankdir=TB; node[shape=box];
+a[label="c n²"];
+b1[label="c(n/4)²"];b2[label="c(n/4)²"];b3[label="c(n/4)²"];
+c1[label="c(n/16)²"];c2[label="c(n/16)²"];c3[label="c(n/16)²"];c4[label="…",shape=plaintext,style=""];
+a->{b1,b2,b3}; b1->{c1,c2,c3}; b2->c4; b3->c4[style=invis];
+r0[label="→ c n²",shape=plaintext,style=""];r1[label="→ (3/16) c n²",shape=plaintext,style=""];r2[label="→ (3/16)² c n²",shape=plaintext,style=""];r3[label="Leaves: n^(log₄3) nodes → Θ(n^0.79)",shape=plaintext,style=""];
+{rank=same;a;r0} {rank=same;b1;b2;b3;r1} {rank=same;c1;c2;c3;c4;r2} c1->r3[style=invis];
+```
+
 **Exam tip.** The syllabus names substitution and recursion tree; show one full example of each, including the induction step, and quote the master theorem as a check.
 
 @topic Data structures and algorithms | a1:A-I Q3
@@ -194,15 +225,14 @@ Examples: T(n) = 9T(n/3) + n is case 1, Θ(n²). T(n) = T(2n/3) + 1 is case 2, �
 - Odd levels are **max levels**: a node is ≥ every node in its subtree.
 - So the minimum is at the root; the maximum is the larger of the root's two children (or the root if n = 1).
 
+```dot
+graph{ node[shape=circle,width=0.45,fixedsize=true];
+r[label="5",fillcolor="#c6f6d5"];a[label="70",fillcolor="#fed7d7"];b[label="40",fillcolor="#fed7d7"];c[label="30",fillcolor="#c6f6d5"];d[label="9",fillcolor="#c6f6d5"];e[label="7",fillcolor="#c6f6d5"];f[label="15",fillcolor="#c6f6d5"];g[label="45",fillcolor="#fed7d7"];h[label="50",fillcolor="#fed7d7"];i[label="30",fillcolor="#fed7d7"];
+r--{a;b}; a--{c;d}; b--{e;f}; c--{g;h}; d--i;
+}
 ```
-            5            (min level)
-         /     \
-       70       40       (max level)
-      /  \     /  \
-    30    9   7   15     (min level)
-   /  \  /
-  45  50 30              (max level)
-```
+
+*Green = min level, red = max level.*
 
 **Insert x** (place at the next free position i, then fix):
 
@@ -236,15 +266,14 @@ Delete-max is the same with the larger child of the root as the starting point. 
 - The left subtree of the root is a **min-heap**; the right subtree is a **max-heap**.
 - For every node i in the min-heap, let j be its *corresponding node* in the max-heap (same position). If j does not exist, use j's parent. Then **key(i) ≤ key(j)**.
 
+```dot
+graph{ node[shape=circle,width=0.45,fixedsize=true];
+r[label="",style=dashed];a[label="5",fillcolor="#c6f6d5"];b[label="45",fillcolor="#fed7d7"];c[label="10",fillcolor="#c6f6d5"];d[label="8",fillcolor="#c6f6d5"];e[label="25",fillcolor="#fed7d7"];f[label="40",fillcolor="#fed7d7"];g[label="15",fillcolor="#c6f6d5"];h[label="19",fillcolor="#c6f6d5"];i[label="9",fillcolor="#c6f6d5"];j[label="30",fillcolor="#c6f6d5"];k[label="20",fillcolor="#fed7d7"];
+r--{a;b}; a--{c;d}; b--{e;f}; c--{g;h}; d--{i;j}; e--k;
+}
 ```
-            (empty)
-        /             \
-      5                45        <- min-heap root, max-heap root
-    /   \            /    \
-  10     8         25      40
- /  \   /  \      /
-15  19 9   30   20
-```
+
+*Green = min-heap (left), red = max-heap (right), the root is empty.*
 
 Corresponding node: for a node at array index i in the min-heap, j = i + 2^(⌊log₂ i⌋ − 1); if j > n, use ⌊j/2⌋.
 
@@ -322,6 +351,19 @@ Properties of Bₖ:
 
 **Union example.** Heap A has B₀ and B₁ (n = 3); heap B has B₀ (n = 1). Merge lists: B₀, B₀, B₁. Link the two B₀ into a B₁ (carry): now B₁, B₁; link into a B₂. Result: one B₂ with 4 nodes, exactly as 3 + 1 = 100₂.
 
+**Diagram.**
+
+*Binomial trees B0 to B3*
+
+```dot
+graph{ node[shape=circle,width=0.3,label=""];
+subgraph cluster0{label="B0";style=rounded; a0}
+subgraph cluster1{label="B1";style=rounded; b0--b1}
+subgraph cluster2{label="B2";style=rounded; c0--c1; c0--c2; c1--c3}
+subgraph cluster3{label="B3";style=rounded; d0--d1; d0--d2; d0--d3; d1--d4; d1--d5; d2--d6; d4--d7}
+}
+```
+
 **Exam tip.** Draw B₀–B₃, state the properties, and show union as binary addition with one worked example.
 
 @topic Fibonacci heaps | c1:Q9 (A)
@@ -355,6 +397,21 @@ Properties of Bₖ:
 - If y is already marked, cut y too and move it to the root list, unmark it, and continue with y's parent.
 
 This keeps every subtree large: a node of degree k has at least F_{k+2} ≥ φᵏ descendants (φ ≈ 1.618), which is where the name comes from and why the maximum degree is O(log n).
+
+**Diagram.**
+
+*A Fibonacci heap*
+
+```dot
+graph{ node[shape=circle,width=0.45,fixedsize=true];
+min[label="min",shape=plaintext,style="",fixedsize=false];
+n3[label="3",fillcolor="#c6f6d5"];n17[label="17"];n24[label="24"];n23[label="23"];n7[label="7"];
+n18[label="18"];n52[label="52"];n38[label="38"];n30[label="30"];n26[label="26",fillcolor="#4a5568",fontcolor="white"];n46[label="46"];
+{rank=same; n3--n17--n24--n23--n7[style=dashed]}
+min--n3[dir=forward]; n3--{n18;n52;n38}; n17--n30; n24--{n26;n46};
+k[label="dark node = marked",shape=plaintext,style="",fixedsize=false];
+}
+```
 
 **Exam tip.** Draw a small Fibonacci heap, show extract-min with consolidation, and a decrease-key that triggers a cascading cut; give the cost table.
 
@@ -428,12 +485,11 @@ The lazy binomial heap still keeps every tree binomial, so decrease-key bubbles 
 
 **Example.** Insert 50, 30, 70, 20, 40, 60, 80. Delete 50: successor 60 replaces it, and 60's original node is removed.
 
-```
-        50                60
-       /  \              /  \
-     30    70    ->    30    70
-    / \   / \         / \      \
-   20 40 60 80       20 40      80
+```dot
+graph{ node[shape=circle,width=0.45,fixedsize=true];
+subgraph cluster_a{label="Before";style=rounded; a[label="50",fillcolor="#fed7d7"];b[label="30"];c[label="70"];d[label="20"];e[label="40"];f[label="60",fillcolor="#c6f6d5"];g[label="80"]; a--{b;c}; b--{d;e}; c--{f;g}}
+subgraph cluster_b{label="After deleting 50";style=rounded; A[label="60",fillcolor="#c6f6d5"];B[label="30"];C[label="70"];E[label="20"];F[label="40"];x[style=invis];G[label="80"]; A--{B;C}; B--{E;F}; C--x[style=invis]; C--G}
+}
 ```
 
 **Height and cost.**
@@ -464,13 +520,11 @@ After one (single or double) rotation, the subtree regains its old height, so in
 
 **Example.** Insert 30, 20, 10: node 30 gets bf = +2 with the new node in the left-left position → right rotation gives 20 as root with children 10 and 30. Insert 10, 30, 20: node 10 has bf = −2, new node in RL position → right-rotate 30, then left-rotate 10 → root 20.
 
-```
-LL right rotation at A:
-      A              B
-     / \            / \
-    B   T3   ->   T1   A
-   / \                / \
-  T1  T2            T2   T3
+```dot
+graph{ node[shape=circle,width=0.45,fixedsize=true];
+subgraph cluster_a{label="Before (A unbalanced)";style=rounded; A;B;T3[shape=triangle];T1[shape=triangle];T2[shape=triangle]; A--{B;T3}; B--{T1;T2}}
+subgraph cluster_b{label="After LL right rotation";style=rounded; b[label="B"];t1[label="T1",shape=triangle];a[label="A"];t2[label="T2",shape=triangle];t3[label="T3",shape=triangle]; b--{t1;a}; a--{t2;t3}}
+}
 ```
 
 **Deletion.** Delete as in a BST, then walk up; at each unbalanced node apply the rotation chosen by the balance factor of its taller child. Unlike insertion, deletion may need a rotation at every level, O(log n) rotations.
@@ -502,6 +556,18 @@ Example: insert 10, 20, 30 → after 30 the leaf (10, 20, 30) splits, 20 becomes
 
 **Link to red-black trees.** A 2-3-4 tree maps exactly onto a red-black tree: a 3-node becomes a black node with one red child, a 4-node becomes a black node with two red children. Red-black trees are the binary implementation of 2-3-4 trees.
 
+**Diagram.**
+
+*2-3 tree insertion: 10, 20, 30, 40, 50*
+
+```dot
+graph{ node[shape=record,style="filled",fillcolor="#e8f4fd",color="#2b6cb0"];
+subgraph cluster_a{label="Insert 10, 20, 30: node full";style=rounded; a[label="10 | 20 | 30",fillcolor="#fed7d7"]}
+subgraph cluster_b{label="Split: 20 moves up";style=rounded; b[label="20"];b1[label="10"];b2[label="30"]; b--{b1;b2}}
+subgraph cluster_c{label="Insert 40, 50: [30 40 50] splits, 40 goes up";style=rounded; c[label="20 | 40"];c1[label="10"];c2[label="30"];c3[label="50"]; c--{c1;c2;c3}}
+}
+```
+
 **Exam tip.** Draw the node types, trace a sequence of 7–10 insertions showing each split, and state the 2-3-4 / red-black correspondence.
 
 @topic Red-black trees | c2:Q6 (A); c2:Q6 (B); a2:A-II Q3
@@ -531,6 +597,17 @@ Finally colour the root black. At most two rotations per insertion; recolouring 
 
 **Uses.** Java TreeMap, C++ std::map, the Linux kernel's scheduler (CFS) and memory maps.
 
+**Diagram.**
+
+*Red-black insertion: 10, 20, 30, 15*
+
+```dot
+graph{ node[shape=circle,width=0.5,fixedsize=true,fontcolor="white"];
+subgraph cluster_a{label="Insert 30: line 10-20-30 → rotate";style=rounded; a20[label="20",fillcolor="black"];a10[label="10",fillcolor="#c53030"];a30[label="30",fillcolor="#c53030"]; a20--{a10;a30}}
+subgraph cluster_b{label="Insert 15: uncle 30 red → recolour";style=rounded; b20[label="20",fillcolor="black"];b10[label="10",fillcolor="black"];b30[label="30",fillcolor="black"];bx[style=invis];b15[label="15",fillcolor="#c53030"]; b20--{b10;b30}; b10--bx[style=invis]; b10--b15}
+}
+```
+
 **Exam tip.** List the five properties, prove the height bound in three lines, draw the three insertion cases, and trace a short insertion sequence.
 
 @topic B-trees | c2:Q8 (B); a2:A-II Q3
@@ -559,6 +636,18 @@ Example (order 5, max 4 keys): insert 1 … 5 into a single leaf; at 5 the leaf 
 
 **B⁺-tree variant.** All records are in the leaves, internal nodes hold only keys for routing, and leaves are linked for fast range scans.
 
+**Diagram.**
+
+*A B-tree of order 5*
+
+```dot
+graph{ node[shape=record,style=filled,fillcolor="#e8f4fd",color="#2b6cb0"];
+r[label="10"]; a[label="3 | 6"]; b[label="13 | 18"];
+l1[label="1 | 2"];l2[label="4 | 5"];l3[label="7 | 8 | 9"];l4[label="11 | 12"];l5[label="14 | 16"];l6[label="19 | 20 | 21 | 24"];
+r--{a;b}; a--{l1;l2;l3}; b--{l4;l5;l6};
+}
+```
+
 **Exam tip.** Give the properties, the height formula with a numeric example, and trace insertion of 10–15 keys into an order-3 or order-5 tree showing every split.
 
 @topic Splay trees and tries | c2:Q8 (A); a2:A-II Q4
@@ -585,17 +674,45 @@ Splay steps, with x the node, p its parent, g its grandparent:
 
 Example: words *to, tea, ten, inn*:
 
-```
-        (root)
-        /    \
-       t      i
-      / \      \
-     o*  e      n
-        / \      \
-       a*  n*     n*
+```dot
+graph{ node[shape=circle,width=0.45,fixedsize=true];
+r[label="root",shape=box,fixedsize=false];t;i;o[fillcolor="#c6f6d5"];e;n1[label="n"];a[fillcolor="#c6f6d5"];n2[label="n",fillcolor="#c6f6d5"];n3[label="n",fillcolor="#c6f6d5"];
+r--{t;i}; t--{o;e}; e--{a;n2}; i--n1--n3;
+}
 ```
 
+*Green = end of a word.*
+
 Uses: autocomplete, spell-checkers, IP routing (longest-prefix match), dictionaries.
+
+**Diagrams.**
+
+*Zig*
+
+```dot
+graph{ node[shape=circle,width=0.4,fixedsize=true];
+subgraph cluster_a{label="Before";style=rounded; p[label="p"];x[label="x",fillcolor="#fefcbf"];C[label="C",shape=triangle];A[label="A",shape=triangle];B[label="B",shape=triangle]; p--{x;C}; x--{A;B}}
+subgraph cluster_b{label="After zig (rotate right at p)";style=rounded; x2[label="x",fillcolor="#fefcbf"];A2[label="A",shape=triangle];p2[label="p"];B2[label="B",shape=triangle];C2[label="C",shape=triangle]; x2--{A2;p2}; p2--{B2;C2}}
+}
+```
+
+*Zig-zig*
+
+```dot
+graph{ node[shape=circle,width=0.4,fixedsize=true];
+subgraph cluster_a{label="Before";style=rounded; g[label="g"];p[label="p"];D[label="D",shape=triangle];x[label="x",fillcolor="#fefcbf"];C[label="C",shape=triangle];A[label="A",shape=triangle];B[label="B",shape=triangle]; g--{p;D}; p--{x;C}; x--{A;B}}
+subgraph cluster_b{label="After zig-zig";style=rounded; x2[label="x",fillcolor="#fefcbf"];A2[label="A",shape=triangle];p2[label="p"];B2[label="B",shape=triangle];g2[label="g"];C2[label="C",shape=triangle];D2[label="D",shape=triangle]; x2--{A2;p2}; p2--{B2;g2}; g2--{C2;D2}}
+}
+```
+
+*Zig-zag*
+
+```dot
+graph{ node[shape=circle,width=0.4,fixedsize=true];
+subgraph cluster_a{label="Before";style=rounded; g[label="g"];p[label="p"];D[label="D",shape=triangle];A[label="A",shape=triangle];x[label="x",fillcolor="#fefcbf"];B[label="B",shape=triangle];C[label="C",shape=triangle]; g--{p;D}; p--{A;x}; x--{B;C}}
+subgraph cluster_b{label="After zig-zag";style=rounded; x2[label="x",fillcolor="#fefcbf"];p2[label="p"];g2[label="g"];A2[label="A",shape=triangle];B2[label="B",shape=triangle];C2[label="C",shape=triangle];D2[label="D",shape=triangle]; x2--{p2;g2}; p2--{A2;B2}; g2--{C2;D2}}
+}
+```
 
 **Exam tip.** For splay trees, draw the three cases and splay a node in a small tree; for tries, build one for 5–6 words and state the O(L) cost.
 
@@ -688,6 +805,18 @@ Time: O(n log n) on average, O(n²) worst case (like quicksort).
 **Jarvis march / gift wrapping** (O(nh), h = hull size): from the leftmost point, repeatedly choose the point that makes the smallest counter-clockwise angle.
 
 **Uses.** Collision detection, pattern recognition, GIS, image processing, finding the farthest pair of points.
+
+**Diagram.**
+
+*Merging two hulls*
+
+```plot
+L=np.array([[1,2],[2,4],[3.2,3.6],[3.5,1.5],[2.2,0.6],[1,2]]);R=np.array([[6,1],[5.5,3.2],[7,4.6],[8.5,3],[8,1.2],[6,1]])
+ax.fill(L[:,0],L[:,1],alpha=.15);ax.plot(L[:,0],L[:,1],'o-');ax.fill(R[:,0],R[:,1],alpha=.15);ax.plot(R[:,0],R[:,1],'o-')
+ax.plot([2,7],[4,4.6],'r--');ax.plot([2.2,6],[0.6,1],'r--')
+ax.text(4,4.55,'upper tangent',color='r',fontsize=9);ax.text(3.6,0.45,'lower tangent',color='r',fontsize=9);ax.text(1.6,2.6,'Hull(L)');ax.text(6.6,2.6,'Hull(R)')
+ax.set_xticks([]);ax.set_yticks([]);ax.spines['left'].set_visible(False);ax.spines['bottom'].set_visible(False)
+```
 
 **Exam tip.** Define the hull, give the orientation test, explain QuickHull with a figure, and state the complexities of the other methods.
 
@@ -883,6 +1012,18 @@ NQueens(k, n):
 **4-queens trace.** Queen 1 at column 1 → queen 2 at column 3 → queen 3 has no safe column → backtrack; queen 2 at 4 → queen 3 at 2 → queen 4 no column → backtrack to queen 1. Queen 1 at 2 → queen 2 at 4 → queen 3 at 1 → queen 4 at 3: solution **(2, 4, 1, 3)**. The other solution is (3, 1, 4, 2).
 
 **Results.** 8-queens has **92** solutions (12 distinct up to rotation and reflection); one is (1, 5, 8, 6, 3, 7, 2, 4).
+
+**Diagram.**
+
+*One solution of 8-queens*
+
+```plot
+q=[4,6,8,2,7,1,3,5]
+for r in range(8):
+    for c in range(8): ax.add_patch(plt.Rectangle((c,7-r),1,1,color='#e2e8f0' if (r+c)%2 else 'white'))
+for r,c in enumerate(q): ax.text(c-0.5,7-r+0.5,'♛',ha='center',va='center',fontsize=18,color='#2b6cb0')
+ax.set_xlim(0,8);ax.set_ylim(0,8);ax.set_xticks([i+0.5 for i in range(8)]);ax.set_xticklabels(range(1,9));ax.set_yticks([i+0.5 for i in range(8)]);ax.set_yticklabels(range(8,0,-1));ax.set_aspect('equal');ax.set_title('Solution (4, 6, 8, 2, 7, 1, 3, 5)',fontsize=10)
+```
 
 **Exam tip.** Explain backtracking and the state-space tree, give the Place test and algorithm, and draw the pruned tree for 4-queens.
 

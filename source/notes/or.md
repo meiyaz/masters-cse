@@ -1,5 +1,5 @@
 @unit LINEAR PROGRAMMING
-@topic Geometry of LP and the graphical method | c1:Q1; c1:Q6 (A); c1:Q8 (A); a1:A1 Q2; a1:A1 Q3
+@topic Geometry of LP and the graphical method | c1:Q1; c1:Q6 (A); c1:Q8 (A); a1:A1 Q2; a1:A1 Q3; c1:Q5 (A); c1:Q5 (B); a1:A1 Q1; e:Q1; e:Q6 (A)
 **What an LPP is.** A linear programming problem chooses values of decision variables to optimise (maximise or minimise) a **linear objective function**, subject to **linear constraints** and **non-negativity** of the variables.
 
 **Formulation steps.**
@@ -21,6 +21,10 @@ Max Z = 3x₁ + 5x₂ subject to x₁ ≤ 4, 2x₂ ≤ 12, 3x₁ + 2x₂ ≤ 18,
 3. List its corner points (intercepts and intersections of lines).
 4. Evaluate Z at each corner and pick the best. Alternatively slide the iso-profit line Z = k parallel to itself until it last touches the region.
 
+```plot
+lp([(1,0,4,'<=','x₁ = 4'),(0,2,12,'<=','2x₂ = 12'),(3,2,18,'<=','3x₁ + 2x₂ = 18'),(1,0,0,'>=','a'),(0,1,0,'>=','b')],(-0.2,7),(-0.2,9.5),pts=[(0,0,'(0, 0)'),(4,0,'(4, 0)'),(4,3,'(4, 3)'),(2,6,'(2, 6)'),(0,6,'(0, 6)')],opt=(2,6))
+```
+
 Solving the example:
 
 | Corner | Z = 3x₁ + 5x₂ |
@@ -37,7 +41,7 @@ Optimum x₁ = 2, x₂ = 6, Z = 36. Corner (2, 6) is where 2x₂ = 12 meets 3x�
 
 **Exam tip.** Show the formulation, a neat graph with every line labelled, the corner-point table and the answer with units.
 
-@topic LP in standard form | c1:Q2; c1:Q3
+@topic LP in standard form | c1:Q2; c1:Q3; e:Q6 (B)
 **Standard (equation) form**, needed for the simplex method:
 
 - the objective is maximised (or minimised, depending on the textbook; Taha uses either);
@@ -64,7 +68,7 @@ Example: x₁ + x₂ + s₁ = 4 with n = 3, m = 1: basic solutions are (4, 0, 0)
 
 **Exam tip.** Convert a mixed (≤, ≥, =, Min) problem fully into standard form, naming each added variable, and explain basic versus non-basic variables.
 
-@topic Simplex method | c1:Q6 (B); c1:Q8 (B); a1:A1 Q4; a1:A1 Q5
+@topic Simplex method | c1:Q6 (B); c1:Q8 (B); a1:A1 Q4; a1:A1 Q5; e:Q11 (A)
 **Idea.** Start at a basic feasible solution (usually the origin, with slack variables basic) and move along edges to an adjacent corner that improves Z, until no improvement is possible.
 
 **Steps (maximisation, all ≤ constraints).**
@@ -176,7 +180,7 @@ Primal optimum (2, 6), Z = 36; dual optimum y = (0, 3/2, 1), W = 4·0 + 12·1.5 
 
 **Exam tip.** Write the dual of a mixed-constraint primal carefully using the table, state the three theorems, and verify Z* = W* on an example.
 
-@topic Dual simplex method
+@topic Dual simplex method | e:Q11 (B)
 **When to use it.** The starting table is **optimal** (all Zⱼ − Cⱼ ≥ 0) but **infeasible** (some b < 0). This happens naturally for Min problems with ≥ constraints: multiply each ≥ by −1 to get ≤ with negative RHS, add slacks, and start without artificial variables.
 
 **Steps.**
@@ -200,7 +204,7 @@ The dual simplex keeps optimality and works toward feasibility; the ordinary sim
 **Exam tip.** State when it applies, the two selection rules (row first, then column), and show the full tables for one example.
 
 @unit NETWORK ANALYSIS
-@topic Transportation problem | c1:Q4; c1:Q7 (A); c1:Q7 (B); c1:Q9 (A); c1:Q9 (B); a1:A1 Q6; a1:A1 Q7; a1:A1 Q8; a1:A1 Q9
+@topic Transportation problem | c1:Q4; c1:Q7 (A); c1:Q7 (B); c1:Q9 (A); c1:Q9 (B); a1:A1 Q6; a1:A1 Q7; a1:A1 Q8; a1:A1 Q9; e:Q2; e:Q7 (A); e:Q7 (B); e:Q12 (A)
 **Problem.** m sources with supplies aᵢ, n destinations with demands bⱼ, and a unit cost cᵢⱼ of shipping from i to j. Choose shipments xᵢⱼ ≥ 0 to minimise Σ cᵢⱼxᵢⱼ with each row summing to aᵢ and each column to bⱼ.
 
 **Balanced vs unbalanced.** It is balanced if Σaᵢ = Σbⱼ. Otherwise add a **dummy** source or destination with zero costs to absorb the difference.
@@ -253,7 +257,7 @@ From the VAM solution: u = (0, −5, 3), v = (2, 3, 12, 6). Cells (S1, D3) and (
 
 **Exam tip.** Explain why transshipment is needed, give the buffer conversion rules, set up the expanded cost table for a small example and state how to read the answer.
 
-@topic Assignment problem | a1:A1 Q10
+@topic Assignment problem | a1:A1 Q10; e:Q12 (B)
 **Problem.** Assign n jobs to n workers, one job each, to minimise the total cost (or time). It is a transportation problem with every supply and demand equal to 1, but it is so degenerate that a special method is faster.
 
 **Hungarian method (Kuhn).**
@@ -425,9 +429,19 @@ Both are greedy and always give an optimal tree; Kruskal suits sparse networks, 
 | used for repetitive projects with known times (construction) | used for new, uncertain projects (research, development) |
 | includes cost–time trade-off (crashing) | gives the probability of finishing by a date |
 
+**Diagram.**
+
+*Fixing a dangling activity with a dummy*
+
+```dot
+rankdir=LR; node[shape=circle,width=0.45,fixedsize=true];
+1->2[label="A"]; 2->4[label="B"]; 2->3[label="C"]; 3->4[label="dummy",style=dashed];
+end[label="4 = end",shape=plaintext,style="",fixedsize=false];
+```
+
 **Exam tip.** Define each term with a small figure (including a dummy), list the rules and give the CPM/PERT comparison table.
 
-@topic Constructing a project network
+@topic Constructing a project network | e:Q8 (A); e:Q8 (B)
 **Steps.**
 
 1. List every activity with its **immediate predecessors** and duration.
@@ -442,9 +456,18 @@ Both are greedy and always give an optimal tree; Kruskal suits sparse networks, 
 
 **Common mistakes.** Loops (an activity depending on itself through others), dangling arrows, two arrows between the same pair of events, unnecessary dummies.
 
+**Diagram.**
+
+*Network with two dummies: F needs B, C, E and H needs E*
+
+```dot
+rankdir=LR; node[shape=circle,width=0.45,fixedsize=true];
+1->2[label="A"]; 1->3[label="D"]; 2->4[label="B"]; 2->5[label="C"]; 5->4[label="dummy",style=dashed]; 3->6[label="E"]; 6->4[label="dummy",style=dashed]; 4->7[label="F"]; 7->8[label="G"]; 6->8[label="H"]; 8->9[label="I"];
+```
+
 **Exam tip.** Draw the network neatly from a predecessor table, explain every dummy you use, and number events by Fulkerson's rule.
 
-@topic CPM network computations | c2:Q6 (A); c2:Q6 (B); a2:A2 Q1; a2:A2 Q2
+@topic CPM network computations | c2:Q6 (A); c2:Q6 (B); a2:A2 Q1; a2:A2 Q2; e:Q3; e:Q13 (A); e:Q13 (B)
 **Forward pass** (earliest event times): E₁ = 0; **Eⱼ = max over arrows (i, j) of (Eᵢ + tᵢⱼ)**. The project duration is E at the last event.
 
 **Backward pass** (latest event times): L at the last event = its E; **Lᵢ = min over arrows (i, j) of (Lⱼ − tᵢⱼ)**.
@@ -465,6 +488,12 @@ Both are greedy and always give an optimal tree; Kruskal suits sparse networks, 
 
 **Worked example.** Activities (i–j, days): A 1–2 4, B 1–3 6, C 2–4 5, D 3–4 2, E 2–5 7, F 4–5 4, G 5–6 2.
 
+
+```dot
+rankdir=LR; node[shape=circle,width=0.45,fixedsize=true];
+1->2[label="A 4",color="#c53030",penwidth=2.4]; 1->3[label="B 6"]; 2->4[label="C 5",color="#c53030",penwidth=2.4]; 3->4[label="D 2"]; 2->5[label="E 7"]; 4->5[label="F 4",color="#c53030",penwidth=2.4]; 5->6[label="G 2",color="#c53030",penwidth=2.4];
+```
+
 - Forward: E₁ 0, E₂ 4, E₃ 6, E₄ max(4 + 5, 6 + 2) = 9, E₅ max(4 + 7, 9 + 4) = 13, E₆ 15.
 - Backward: L₆ 15, L₅ 13, L₄ 9, L₃ 9 − 2 = 7, L₂ min(9 − 5, 13 − 7) = 4, L₁ min(4 − 4, 7 − 6) = 0.
 
@@ -484,7 +513,7 @@ Both are greedy and always give an optimal tree; Kruskal suits sparse networks, 
 
 **Exam tip.** Show E and L on the network nodes, the full activity table with all floats, and highlight the critical path.
 
-@topic PERT network computations | c2:Q5 (B); c2:Q8 (A); c2:Q8 (B); a2:A2 Q9; a2:A2 Q10
+@topic PERT network computations | c2:Q5 (B); c2:Q8 (A); c2:Q8 (B); a2:A2 Q9; a2:A2 Q10; a2:A2 Q3; a2:A2 Q4
 **Three time estimates per activity.**
 
 - t₀ (optimistic): shortest possible time if everything goes well.
@@ -514,6 +543,12 @@ Activity time is assumed to follow a **beta distribution**, giving:
 | D | 3 | 0.111 |
 | E | 3 | 1.778 |
 
+
+```dot
+rankdir=LR; node[shape=circle,width=0.45,fixedsize=true];
+1->2[label="A 4",color="#c53030",penwidth=2.4]; 1->3[label="B 6"]; 2->4[label="C 6",color="#c53030",penwidth=2.4]; 3->4[label="D 3"]; 4->5[label="E 3",color="#c53030",penwidth=2.4];
+```
+
 - Paths: A-C-E = 13, B-D-E = 12. **Critical path A-C-E, Tₑ = 13 weeks.**
 - σ²_T = 0.444 + 0.444 + 1.778 = 2.667, σ_T = 1.633.
 - P(finish within 14 weeks): Z = (14 − 13)/1.633 = 0.61, Φ(0.61) ≈ **0.73** (73%).
@@ -522,7 +557,7 @@ Activity time is assumed to follow a **beta distribution**, giving:
 **Exam tip.** Tabulate tₑ and σ², mark the critical path, show the Z calculation with the table value, and interpret the probability in words.
 
 @unit DYNAMIC PROGRAMMING
-@topic DP and the principle of optimality | c2:Q4; c2:Q7 (B); c2:Q9 (B); a2:A2 Q5
+@topic DP and the principle of optimality | c2:Q4; c2:Q7 (B); c2:Q9 (B); a2:A2 Q5; e:Q4
 **Dynamic programming** (Bellman, 1950s) solves a problem that involves a **sequence of interrelated decisions** by breaking it into stages and solving one stage at a time, combining the results with a recursive equation.
 
 **Components.**
@@ -553,9 +588,18 @@ fₙ(sₙ) = optimum over decisions xₙ of { rₙ(sₙ, xₙ) + fₙ₊₁(sₙ
 
 **Characteristics of DP problems.** The problem divides into stages; each stage has states; the decision at a stage transforms the state; given the current state, the best remaining decisions do not depend on earlier ones (the Markov property).
 
+**Diagram.**
+
+*Stages and states*
+
+```dot
+rankdir=LR; node[shape=box]; s1[label="s₁"];s2[label="s₂"];s3[label="s₃"];d[label="…",shape=plaintext,style=""];sn[label="s(N+1)"];
+s1->s2[label="decision x₁\nreturn r₁"]; s2->s3[label="x₂ / r₂"]; s3->d; d->sn[label="x_N / r_N"];
+```
+
 **Exam tip.** Define the components with an example, quote the principle in Bellman's words and in plain words, write the recursive equation and solve the product-maximisation example.
 
-@topic Forward and backward recursion | c2:Q9 (A); a2:A2 Q7; a2:A2 Q8
+@topic Forward and backward recursion | c2:Q9 (A); a2:A2 Q7; a2:A2 Q8; e:Q9 (A); e:Q14 (A); e:Q14 (B)
 **Backward recursion.** Start at the **last stage** and move toward the first. fₙ(s) is the best return from stage n to the end, given state s at stage n. Used when the final condition is fixed or when the problem is naturally described from the end (for example, the stage-coach problem in Taha).
 
 **Forward recursion.** Start at the **first stage** and move toward the last. fₙ(s) is the best return from the beginning up to stage n, ending in state s. Natural when the initial state is fixed (for example, starting capital).
@@ -578,7 +622,7 @@ Both give the **same optimal value**; they differ only in the order of computati
 
 **Exam tip.** Define both recursions, say they reach the same answer, and solve one route or allocation problem showing a table for every stage and the final path or allocation.
 
-@topic Applications of DP | c2:Q7 (A); a2:A2 Q6
+@topic Applications of DP | c2:Q7 (A); a2:A2 Q6; e:Q9 (B)
 **Typical applications** (each with its stage, state and decision):
 
 | Problem | Stage | State | Decision |
@@ -625,7 +669,7 @@ Both give the **same optimal value**; they differ only in the order of computati
 **Exam tip.** Define the curse, give the numeric example, and list three or four remedies; this is usually a 2- or 6-mark question.
 
 @unit GAME THEORY AND SEQUENCING MODEL
-@topic Game theory, saddle point, two-person zero-sum games | a3:A3 Q1; a3:A3 Q2
+@topic Game theory, saddle point, two-person zero-sum games | a3:A3 Q1; a3:A3 Q2; e:Q5
 **Game theory** studies decision making when two or more intelligent opponents with conflicting interests each choose strategies, and the outcome depends on everyone's choices.
 
 **Terms.**
@@ -661,7 +705,7 @@ Maximin = 3 = minimax, so the saddle point is (A2, B2); **v = 3**. The game is n
 
 **Exam tip.** Define the terms, explain maximin and minimax, and find the saddle point of a 3 × 3 or 4 × 4 matrix with row minima and column maxima written beside it.
 
-@topic Pure and mixed strategies; algebraic method | a3:A3 Q3; a3:A3 Q5
+@topic Pure and mixed strategies; algebraic method | a3:A3 Q3; a3:A3 Q5; e:Q10 (A)
 **Pure strategy**: a player always chooses the same action. Optimal when the game has a saddle point.
 
 **Mixed strategy**: a player chooses among actions with probabilities, so the opponent cannot predict the choice. Needed when there is **no saddle point** (maximin < minimax). The value then lies strictly between the two.
@@ -687,7 +731,7 @@ Maximin = 3 = minimax, so the saddle point is (A2, B2); **v = 3**. The game is n
 
 **Exam tip.** Show there is no saddle point, then apply the formulas with every substitution shown and interpret the strategies.
 
-@topic Graphical method (2 × n or m × 2)
+@topic Graphical method (2 × n or m × 2) | e:Q15 (A); e:Q15 (B)
 **When.** One player has only **two strategies** (a 2 × n or m × 2 game) and there is no saddle point.
 
 **2 × n game (A has two rows).**
@@ -703,12 +747,21 @@ Maximin = 3 = minimax, so the saddle point is (A2, B2); **v = 3**. The game is n
 **Worked example.** A = [[2, 2, 3, −2], [4, 3, 2, 6]].
 
 - Lines: B1: 2p + 4(1 − p); B2: 2p + 3(1 − p); B3: 3p + 2(1 − p); B4: −2p + 6(1 − p).
+
+```plot
+p=np.linspace(0,1,100);L=[4-2*p,3-p,2+p,6-8*p]
+for y,n in zip(L,['B1','B2','B3','B4']): ax.plot(p,y,label=n)
+ax.plot(p,np.minimum.reduce(L),color='k',lw=3,alpha=0.35,label='lower envelope');ax.plot(4/9,22/9,'*',color='#c53030',ms=13)
+ax.annotate('p = 4/9, v = 22/9',(4/9,22/9),xytext=(0.12,0.3),arrowprops=dict(arrowstyle='->'),fontsize=9)
+ax.set_xlabel('p = P(A plays row 1)');ax.set_ylabel('Expected payoff');ax.legend(frameon=False,fontsize=8)
+```
+
 - The highest point of the lower envelope is where B3 and B4 cross: 3p + 2 − 2p = −2p + 6 − 6p → p + 2 = 6 − 8p → p = 4/9.
 - Reduced 2 × 2 game [[3, −2], [2, 6]]: A plays **(4/9, 5/9)**; B plays **(0, 0, 8/9, 1/9)**; **v = 22/9**.
 
 **Exam tip.** Draw the graph to scale with every line labelled, shade the envelope, mark the optimal point, then finish with the 2 × 2 formulas.
 
-@topic Principle of dominance | a3:A3 Q4
+@topic Principle of dominance | a3:A3 Q4; e:Q10 (B)
 **Idea.** Remove strategies that a rational player would never use, reducing the game to a smaller one before solving it.
 
 **Rules (payoffs are A's gains).**

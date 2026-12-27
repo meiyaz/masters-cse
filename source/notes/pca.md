@@ -64,7 +64,7 @@ Pitfalls: benchmarks tuned to specific programs, compiler flags tuned for benchm
 
 **Exam tip.** Define execution time versus throughput, state the CPU time equation, describe SPEC/TPC/EEMBC, and explain why the geometric mean of SPECRatios is used.
 
-@topic Quantitative principles of computer design | c1:Q2; c1:Q5 (A)
+@topic Quantitative principles of computer design | c1:Q2; c1:Q5 (A); e:Q1; e:Q11 (A)
 **Principles.**
 
 1. **Take advantage of parallelism**: at system level (many servers, disks), processor level (pipelining, multiple issue), and digital design level (carry-lookahead adders, set-associative caches checked in parallel).
@@ -92,7 +92,7 @@ CPU time = IC × CPI × Clock cycle time.
 
 **Exam tip.** State the three principles with examples, write Amdahl's Law and the CPU time equation, and work at least one numeric example for each.
 
-@topic Instruction set principles: classifying ISA, design issues | c1:Q6 (A); c1:Q6 (B); a1:A-I Q2
+@topic Instruction set principles: classifying ISA, design issues | c1:Q6 (A); c1:Q6 (B); a1:A-I Q2; e:Q6 (A)
 **Classifying ISAs by where operands are held.**
 
 | Class | Operands | Code for C = A + B |
@@ -130,9 +130,18 @@ Measurements show displacement, immediate and register indirect dominate; a 12�
 
 **Example ISA: MIPS64/RISC-V style.** 32 general-purpose registers, load-store, displacement addressing, fixed 32-bit instructions with three formats (R, I, J).
 
+**Diagram.**
+
+*Where operands are held*
+
+```dot
+rankdir=TB; node[shape=record]; {rank=same; s;a;r;l}
+s[label="{Stack|TOS (top of stack)|…|memory}"]; a[label="{Accumulator|ACC|memory}"]; r[label="{Register-memory|R1 … Rn|memory operands\nallowed}"]; l[label="{Load-store|R1 … Rn|memory only\nvia LD / ST}"];
+```
+
 **Exam tip.** Draw the four ISA classes with code for C = A + B, then cover addressing modes (table), operand types, operations, control flow and encoding.
 
-@topic Pipelining: basic concepts, hazards, implementation | c1:Q1; c1:Q8 (A); c1:Q8 (B); a1:A-I Q3
+@topic Pipelining: basic concepts, hazards, implementation | c1:Q1; c1:Q8 (A); c1:Q8 (B); a1:A-I Q3; e:Q6 (B)
 **Basic idea.** Overlap the execution of instructions, like an assembly line. Each instruction still takes the same time (latency), but a new one starts every cycle, so **throughput** rises.
 
 **Classic five-stage RISC pipeline.**
@@ -172,9 +181,43 @@ Branch penalty effect: pipeline speedup = depth / (1 + branch frequency × branc
 
 **Exceptions** make pipelining harder: a pipeline must be able to stop, save state and restart (**precise exceptions**: all earlier instructions complete, none later change state).
 
+**Diagrams.**
+
+*Five-stage pipeline*
+
+```dot
+rankdir=LR; node[shape=box]; pc[label="PC",shape=circle];
+IF[label="IF\nI-cache"];ID[label="ID\nregister read"];EX[label="EX\nALU"];MEM[label="MEM\nD-cache"];WB[label="WB\nregister write"];
+r1[label="IF/ID",shape=rect,style=filled,fillcolor="#4a5568",fontcolor=white,width=0.2,height=1.2,fontsize=9];r2[label="ID/EX",shape=rect,style=filled,fillcolor="#4a5568",fontcolor=white,width=0.2,height=1.2,fontsize=9];r3[label="EX/MEM",shape=rect,style=filled,fillcolor="#4a5568",fontcolor=white,width=0.2,height=1.2,fontsize=9];r4[label="MEM/WB",shape=rect,style=filled,fillcolor="#4a5568",fontcolor=white,width=0.2,height=1.2,fontsize=9];
+pc->IF->r1->ID->r2->EX->r3->MEM->r4->WB;
+```
+
+| Cycle | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| LOAD | IF | ID | EX | **MEM** | WB | | | |
+| I+1 | | IF | ID | EX | MEM | WB | | |
+| I+2 | | | IF | ID | EX | MEM | WB | |
+| I+3 | | | | **stall** | IF | ID | EX | MEM |
+
+*Structural hazard: with one memory port, I+3's fetch (IF) clashes with LOAD's MEM in cycle 4, so I+3 waits one cycle.*
+
+| Instruction | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| ADD R1, R2, R3 | IF | ID | **EX** → | MEM | WB | |
+| SUB R4, R1, R5 | | IF | ID | **EX** (R1 forwarded) | MEM | WB |
+
+*Forwarding: ADD's ALU result goes from the EX/MEM register straight into SUB's EX stage, with no stall.*
+
+| Instruction | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| LD R1, 0(R2) | IF | ID | EX | **MEM** → | WB | | |
+| DSUB R4, R1, R5 | | IF | ID | **stall** | EX | MEM | WB |
+
+*Load-use hazard: the loaded value is ready only after MEM, so one stall is needed even with forwarding.*
+
 **Exam tip.** Draw the pipeline timing diagram, classify hazards with code examples, show forwarding paths and the load-use stall, and list branch-handling techniques.
 
-@topic Multicycle operations | c1:Q8 (B); a1:A-I Q4
+@topic Multicycle operations | c1:Q8 (B); a1:A-I Q4; e:Q11 (B)
 **Problem.** Floating-point (FP) operations cannot finish in one short cycle. Making every instruction take as long as an FP divide would be wasteful, so the pipeline gets **several functional units with different latencies**.
 
 **MIPS FP pipeline (H&P example).**
@@ -197,6 +240,16 @@ Branch penalty effect: pipeline speedup = depth / (1 + branch frequency × branc
 4. **Out-of-order completion → imprecise exceptions**: a later instruction can finish before an earlier one raises an exception. Solutions: accept imprecise exceptions (some old machines), buffer results (history file, future file), allow imprecise but keep enough state for software to recover, or wait (issue only when earlier instructions cannot cause exceptions). In modern machines, the **reorder buffer** gives precise exceptions.
 
 **Hazard checks at issue (ID)** in this pipeline: structural (functional unit free, write port free), RAW (sources not pending writes), WAW (destination not written later-than by an earlier instruction).
+
+**Diagram.**
+
+*Pipeline with multicycle FP units*
+
+```dot
+rankdir=LR; IF->ID; ID->EX[label=""]; ID->M[label=""]; ID->A; ID->D;
+EX[label="EX (integer, 1 cycle)"];M[label="M1 … M7 (FP multiply)"];A[label="A1 … A4 (FP add)"];D[label="DIV (24 cycles, not pipelined)",fillcolor="#fff5f5",color="#c53030"];
+{EX;M;A;D}->MEM->WB;
+```
 
 **Exam tip.** Give the latency/initiation-interval table, define both terms, and explain the extra hazards (WB port conflicts, WAW) and the imprecise exception problem with solutions.
 
@@ -221,7 +274,7 @@ Branch penalty effect: pipeline speedup = depth / (1 + branch frequency × branc
 
 **Exam tip.** Define ILP and basic blocks, explain the three kinds of dependence with code examples and the hazards each can cause, and note how renaming removes name dependences.
 
-@topic Dynamic scheduling | c1:Q3; c1:Q9 (A); a1:A-I Q5
+@topic Dynamic scheduling | c1:Q3; c1:Q9 (A); a1:A-I Q5; e:Q2; e:Q7 (A)
 **Idea.** Hardware rearranges instruction execution at run time to reduce stalls, while preserving data flow and exception behaviour. Instructions **issue in order** but can **execute and complete out of order**. Benefits: handles dependences unknown at compile time (memory, cache misses), lets code compiled for one pipeline run well on another, and tolerates unpredictable delays.
 
 The ID stage splits into **Issue** (decode, check for structural hazards) and **Read operands** (wait until no data hazards, then read).
@@ -259,9 +312,22 @@ RS fields: Op, Vj, Vk (values), Qj, Qk (producing RS tags), A (address), Busy. R
 | results via register file | results broadcast on the CDB |
 | limited by registers | renaming with more RS than registers |
 
+**Diagram.**
+
+*Tomasulo organisation*
+
+```dot
+rankdir=TB; iq[label="Instruction queue (in-order issue)"];
+lb[label="Load buffers"];ra[label="Reservation stations\nFP add (Add1–3)"];rm[label="Reservation stations\nFP mult (Mult1–2)"];sb[label="Store buffers"];
+fa[label="FP adders",shape=invhouse,fillcolor="#fefcbf",color="#b7791f"];fm[label="FP multipliers",shape=invhouse,fillcolor="#fefcbf",color="#b7791f"];
+cdb[label="Common Data Bus (CDB)",shape=box,style=filled,fillcolor="#2b6cb0",fontcolor=white,width=6];
+rf[label="FP registers (with Qi tags)",fillcolor="#e6fffa",color="#2c7a7b"];mem[label="Memory",shape=cylinder];
+iq->{lb;ra;rm;sb}; rf->{ra;rm;sb}[style=dashed]; ra->fa; rm->fm; {fa;fm}->cdb; mem->lb; lb->cdb; sb->mem; cdb->{rf}[penwidth=2]; cdb->{ra;rm;sb}[style=dotted,color="#2b6cb0"];
+```
+
 **Exam tip.** Give the steps of both methods, show the RS fields with a short example table, and compare them. Explain why renaming removes WAR/WAW.
 
-@topic Dynamic hardware prediction | c1:Q4; c1:Q9 (B)
+@topic Dynamic hardware prediction | c1:Q4; c1:Q9 (B); e:Q12 (A)
 **Why.** With deep and wide pipelines, branch stalls are very costly. Hardware predicts branches using past behaviour.
 
 **1-bit branch history table (BHT / branch prediction buffer).** A small table indexed by low-order bits of the branch address, each entry a bit saying whether the branch was last taken. Problem: a loop branch taken 9 times then not taken mispredicts **twice** per loop execution (at the exit and on re-entry).
@@ -281,6 +347,17 @@ RS fields: Op, Vj, Vk (values), Qj, Qk (producing RS tags), A (address), Busy. R
 **Return address stack.** Returns have many targets (one per call site) so the BTB predicts them badly. A small hardware stack pushes the return address on a call and pops it on return; very accurate with 8–16 entries.
 
 **Integrated instruction fetch units** combine prediction, prefetching and instruction buffering to supply several instructions per cycle.
+
+**Diagram.**
+
+*2-bit predictor*
+
+```dot
+rankdir=LR; node[shape=circle,width=1,fixedsize=true,fontsize=11];
+s11[label="11\nstrong T",fillcolor="#c6f6d5",color="#2f855a"];s10[label="10\nweak T",fillcolor="#c6f6d5",color="#2f855a"];s01[label="01\nweak NT",fillcolor="#fed7d7",color="#c53030"];s00[label="00\nstrong NT",fillcolor="#fed7d7",color="#c53030"];
+s11->s11[label="T"]; s11->s10[label="NT"]; s10->s11[label="T"]; s10->s01[label="NT"]; s01->s10[label="T"]; s01->s00[label="NT"]; s00->s01[label="T"]; s00->s00[label="NT"];
+```
+*Green states predict taken, red states predict not taken. Two wrong guesses in a row are needed to change the prediction.*
 
 **Exam tip.** Draw the 2-bit state diagram, explain why it beats 1-bit on loops, define (m,n) correlating predictors with the bit-count formula, and describe tournament predictors, BTB and the return stack.
 
@@ -328,9 +405,18 @@ RS fields: Op, Vj, Vk (values), Qj, Qk (producing RS tags), A (address), Busy. R
 
 Modern processors replace the ROB-as-data store with a large **physical register file** and a rename map; the ROB keeps order.
 
+**Diagram.**
+
+*Speculation with a reorder buffer*
+
+```dot
+rankdir=LR; q[label="Instruction\nqueue"];rs[label="Reservation\nstations"];fu[label="Functional\nunits",fillcolor="#fefcbf",color="#b7791f"];cdb[label="CDB"];rob[label="Reorder buffer\n(in order, head = commit)",fillcolor="#e6fffa",color="#2c7a7b"];rm[label="Registers /\nmemory",shape=cylinder];
+q->rs->fu->cdb->rob->rm[label=""]; cdb->rs[style=dashed];
+```
+
 **Exam tip.** Draw the Tomasulo-plus-ROB block diagram, list the ROB fields and the four steps, and explain how in-order commit gives precise exceptions and misprediction recovery.
 
-@topic Limitations of ILP and case studies | c1:Q7 (B)
+@topic Limitations of ILP and case studies | c1:Q7 (B); e:Q7 (B); e:Q12 (B)
 **Ideal processor study (H&P).** Assume perfect register renaming (infinite registers), perfect branch prediction, perfect memory alias analysis, unlimited issue width, and single-cycle latencies. Even then, available ILP in SPEC programs ranges from about **18 to 150** instructions per cycle (integer programs lower, FP loops higher). Real limits bring this down to a few.
 
 **Limiting factors.**
@@ -356,7 +442,7 @@ Modern processors replace the ROB-as-data store with a large **physical register
 **Exam tip.** Describe the ideal study, list the limitations in a table, and use Pentium 4 versus Core as the case study of ILP versus power.
 
 @unit ILP WITH SOFTWARE APPROACHES
-@topic Compiler techniques for exposing ILP | a2:A-II Q1
+@topic Compiler techniques for exposing ILP | a2:A-II Q1; e:Q13 (B)
 **Pipeline scheduling.** The compiler reorders instructions to separate dependent ones by their latency, avoiding stalls.
 
 **Example loop (H&P).** `for (i=999; i>=0; i--) x[i] = x[i] + s;` in MIPS:
@@ -406,7 +492,7 @@ Latencies: FP ALU → FP ALU 3, FP ALU → store 2, load → FP ALU 1, load → 
 
 **Exam tip.** List the methods with their reasoning, explain why profile-based works (bimodal branches), and mention the metric of instructions per misprediction.
 
-@topic VLIW | c1:Q7 (A); a2:A-II Q1
+@topic VLIW | c1:Q7 (A); a2:A-II Q1; e:Q3; e:Q8 (A)
 **Very Long Instruction Word (VLIW).** The compiler packs several independent operations into one long instruction, with a fixed **slot** for each functional unit (e.g. 2 memory ops, 2 FP ops, 1 integer/branch op). The hardware issues the whole bundle each cycle with **no dynamic dependence checking**, so it is simpler and can be wider.
 
 **Example (H&P).** The loop `x[i] = x[i] + s` unrolled **7 times** and scheduled on a 5-slot VLIW (2 memory, 2 FP, 1 integer/branch):
@@ -424,6 +510,18 @@ Latencies: FP ALU → FP ALU 3, FP ALU → store 2, load → FP ALU 1, load → 
 **EPIC** (Explicitly Parallel Instruction Computing, Intel IA-64/Itanium) extended VLIW ideas: instruction groups with stop bits (flexible width), predication, speculation support, large register files, and templates that encode which units the instructions in a bundle need, to address compatibility.
 
 **Where VLIW succeeds.** DSPs and media processors (TI C6x, some GPUs historically) with regular, predictable code.
+
+**Diagram.**
+
+*VLIW processor*
+
+```dot
+rankdir=TB; im[label="Instruction memory",shape=cylinder];
+w[shape=plaintext,style="",label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8"><tr><td port="a" bgcolor="#e8f4fd">Mem op 1</td><td port="b" bgcolor="#e8f4fd">Mem op 2</td><td port="c" bgcolor="#e6fffa">FP op 1</td><td port="d" bgcolor="#e6fffa">FP op 2</td><td port="e" bgcolor="#fefcbf">Int / branch</td></tr></table>>];
+u1[label="LD / ST"];u2[label="LD / ST"];u3[label="FP add"];u4[label="FP mul"];u5[label="ALU / BR"];
+rf[label="Large multi-ported register file",fillcolor="#edf2f7",color="#4a5568",width=5];
+im->w[label=" one long instruction word per cycle"]; w:a->u1; w:b->u2; w:c->u3; w:d->u4; w:e->u5; {u1;u2;u3;u4;u5}->rf[dir=both];
+```
 
 **Exam tip.** Draw the VLIW instruction format with slots, give the 7-iteration in 9-cycle example, and list the four problems and EPIC's responses.
 
@@ -462,9 +560,21 @@ Needs start-up code (prologue) and finish-up code (epilogue). Advantages over un
 - **Trace scheduling**: select a likely path through the code (a **trace**) using profile data, schedule it as one large block (trace selection and trace compaction), and add **compensation code** on the paths into and out of the trace to keep the program correct. Off-trace paths become slower.
 - **Superblocks**: a trace with **one entry and multiple exits**; side entrances are removed by **tail duplication** (copying the code after the entry point), simplifying compensation code at the cost of code size.
 
+**Diagram.**
+
+*Software pipelining*
+
+| Cycle | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| Iteration 0 | L | A | **S** | | |
+| Iteration 1 | | L | **A** | S | |
+| Iteration 2 | | | **L** | A | S |
+
+*L = load, A = add, S = store. The kernel in cycle 3 runs S(i), A(i+1) and L(i+2) together, overlapping three iterations.*
+
 **Exam tip.** Show a loop-carried dependence, do the GCD test example, show the software-pipelined loop, and explain trace scheduling versus superblocks.
 
-@topic Hardware support for exposing more parallelism | a2:A-II Q2
+@topic Hardware support for exposing more parallelism | a2:A-II Q2; e:Q8 (B)
 **Why.** Compilers cannot safely move instructions across branches or past memory operations when it might cause wrong results or exceptions. Hardware support makes such moves safe.
 
 **1. Conditional or predicated instructions.** An instruction carries a **condition (predicate)**; if false, it becomes a no-op. This converts **control dependence into data dependence** (if-conversion), removing branches.
@@ -487,7 +597,7 @@ Full predication (IA-64, ARM) allows any instruction to be predicated. **Limits*
 
 **Exam tip.** Give a predication example (CMOVZ), explain if-conversion, then describe poison bits, speculative loads with checks, and advanced loads for memory speculation.
 
-@topic Hardware versus software speculation; case studies | a2:A-II Q3
+@topic Hardware versus software speculation; case studies | a2:A-II Q3; e:Q13 (A)
 **Comparison.**
 
 | Aspect | Hardware speculation (dynamic) | Software speculation (static, compiler) |
@@ -516,7 +626,7 @@ Full predication (IA-64, ARM) allows any instruction to be predicated. **Limits*
 **Exam tip.** Give the comparison table and use Itanium versus out-of-order x86 to illustrate the conclusion.
 
 @unit MULTIPROCESSORS AND MULTICORE ARCHITECTURES
-@topic Symmetric and distributed shared memory architectures | c2:Q1; c2:Q8 (A); a2:A-II Q4
+@topic Symmetric and distributed shared memory architectures | c2:Q1; c2:Q8 (A); a2:A-II Q4; e:Q14 (A)
 **Two organisations for shared-memory multiprocessors.**
 
 1. **Symmetric (centralised) shared memory (SMP), UMA**: a few processors (usually up to about 8–32 cores) share one memory over a bus or switch; access time is uniform. Typical of multicore chips.
@@ -547,6 +657,29 @@ A memory system is **coherent** if:
 - Messages: read miss, write miss, invalidate, fetch, fetch/invalidate, data value reply, data write-back.
 - Example: a write miss to a shared block → home node sends invalidates to all sharers, replies with data, and records the requester as owner.
 
+**Diagrams.**
+
+*Symmetric shared memory (UMA)*
+
+```dot
+rankdir=TB; node[shape=box];
+p0[label="P0"];p1[label="P1"];p2[label="P2"];p3[label="P3"];
+c0[label="Cache",fillcolor="#fefcbf",color="#b7791f"];c1[label="Cache",fillcolor="#fefcbf",color="#b7791f"];c2[label="Cache",fillcolor="#fefcbf",color="#b7791f"];c3[label="Cache",fillcolor="#fefcbf",color="#b7791f"];
+bus[label="Shared bus (snooping)",style=filled,fillcolor="#2b6cb0",fontcolor=white,width=5];m[label="Main memory",shape=cylinder];io[label="I/O"];
+p0->c0;p1->c1;p2->c2;p3->c3; {c0;c1;c2;c3}->bus[dir=both]; bus->{m;io}[dir=both];
+```
+
+*Distributed shared memory (NUMA)*
+
+```dot
+rankdir=TB;
+subgraph cluster_n1{label="Node 1";style=rounded; a1[label="P + cache"];m1[label="Memory",shape=cylinder];d1[label="Directory",fillcolor="#fefcbf",color="#b7791f"]}
+subgraph cluster_n2{label="Node 2";style=rounded; a2[label="P + cache"];m2[label="Memory",shape=cylinder];d2[label="Directory",fillcolor="#fefcbf",color="#b7791f"]}
+subgraph cluster_n3{label="Node n";style=rounded; a3[label="P + cache"];m3[label="Memory",shape=cylinder];d3[label="Directory",fillcolor="#fefcbf",color="#b7791f"]}
+net[label="Interconnection network",style=filled,fillcolor="#2b6cb0",fontcolor=white,width=5];
+{d1;d2;d3}->net[dir=both];
+```
+
 **Exam tip.** Draw both architectures, explain the coherence problem with an example, the MSI state diagram, and the directory structure and messages.
 
 @topic Performance issues | c2:Q5 (A); a2:A-II Q4
@@ -571,6 +704,16 @@ A memory system is **coherent** if:
 - **Directory overhead**: storage for bit vectors grows with processors × memory blocks; solutions include limited pointers, coarse vectors and sparse directories.
 - **Synchronisation overhead** and load imbalance.
 - **Communication-to-computation ratio** of the application.
+
+**Diagram.**
+
+*MSI coherence states*
+
+```dot
+rankdir=LR; node[shape=circle,width=0.9,fixedsize=true];
+I[label="I\nInvalid"];S[label="S\nShared"];M[label="M\nModified",fillcolor="#fefcbf",color="#b7791f"];
+I->S[label="read miss"]; S->M[label="write\n(send invalidate)"]; I->M[label="write miss"]; M->S[label="other's read\n(write back)"]; S->I[label="other's write"]; M->I[label="other's write\n(write back)"];
+```
 
 **Exam tip.** Define the 4th C, explain true versus false sharing with the H&P example, and summarise how cache size, block size and processor count affect each miss type.
 
@@ -619,7 +762,7 @@ When the lock is released, all spinners miss and race; contention is still a pro
 
 **Exam tip.** Describe each primitive with LL/SC code, explain why test-and-test-and-set reduces traffic, and describe sense-reversing and tree barriers.
 
-@topic Models of memory consistency | c2:Q2; c2:Q5 (B); a2:A-II Q5
+@topic Models of memory consistency | c2:Q2; c2:Q5 (B); a2:A-II Q5; e:Q14 (B)
 **Coherence versus consistency.** Coherence defines the behaviour of reads and writes to the **same** location. **Consistency** defines **when a write becomes visible** to other processors relative to reads and writes of **other** locations, i.e. the allowed order of memory operations.
 
 **Example.**
@@ -648,7 +791,7 @@ Under intuitive ordering, both ifs cannot be true. But if writes are buffered (w
 
 **Exam tip.** Distinguish coherence and consistency, use the two-processor example, define SC, give the table of relaxed models, and state the DRF guarantee.
 
-@topic Software and hardware multithreading; SMT and CMP | c2:Q6 (A); c2:Q6 (B); a3:A-III Q1
+@topic Software and hardware multithreading; SMT and CMP | c2:Q6 (A); c2:Q6 (B); a3:A-III Q1; e:Q4; e:Q9 (A)
 **Software multithreading.** Programs are divided into threads (by the programmer, compiler or runtime, e.g. POSIX threads, OpenMP). The operating system schedules threads onto cores and switches between them on time slices or blocking events; a switch costs thousands of cycles. This gives **thread-level parallelism (TLP)**.
 
 **Hardware multithreading.** The processor keeps **multiple thread contexts** (separate PCs, register files, page table pointers) so it can switch between threads very quickly or run them together, hiding stalls such as cache misses. Functional units and caches are shared.
@@ -677,9 +820,33 @@ Examples: Sun Niagara (fine-grained), early IBM RS64 (coarse-grained), Intel Hyp
 
 Modern processors combine both: multicore chips with 2-way SMT per core.
 
+**Diagrams.**
+
+*Issue slots in each kind of multithreading*
+
+```plot
+fig.set_size_inches(6.2,2.6)
+cols={'A':'#3182ce','B':'#dd6b20','C':'#38a169','D':'#805ad5','.':'#ffffff'}
+grids={'Superscalar':['AA..','A...','....','AA.A'],'Coarse MT':['AA..','A...','BBB.','BB..'],'Fine MT':['AA..','BB..','C...','D.D.'],'SMT':['AABC','ABBD','CCAD','DBAC']}
+for gi,(name,g) in enumerate(grids.items()):
+    for r,row in enumerate(g):
+        for c,ch in enumerate(row):
+            ax.add_patch(plt.Rectangle((gi*5+c,3-r),0.9,0.9,facecolor=cols[ch],edgecolor='#a0aec0'))
+    ax.text(gi*5+1.9,4.2,name,ha='center',fontsize=10)
+ax.set_xlim(-0.3,19.5);ax.set_ylim(-0.3,4.8);ax.axis('off');ax.text(0,-0.25,'Columns = issue slots, rows = cycles, colour = thread, white = idle slot',fontsize=8.5)
+```
+
+*SMT and CMP*
+
+```dot
+rankdir=TB;
+subgraph cluster_s{label="SMT core";style=rounded; t[shape=record,label="{T0|T1|T2}",fillcolor="#fefcbf",color="#b7791f"]; sp[label="Shared pipeline, ROB,\nfunctional units, caches"]; t->sp}
+subgraph cluster_c{label="CMP (4 cores)";style=rounded; c3[label="Core 3\nL1"];c2[label="Core 2\nL1"];c1[label="Core 1\nL1"];c0[label="Core 0\nL1"]; l2[label="Shared L2 / L3",fillcolor="#e6fffa",color="#2c7a7b",width=3]; {c0;c1;c2;c3}->l2}
+```
+
 **Exam tip.** Define software and hardware multithreading, compare fine, coarse and SMT with the issue-slot diagram, and contrast SMT and CMP in a table.
 
-@topic Design issues and case studies | c2:Q8 (A); a3:A-III Q2
+@topic Design issues and case studies | c2:Q8 (A); a3:A-III Q2; e:Q9 (B)
 **Design issues for SMT and multicore processors.**
 
 1. **Resource sharing policies in SMT**: which structures are shared (caches, functional units, issue queues, ROB) and which are duplicated (PCs, architectural registers, return stacks); partitioning to prevent one thread hogging resources.
@@ -698,10 +865,22 @@ Modern processors combine both: multicore chips with 2-way SMT per core.
 - **IBM POWER7/8/9**: 8–12+ cores, SMT up to 4 then **8 threads per core**, large eDRAM caches, very high memory bandwidth, for enterprise servers.
 - **ARM big.LITTLE / DynamIQ**: heterogeneous multicore: high-performance "big" cores and energy-efficient "little" cores with the same ISA; the scheduler moves tasks between them based on load, saving battery in phones. Apple's performance and efficiency cores are a similar idea.
 
+**Diagram.**
+
+*A four-core CMP*
+
+```dot
+rankdir=TB; node[shape=record];
+c0[label="{Core 0|L1 I / D|L2}"];c1[label="{Core 1|L1 I / D|L2}"];c2[label="{Core 2|L1 I / D|L2}"];c3[label="{Core 3|L1 I / D|L2}"];
+r[label="Ring / mesh interconnect",shape=box,style=filled,fillcolor="#2b6cb0",fontcolor=white,width=5];l3[label="Shared L3 cache",shape=box,fillcolor="#e6fffa",color="#2c7a7b",width=4];
+mc[label="Memory controllers",shape=box];io[label="I/O links",shape=box];
+{c0;c1;c2;c3}->r[dir=both]; r->l3[dir=both]; l3->{mc;io}[dir=both];
+```
+
 **Exam tip.** List the design issues with one line each, then describe two or three case studies and what each optimises for.
 
 @unit MEMORY AND I/O
-@topic Cache performance; reducing miss penalty and miss rate | c2:Q3; c2:Q7 (A); a3:A-III Q3
+@topic Cache performance; reducing miss penalty and miss rate | c2:Q3; c2:Q7 (A); a3:A-III Q3; e:Q10 (A); e:Q15 (B)
 **Average memory access time (AMAT).** AMAT = Hit time + Miss rate × Miss penalty.
 
 **Example.** Hit time 1 cycle, miss rate 5%, miss penalty 100 cycles: AMAT = 1 + 0.05 × 100 = **6 cycles**.
@@ -733,6 +912,16 @@ Modern processors combine both: multicore chips with 2-way SMT per core.
 
 **Reducing miss penalty or miss rate via parallelism**: **non-blocking (lockup-free) caches** that continue serving hits during a miss ("hit under miss", "miss under miss").
 
+**Diagram.**
+
+*Memory hierarchy*
+
+```dot
+rankdir=LR; c[label="Core"];l1[label="L1 I / D\n32–64 KB\n~4 cycles"];l2[label="L2\n256 KB–2 MB\n~12 cycles"];l3[label="L3 (shared)\n8–64 MB\n~40 cycles"];d[label="DRAM\nGBs\n~200+ cycles",shape=cylinder];
+c->l1->l2->l3->d;
+```
+*Moving right: slower, larger and cheaper per bit.*
+
 **Exam tip.** Write the AMAT formula with a numeric multilevel example, define the 3 Cs, and list techniques for miss penalty and miss rate with one line each.
 
 @topic Reducing hit time | c2:Q7 (B); a3:A-III Q3
@@ -752,7 +941,7 @@ Modern processors combine both: multicore chips with 2-way SMT per core.
 
 **Exam tip.** Explain each technique with its trade-off, especially VIPT and the size constraint, and way prediction.
 
-@topic Main memory performance and memory technology | c2:Q7 (B); a3:A-III Q4
+@topic Main memory performance and memory technology | c2:Q7 (B); a3:A-III Q4; e:Q5; e:Q10 (B)
 **Main memory performance measures.**
 
 - **Latency**: access time (from request to data) and cycle time (minimum time between requests).
@@ -818,7 +1007,7 @@ Features: zoned bit recording (more sectors on outer tracks), caches in the driv
 
 **Exam tip.** Describe disk structure, give the access time formula with a worked example, and compare HDD, SSD, optical and tape.
 
-@topic Buses, RAID, reliability, availability, dependability | c2:Q4; c2:Q9 (A); c2:Q9 (B); a3:A-III Q5
+@topic Buses, RAID, reliability, availability, dependability | c2:Q4; c2:Q9 (A); c2:Q9 (B); a3:A-III Q5; e:Q15 (A)
 **Buses (I/O interconnects).** Shared communication paths with **data lines** and **control lines** (address, commands, timing).
 
 - Types: processor-memory buses (short, fast, design-specific), I/O buses (long, standard, many devices), backplane buses.
@@ -856,6 +1045,26 @@ Features: zoned bit recording (more sectors on outer tracks), caches in the driv
 | RAID 10 (1+0) | stripe across mirrored pairs | 100% | high performance and protection |
 
 **Small write in RAID 4/5.** New parity = old parity ⊕ old data ⊕ new data: read old data and old parity, write new data and new parity (4 disk accesses) rather than reading the whole stripe.
+
+**Diagrams.**
+
+*RAID levels*
+
+```dot
+n[shape=plaintext,style="",label=<<table border="0" cellborder="0" cellspacing="14"><tr>
+<td><table border="0" cellborder="1" cellspacing="0" cellpadding="6"><tr><td colspan="3" bgcolor="#2b6cb0"><font color="white">RAID 0 (striping)</font></td></tr><tr><td bgcolor="#e8f4fd">D0</td><td bgcolor="#e8f4fd">D1</td><td bgcolor="#e8f4fd">D2</td></tr><tr><td bgcolor="#e8f4fd">D3</td><td bgcolor="#e8f4fd">D4</td><td bgcolor="#e8f4fd">D5</td></tr><tr><td>Disk 1</td><td>Disk 2</td><td>Disk 3</td></tr></table></td>
+<td><table border="0" cellborder="1" cellspacing="0" cellpadding="6"><tr><td colspan="2" bgcolor="#2b6cb0"><font color="white">RAID 1 (mirroring)</font></td></tr><tr><td bgcolor="#e8f4fd">D0</td><td bgcolor="#e6fffa">D0 copy</td></tr><tr><td bgcolor="#e8f4fd">D1</td><td bgcolor="#e6fffa">D1 copy</td></tr><tr><td>Disk 1</td><td>Disk 2</td></tr></table></td>
+<td><table border="0" cellborder="1" cellspacing="0" cellpadding="6"><tr><td colspan="4" bgcolor="#2b6cb0"><font color="white">RAID 5 (distributed parity)</font></td></tr><tr><td bgcolor="#e8f4fd">D0</td><td bgcolor="#e8f4fd">D1</td><td bgcolor="#e8f4fd">D2</td><td bgcolor="#fefcbf">P0</td></tr><tr><td bgcolor="#e8f4fd">D3</td><td bgcolor="#e8f4fd">D4</td><td bgcolor="#fefcbf">P1</td><td bgcolor="#e8f4fd">D5</td></tr><tr><td>Disk 1</td><td>Disk 2</td><td>Disk 3</td><td>Disk 4</td></tr></table></td>
+</tr></table>>];
+```
+
+*Buses*
+
+```dot
+rankdir=TB; cpu[label="CPU"];mem[label="Memory",shape=cylinder];pm[label="Processor–memory bus",style=filled,fillcolor="#2b6cb0",fontcolor=white];br[label="Bridge",fillcolor="#fefcbf",color="#b7791f"];io[label="I/O bus (PCIe, USB, SATA)",style=filled,fillcolor="#2c7a7b",fontcolor=white];
+cpu->pm[dir=both]; mem->pm[dir=both]; pm->br->io[dir=both]; io->{d[label="Disks"];n[label="Network"];g[label="Graphics"]}[dir=both];
+{rank=same;cpu;pm;mem}
+```
 
 **Exam tip.** Define the dependability terms with the availability formula and a numeric example, give the RAID table, and explain the RAID 5 small-write update and why RAID 6 exists.
 

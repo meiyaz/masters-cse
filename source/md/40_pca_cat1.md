@@ -1,4 +1,3 @@
-
 <div class="pb"></div>
 
 # 4. Parallel Computing Architecture (45125C04)
@@ -11,101 +10,65 @@
 
 ### Q1. List the different types of pipeline hazards. <span class="m">2 Marks</span>
 
-1. **Structural hazards** - two instructions need the same hardware resource in the same clock cycle (e.g., single memory port for instruction fetch and data access).
-2. **Data hazards** - an instruction depends on the result of a previous instruction still in the pipeline: **RAW** (read after write - true dependence), **WAR** (write after read) and **WAW** (write after write).
-3. **Control hazards** - caused by branches/jumps that change the PC; the next instruction to fetch is not known.
+1. **Structural** - two instructions need the same hardware in one cycle.
+2. **Data** - an instruction needs a result not yet produced: RAW, WAR, WAW.
+3. **Control** - branches change the PC, so the next instruction is unknown.
 
 ### Q2. State Amdahl's Law and write its speedup formula. <span class="m">2 Marks</span>
 
-**Amdahl's Law:** the performance improvement gained by using a faster mode of execution is **limited by the fraction of time** that faster mode can be used.
-
-**Speedup<sub>overall</sub> = 1 / [ (1 − F<sub>enhanced</sub>) + F<sub>enhanced</sub> / S<sub>enhanced</sub> ]**
-
-Example: F = 0.4, S = 10 → speedup = 1/(0.6 + 0.04) = **1.56**. Even with S → ∞, speedup ≤ 1/(1 − F).
+The gain from a faster mode is **limited by the fraction of time it can be used**.
+**Speedup = 1 / [(1 − F) + F/S]**. E.g. F = 0.4, S = 10 → 1.56.
 
 ### Q3. Define dynamic scheduling. Mention one advantage. <span class="m">2 Marks</span>
 
-**Dynamic scheduling** - the hardware **rearranges the order of instruction execution at run time** to reduce stalls, while keeping data flow and exception behaviour correct (in-order issue, **out-of-order execution and completion**; e.g., scoreboarding, Tomasulo's algorithm).
-
-**Advantage:** handles dependences not known at compile time (e.g., memory references) and tolerates unpredictable delays such as **cache misses** - other independent instructions continue to execute; code compiled for one pipeline also runs well on another.
+**Dynamic scheduling:** hardware reorders instruction execution at run time to cut stalls (in-order issue, out-of-order execution), e.g. Tomasulo.
+**Advantage:** independent instructions keep running during cache misses and unknown dependences.
 
 ### Q4. Define branch prediction. Name one dynamic scheme. <span class="m">2 Marks</span>
 
-**Branch prediction** - guessing the **outcome (taken / not taken) and target** of a branch before it is resolved, so the pipeline can keep fetching instructions along the predicted path and avoid control stalls; wrong guesses are flushed.
-
-**Dynamic schemes:** **2-bit saturating counter Branch History Table (BHT)**; also correlating (two-level) predictors, tournament predictors, Branch Target Buffer (BTB).
+**Branch prediction:** guessing a branch's outcome and target before it is resolved so fetching continues; wrong guesses are flushed.
+**Dynamic scheme:** 2-bit saturating counter branch history table.
 
 <div class="part">PART B - Answer ALL (3 × 6 = 18 Marks)</div>
 
 ### Q5 (A). Explain the quantitative principles of computer design. <span class="m">6 Marks</span>
 
-1. **Take advantage of parallelism** - at system level (multiple processors, disks), at processor level (pipelining, multiple issue - ILP), at circuit level (carry-lookahead adders, set-associative caches searching in parallel).
-
-2. **Principle of locality** - programs reuse data and instructions used recently: **temporal locality** (recently accessed items likely to be accessed again soon) and **spatial locality** (items with nearby addresses likely to be accessed soon). Rule of thumb: 90% of execution time in 10% of the code. Basis for caches and memory hierarchies.
-
-3. **Focus on the common case** - favour the frequent case over the rare one (e.g., optimise the adder for the no-overflow case); improvement in the common case gives most gain.
-
-4. **Amdahl's Law** - quantifies 3: Speedup = 1 / [(1 − F) + F/S].
-   *Example:* a web server spends 40% of time on computation; new CPU is 10× faster → speedup = 1/(0.6 + 0.4/10) = 1.56.
-
-5. **Processor performance equation**
-
-   **CPU time = Instruction Count × CPI × Clock cycle time = IC × CPI / Clock rate**
-
-   - IC - depends on ISA and compiler; CPI - on organisation and ISA; clock cycle - on hardware technology and organisation.
-   - With instruction classes: CPU clock cycles = Σ ICᵢ × CPIᵢ.
-   *Example:* FP instructions 25%, CPI<sub>FP</sub> = 4; others CPI 1.33. Average CPI = 0.25×4 + 0.75×1.33 = 2.0. If CPI<sub>FP</sub> is reduced to 2.5 → CPI = 1.625 → speedup 2.0/1.625 = 1.23.
+1. **Use parallelism** - at system level (many processors), processor level (pipelining, multiple issue) and circuit level (carry-lookahead).
+2. **Principle of locality** - temporal (reuse soon) and spatial (nearby addresses); 90% of time in 10% of code; basis of caches.
+3. **Make the common case fast.**
+4. **Amdahl's law:** Speedup = 1 / [(1 − F) + F/S]. Web server 40% compute, CPU 10× faster → 1.56.
+5. **CPU time = IC × CPI × clock cycle time**; CPI = Σ (ICᵢ/IC) × CPIᵢ.
+   *Example:* 25% FP with CPI 4, others 1.33 → CPI 2.0; FP CPI cut to 2.5 → CPI 1.625 → speedup 1.23.
 
 ### Q5 (B). Explain how computer performance is measured and reported using benchmarks. <span class="m">6 Marks</span>
 
-**Performance measures:** **execution time (response time / latency)** - time to complete one task (wall-clock or CPU time); **throughput** - tasks completed per unit time. "X is n times faster than Y" ⟺ Execution time<sub>Y</sub> / Execution time<sub>X</sub> = n. Only the time of **real programs** is a reliable measure; MIPS and MFLOPS can mislead.
+**Measures:** execution time (latency) and throughput. "X is n times faster than Y" means Time<sub>Y</sub>/Time<sub>X</sub> = n. Real program time is the only reliable measure; MIPS can mislead.
 
-**Benchmarks (in decreasing order of accuracy):**
+**Benchmarks (best to worst):** real applications → scripted applications → kernels (Linpack) → toy and synthetic programs (Dhrystone).
 
-1. **Real applications** (e.g., compilers, office software).
-2. **Modified/scripted applications** - real programs with I/O removed or scripted.
-3. **Kernels** - small key pieces of real programs (Livermore Loops, Linpack).
-4. **Toy benchmarks** (Quicksort, Sieve) and **synthetic benchmarks** (Whetstone, Dhrystone) - easy to "game", now discredited.
+**Suites:** SPEC CPU (SPECint, SPECfp), SPECpower, TPC-C, EEMBC, MLPerf.
 
-**Benchmark suites:** **SPEC CPU** (SPECint, SPECfp - integer and floating-point programs), **SPECpower**, **TPC** (TPC-C, TPC-E for transaction processing), **EEMBC** (embedded), **MLPerf** (machine learning), desktop suites (SYSmark), graphics (SPECviewperf).
-
-**Reporting results:** must be **reproducible** - list hardware, OS, compiler and flags, input data. **Summarising:** 
-
-- Arithmetic mean of times: (1/n) Σ Timeᵢ - weighted by programs' running time.
-- Weighted arithmetic mean: Σ wᵢ Timeᵢ.
-- **SPECRatio** = Time on reference machine / Time on measured machine; summarise with the **geometric mean** (ⁿ√Π SPECRatioᵢ) - ratio of geometric means is independent of the reference machine.
-
-**Example:** SPECRatios 2.0, 8.0 → geometric mean = √16 = **4.0**.
+**Reporting:** must be reproducible (hardware, OS, compiler flags). Summaries: arithmetic or weighted mean of times; **SPECRatio** = reference time / measured time, combined by the **geometric mean** (independent of the reference machine). E.g. ratios 2 and 8 → √16 = **4**.
 
 ### Q6 (A). Explain the classification of Instruction Set Architectures (ISA) with suitable examples. <span class="m">6 Marks</span>
 
-The main basis of classification is the **type of internal storage** used for operands:
+Classified by where operands are held. Code for C = A + B:
 
-**1. Stack architecture** - operands implicitly on top of stack (0-address).
-`C = A + B` → `PUSH A; PUSH B; ADD; POP C`. Examples: Burroughs B5500, JVM, HP 3000.
+1. **Stack:** PUSH A; PUSH B; ADD; POP C - JVM, B5500.
+2. **Accumulator:** LOAD A; ADD B; STORE C - 8085, PDP-8.
+3. **General-purpose registers:**
+   - **Register-memory:** LOAD R1, A; ADD R3, R1, B; STORE R3, C - x86, IBM 360.
+   - **Load-store:** LOAD R1, A; LOAD R2, B; ADD R3, R1, R2; STORE R3, C - MIPS, ARM, RISC-V.
+   - **Memory-memory:** ADD C, A, B - VAX.
 
-**2. Accumulator architecture** - one operand is the implicit accumulator (1-address).
-`LOAD A; ADD B; STORE C`. Examples: EDSAC, early Intel 8085, PDP-8.
+```dot
+rankdir=TB; node[shape=record]; {rank=same; s;a;r;l}
+s[label="{Stack|TOS (top of stack)|…|memory}"]; a[label="{Accumulator|ACC|memory}"]; r[label="{Register-memory|R1 … Rn|memory operands\nallowed}"]; l[label="{Load-store|R1 … Rn|memory only\nvia LD / ST}"];
+```
 
-**3. General-Purpose Register (GPR) architecture** - explicit register operands:
-
-- **(a) Register-memory** - one operand may be in memory: `LOAD R1, A; ADD R3, R1, B; STORE R3, C`. Examples: IBM 360, Intel 80x86, Motorola 68000.
-- **(b) Register-register (load-store)** - ALU operations only on registers; memory accessed only by load/store: `LOAD R1, A; LOAD R2, B; ADD R3, R1, R2; STORE R3, C`. Examples: MIPS, RISC-V, ARM, SPARC, PowerPC.
-- **(c) Memory-memory** - all operands may be in memory: `ADD C, A, B`. Example: VAX (not used today).
-
-<pre>
-  Stack        Accumulator      Reg-Memory        Load-Store
-  [TOS]        [ACC]            [R1..Rn] + Mem    [R1..Rn]  Mem only via LD/ST
-   ALU          ALU               ALU               ALU
-</pre>
-
-**Further classification by number of operands of ALU instructions (2 or 3) and number of memory operands (0–3):** (0, 3) load-store - MIPS, ARM; (1, 2) register-memory - x86; (2, 2)/(3, 3) memory-memory - VAX.
-
-**Trend:** since 1980 almost all new ISAs are **load-store GPR** because registers are faster than memory, easier for compilers to allocate, and give fixed-length simple instructions ideal for pipelining.
+Modern ISAs are **load-store**: registers are fast, easy for compilers and suit pipelining.
 
 ### Q6 (B). Compare Stack, Accumulator and GPR architectures. <span class="m">6 Marks</span>
-
-Code for **C = A + B**:
 
 | Stack | Accumulator | Register-memory | Load-store |
 |---|---|---|---|
@@ -116,224 +79,180 @@ Code for **C = A + B**:
 
 | Basis | Stack | Accumulator | GPR |
 |---|---|---|---|
-| Operand location | Implicit - top of stack | One implicit (ACC) + one memory | Explicit registers (and memory in reg-mem) |
-| Instruction size | Short (0-address) - high code density | Short (1-address) | Longer (2/3-address) - lower density |
-| Number of instructions | More | Moderate | Fewer per operation (reg-mem); more in load-store but simpler |
-| Memory traffic | High (stack in memory) | High (ACC is the only temporary) | **Low** - values kept in registers |
-| Compiler | Simple code generation, but cannot reuse values easily | Hard to optimise | Registers allocated by compiler; best optimisation |
-| Pipelining / ILP | Poor - every instruction uses TOS → bottleneck | Poor - single ACC | **Good** - independent registers allow parallel execution |
-| Speed | Slow | Slow | Fast (registers fastest storage) |
-| Examples | JVM, B5500 | 8085, PDP-8 | x86 (reg-mem), MIPS/ARM/RISC-V (load-store) |
+| Operands | top of stack | ACC + memory | explicit registers |
+| Instruction size | shortest | short | longer |
+| Memory traffic | high | high | **low** |
+| Compiler optimisation | hard | hard | best |
+| Pipelining | poor | poor | **good** |
+| Examples | JVM | 8085 | x86, MIPS, ARM |
 
-**Conclusion:** GPR (especially load-store) dominates modern design because registers reduce memory traffic, are faster, and enable pipelining and instruction-level parallelism; stack machines survive in virtual machines (JVM, .NET) where code density matters.
+GPR (load-store) wins because registers cut memory traffic and allow parallel execution.
 
 ### Q7 (A). Explain multiple issue processors (Superscalar and VLIW) and their working. <span class="m">6 Marks</span>
 
-**Goal:** CPI < 1 by **issuing more than one instruction per clock cycle** (IPC > 1).
+**Goal:** CPI < 1 by issuing several instructions per cycle.
 
-**1. Superscalar processors** - issue a **variable number** of instructions per cycle (e.g., 2–8), chosen **dynamically by hardware**.
+**Superscalar:** hardware issues a **variable number** of instructions each cycle; static (in-order) or dynamic (out-of-order with renaming, reservation stations, ROB). Flow: fetch several → decode/rename → dispatch → execute on many units → commit in order.
 
-- *Statically scheduled superscalar:* in-order issue; hardware checks dependences among the instructions in the issue packet and issues as many as possible.
-- *Dynamically scheduled superscalar:* out-of-order execution with Tomasulo/reservation stations, register renaming, reorder buffer and speculation (Intel Core, AMD Zen, ARM Cortex-A).
-- Working: fetch several instructions → decode → check dependences/rename → dispatch to reservation stations → execute in multiple functional units → commit in order.
+**VLIW:** the **compiler** packs independent operations into one long word; hardware issues it without checks.
 
-**2. VLIW (Very Long Instruction Word)** - the **compiler** packs several independent operations into one long instruction (e.g., 2 integer + 2 FP + 1 memory + 1 branch slot). Hardware issues the whole word without dependence checks.
-
-<pre>
-  VLIW instruction (fixed format)
- +--------+--------+--------+--------+--------+
- | Mem op | Mem op | FP op  | FP op  | Int/Br |
- +--------+--------+--------+--------+--------+
-   compiler fills slots by loop unrolling, trace/software pipelining;
-   empty slots = NOPs
-</pre>
+```stack
+# One VLIW instruction word (empty slots hold NOPs)
+Memory op 1 | Memory op 2 | FP op 1 | FP op 2 | Integer / branch
+```
 
 | Basis | Superscalar | VLIW |
 |---|---|---|
-| Scheduling | Dynamic (hardware) or static | Static (compiler) |
-| Issue width | Variable | Fixed per instruction word |
-| Hardware complexity | High (dependence check, renaming) | Low |
-| Code size | Normal | Larger (NOPs, unrolling) |
-| Binary compatibility | Yes across generations | Poor - code tied to machine width |
-| Examples | Intel Core, ARM Cortex-A, IBM POWER | TI C6x DSPs, Intel Itanium (EPIC) |
-
-**Limits:** dependences, branch mispredictions, memory latency, and the cost of hardware for wide issue.
+| Scheduling | hardware | compiler |
+| Width | variable | fixed |
+| Hardware | complex | simple |
+| Code size | normal | larger |
+| Compatibility | good | poor |
+| Examples | Intel Core, ARM | TI C6x, Itanium |
 
 ### Q7 (B). Explain the limitations of Instruction Level Parallelism (ILP). <span class="m">6 Marks</span>
 
-**Ideal processor (upper limit study):** infinite registers for renaming, perfect branch and jump prediction, perfect memory alias analysis, unlimited issue width, one-cycle latency, perfect caches. Even this processor finds only limited ILP in real programs (SPEC: about 18–150 IPC for ideal; realistic far less).
+Even an **ideal processor** (unlimited renaming, perfect prediction and alias analysis, unlimited issue) finds limited ILP; real limits are:
 
-**Practical limitations**
+1. **Window size and issue width** - checking cost grows as n²; realistic IPC 4–10.
+2. **Branch mispredictions** flush work.
+3. **Finite rename registers** bring back WAR/WAW.
+4. **Memory aliasing** - loads cannot pass unknown stores.
+5. **True dependence chains** cannot be removed.
+6. **Memory latency** (memory wall).
+7. **Power and complexity** (power wall).
+8. Deeper pipelines raise misprediction cost.
 
-1. **Window size and issue width** - the processor can examine only a limited number of instructions (window of 32–256) to find independent ones; dependence checking cost grows as n²; realistic windows give IPC of 4–10 at most.
-2. **Branch prediction accuracy** - mispredictions flush many instructions; with realistic predictors parallelism falls sharply (integer programs especially).
-3. **Finite registers for renaming** - WAR/WAW hazards reappear when rename registers run out.
-4. **Memory alias analysis** - without knowing whether two memory addresses are the same, loads cannot be moved above stores.
-5. **True data dependences (RAW)** - cannot be removed; long dependence chains limit IPC.
-6. **Memory latency and cache misses** - the **memory wall**; long-latency loads stall dependent instructions.
-7. **Power and complexity** - wide issue, large windows and speculation consume much power and area; diminishing returns per transistor (**power wall**).
-8. **Clock rate vs. pipeline depth** - deeper pipelines increase misprediction penalty.
-
-**Consequence:** after ~2005 designers shifted from exploiting more ILP to **thread-level parallelism (multithreading)** and **data-level parallelism** (SIMD, GPUs) - multicore processors.
+So after about 2005 designers turned to **multicore, multithreading and SIMD/GPUs**.
 
 <div class="part">PART C - Answer ALL (2 × 12 = 24 Marks)</div>
 
 ### Q8 (A). Explain pipeline hazards and the techniques used to resolve them in detail. <span class="m">12 Marks</span>
 
-**Pipelining** overlaps execution of instructions (IF, ID, EX, MEM, WB). Hazards prevent the next instruction from executing in its clock cycle, causing **stalls**.
-Pipeline speedup = pipeline depth / (1 + stall cycles per instruction).
+Stages IF, ID, EX, MEM, WB overlap; hazards cause stalls. Speedup = depth / (1 + stalls per instruction).
 
-**1. Structural hazards** - resource conflicts.
+**1. Structural hazards** - e.g. one memory for instructions and data:
 
-*Example:* single memory for instructions and data: a load in MEM and a fetch in IF in the same cycle.
+| Cycle | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| LOAD | IF | ID | EX | **MEM** | WB | | | |
+| I+1 | | IF | ID | EX | MEM | WB | | |
+| I+2 | | | IF | ID | EX | MEM | WB | |
+| I+3 | | | | **stall** | IF | ID | EX | MEM |
 
-<pre>
- Cycle:      1   2   3   4   5   6   7   8
- LOAD        IF  ID  EX  MEM WB
- Instr i+1       IF  ID  EX  MEM WB
- Instr i+2           IF  ID  EX  MEM WB
- Instr i+3              stall IF  ID  EX  MEM   (memory busy in cycle 4)
-</pre>
+*Structural hazard: with one memory port, I+3's fetch (IF) clashes with LOAD's MEM in cycle 4, so I+3 waits one cycle.*
 
-*Solutions:* separate **instruction and data caches** (Harvard), register file written in first half and read in second half of the cycle, duplicate or pipelined functional units.
+Fixes: separate instruction and data caches, split-cycle register file, more or pipelined units.
 
-**2. Data hazards**
+**2. Data hazards** - RAW (true), WAR and WAW (names).
 
-- **RAW** (true dependence): `ADD R1, R2, R3` → `SUB R4, R1, R5` - SUB reads R1 before ADD writes it.
-- **WAR** (anti-dependence) and **WAW** (output dependence) - only in pipelines with out-of-order completion or late reads.
+- **Forwarding:** feed results from EX/MEM or MEM/WB straight to the ALU.
 
-*Techniques:*
+| Instruction | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| ADD R1, R2, R3 | IF | ID | **EX** → | MEM | WB | |
+| SUB R4, R1, R5 | | IF | ID | **EX** (R1 forwarded) | MEM | WB |
 
-1. **Forwarding (bypassing):** results from EX/MEM and MEM/WB pipeline registers are fed back directly to ALU inputs.
+*Forwarding: ADD's ALU result goes from the EX/MEM register straight into SUB's EX stage, with no stall.*
 
-<pre>
- ADD R1,R2,R3   IF ID EX MEM WB
-                         |--forward--+
- SUB R4,R1,R5      IF ID EX MEM WB   (R1 taken from EX/MEM register)
-</pre>
+- **Stall (interlock)** for load-use:
 
-2. **Pipeline interlock (stall)** for the **load-use hazard** - a loaded value is available only after MEM:
+| Instruction | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|---|---|---|---|---|---|---|
+| LD R1, 0(R2) | IF | ID | EX | **MEM** → | WB | | |
+| DSUB R4, R1, R5 | | IF | ID | **stall** | EX | MEM | WB |
 
-<pre>
- LD  R1,0(R2)   IF ID EX MEM WB
- DSUB R4,R1,R5     IF ID stall EX MEM WB
-</pre>
+*Load-use hazard: the loaded value is ready only after MEM, so one stall is needed even with forwarding.*
 
-3. **Compiler (static) scheduling** - reorder independent instructions to fill the load delay slot.
-4. **Register renaming** (hardware or compiler) - removes WAR and WAW.
-5. **Dynamic scheduling** (scoreboard, Tomasulo) - execute independent instructions while dependent ones wait.
+- **Compiler scheduling** fills the delay slot.
+- **Register renaming** removes WAR/WAW.
+- **Dynamic scheduling** (scoreboard, Tomasulo).
 
-**3. Control hazards** - branch outcome known late (MIPS: at end of ID after optimisation; otherwise in MEM). Branch penalty = stall cycles × branch frequency.
+**3. Control hazards:**
 
-*Techniques:*
+1. Freeze the pipeline until the branch resolves.
+2. Resolve the branch in ID (1-cycle penalty).
+3. Predict not taken / taken.
+4. **Delayed branch** - compiler fills the delay slot.
+5. **Dynamic prediction** - 2-bit BHT, correlating predictors, BTB.
+6. **Speculation** with in-order commit.
 
-1. **Freeze/flush** the pipeline until the branch is resolved (simple, 1–3 cycle penalty).
-2. **Move branch decision earlier** - compute target address and test condition in ID → 1-cycle penalty.
-3. **Predict not taken** - continue fetching sequentially; flush if taken.
-4. **Predict taken** - useful when target known early.
-5. **Delayed branch** - instruction in the delay slot always executes; compiler fills it with an instruction from before the branch, from the target, or from the fall-through path.
-6. **Dynamic branch prediction** - 1-bit/2-bit BHT, correlating predictors, **BTB** for target address, return address stack.
-7. **Speculation** - execute along the predicted path and commit only when correct.
+**Example:** 30% loads, 20% of them with a dependent next instruction, 15% branches with 1-cycle penalty → CPI = 1 + 0.06 + 0.15 = **1.21**.
 
-**Performance example:** 30% loads, 20% of loads followed by dependent instruction (1 stall), branches 15% with 1-cycle penalty → CPI = 1 + 0.3×0.2×1 + 0.15×1 = **1.21**.
-
-| Hazard | Cause | Main solutions |
-|---|---|---|
-| Structural | Resource conflict | Duplicate/split resources, pipelined units |
-| Data (RAW) | True dependence | Forwarding, stall, compiler scheduling, dynamic scheduling |
-| Data (WAR/WAW) | Name dependence | Register renaming, in-order write |
-| Control | Branches | Early resolution, prediction, delayed branch, speculation |
+| Hazard | Solutions |
+|---|---|
+| Structural | duplicate or split resources |
+| RAW | forwarding, stall, scheduling |
+| WAR/WAW | renaming |
+| Control | early resolution, prediction, delayed branch, speculation |
 
 ### Q8 (B). Describe the implementation of the basic five-stage pipeline and explain how multicycle (floating-point) operations are handled in the pipeline. <span class="m">12 Marks</span>
 
-**A. Five-stage MIPS/RISC pipeline**
+**A. Five-stage pipeline:**
 
-<pre>
-     +-----+   IF/ID  +-----+  ID/EX  +-----+  EX/MEM  +-----+  MEM/WB  +-----+
- PC->| IF  |--[reg]-->| ID  |--[reg]->| EX  |--[reg]-->| MEM |--[reg]-->| WB  |
-     |Icache        |  |Regs |         | ALU |          |Dcache|         |Regs |
-     +-----+          +-----+         +-----+          +-----+          +-----+
-       ^ PC+4 / branch target from ID
-</pre>
+```dot
+rankdir=LR; node[shape=box]; pc[label="PC",shape=circle];
+IF[label="IF\nI-cache"];ID[label="ID\nregister read"];EX[label="EX\nALU"];MEM[label="MEM\nD-cache"];WB[label="WB\nregister write"];
+r1[label="IF/ID",shape=rect,style=filled,fillcolor="#4a5568",fontcolor=white,width=0.2,height=1.2,fontsize=9];r2[label="ID/EX",shape=rect,style=filled,fillcolor="#4a5568",fontcolor=white,width=0.2,height=1.2,fontsize=9];r3[label="EX/MEM",shape=rect,style=filled,fillcolor="#4a5568",fontcolor=white,width=0.2,height=1.2,fontsize=9];r4[label="MEM/WB",shape=rect,style=filled,fillcolor="#4a5568",fontcolor=white,width=0.2,height=1.2,fontsize=9];
+pc->IF->r1->ID->r2->EX->r3->MEM->r4->WB;
+```
 
-1. **IF (Instruction Fetch):** IR ← Mem[PC]; NPC ← PC + 4.
-2. **ID (Decode / Register fetch):** A ← Regs[rs]; B ← Regs[rt]; Imm ← sign-extended immediate; branch condition and target computed here (optimised design).
-3. **EX (Execute / effective address):** ALU operation - memory reference: ALUOutput ← A + Imm; register-register: A op B; register-immediate: A op Imm.
-4. **MEM (Memory access):** load: LMD ← Mem[ALUOutput]; store: Mem[ALUOutput] ← B.
-5. **WB (Write back):** Regs[rd] ← ALUOutput or LMD.
+1. **IF:** IR ← Mem[PC]; NPC ← PC + 4.
+2. **ID:** read registers, sign-extend immediate, resolve branches.
+3. **EX:** ALU operation or address = A + Imm.
+4. **MEM:** load or store.
+5. **WB:** write the result to the register file.
 
-**Pipeline registers** (IF/ID, ID/EX, EX/MEM, MEM/WB) carry data and control signals from one stage to the next, so each stage works on a different instruction. Control is decoded in ID and passed along. **Hazard detection unit** in ID inserts stalls for load-use; **forwarding unit** selects ALU inputs from EX/MEM or MEM/WB.
+Pipeline registers carry data and control between stages; a **hazard detection unit** stalls load-use cases and a **forwarding unit** picks ALU inputs. Ideal CPI = 1.
 
-<pre>
- Clock:    1   2   3   4   5   6   7   8   9
- I1        IF  ID  EX  MEM WB
- I2            IF  ID  EX  MEM WB
- I3                IF  ID  EX  MEM WB
- I4                    IF  ID  EX  MEM WB
- I5                        IF  ID  EX  MEM WB     (ideal CPI = 1)
-</pre>
-
-**B. Multicycle (floating-point) operations**
-
-FP operations cannot finish in one short clock cycle. The EX stage is replaced by several functional units:
+**B. Multicycle FP operations** - EX is replaced by several units:
 
 | Unit | Latency | Initiation interval |
 |---|---|---|
-| Integer ALU | 0 (result next cycle) | 1 |
-| FP adder (pipelined, A1–A4) | 3 | 1 |
-| FP/integer multiplier (pipelined, M1–M7) | 6 | 1 |
-| FP divider (not pipelined) | 24 | 25 |
-| Data memory (loads) | 1 | 1 |
+| Integer ALU | 0 | 1 |
+| FP add (A1–A4) | 3 | 1 |
+| Multiply (M1–M7) | 6 | 1 |
+| Divide (unpipelined) | 24 | 25 |
+| Load | 1 | 1 |
 
-<pre>
-              +--> EX (integer) ------------------+
- IF -> ID ----+--> M1 M2 M3 M4 M5 M6 M7 (FP mul) -+--> MEM -> WB
-              +--> A1 A2 A3 A4 (FP add) ----------+
-              +--> DIV (24 cycles, unpipelined) --+
-</pre>
+```dot
+rankdir=LR; IF->ID; ID->EX[label=""]; ID->M[label=""]; ID->A; ID->D;
+EX[label="EX (integer, 1 cycle)"];M[label="M1 … M7 (FP multiply)"];A[label="A1 … A4 (FP add)"];D[label="DIV (24 cycles, not pipelined)",fillcolor="#fff5f5",color="#c53030"];
+{EX;M;A;D}->MEM->WB;
+```
 
-**New problems and how they are handled**
+**Problems and solutions:**
 
-1. **Structural hazards on the unpipelined divider** - a new divide must wait; detected in ID.
-2. **Varying latencies → several register writes in the same cycle** (WB port conflict). Solution: track use of the write port with a **shift register (reservation bit vector)** in ID; stall the instruction at issue if its WB cycle is taken.
-3. **More RAW stalls** - longer latencies (e.g., `MUL.D F0,…` then `ADD.D F2,F0,…` waits 6 cycles). Solved by forwarding and compiler scheduling.
-4. **WAW hazards** - instructions complete out of order: e.g., `DIV.D F0,…` (long) followed by `L.D F0,…` (short) - the load could write first, then be overwritten. Solution: detect in ID and stall the later instruction, or cancel the earlier write.
-5. **Out-of-order completion → imprecise exceptions** - an earlier long instruction may raise an exception after a later one has finished. Solutions: (a) accept imprecise exceptions (old FP units); (b) buffer results until all earlier instructions complete - **history file / future file**; (c) **reorder buffer** - commit in order (used with speculation); (d) issue only when earlier instructions are known not to cause exceptions.
+1. **Divider busy** → structural stall in ID.
+2. **Several writes in one cycle** → reserve the WB port with a shift register; stall at issue.
+3. **Longer RAW stalls** → forwarding and scheduling.
+4. **WAW** (short op finishing before a long one to the same register) → stall the later one or cancel the earlier write.
+5. **Imprecise exceptions** from out-of-order completion → history/future file, **reorder buffer**, or issue only when safe.
 
-**Hazard checks in ID (before issue):** structural (unit and WB port free?), RAW (source registers not destinations of instructions in the FP pipelines?), WAW (no earlier instruction still writing the same destination?).
-
-**Example - MIPS R4000** uses an 8-stage pipeline with these FP units.
+Checks in ID: unit and WB port free, no RAW, no WAW.
 
 ### Q9 (A). Explain Tomasulo's algorithm for dynamic scheduling. <span class="m">12 Marks</span>
 
-Developed by Robert Tomasulo for the IBM 360/91 FP unit. Goals: **out-of-order execution**, minimise **RAW** stalls by tracking when operands are available, and eliminate **WAR and WAW** hazards by **register renaming** in hardware.
+Designed for the IBM 360/91: **out-of-order execution**, RAW handled by waiting for operands, WAR/WAW removed by **register renaming**.
 
-**Hardware structure**
+```dot
+rankdir=TB; iq[label="Instruction queue (in-order issue)"];
+lb[label="Load buffers"];ra[label="Reservation stations\nFP add (Add1–3)"];rm[label="Reservation stations\nFP mult (Mult1–2)"];sb[label="Store buffers"];
+fa[label="FP adders",shape=invhouse,fillcolor="#fefcbf",color="#b7791f"];fm[label="FP multipliers",shape=invhouse,fillcolor="#fefcbf",color="#b7791f"];
+cdb[label="Common Data Bus (CDB)",shape=box,style=filled,fillcolor="#2b6cb0",fontcolor=white,width=6];
+rf[label="FP registers (with Qi tags)",fillcolor="#e6fffa",color="#2c7a7b"];mem[label="Memory",shape=cylinder];
+iq->{lb;ra;rm;sb}; rf->{ra;rm;sb}[style=dashed]; ra->fa; rm->fm; {fa;fm}->cdb; mem->lb; lb->cdb; sb->mem; cdb->{rf}[penwidth=2]; cdb->{ra;rm;sb}[style=dotted,color="#2b6cb0"];
+```
 
-<pre>
-               Instruction queue (FIFO, in-order issue)
-                         |
-     +-------------------+-------------------+
-     v                   v                   v
- Load buffers     Reservation stations   Reservation stations
- (Load1..3)        FP Add (Add1..3)       FP Mult (Mult1..2)     Store buffers
-     |                   |                   |                       ^
-     |                FP adders          FP multipliers              |
-     |                   |                   |                       |
- ====+===================+===================+===== Common Data Bus (CDB) ===
-                                                       |
-                                              FP register file (with Qi tags)
-</pre>
+**Reservation station fields:** Op, **Vj, Vk** (values), **Qj, Qk** (producer tags, 0 = ready), A (address), Busy. **Register status Qi:** station that will write the register.
 
-**Reservation station fields:** **Op** (operation), **Vj, Vk** (values of source operands), **Qj, Qk** (tags of the reservation stations that will produce the operands; 0 = value ready), **A** (address for loads/stores), **Busy**. **Register status Qi:** tag of the station that will write the register (0 = none).
+**Steps:**
 
-**Three steps**
+1. **Issue:** if a station is free, send the instruction; copy ready values to Vj/Vk or producer tags to Qj/Qk; set the destination's Qi to this station (renaming).
+2. **Execute:** when Qj = Qk = 0, run (RAW resolved here).
+3. **Write result:** broadcast value and tag on the CDB; all waiting stations and registers take it.
 
-1. **Issue** - take the next instruction from the queue (in order). If a matching reservation station is free, put it there; if source operands are in registers, copy their **values** to Vj/Vk; otherwise record the **producing station tag** in Qj/Qk. Set the destination register's Qi to this station → **renaming** (later instructions refer to the station, not the register name - removes WAR/WAW). If no station is free → structural stall.
-2. **Execute** - when both operands are available (Qj = Qk = 0), start execution. Loads/stores: compute address, wait for memory. RAW hazards are resolved by waiting here.
-3. **Write result** - when finished, broadcast result and tag on the **CDB**; every reservation station and register whose Qj/Qk/Qi equals that tag picks up the value at once; the station is freed.
-
-**Example**
+**Example:**
 
 ```
 L.D   F6, 32(R2)
@@ -344,64 +263,44 @@ DIV.D F10, F0, F6
 ADD.D F6, F8, F2
 ```
 
-State when MUL.D is still executing:
+| Station | Op | Vj | Vk | Qj |
+|---|---|---|---|---|
+| Add2 | ADD | M(A2)−M(A1) | M(A2) | - |
+| Mult1 | MUL | M(A2) | Regs[F4] | - |
+| Mult2 | DIV | | M(A1) | Mult1 |
 
-| Station | Busy | Op | Vj | Vk | Qj | Qk |
-|---|---|---|---|---|---|---|
-| Add1 | no (SUB done) | | | | | |
-| Add2 | yes | ADD | M(A2)−M(A1) | M(A2) | - | - |
-| Mult1 | yes | MUL | M(A2) | Regs[F4] | - | - |
-| Mult2 | yes | DIV | | M(A1) | **Mult1** | - |
+- **WAR on F6:** DIV copied old F6 at issue, so ADD can write F6 first.
+- **RAW:** DIV waits for Mult1 on the CDB.
 
-Register status: F0 ← Mult1, F6 ← Add2, F10 ← Mult2.
-
-- **WAR on F6:** ADD.D writes F6 while DIV.D needs old F6 - DIV.D already copied the value M(A1) at issue, so ADD.D can finish first. Hazard removed by renaming.
-- **RAW:** DIV.D waits in Mult2 for Mult1's result via CDB.
-
-**Advantages:** distributed hazard detection (reservation stations), elimination of WAR/WAW, out-of-order execution hides latencies, dynamic loop unrolling (iterations overlap using different stations). **Drawbacks:** complex hardware, single CDB is a bottleneck, imprecise exceptions - fixed by adding a **reorder buffer (ROB)** for speculation and in-order commit.
+**Pros:** distributed hazard detection, no WAR/WAW stalls, hides latency. **Cons:** complex, one CDB, imprecise exceptions (fixed by a **reorder buffer**).
 
 ### Q9 (B). Discuss hardware-based speculation and dynamic branch prediction techniques with suitable examples. <span class="m">12 Marks</span>
 
-**A. Dynamic branch prediction**
+**A. Dynamic branch prediction:**
 
-1. **1-bit Branch History Table (BHT)** - a small table indexed by low-order PC bits; each entry records last outcome. Problem: a loop branch mispredicts **twice** per loop execution (at exit and at re-entry).
+1. **1-bit BHT** - remembers the last outcome; a loop branch mispredicts twice per loop.
+2. **2-bit counter** - changes prediction only after two misses.
 
-2. **2-bit saturating counter** - prediction changes only after two consecutive mispredictions.
+```dot
+rankdir=LR; node[shape=circle,width=1,fixedsize=true,fontsize=11];
+s11[label="11\nstrong T",fillcolor="#c6f6d5",color="#2f855a"];s10[label="10\nweak T",fillcolor="#c6f6d5",color="#2f855a"];s01[label="01\nweak NT",fillcolor="#fed7d7",color="#c53030"];s00[label="00\nstrong NT",fillcolor="#fed7d7",color="#c53030"];
+s11->s11[label="T"]; s11->s10[label="NT"]; s10->s11[label="T"]; s10->s01[label="NT"]; s01->s10[label="T"]; s01->s00[label="NT"]; s00->s01[label="T"]; s00->s00[label="NT"];
+```
+*Green states predict taken, red states predict not taken. Two wrong guesses in a row are needed to change the prediction.*
 
-<pre>
-        T             T             T
-  +-----------+ --> +-----------+     +-----------+ --> +-----------+
-  | 11 Strong |     | 10 Weak   | NT  | 01 Weak   |     | 00 Strong |
-  |  Taken    | <-- |  Taken    |---->| Not taken | <-- | Not taken |
-  +-----------+ NT  +-----------+ <-- +-----------+ NT  +-----------+
-   predict T         predict T    T   predict NT        predict NT
-</pre>
+   A 10-iteration loop mispredicts once. Accuracy 82–99%.
+3. **Correlating (m, n) predictors** - the last m branch outcomes select an n-bit counter; catches `if (aa==2)…; if (bb==2)…; if (aa!=bb)…`. gshare XORs history with PC.
+4. **Tournament predictors** - a selector chooses between global and local predictors (Alpha 21264).
+5. **Branch target buffer** - PC → target, so the target is fetched next cycle; **return address stack** for returns.
 
-   Loop of 10 iterations: only 1 misprediction per execution (the exit). Accuracy 82–99% on SPEC.
+**B. Hardware speculation:** execute instructions along the predicted path and undo if wrong, using dynamic scheduling plus a **reorder buffer (ROB)** that holds finished, uncommitted results.
 
-3. **Correlating (two-level) predictors (m, n)** - use the outcome of the last m branches (global history register) to select one of 2<sup>m</sup> n-bit predictors. Captures relations like:
-   `if (aa == 2) aa = 0; if (bb == 2) bb = 0; if (aa != bb) …` - third branch depends on the first two.
-   A (2, 2) predictor with 1K entries outperforms a 2-bit BHT with unlimited entries. **gshare** XORs global history with PC.
+```dot
+rankdir=LR; q[label="Instruction\nqueue"];rs[label="Reservation\nstations"];fu[label="Functional\nunits",fillcolor="#fefcbf",color="#b7791f"];cdb[label="CDB"];rob[label="Reorder buffer\n(in order, head = commit)",fillcolor="#e6fffa",color="#2c7a7b"];rm[label="Registers /\nmemory",shape=cylinder];
+q->rs->fu->cdb->rob->rm[label=""]; cdb->rs[style=dashed];
+```
 
-4. **Tournament predictors** - combine a global predictor and a local predictor; a selector (2-bit counter per entry) chooses the one that has been more accurate (Alpha 21264). **TAGE** predictors in modern CPUs use several history lengths.
-
-5. **Branch Target Buffer (BTB)** - cache of PC → predicted target, looked up in IF so the target is fetched in the next cycle with zero penalty when correct. **Return address stack** predicts procedure returns.
-
-**B. Hardware-based speculation** - fetch, issue **and execute** instructions along the predicted path as if the prediction were correct, then undo if wrong. Combines (1) dynamic branch prediction, (2) speculation, (3) dynamic scheduling (Tomasulo).
-
-**Key addition: Reorder Buffer (ROB)** - holds results of instructions that have finished but not yet **committed**. Fields: instruction type, destination, value, ready. Register renaming now uses ROB entries.
-
-**Four steps**
-
-1. **Issue** - if a reservation station and a ROB slot are free, issue; operands from registers or ROB.
-2. **Execute** - when operands are ready.
-3. **Write result** - broadcast on CDB to reservation stations and ROB.
-4. **Commit** - when the instruction reaches the **head of the ROB** and its result is ready: write register/memory and remove. If it is a **mispredicted branch**, **flush the ROB** and restart at the correct address. Exceptions are taken only at commit → **precise exceptions**.
-
-<pre>
- Instr queue -> [Reservation stations] -> FUs -> CDB -> [ ROB (in-order) ] -> Registers/Memory
-                                                          head = commit point
-</pre>
+**Steps:** issue (needs a station and a ROB slot) → execute → write result → **commit** at the ROB head. A mispredicted branch at commit **flushes** the ROB; exceptions are taken at commit, so they are **precise**.
 
 **Example:**
 
@@ -410,9 +309,9 @@ Loop: L.D    F0, 0(R1)
       MUL.D  F4, F0, F2
       S.D    F4, 0(R1)
       DADDIU R1, R1, #-8
-      BNE    R1, R2, Loop    ; predicted taken
+      BNE    R1, R2, Loop
 ```
 
-With speculation, instructions of the **next iteration** (L.D, MUL.D) are issued and executed before BNE resolves. If the prediction was correct, they commit in order; if BNE was actually not taken, the ROB entries after BNE are discarded and fetching resumes after the loop - no register or memory has been wrongly changed.
+The next iteration's L.D and MUL.D run before BNE resolves; if the guess was wrong, their ROB entries are discarded.
 
-**Benefits:** more ILP (crossing branches), precise exceptions, memory disambiguation (loads speculatively bypass stores). **Costs:** complex hardware, power used by wrongly executed instructions, need for accurate predictors. Used in all modern high-performance processors (Intel Core, AMD Zen, ARM Cortex-A7x).
+**Benefits:** more ILP across branches, precise exceptions, speculative loads. **Costs:** complexity and wasted power on wrong paths.

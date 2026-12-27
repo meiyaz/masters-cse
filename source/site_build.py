@@ -9,10 +9,11 @@ SUBJ = {
  '3': ('iot', 'IoT Architecture', 'IoT', '45125C09'),
  '4': ('pca', 'Parallel Computing Architecture', 'PCA', '45125C04'),
  '5': ('oose', 'Object-Oriented Software Engineering', 'OOSE', '45125C01'),
- '6': ('or', 'Operations Research', 'OR', ''),
+ '6': ('or', 'Operations Research', 'OR', '45125B01'),
 }
 
 def paper_key(h2):
+    if 'Semester Exam' in h2: return 'ESE'
     if re.search(r'CAT-II', h2): return 'CAT-II'
     if re.search(r'CAT-I\b', h2): return 'CAT-I'
     m = re.search(r'Assignment[- ](I{1,3}|\d)\b', h2)
@@ -115,15 +116,16 @@ def expand_ref(p, line):
     return '\n'.join(out)
 
 for p in papers:
-    if p['key'].startswith('A-'):
+    if p['key'].startswith('A-') or p['key'] == 'ESE':
         p['md'] = '\n'.join(expand_ref(p, l) if l.startswith('<div class="ref">') else l for l in p['md'].split('\n'))
 
 # ---------- render ----------
 def md2html(md):
+    import diag; md = diag.preprocess(md)
     r = subprocess.run(['pandoc', '-f', 'markdown+pipe_tables+raw_html+hard_line_breaks-smart', '-t', 'html5'], input=md.encode(), capture_output=True)
     return r.stdout.decode()
 
-PAPER_LABEL = {'CAT-I': 'CAT-I', 'CAT-II': 'CAT-II', 'A-I': 'Assignment I', 'A-II': 'Assignment II', 'A-III': 'Assignment III'}
+PAPER_LABEL = {'CAT-I': 'CAT-I', 'CAT-II': 'CAT-II', 'A-I': 'Assignment I', 'A-II': 'Assignment II', 'A-III': 'Assignment III', 'ESE': 'Semester Exam'}
 CSS = open('/home/claude/work/site_style.css').read()
 
 nav = []; sections = []; pdfjobs = []
@@ -135,6 +137,7 @@ for p in papers:
     body_md = p['md'].split('\n', 1)[1]
     head = f"## {sname}{' (' + scode + ')' if scode else ''} - {label}"
     h = md2html(head + '\n\n' + body_md)
+    import abbr; h = ''.join(abbr.expand(sid, x) for x in re.split(r'(?=<h3)', h))
     fname = f"{sabbr}_{label.replace(' ', '_')}.pdf"
     p.update(pid=pid, label=label, html=h, pdf=fname, sname=sname, sabbr=sabbr)
     sections.append(p)

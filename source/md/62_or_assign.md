@@ -7,9 +7,7 @@
 
 ### A1 Q1. Hens problem - formulate as LPP. <span class="m a">Assignment</span>
 
-<div class="fix">Not answered in the original PDF.</div>
-
-Old hens cost ₹2, young hens ₹5; old hens lay 3 eggs/week, young 5 eggs/week; each egg worth **39 paise** (as printed; standard textbook version uses 30 paise); feed ₹1 per hen per week; budget ₹80; at most 20 hens; weekly profit must exceed ₹6.
+Data: old hen ₹2, young ₹5; 3 and 5 eggs/week; egg 39 paise (as printed); feed ₹1/hen/week; budget ₹80; at most 20 hens; profit > ₹6/week.
 
 **Variables:** x₁ = number of old hens, x₂ = number of young hens.
 
@@ -22,7 +20,7 @@ subject to
 - 0.17x₁ + 0.95x₂ ≥ 6 (profit more than ₹6 per week)
 - x₁, x₂ ≥ 0 (integers)
 
-*(With 30 paise per egg: Z = −0.1x₁ + 0.5x₂, profit constraint 0.5x₂ − 0.1x₁ ≥ 6.)* For the printed data, the optimum is x₁ = 0, x₂ = 16, profit ₹15.20/week.
+Optimum: x₁ = 0, x₂ = 16, profit ₹15.20/week.
 
 ### A1 Q2. Products P1 (₹2) and P2 (₹3) on machines G and H - formulate and solve graphically. <span class="m a">Assignment</span>
 
@@ -30,22 +28,12 @@ subject to
 
 Max Z = 2x₁ + 3x₂; x₁ + x₂ ≤ 400; 2x₁ + x₂ ≤ 600; x₁, x₂ ≥ 0.
 
-Lines: x₁ + x₂ = 400 through (400, 0), (0, 400); 2x₁ + x₂ = 600 through (300, 0), (0, 600). Intersection: x₁ = 200, x₂ = 200.
+Lines: x₁ + x₂ = 400 through (400, 0), (0, 400); 2x₁ + x₂ = 600 through (300, 0), (0, 600); they meet at (200, 200).
 
-<pre>
- x2 ^
- 600 *  (2x1 + x2 = 600 starts here)
-     | \
- 400 *D  \               D = (0,400) on x1 + x2 = 400
-     |  .  \
-     |    .  \
- 200 +      * C(200,200)  (intersection of the two lines)
-     | FEAS.  \ .
-     | REGION  \   .
-     +----------*-----*-----> x1
-     O         B(300)  (400)
-   Feasible region = polygon O-B-C-D
-</pre>
+```plot
+lp([(1,1,400,'<=','x₁ + x₂ = 400'),(2,1,600,'<=','2x₁ + x₂ = 600'),(1,0,0,'>=','x₁ = 0'),(0,1,0,'>=','x₂ = 0')],(-10,450),(-10,650),
+   pts=[(0,0,'O'),(300,0,'B(300, 0)'),(200,200,'C(200, 200)'),(0,400,'D(0, 400)')],opt=(0,400))
+```
 
 | Corner | Z = 2x₁ + 3x₂ |
 |---|---|
@@ -64,33 +52,19 @@ Lines: x₁ + x₂ = 400 through (400, 0), (0, 400); 2x₁ + x₂ = 600 through 
 
 **(ii) Max Z = 2x₁ + 3x₂, x₁ − x₂ ≤ 2, x₁ + x₂ ≥ 4, x₁, x₂ ≥ 0**
 
-<div class="fix">Not answered in the original PDF. This problem has an <b>unbounded solution</b>.</div>
-
 Lines: x₁ − x₂ = 2 through (2, 0), (0, −2); x₁ + x₂ = 4 through (4, 0), (0, 4). Intersection: x₁ = 3, x₂ = 1.
 
-<pre>
- x2 ^
-    |   FEASIBLE REGION        /
-    |   (open upwards,        /  x1 - x2 = 2
-    |    no upper limit)     /
-  4 *                       /
-    |  \                   /
-    |     \  x1+x2=4      /
-    |        \           /
-  1 +           * (3,1) /
-    +-----------+--*---+------> x1
-                2  3   4
-   Region lies above x1 + x2 = 4 and left of x1 - x2 = 2.
-</pre>
+```plot
+lp([(1,-1,2,'<=','x₁ − x₂ = 2'),(1,1,4,'>=','x₁ + x₂ = 4'),(1,0,0,'>=','x₁ = 0'),(0,1,0,'>=','x₂ = 0')],(-0.2,6),(-0.2,6),pts=[(3,1,'(3, 1)'),(0,4,'(0, 4)')])
+ax.text(1.2,4.5,'Feasible region is unbounded\n(open upwards)',fontsize=9)
+```
 
-The feasible region (above x₁ + x₂ = 4, left/above x₁ − x₂ = 2) is **unbounded**: e.g., the points (0, k) for any k ≥ 4 are feasible and Z = 3k → ∞. Corner points (0, 4) → 12 and (3, 1) → 9 do not give a maximum.
-**Conclusion: unbounded solution - Z has no finite maximum.**
+The feasible region is open upwards: (0, k) is feasible for every k ≥ 4 and Z = 3k → ∞.
+**Unbounded solution - no finite maximum.**
 
 ### A1 Q4. Simplex: Minimise Z = x₁ − 3x₂ + 2x₃ subject to 3x₁ − x₂ + 2x₃ ≤ 7, −2x₁ + 4x₂ ≤ 12, −4x₁ + 3x₂ + 8x₃ ≤ 10, x ≥ 0. <span class="m a">Assignment</span>
 
-<div class="ok">The original answer (Min Z = −11 at (4, 5, 0)) is correct. Full tables below.</div>
-
-Convert: Max Z* = −Z = −x₁ + 3x₂ − 2x₃. Add slacks s₁, s₂, s₃.
+Max Z\* = −Z = −x₁ + 3x₂ − 2x₃; add slacks s₁, s₂, s₃.
 
 **Initial table**
 
@@ -135,8 +109,6 @@ All Z<sub>j</sub> − C<sub>j</sub> ≥ 0 → optimal. **x₁ = 4, x₂ = 5, x�
 
 ### A1 Q7. Non-degenerate BFS by (i) NWCR (ii) LCM (iii) VAM (5 origins × 4 destinations). <span class="m a">Assignment</span>
 
-<div class="fix">Not answered in the original PDF.</div>
-
 | | D1 | D2 | D3 | D4 | Supply |
 |---|---|---|---|---|---|
 | O1 | 10 | 20 | 5 | 7 | 10 |
@@ -170,8 +142,6 @@ Cost = 0×10 + 1×20 + 10×10 + 3×50 + 9×20 + 5×30 + 7×10 = 0 + 20 + 100 + 1
 
 ### A1 Q8. IBFS by (i) NWCR (ii) LCM (iii) VAM (S1–S3 × D1–D4). <span class="m a">Assignment</span>
 
-<div class="fix">Not answered in the original PDF. Supply = 70 + 55 + 70 = 195; demand = 85 + 35 + 50 + 45 = 215 → <b>unbalanced</b>; add dummy source S4 with supply 20 and zero costs.</div>
-
 | | D1 | D2 | D3 | D4 | Supply |
 |---|---|---|---|---|---|
 | S1 | 6 | 1 | 9 | 3 | 70 |
@@ -185,7 +155,6 @@ Cost = 420 + 165 + 175 + 10 + 180 + 175 + 0 = **₹1125**.
 
 **(ii) LCM** (zero-cost dummy cells taken first): (S4, D1) = 20; (S1, D2) = 35; (S2, D3) = 50; (S1, D4) = 35; (S3, D4) = 10; (S3, D1) = 60; (S2, D1) = 5.
 Cost = 0 + 35 + 100 + 105 + 70 + 600 + 55 = **₹965**.
-*(If your textbook fills the dummy row last, LCM gives a different total; state the rule you follow.)*
 
 **(iii) VAM**
 
@@ -198,15 +167,13 @@ Cost = 0 + 35 + 100 + 105 + 70 + 600 + 55 = **₹965**.
 | 5 | S2 3, **S3 3** (tie → least cost 7) | D1 1, D4 1 | (S3, D4) | 10 |
 | 6 | only D1 left | | (S2, D1), (S3, D1) | 5, 60 |
 
-Cost = 0 + 35×1 + 50×2 + 35×3 + 10×7 + 5×11 + 60×10 = 35 + 100 + 105 + 70 + 55 + 600 = **₹965** (7 allocations ✔). (MODI improves this to the optimum ₹960.)
+Cost = 0 + 35×1 + 50×2 + 35×3 + 10×7 + 5×11 + 60×10 = 35 + 100 + 105 + 70 + 55 + 600 = **₹965** (7 allocations ✔).
 
 ### A1 Q9. VAM (4 factories × 6 warehouses). <span class="m a">Assignment</span>
 
 <div class="ref">Same as <b>CAT-I Q9 (A)</b>: VAM cost = <b>₹112</b> (optimal).</div>
 
 ### A1 Q10. Solve the assignment problem (machines A–D, operators I–IV). <span class="m a">Assignment</span>
-
-<div class="fix">Not answered in the original PDF.</div>
 
 | | I | II | III | IV |
 |---|---|---|---|---|
@@ -233,7 +200,7 @@ Cost = 0 + 35×1 + 50×2 + 35×3 + 10×7 + 5×11 + 60×10 = 35 + 100 + 105 + 70 
 | C | 8 | 5 | **[0]** | ×0 |
 | D | **[0]** | 6 | 3 | 2 |
 
-**Step 3 - assignment:** Row A has a single zero → A–II; row D single zero → D–I (cross out B–I); column III single zero → C–III (cross out C–IV); B–IV. Four assignments = order of matrix → optimal.
+**Step 3 - assignment:** A–II, D–I (cross B–I), C–III (cross C–IV), B–IV. Four assignments = order 4 → optimal.
 
 | Machine | Operator | Cost |
 |---|---|---|
@@ -276,19 +243,17 @@ Cost = 0 + 35×1 + 50×2 + 35×3 + 10×7 + 5×11 + 60×10 = 35 + 100 + 105 + 70 
 
 ### A2 Q7. Minimise z = y₁ + y₂ + … + yₙ subject to y₁·y₂·…·yₙ = b, yⱼ ≥ 0 (factorise b into n factors with minimum sum). <span class="m a">Assignment</span>
 
-<div class="small">The question as printed reads "y1, y2, …, yn = b"; the intended constraint is the product y₁y₂…yₙ = b.</div>
-
-**Stages:** j = 1, …, n (choose yⱼ). **State:** the quantity still to be factorised. Let fₙ(b) = minimum sum when b is split into n factors.
+Let fₙ(b) = minimum sum when b is split into n factors (stage j chooses yⱼ; state = amount left to factorise).
 
 **Recursive relation:** fₙ(b) = min over 0 < z ≤ b { z + f<sub>n−1</sub>(b/z) }, with f₁(b) = b.
 
-**n = 2:** f₂(b) = min { z + b/z }. d/dz: 1 − b/z² = 0 → z = √b (second derivative 2b/z³ > 0 → minimum). So f₂(b) = √b + √b = **2b<sup>1/2</sup>**, y₁ = y₂ = √b.
+**n = 2:** f₂(b) = min { z + b/z }; 1 − b/z² = 0 → z = √b → f₂(b) = **2b<sup>1/2</sup>**.
 
-**n = 3:** f₃(b) = min { z + f₂(b/z) } = min { z + 2(b/z)<sup>1/2</sup> }. d/dz: 1 − b<sup>1/2</sup> z<sup>−3/2</sup> = 0 → z = b<sup>1/3</sup>. f₃(b) = b<sup>1/3</sup> + 2(b<sup>2/3</sup>)<sup>1/2</sup> = **3b<sup>1/3</sup>**.
+**n = 3:** f₃(b) = min { z + 2(b/z)<sup>1/2</sup> } → z = b<sup>1/3</sup> → f₃(b) = **3b<sup>1/3</sup>**.
 
-**Induction:** assume f<sub>m</sub>(b) = m b<sup>1/m</sup>. Then f<sub>m+1</sub>(b) = min { z + m (b/z)<sup>1/m</sup> }; derivative 1 − b<sup>1/m</sup> z<sup>−1/m − 1</sup> = 0 → z = b<sup>1/(m+1)</sup> → f<sub>m+1</sub>(b) = b<sup>1/(m+1)</sup> + m b<sup>1/(m+1)</sup> = (m + 1) b<sup>1/(m+1)</sup>.
+**By induction:** if f<sub>m</sub>(b) = m b<sup>1/m</sup>, minimising z + m(b/z)<sup>1/m</sup> gives z = b<sup>1/(m+1)</sup> and f<sub>m+1</sub>(b) = (m + 1) b<sup>1/(m+1)</sup>.
 
-**Result:** y₁ = y₂ = … = yₙ = **b<sup>1/n</sup>**, minimum value **z = n·b<sup>1/n</sup>**. (Example: b = 64, n = 3 → each factor 4, minimum sum 12.)
+**Result:** y₁ = y₂ = … = yₙ = **b<sup>1/n</sup>**, minimum value **z = n·b<sup>1/n</sup>**.
 
 ### A2 Q8. Solve the LPP by dynamic programming: Max Z = 4x₁ + 14x₂. <span class="m a">Assignment</span>
 
@@ -296,21 +261,14 @@ Cost = 0 + 35×1 + 50×2 + 35×3 + 10×7 + 5×11 + 60×10 = 35 + 100 + 105 + 70 
 
 ### A2 Q9. (i) Three time estimates in PERT; (ii) assumptions in PERT; (iii) CPM vs PERT. <span class="m a">Assignment</span>
 
-**(i) Three time estimates**
+**(i) Three time estimates:** optimistic t₀ (shortest, all goes well), most likely t<sub>m</sub> (normal conditions), pessimistic t<sub>p</sub> (longest, things go wrong). t<sub>e</sub> = (t₀ + 4t<sub>m</sub> + t<sub>p</sub>)/6, σ = (t<sub>p</sub> − t₀)/6.
 
-- **Optimistic time (t₀ or a):** shortest possible time if everything goes exceptionally well (probability ≈ 1%).
-- **Most likely time (t<sub>m</sub> or m):** time the activity would take most often under normal conditions (mode of the distribution).
-- **Pessimistic time (t<sub>p</sub> or b):** longest time if everything goes wrong (excluding catastrophes).
+**(ii) Assumptions in PERT:**
 
-Expected time t<sub>e</sub> = (t₀ + 4t<sub>m</sub> + t<sub>p</sub>)/6; standard deviation σ = (t<sub>p</sub> − t₀)/6.
-
-**(ii) Assumptions in PERT calculations**
-
-1. Activity times follow a **β (beta) distribution**; the range t₀ to t<sub>p</sub> covers about 6σ.
-2. Activity times are **statistically independent**.
-3. The **critical path is clearly longer** than other paths, so the project time is the sum of critical activity times (other paths do not become critical).
-4. By the **central limit theorem**, the project duration (sum of many independent times) is **normally distributed** with mean = Σ t<sub>e</sub> and variance = Σ σ² of the critical activities.
-5. Estimates are made by experienced people independently of the schedule.
+1. Activity times follow a **beta distribution**.
+2. Activity times are **independent**.
+3. The critical path is clearly the longest path.
+4. Project duration is **normally distributed** (central limit theorem) with mean Σt<sub>e</sub> and variance Σσ² of critical activities.
 
 **(iii) CPM vs PERT** - see the table in **CAT-II Q5 (A)**.
 
@@ -326,8 +284,6 @@ Expected time t<sub>e</sub> = (t₀ + 4t<sub>m</sub> + t<sub>p</sub>)/6; standar
 
 ### A3 Q1. Solve the game (4 × 5 payoff matrix). <span class="m a">Assignment</span>
 
-<div class="ok">Original answer correct (saddle point, v = 4).</div>
-
 | A \ B | B1 | B2 | B3 | B4 | B5 | Row min |
 |---|---|---|---|---|---|---|
 | A1 | 9 | 3 | 1 | 8 | 0 | 0 |
@@ -336,11 +292,9 @@ Expected time t<sub>e</sub> = (t₀ + 4t<sub>m</sub> + t<sub>p</sub>)/6; standar
 | A4 | 5 | 6 | 2 | 2 | 1 | 1 |
 | Col max | 9 | 6 | **4** ← min | 8 | 8 | |
 
-Maximin = 4 = Minimax → **saddle point at (A2, B3)**. Optimal pure strategies: A plays A2, B plays B3. **Value of game v = 4** (game is not fair; favours A).
+Maximin = Minimax = 4 → **saddle point (A2, B3)**. A plays A2, B plays B3; **value v = 4**.
 
 ### A3 Q2. Solve the game [1 3 1; 0 −4 −3; 1 5 −1]. <span class="m a">Assignment</span>
-
-<div class="fix">Correction: the original PDF used a wrong matrix [0 1 3; −4 5 1; −3 3 2]. The correct matrix from the question paper is below.</div>
 
 | A \ B | B1 | B2 | B3 | Row min |
 |---|---|---|---|---|
@@ -349,23 +303,22 @@ Maximin = 4 = Minimax → **saddle point at (A2, B3)**. Optimal pure strategies:
 | A3 | 1 | 5 | −1 | −1 |
 | Col max | **1** | 5 | **1** | |
 
-Maximin = 1, Minimax = 1 → saddle points at **(A1, B1)** and **(A1, B3)**. Optimal strategy for A: **A1**; for B: **B1 or B3**. **Value v = 1.**
+Maximin = Minimax = 1 → saddle points **(A1, B1)** and **(A1, B3)**. A plays A1; B plays B1 or B3; **value v = 1**.
 
 ### A3 Q3. Solve by the method of matrices: A = [1 −1 −1; −1 −1 3; −1 2 −1]. <span class="m a">Assignment</span>
 
-<div class="fix">Not answered in the original PDF.</div>
-
-**Saddle point check:** row minima −1, −1, −1 → maximin = −1; column maxima 1, 2, 3 → minimax = 1. Not equal → **no saddle point**; mixed strategies.
+Maximin −1 ≠ minimax 1 → **no saddle point**.
 
 **Method of matrices (3 × 3):** |A| = 1(1 − 6) + 1(1 + 3) − 1(−2 − 1) = −5 + 4 + 3 = **2**.
 
 adj A (transpose of cofactor matrix):
 
-<pre>
-         [ -5  -3  -4 ]
- adj A = [ -4  -2  -2 ]
-         [ -3  -1  -2 ]
-</pre>
+```stack
+# adj A
+−5 | −3 | −4
+−4 | −2 | −2
+−3 | −1 | −2
+```
 
 - Row sum vector (for A): [1 1 1]·adj A = [−12, −6, −8]
 - Column sum vector (for B): adj A·[1 1 1]ᵀ = [−12, −8, −6]ᵀ
@@ -375,13 +328,9 @@ adj A (transpose of cofactor matrix):
 **Player B:** (q₁, q₂, q₃) = (−12, −8, −6)/(−26) = **(6/13, 4/13, 3/13)**
 **Value:** v = |A| / (sum of adj elements) = 2/(−26) = **−1/13**
 
-**Check:** A's strategy vs B1: (6 − 3 − 4)/13 = −1/13 ✔; vs B2: (−6 − 3 + 8)/13 = −1/13 ✔; vs B3: (−6 + 9 − 4)/13 = −1/13 ✔. All probabilities are positive, so the solution is valid.
+Check: A's strategy gives −1/13 against every column ✔.
 
 ### A3 Q4. Using dominance property, solve A = [−5 3 1 20; 5 5 4 6; −4 −2 0 −5]. <span class="m a">Assignment</span>
-
-<div class="fix">Correction: the original PDF used a wrong 2 × 5 matrix. The real matrix is 3 × 4.</div>
-
-**Saddle point check first:** row minima −5, **4**, −5 → maximin 4; column maxima 5, 5, **4**, 20 → minimax 4. Saddle point at (A2, III), v = 4. Reduction by dominance confirms this:
 
 1. **Row dominance (A maximises):** every element of row 2 ≥ row 3 (5 ≥ −4, 5 ≥ −2, 4 ≥ 0, 6 ≥ −5) → delete **row 3**.
 
@@ -404,9 +353,7 @@ adj A (transpose of cofactor matrix):
 
 ### A3 Q5. Solve the 3 × 3 game by the matrix oddment method: [3 −1 −3; −3 3 −1; −4 −3 3]. <span class="m a">Assignment</span>
 
-<div class="fix">Correction: the original PDF swapped the oddments between the players and got v = −71/45. Correct values below (checked by linear programming).</div>
-
-**No saddle point:** row minima −3, −3, −4 → maximin −3; column maxima 3, 3, 3 → minimax 3.
+Maximin −3 ≠ minimax 3 → **no saddle point**.
 
 **Row oddments** - subtract each column from the next (C1 − C2, C2 − C3) in every row:
 
@@ -439,18 +386,16 @@ Sum = 90 (equal to the row sum ✔).
 - Player B: (28/90, 22/90, 40/90) = **(14/45, 11/45, 4/9)**
 
 **Value:** using A's strategy against column 1: v = [3(40) + (−3)(22) + (−4)(28)]/90 = (120 − 66 − 112)/90 = **−58/90 = −29/45 ≈ −0.644**.
-Check with column 2: (−40 + 66 − 84)/90 = −58/90 ✔; column 3: (−120 − 22 + 84)/90 = −58/90 ✔.
+Same value against columns 2 and 3 ✔.
 
 ### A3 Q6. 5 jobs on M1 → M2: optimum sequence, minimum elapsed time, idle times. <span class="m a">Assignment</span>
-
-<div class="fix">Correction: the original PDF used different processing times and the sequence 3-1-2-5-4. Correct data and sequence below.</div>
 
 | Job | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
 | M1 | 3 | 8 | 5 | 7 | 4 |
 | M2 | 4 | 10 | 6 | 5 | 8 |
 
-**Johnson's rule:** smallest time 3 (Job 1, M1) → first. Next 4 (Job 5, M1) → second (the 4 of Job 1 on M2 is already used). Next 5: Job 3 on M1 → third; Job 4 on M2 → last. Remaining Job 2 → fourth.
+**Johnson's rule:** min 3 (Job 1, M1) → 1st; 4 (Job 5, M1) → 2nd; 5 (Job 3, M1) → 3rd; 5 (Job 4, M2) → last; Job 2 → 4th.
 **Optimal sequence: 1 → 5 → 3 → 2 → 4.**
 
 | Job | M1 in | M1 out | M2 in | M2 out | M2 idle |
@@ -466,8 +411,6 @@ Idle time of M1 = 36 − 27 = **9 hours** (after it finishes at 27). Idle time o
 
 ### A3 Q7. 9 tasks on two machines (order M1 → M2). <span class="m a">Assignment</span>
 
-<div class="fix">The original PDF gave only a sequence without times. Complete solution below.</div>
-
 | Task | A | B | C | D | E | F | G | H | I |
 |---|---|---|---|---|---|---|---|---|---|
 | M1 | 2 | 5 | 4 | 9 | 6 | 8 | 7 | 5 | 4 |
@@ -475,11 +418,7 @@ Idle time of M1 = 36 − 27 = **9 hours** (after it finishes at 27). Idle time o
 
 **Johnson's rule**
 
-- Min 2 (A on M1) → position 1.
-- Min 3 (E and G on M2) → last two positions: G 8th, E 9th (tie - either order gives the same total).
-- Min 4: C and I on M1 → positions 2, 3; D on M2 → position 7.
-- Min 5: B and H on M1 → positions 4, 5.
-- Remaining F (8, 9): min 8 on M1 → position 6.
+A (2, M1) → 1st; E, G (3, M2) → 9th, 8th; C, I (4, M1) → 2nd, 3rd; D (4, M2) → 7th; B, H (5, M1) → 4th, 5th; F → 6th.
 
 **Optimal sequence: A → C → I → B → H → F → D → G → E.**
 
@@ -499,15 +438,13 @@ Idle time of M1 = 36 − 27 = **9 hours** (after it finishes at 27). Idle time o
 
 ### A3 Q8. 7 tasks on Machines 1 → 2 → 3: sequence, elapsed time, idle times. <span class="m a">Assignment</span>
 
-<div class="ok">The original answer (sequence A-D-G-F-B-C-E, 59 hours; idle 13, 37, 7) is correct.</div>
-
 | Task | A | B | C | D | E | F | G |
 |---|---|---|---|---|---|---|---|
 | M1 | 3 | 8 | 7 | 4 | 9 | 8 | 7 |
 | M2 | 4 | 3 | 2 | 5 | 1 | 4 | 3 |
 | M3 | 6 | 7 | 5 | 11 | 5 | 6 | 12 |
 
-**Condition for converting to 2 machines:** min M1 = 3, min M3 = 5, max M2 = 5. Since **min M3 (5) ≥ max M2 (5)**, the condition holds.
+**Condition:** min M3 (5) ≥ max M2 (5) holds, so convert to two machines.
 
 **Fictitious machines** G = M1 + M2, H = M2 + M3:
 
@@ -516,7 +453,7 @@ Idle time of M1 = 36 − 27 = **9 hours** (after it finishes at 27). Idle time o
 | G | 7 | 11 | 9 | 9 | 10 | 12 | 10 |
 | H | 10 | 10 | 7 | 16 | 6 | 10 | 15 |
 
-**Johnson's rule:** 6 (E on H) → last; 7 (A on G) → first, 7 (C on H) → 6th; 9 (D on G) → 2nd; 10 (G on G) → 3rd, 10 (B on H, F on H) → 5th and 4th.
+**Johnson's rule** on G, H: E last, A first, C 6th, D 2nd, G 3rd, F 4th, B 5th.
 **Optimal sequence: A → D → G → F → B → C → E.**
 
 | Task | M1 in–out | M2 in–out | M3 in–out |
@@ -530,6 +467,5 @@ Idle time of M1 = 36 − 27 = **9 hours** (after it finishes at 27). Idle time o
 | E | 37–46 | 46–47 | 54–59 |
 
 **Minimum total elapsed time = 59 hours.**
-Idle M1 = 59 − 46 = **13 h**; idle M2 = 59 − 22 = **37 h**; idle M3 = 59 − 52 = **7 h** (7 h at the start; no gaps afterwards).
+Idle M1 = **13 h**, M2 = **37 h**, M3 = **7 h**.
 
-<div style="margin-top:20px" class="small">- End of document -</div>

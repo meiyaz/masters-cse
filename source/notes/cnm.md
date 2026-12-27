@@ -1,5 +1,5 @@
 @unit HIGH SPEED NETWORKS
-@topic Network hardware and network software
+@topic Network hardware and network software | e:Q1
 **Network hardware** is classified two ways.
 
 *By transmission technology:*
@@ -38,7 +38,7 @@
 
 **Exam tip.** Draw the layered model with peer protocols and interfaces, and give the classification table.
 
-@topic OSI and TCP/IP reference models | c1:Q8 (A); a1:A-I Q1
+@topic OSI and TCP/IP reference models | c1:Q8 (A); a1:A-I Q1; e:Q11 (A)
 **OSI reference model** (ISO, 7 layers), from bottom to top:
 
 | Layer | Job | Data unit / examples |
@@ -76,9 +76,25 @@ Mnemonic (top down): "All People Seem To Need Data Processing."
 
 **Critique.** OSI: bad timing, too complex, some layers nearly empty (session, presentation) while data link and network are overloaded. TCP/IP: the link layer is not really a layer; the model cannot describe other stacks.
 
+**Diagram.**
+
+*OSI layers mapped to TCP/IP layers*
+
+```dot
+n[shape=plaintext,style="",label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="7">
+<tr><td bgcolor="#2b6cb0"><font color="white"><b>OSI model</b></font></td><td bgcolor="#2c7a7b"><font color="white"><b>TCP/IP model</b></font></td></tr>
+<tr><td bgcolor="#e8f4fd">7 Application</td><td rowspan="3" bgcolor="#e6fffa">Application<br/>(HTTP, FTP, SMTP, DNS)</td></tr>
+<tr><td bgcolor="#e8f4fd">6 Presentation</td></tr>
+<tr><td bgcolor="#e8f4fd">5 Session</td></tr>
+<tr><td bgcolor="#e8f4fd">4 Transport</td><td bgcolor="#e6fffa">Transport (TCP, UDP)</td></tr>
+<tr><td bgcolor="#e8f4fd">3 Network</td><td bgcolor="#e6fffa">Internet (IP, ICMP)</td></tr>
+<tr><td bgcolor="#e8f4fd">2 Data link</td><td rowspan="2" bgcolor="#e6fffa">Network access<br/>(Ethernet, Wi-Fi)</td></tr>
+<tr><td bgcolor="#e8f4fd">1 Physical</td></tr></table>>];
+```
+
 **Exam tip.** Draw both stacks side by side with layer correspondences, give each OSI layer's function in one line, and add the comparison table.
 
-@topic Frame Relay networks | c1:Q2; a1:A-I Q2
+@topic Frame Relay networks | c1:Q2; a1:A-I Q2; e:Q6 (A)
 **What it is.** A WAN packet-switching technology designed for reliable digital links (fibre), replacing X.25. Because modern links rarely corrupt data, Frame Relay **removes hop-by-hop error and flow control**, leaving them to the end systems. This makes switching much faster (originally up to 2 Mbps, later 45 Mbps).
 
 **X.25 versus Frame Relay.**
@@ -107,6 +123,29 @@ The address field contains:
 **Logical connections.** Permanent virtual circuits (PVCs) set up by the provider, and switched virtual circuits (SVCs) set up on demand. Many virtual circuits share one physical access line.
 
 **Committed information rate (CIR).** The rate the network agrees to carry. Traffic above CIR (up to the access rate) is marked DE = 1 and may be discarded if the network is congested.
+
+**Diagram.**
+
+*Frame relay call control*
+
+```mermaid
+sequenceDiagram
+  participant A as User A
+  participant N as Network
+  participant B as User B
+  A->>N: SETUP
+  N-->>A: CALL PROCEEDING
+  N->>B: SETUP
+  B->>N: CONNECT
+  N->>A: CONNECT
+  A->>N: CONNECT ACK
+  N->>B: CONNECT ACK
+  Note over A,B: Data transfer on the assigned DLCI
+  A->>N: DISCONNECT
+  N->>B: DISCONNECT
+  N-->>A: RELEASE
+  A->>N: RELEASE COMPLETE
+```
 
 **Exam tip.** Give the motivation (remove X.25 overhead), the comparison table, the frame format with each address bit's role, and the DLCI/CIR concepts.
 
@@ -142,9 +181,48 @@ The NNI header has no GFC field, so its VPI is 12 bits.
 
 **HEC operation.** The receiver works in *correction mode*: a single-bit error is corrected and it moves to *detection mode*; in detection mode any errored cell is discarded until a good cell returns it to correction mode. This handles both random and burst errors.
 
+**Diagrams.**
+
+```stack
+# ATM protocol architecture (B-ISDN reference model)
+Management plane (plane management + layer management)
+Control plane: higher layers (signalling) | User plane: higher layers (user data)
+ATM Adaptation Layer (AAL): CS + SAR
+ATM layer: cell header, VPI/VCI switching
+Physical layer: TC + PMD
+```
+
+```stack
+# ATM cell header (5 bytes) - UNI
+GFC (4) | VPI (4)
+VPI (4) | VCI (4)
+VCI (8)
+VCI (4) | PT (3) | CLP (1)
+HEC (8)
+```
+
+```stack
+# ATM cell header (5 bytes) - NNI
+VPI (8)
+VPI (4) | VCI (4)
+VCI (8)
+VCI (4) | PT (3) | CLP (1)
+HEC (8)
+```
+
+*Virtual channels grouped in virtual paths*
+
+```dot
+rankdir=LR; node[fillcolor="#ffffff"];
+subgraph cluster_link{label="Physical transmission path";style="rounded";color="#2b6cb0";
+ subgraph cluster_v1{label="VPC 1";style="rounded,filled";fillcolor="#e8f4fd"; a[label="VCC a"];b[label="VCC b"];c[label="VCC c"]}
+ subgraph cluster_v2{label="VPC 2";style="rounded,filled";fillcolor="#e6fffa"; d[label="VCC d"];e[label="VCC e"]}
+}
+```
+
 **Exam tip.** Draw the 3-plane architecture, define VCC and VPC with their advantages, and draw the cell header for UNI and NNI with each field's role.
 
-@topic ATM service categories and AAL | c1:Q8 (B)
+@topic ATM service categories and AAL | c1:Q8 (B); e:Q6 (B)
 **ATM service categories** (ATM Forum), each with traffic and QoS parameters:
 
 | Category | Traffic | Typical use | Guarantees |
@@ -170,6 +248,13 @@ AAL types:
 | AAL3/4 | classes C and D: data, connection-oriented or connectionless | multiplexing ID, length checks; 44-byte payload per cell, heavy overhead |
 | AAL5 | data (IP over ATM, signalling) | simple and efficient: full 48 bytes per cell, CRC-32 and length in the trailer, end-of-message marked by the PT bit |
 
+**Diagram.**
+
+```stack
+# AAL5 CPCS-PDU (split into 48-byte cell payloads)
+User data (0–65535 bytes){4} | PAD (0–47) | UU (1) | CPI (1) | Length (2) | CRC-32 (4)
+```
+
 **Exam tip.** Give the category table with parameters (PCR, SCR, MBS, MCR), explain CS and SAR, and compare the AAL types, noting why AAL5 is most widely used.
 
 @topic High-speed LANs: Fast Ethernet, Gigabit Ethernet, Fibre Channel | c1:Q6 (B); c1:Q9 (A); a1:A-I Q3
@@ -194,9 +279,20 @@ AAL types:
 - **Topologies**: point-to-point, **arbitrated loop** (up to 126 devices share a loop), and **switched fabric** (a network of switches, scalable).
 - **Classes of service**: class 1 dedicated connection; class 2 acknowledged connectionless; class 3 unacknowledged connectionless (most common in SANs).
 
+**Diagram.**
+
+```stack
+# Fibre Channel layers
+FC-4: Upper-protocol mapping (SCSI, IP)
+FC-3: Common services (striping, multicast, hunt groups)
+FC-2: Framing, flow control, classes of service
+FC-1: Encoding / decoding (8B/10B)
+FC-0: Physical media and interfaces
+```
+
 **Exam tip.** Compare 10, 100 and 1000 Mbps Ethernet in a table (media, distances, encoding, MAC changes), and describe Fibre Channel's layers and topologies.
 
-@topic Wireless LANs | c1:Q9 (A)
+@topic Wireless LANs | c1:Q9 (A); e:Q11 (B)
 **IEEE 802.11 (Wi-Fi)** standards:
 
 | Standard | Band | Maximum rate |
@@ -227,10 +323,26 @@ AAL types:
 
 **Security.** WEP (broken) → WPA → **WPA2** (AES-CCMP) → **WPA3** (SAE handshake).
 
+**Diagram.**
+
+*IEEE 802.11 architecture*
+
+```dot
+rankdir=TB; ds[label="Distribution system (wired LAN / backbone)",width=5,fillcolor="#edf2f7",color="#4a5568"]; p[label="Portal",shape=box]; o[label="Other LANs",shape=plaintext,style=""];
+subgraph cluster_b1{label="BSS 1";style=rounded; ap1[label="AP1",shape=box,fillcolor="#e6fffa"]; s1[label="STA",shape=circle];s2[label="STA",shape=circle];s3[label="STA",shape=circle]}
+subgraph cluster_b2{label="BSS 2";style=rounded; ap2[label="AP2",shape=box,fillcolor="#e6fffa"]; s4[label="STA",shape=circle];s5[label="STA",shape=circle]}
+ds->ap1[dir=none]; ds->ap2[dir=none]; ds->p->o; ap1->{s1,s2,s3}[dir=none,style=dashed]; ap2->{s4,s5}[dir=none,style=dashed];
+lbl[label="ESS = BSS 1 + BSS 2 joined by the DS",shape=plaintext,style=""];
+```
+
+```dot
+rankdir=LR; label="IBSS (ad hoc): no access point";labelloc=b; node[shape=circle]; a[label="STA"];b[label="STA"];c[label="STA"]; a->b->c[dir=both,style=dashed]; a->c[dir=both,style=dashed];
+```
+
 **Exam tip.** Draw BSS/ESS, explain why CSMA/CD cannot be used, then CSMA/CA with RTS/CTS and the hidden terminal problem, and give a short standards table.
 
 @unit CONGESTION AND TRAFFIC MANAGEMENT
-@topic Queuing analysis and queuing models | c1:Q4; c1:Q7 (B); a1:A-I Q4
+@topic Queuing analysis and queuing models | c1:Q4; c1:Q7 (B); a1:A-I Q4; e:Q7 (B)
 **Why queuing analysis.** Routers, switches and servers hold arriving packets in buffers while they wait to be sent. Queuing theory predicts delay, buffer occupancy and loss from the arrival and service patterns, so networks can be designed without building them first.
 
 **Elements of a queuing system.**
@@ -260,9 +372,18 @@ AAL types:
 
 **Networks of queues.** A packet passes through several queues (routers). Jackson's theorem: if arrivals are Poisson and service exponential, each queue behaves independently like M/M/1 with its own total arrival rate, so delays can simply be added along the path.
 
+**Diagram.**
+
+*Queuing system*
+
+```dot
+rankdir=LR; a[label="Arrivals (λ)",shape=plaintext,style=""]; q[label="Queue\n(waiting time Tw)",shape=box3d,fillcolor="#fffbea",color="#b7791f"]; s[label="Server\n(service time Ts)",shape=circle]; o[label="Departures",shape=plaintext,style=""];
+a->q->s->o; note[label="Residence time Tr = Tw + Ts",shape=note,fillcolor="#ffffff",color="#718096"];
+```
+
 **Exam tip.** Define the elements, Kendall notation, ρ and Little's law with a numeric example.
 
-@topic Single-server queues | c1:Q7 (B)
+@topic Single-server queues | c1:Q7 (B); e:Q2; e:Q12 (A)
 **M/M/1 queue** (Poisson arrivals, exponential service, one server, infinite buffer, FIFO). With ρ = λTₛ < 1:
 
 | Quantity | Formula |
@@ -288,6 +409,15 @@ AAL types:
 
 **M/G/1** (general service): the Pollaczek–Khinchine formula gives T_w = λE[S²] / (2(1 − ρ)); more variable service times give longer queues.
 
+**Diagram.**
+
+*M/M/1 single-server queue*
+
+```dot
+rankdir=LR; a[label="Poisson arrivals (λ)",shape=plaintext,style=""]; q[label="Waiting line (FIFO)\nwaiting time Tw",shape=box3d,fillcolor="#fffbea",color="#b7791f"]; s[label="Single server\nrate μ, time Ts",shape=circle]; d[label="Departures",shape=plaintext,style=""];
+a->q->s->d; n[label="Tr = Tw + Ts,  ρ = λ / μ",shape=note,fillcolor="#ffffff",color="#718096"];
+```
+
 **Exam tip.** Write the M/M/1 formulas, work a numeric example including a buffer-size calculation, and sketch delay against ρ.
 
 @topic Effects of congestion | c1:Q3; c1:Q7 (A); a1:A-I Q5
@@ -309,9 +439,28 @@ AAL types:
 - Timeouts at sources, duplicate packets, unfairness among flows.
 - Deadlock in the worst case, when buffers in neighbouring nodes fill each other.
 
+**Diagram.**
+
+*Effect of load on throughput and delay*
+
+```plot
+x=np.linspace(0,10,200)
+ax.plot(x,np.minimum(x,6),'--',label='Ideal')
+ax.plot(x,6*(1-np.exp(-x/2.2))*np.where(x<6,1,1-0.02*(x-6)),label='Controlled')
+ax.plot(x,np.where(x<5,x*0.95,4.75*np.exp(-(x-5)/2)),label='Uncontrolled')
+ax.set_xlabel('Offered load');ax.set_ylabel('Throughput');ax.set_xticks([]);ax.set_yticks([]);ax.legend(frameon=False)
+```
+
+```plot
+x=np.linspace(0,9.5,200)
+ax.plot(x,1+0.2*x+0.5/(10-x),label='Controlled')
+ax.plot(x[x<6.5],1+1/(6.6-x[x<6.5]),label='Uncontrolled')
+ax.set_xlabel('Offered load');ax.set_ylabel('Delay');ax.set_xticks([]);ax.set_yticks([]);ax.set_ylim(0,8);ax.legend(frameon=False)
+```
+
 **Exam tip.** Draw the three throughput-versus-load curves (ideal, controlled, uncontrolled) and the matching delay curves, and explain why throughput falls under heavy load.
 
-@topic Congestion control and traffic management | c1:Q9 (B)
+@topic Congestion control and traffic management | c1:Q9 (B); e:Q7 (A); e:Q8 (B)
 **Congestion control** keeps the load below the level where performance falls sharply. **Traffic management** is the broader set of policies that decide how network resources are shared (fairness, quality of service, reservations).
 
 **Congestion control mechanisms** (Stallings):
@@ -331,9 +480,25 @@ AAL types:
 
 **Open-loop versus closed-loop.** Open loop prevents congestion by good design (admission control, traffic shaping, scheduling); closed loop detects congestion and reacts (feedback, choke packets).
 
+**Diagrams.**
+
+*Back-pressure: the stop signal travels hop by hop to the source*
+
+```dot
+rankdir=LR; s[label="Source"];a[label="Node A"];b[label="Node B"];c[label="Node C\n(congested)",fillcolor="#fff5f5",color="#c53030"];d[label="Destination"];
+s->a->b->c->d; c->b[label="stop (t1)",color="#c53030",fontcolor="#c53030"]; b->a[label="stop (t2)",color="#c53030",fontcolor="#c53030"]; a->s[label="stop (t3)",color="#c53030",fontcolor="#c53030"];
+```
+
+*Leaky bucket*
+
+```dot
+rankdir=TB; in[label="Bursty input",shape=plaintext,style=""]; b[label="Bucket\n(size b)",shape=invtrapezium,fillcolor="#e8f4fd",height=1]; out[label="Smooth output at constant rate r",shape=plaintext,style=""]; of[label="Overflow:\ndiscard",shape=plaintext,style="",fontcolor="#c53030"];
+in->b; b->out[label=" leak rate r"]; b->of[style=dashed,color="#c53030"];
+```
+
 **Exam tip.** List the four mechanisms with an example of each, then the three traffic management concerns.
 
-@topic Congestion control in packet-switching networks and Frame Relay | c1:Q9 (B)
+@topic Congestion control in packet-switching networks and Frame Relay | c1:Q9 (B); e:Q12 (B)
 **Packet-switching networks.** Techniques include:
 
 - Sending a control (choke) packet from a congested node to some or all sources.
@@ -357,6 +522,25 @@ AAL types:
 
 **User response.** On BECN the user should reduce its rate toward CIR; on FECN, the receiving end tells the sender to shrink its window. ANSI T1.618 suggests step-wise rate reductions (for example, to 0.675, 0.5 and 0.25 of the rate) on repeated notifications.
 
+**Diagrams.**
+
+*FECN and BECN in frame relay*
+
+```dot
+rankdir=LR; a[label="User A"];s1[label="Switch 1"];s2[label="Switch 2\n(congested)",fillcolor="#fff5f5",color="#c53030"];s3[label="Switch 3"];b[label="User B"];
+a->s1->s2; s2->s3[label="FECN = 1"]; s3->b[label="FECN = 1"];
+b->s3[label="B → A frames",color="#c05621",fontcolor="#c05621"]; s3->s2[color="#c05621"]; s2->s1[label="BECN = 1",color="#c05621",fontcolor="#c05621"]; s1->a[label="BECN = 1",color="#c05621",fontcolor="#c05621"];
+```
+
+*CIR, Bc and Be*
+
+```plot
+t=np.linspace(0,1,50);ax.plot(t,2.6*t,label='Bits sent')
+ax.axhline(1.6,ls='--',color='green');ax.axhline(2.2,ls='--',color='red')
+ax.text(0.02,1.65,'Bc (committed): sent normally',fontsize=9);ax.text(0.02,2.25,'Bc + Be: discard above',fontsize=9);ax.text(0.65,1.85,'DE = 1',fontsize=9)
+ax.set_xlabel('Time interval T');ax.set_ylabel('Bits');ax.set_xticks([]);ax.set_yticks([]);ax.set_ylim(0,2.8)
+```
+
 **Exam tip.** Explain CIR, Bc, Be and DE with the three regions (normal, DE marked, discarded) on a diagram, then FECN and BECN.
 
 @unit TCP AND ATM CONGESTION CONTROL
@@ -378,6 +562,16 @@ AAL types:
 - **Zero window**: the receiver advertises 0; the sender stops and periodically sends a **window probe** (persist timer) so the update is not lost.
 - **Silly window syndrome**: very small windows lead to tiny segments with huge header overhead. Fixes: the receiver does not advertise small increases (Clark's solution: wait until it can offer a full segment or half its buffer), and the sender uses **Nagle's algorithm** (hold small data until previous data is acknowledged or a full segment can be sent).
 - **Delayed ACKs**: acknowledge every second segment or after a short delay (up to 500 ms, typically 200 ms) to reduce ACK traffic.
+
+**Diagram.**
+
+*TCP sliding window*
+
+```dot
+n[shape=plaintext,style="",label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8">
+<tr><td bgcolor="#c6f6d5">Sent and ACKed</td><td bgcolor="#fefcbf">Sent, not yet ACKed</td><td bgcolor="#bee3f8">Can send now</td><td bgcolor="#edf2f7">Cannot send yet</td></tr>
+<tr><td border="0"></td><td colspan="2" border="0">← window W = rwnd (from LastByteAcked) →</td><td border="0"></td></tr></table>>];
+```
 
 **Exam tip.** Explain the credit mechanism with a sequence diagram showing sequence numbers, ACK and window values, and state the window/RTT throughput limit with a numeric example.
 
@@ -403,9 +597,22 @@ AAL types:
 
 **Newer variants.** NewReno (better with several losses in a window), SACK (selective acknowledgements), CUBIC (Linux default, cubic growth for fast long links), BBR (Google, models bottleneck bandwidth and RTT instead of reacting to loss).
 
+**Diagram.**
+
+*Slow start and congestion avoidance*
+
+```plot
+t=np.arange(0,22);c=[1,2,4,8,16,17,18,19,20,1,2,4,8,9,10,11,12,6,7,8,9,10]
+ax.step(t,c,where='post',lw=2);ax.axhline(16,ls='--',color='gray');ax.text(0.2,16.5,'ssthresh = 16',fontsize=9)
+ax.annotate('timeout',xy=(9,1),xytext=(9.5,14),arrowprops=dict(arrowstyle='->'),fontsize=9)
+ax.annotate('3 dup ACKs\n(fast recovery)',xy=(17,6),xytext=(14.5,17),arrowprops=dict(arrowstyle='->'),fontsize=9)
+ax.text(1,6,'slow start',fontsize=9);ax.text(4.5,20.5,'congestion\navoidance',fontsize=9)
+ax.set_xlabel('Transmission round (RTT)');ax.set_ylabel('cwnd (segments)')
+```
+
 **Exam tip.** Define cwnd and ssthresh, explain slow start and congestion avoidance with a graph of cwnd against RTT, and add fast retransmit and recovery.
 
-@topic Retransmission timer, exponential RTO back-off, Karn's algorithm | c2:Q1; c2:Q5 (B); a2:A-II Q2
+@topic Retransmission timer, exponential RTO back-off, Karn's algorithm | c2:Q1; c2:Q5 (B); a2:A-II Q2; e:Q13 (A)
 **The problem.** TCP retransmits a segment if it is not acknowledged within the **retransmission timeout (RTO)**. Too short an RTO causes needless retransmissions that add to congestion; too long slows recovery. RTT varies widely and changes over time, so RTO must adapt.
 
 **Simple average.** ARTT(K + 1) = (1/(K + 1)) Σ RTT(i): all samples weigh equally, which reacts slowly to changes.
@@ -429,6 +636,21 @@ When RTT varies a lot, RTO grows to avoid false timeouts; when it is steady, RTO
 3. Only when an ACK arrives for a segment that was **not** retransmitted, take its RTT sample and recompute RTO normally.
 
 (The TCP timestamp option also removes the ambiguity by echoing the send time.)
+
+**Diagram.**
+
+*TCP connection close and the TIME-WAIT timer*
+
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant S as Server
+  C->>S: FIN
+  S->>C: ACK
+  S->>C: FIN
+  C->>S: ACK
+  Note over C: TIME-WAIT (2 × MSL), then CLOSED
+```
 
 **Exam tip.** Give the formulas for SRTT, SDEV and RTO with g and h, explain doubling on timeout, and state Karn's problem and three rules.
 
@@ -454,7 +676,7 @@ When RTT varies a lot, RTO grows to avoid false timeouts; when it is steady, RTO
 
 **Exam tip.** Explain why cell loss hurts TCP (dead cells), then describe PPD, EPD and selective drop, and compare UBR, ABR and GFR for TCP.
 
-@topic ATM traffic and congestion control: requirements, attributes, framework | c2:Q6 (A); c2:Q8 (A); a2:A-II Q3
+@topic ATM traffic and congestion control: requirements, attributes, framework | c2:Q6 (A); c2:Q8 (A); a2:A-II Q3; e:Q3; e:Q13 (B)
 **Why ATM needs special methods.** Most traffic is not amenable to feedback because the **propagation delay is large compared with cell transmission times** at high speed (at 150 Mbps, a 53-byte cell takes about 2.8 µs, while the delay across a WAN is milliseconds, so thousands of cells are in flight before feedback arrives). ATM must support a wide range of applications with different demands, and the cell is too small to carry much control information. So ATM relies mainly on **preventive (open-loop)** control, with feedback only for ABR.
 
 **Requirements for ATM traffic and congestion control.**
@@ -491,9 +713,19 @@ When RTT varies a lot, RTO grows to avoid false timeouts; when it is steady, RTO
 - **Traffic shaping**: smooth a source's output (for example with a token bucket) so it conforms to its contract.
 - **Explicit forward congestion indication (EFCI)**: a congested switch sets a bit in the cell header's PT field; used by ABR.
 
+**Diagram.**
+
+*ATM traffic control functions*
+
+```dot
+rankdir=LR; s[label="Source"];sh[label="Traffic\nshaper"];upc[label="UPC\n(policing)"];s1[label="Switch"];s2[label="Switch"];d[label="Destination"];
+s->sh->upc[label="UNI"]; upc->s1->s2->d; cac[label="CAC at\nconnection set-up",shape=note,fillcolor="#fffbea",color="#b7791f"]; cac->s1[style=dashed];
+td[label="Tag (CLP=1)\nor drop",shape=note,fillcolor="#fff5f5",color="#c53030"]; upc->td[style=dashed];
+```
+
 **Exam tip.** Explain why feedback is hard in ATM, list the requirements, give the time-scale framework table, and describe CAC, UPC with GCRA, selective discard and shaping.
 
-@topic ABR traffic management | c2:Q2; c2:Q8 (B); a2:A-II Q4
+@topic ABR traffic management | c2:Q2; c2:Q8 (B); a2:A-II Q4; e:Q8 (A)
 **ABR (available bit rate)** is the only ATM service with **closed-loop, rate-based feedback**. A source is guaranteed a Minimum Cell Rate (MCR) and may send up to a Peak Cell Rate (PCR), adjusting its **Allowed Cell Rate (ACR)** according to feedback from the network.
 
 **Resource management (RM) cells.** The source inserts an RM cell after every Nrm (typically 32) data cells. RM cells travel to the destination, which turns them around back to the source; switches on both paths can modify them.
@@ -519,6 +751,16 @@ RM cell fields:
 3. **Explicit rate marking**: the switch computes a **fair share** for each connection (for example by ERICA or EPRCA algorithms, from the available capacity and the number of active connections) and lowers ER in RM cells to it. This converges fastest and is fairest.
 
 **Cell flow and virtual source/virtual destination.** Long paths can be split into segments, each with its own control loop, to shorten feedback delay.
+
+**Diagram.**
+
+*RM cells in ABR*
+
+```dot
+rankdir=LR; s[label="Source"];w1[label="Switch"];w2[label="Switch"];d[label="Destination"];
+s->w1[label="data + FRM"]; w1->w2[label="data + FRM"]; w2->d[label="data + FRM"];
+d->w2[label="BRM",color="#c05621",fontcolor="#c05621"]; w2->w1[label="BRM (sets CI/NI/ER)",color="#c05621",fontcolor="#c05621"]; w1->s[label="BRM",color="#c05621",fontcolor="#c05621"];
+```
 
 **Exam tip.** Describe RM cells and their fields, give the source's increase/decrease rules, and compare the three switch feedback methods with a diagram of the RM cell loop.
 
@@ -551,7 +793,7 @@ RM cell fields:
 **Exam tip.** Define GFR and its parameters (MCR, MFS), explain frame tagging, frame-level discard and scheduling, and give the comparison table.
 
 @unit INTEGRATED AND DIFFERENTIATED SERVICES
-@topic Integrated Services Architecture: approach, components, services | c2:Q3; c2:Q7 (A); c2:Q7 (B); a2:A-II Q5
+@topic Integrated Services Architecture: approach, components, services | c2:Q3; c2:Q7 (A); c2:Q7 (B); a2:A-II Q5; e:Q4; e:Q14 (A)
 **Why ISA.** The Internet's best-effort service cannot guarantee delay or bandwidth for real-time traffic (voice, video conferencing). The **Integrated Services Architecture (ISA, IntServ, RFC 1633)** adds **per-flow QoS guarantees** to IP routers. A **flow** is a distinguishable stream of related packets from one source to one or more destinations (identified by addresses, ports and protocol).
 
 **Approach.** Two main tools beyond routing:
@@ -585,9 +827,21 @@ RM cell fields:
 
 **Limitations.** Each router keeps state for every flow, which does not scale to backbone routers handling millions of flows; this led to DiffServ.
 
+**Diagram.**
+
+*Integrated services in a router*
+
+```dot
+rankdir=LR;
+subgraph cluster_b{label="Background functions";style=rounded; r[label="Routing\nprotocol"];rs[label="RSVP"];ac[label="Admission\ncontrol"];ma[label="Management\nagent"]; rdb[label="Routing DB",shape=cylinder];tdb[label="Traffic control DB",shape=cylinder]}
+subgraph cluster_f{label="Forwarding functions";style=rounded; cl[label="Classifier &\nroute selection"];ps[label="Packet\nscheduler"]}
+in[label="Packets in",shape=plaintext,style=""];out[label="Out",shape=plaintext,style=""];
+r->rdb; rs->tdb; ac->tdb; ma->tdb; in->cl->ps->out; rdb->cl[style=dashed]; tdb->cl[style=dashed]; tdb->ps[style=dashed];
+```
+
 **Exam tip.** Draw the ISA router block diagram (background and forwarding parts), define flow, explain the three services and the token bucket.
 
-@topic Queuing disciplines: FQ, PS, BRFQ, GPS, WFQ | c2:Q9 (A)
+@topic Queuing disciplines: FQ, PS, BRFQ, GPS, WFQ | c2:Q9 (A); e:Q9 (A); e:Q14 (B)
 **FIFO problem.** First-in, first-out treats all packets alike: a greedy flow can take most of the buffer and bandwidth, short urgent packets wait behind long ones, and there is no protection or fairness.
 
 **Fair queuing (FQ, Nagle).** Each flow (or source) gets its **own queue**; the router serves the queues in **round robin**, one packet from each non-empty queue per turn. A greedy flow only lengthens its own queue. Problem: flows with long packets get more bandwidth than flows with short packets.
@@ -616,6 +870,15 @@ This is fair for flows with different packet sizes.
 | BRFQ | yes | no | yes |
 | GPS | yes | yes | no (ideal) |
 | WFQ | yes | yes | yes |
+
+**Diagram.**
+
+*Fair queuing*
+
+```dot
+rankdir=LR; f1[label="Flow 1 queue"];f2[label="Flow 2 queue"];f3[label="Flow 3 queue"];s[label="Round robin /\nprocessor sharing",shape=circle];l[label="Output link",shape=plaintext,style=""];
+{f1,f2,f3}->s->l;
+```
 
 **Exam tip.** Explain each discipline in order as a progression, give the BRFQ/WFQ finish-number formula, and finish with the summary table.
 
@@ -646,9 +909,20 @@ This is fair for flows with different packet sizes.
 
 **Variants.** WRED (weighted RED: different thresholds per class, used with DiffServ), adaptive RED, and newer active queue management such as CoDel.
 
+**Diagram.**
+
+*RED drop probability*
+
+```plot
+q=np.linspace(0,10,200);p=np.where(q<3,0,np.where(q<7,0.1*(q-3)/4,1))
+ax.plot(q,p,lw=2);ax.axvline(3,ls=':',color='gray');ax.axvline(7,ls=':',color='gray')
+ax.set_xticks([3,7]);ax.set_xticklabels(['THmin','THmax']);ax.set_yticks([0,0.1,1]);ax.set_yticklabels(['0','Pmax','1'])
+ax.set_xlabel('Average queue length');ax.set_ylabel('Drop probability')
+```
+
 **Exam tip.** Explain tail drop's problems, give the average-queue formula, draw the drop-probability graph against avg with THmin, THmax and Pmax, and list the benefits.
 
-@topic Differentiated Services | c2:Q9 (B); a3:A-III Q1
+@topic Differentiated Services | c2:Q9 (B); a3:A-III Q1; e:Q9 (B)
 **Why DiffServ (RFC 2475).** IntServ keeps per-flow state in every router, which does not scale. **Differentiated Services** gives QoS to **aggregates** of traffic (classes) with simple per-hop treatment and no per-flow state in the core.
 
 **DS field.** The IPv4 TOS byte (IPv6 Traffic Class byte) is redefined: 6 bits form the **DSCP (DS codepoint)**, which selects the treatment; the other 2 bits are used for ECN. Packets are marked once, at the network edge.
@@ -686,10 +960,29 @@ This is fair for flows with different packet sizes.
 | poor scalability | scales to the Internet core |
 | precise end-to-end guarantees | relative or statistical assurances |
 
+**Diagrams.**
+
+*DiffServ domain*
+
+```dot
+rankdir=LR; in[label="Packets",shape=plaintext,style=""];
+subgraph cluster_b{label="Boundary node";style=rounded; c[label="Classifier"];m[label="Meter"];k[label="Marker\n(sets DSCP)"];sd[label="Shaper /\ndropper"]}
+subgraph cluster_i{label="Interior nodes";style=rounded; i1[label="Read DSCP,\napply PHB"]}
+in->c->m->k->sd->i1;
+```
+
+*Per-hop behaviours at a router*
+
+```dot
+rankdir=LR; ef[label="EF packets"];af[label="AF packets"];be[label="BE packets"];
+q1[label="Priority queue",fillcolor="#fff5f5",color="#c53030"];q2[label="WFQ / RED queues"];q3[label="Best-effort queue"];s[label="Scheduler\n(EF served first)",shape=circle];l[label="Link",shape=plaintext,style=""];
+ef->q1->s; af->q2->s; be->q3->s; s->l;
+```
+
 **Exam tip.** Draw a DS domain with edge and core routers, explain the DS field and DSCP, list the conditioning functions, describe EF and AF, and compare with IntServ.
 
 @unit PROTOCOLS FOR QoS SUPPORT
-@topic RSVP: goals, characteristics, data flow | a3:A-III Q2
+@topic RSVP: goals, characteristics, data flow | a3:A-III Q2; e:Q5; e:Q10 (A)
 **RSVP (Resource ReSerVation Protocol, RFC 2205)** is the signalling protocol that IntServ uses to set up resource reservations for flows along a path, for both **unicast and multicast**. It is not a routing protocol; it uses the routes that routing protocols compute.
 
 **Design goals.**
@@ -719,9 +1012,27 @@ This is fair for flows with different packet sizes.
   - **Filter spec**: which packets of the session the reservation applies to (e.g. packets from particular senders, identified by source address and port).
 - The router's packet classifier uses the filter spec and the scheduler uses the flowspec.
 
+**Diagram.**
+
+*PATH goes down, RESV comes back*
+
+```mermaid
+sequenceDiagram
+  participant S as Sender
+  participant R1
+  participant R2
+  participant R as Receiver
+  S->>R1: PATH
+  R1->>R2: PATH
+  R2->>R: PATH
+  R->>R2: RESV (flowspec + filter)
+  R2->>R1: RESV
+  R1->>S: RESV
+```
+
 **Exam tip.** List the goals and characteristics (especially receiver-initiated and soft state), and explain session, flowspec (Rspec + Tspec) and filter spec.
 
-@topic RSVP operations and protocol mechanisms | a3:A-III Q3
+@topic RSVP operations and protocol mechanisms | a3:A-III Q3; e:Q15 (A)
 **Two main message types.**
 
 1. **Path** messages travel **downstream** from each sender toward the receivers along the routes data will take. They carry the sender's Tspec and set up **path state** in each router: the previous hop address, so reservations can later be sent back along exactly the same route.
@@ -752,9 +1063,32 @@ Other messages: PathTear, ResvTear (explicit teardown), PathErr, ResvErr, ResvCo
 - Each message has a common header (version, flags, message type, checksum, TTL, length) followed by **objects** (session, RSVP hop, time values, style, flowspec, filter spec, sender template, sender Tspec, Adspec, policy data).
 - **Adspec** in Path messages collects information along the path (available bandwidth, minimum path latency, MTU) so receivers can choose sensible reservations.
 
+**Diagrams.**
+
+*Merging reservations*
+
+```dot
+rankdir=LR; s1[label="S1 (sender)"];r1[label="R1"];r2[label="R2"];r3[label="R3"];c1[label="Receiver 1"];c2[label="Receiver 2"];
+s1->r1[label="Path"]; r1->r2[label="Path"]; r1->r3[label="Path"]; r2->c1; r3->c2;
+c1->r2[label="Resv",color="#c05621",fontcolor="#c05621",constraint=false]; c2->r3[label="Resv",color="#c05621",fontcolor="#c05621",constraint=false]; r1->s1[label="Resv (merged)",color="#c05621",fontcolor="#c05621",constraint=false];
+```
+
+*Reservation styles*
+
+```dot
+rankdir=LR; s1[label="S1"];s2[label="S2"];r[label="Router",shape=box];x[label="",shape=point];r1[label="R1 (needs B)"];r2[label="R2 (needs 2B)"];
+s1->r; s2->r; r->x[label="link L",dir=none,penwidth=2]; x->r1; x->r2;
+```
+
+| Style | Reservation on link L |
+|---|---|
+| Wildcard filter (WF) | 2B, shared by S1 and S2 |
+| Fixed filter (FF) | 2B for S1 + 2B for S2 = 4B |
+| Shared explicit (SE: S1, S2) | 2B, shared by S1 and S2 only |
+
 **Exam tip.** Draw a multicast tree with Path messages flowing down and Resv messages flowing up and merging; explain soft state and the three reservation styles with a table.
 
-@topic MPLS: operations, label stacking, protocol details | a3:A-III Q4
+@topic MPLS: operations, label stacking, protocol details | a3:A-III Q4; e:Q15 (B)
 **Multiprotocol Label Switching (MPLS)** forwards packets by a short, fixed-length **label** instead of a full IP route lookup. It combines the speed and traffic control of connection-oriented switching (like ATM) with IP routing. "Multiprotocol" because it can carry any network-layer protocol over any link layer.
 
 **Benefits.** Fast forwarding; **traffic engineering** (sending flows along chosen paths, not just the shortest, to balance load); **QoS** support; **VPNs** (layer 2 and layer 3 MPLS VPNs used by service providers); fast reroute around failures.
@@ -787,9 +1121,18 @@ Other messages: PathTear, ResvTear (explicit teardown), PathErr, ResvErr, ResvCo
 
 Over ATM, the label can be carried in the VPI/VCI fields; over Frame Relay, in the DLCI.
 
+**Diagram.**
+
+*Label switching*
+
+```dot
+rankdir=LR; h1[label="IP packet",shape=plaintext,style=""];i[label="Ingress LER\npush 17"];l1[label="LSR\n17 → 42"];l2[label="LSR\n42 → 9"];e[label="Egress LER\npop"];h2[label="IP packet",shape=plaintext,style=""];
+h1->i; i->l1[label="17"]; l1->l2[label="42"]; l2->e[label="9"]; e->h2;
+```
+
 **Exam tip.** Define LSR, LER, FEC and LSP, describe push, swap and pop with a diagram of an LSP, explain label stacking, and draw the 32-bit label entry.
 
-@topic RTP: architecture, data transfer protocol, RTCP | a3:A-III Q5
+@topic RTP: architecture, data transfer protocol, RTCP | a3:A-III Q5; e:Q10 (B)
 **Real-time Transport Protocol (RTP, RFC 3550)** carries real-time media (audio, video) over IP networks, usually on top of **UDP**. TCP is unsuitable because retransmissions arrive too late to be useful and its congestion control can stall the stream. RTP does not guarantee delivery or QoS; it gives applications the information they need (timing, ordering, source identity) to play media properly.
 
 **Architecture concepts.**
@@ -829,5 +1172,15 @@ RTCP packet types:
 | SDES (source description) | CNAME, name, e-mail and so on |
 | BYE | a participant is leaving |
 | APP | application-specific functions |
+
+**Diagram.**
+
+```stack
+# RTP protocol architecture
+Real-time application (audio / video)
+RTP: data transfer{1} | RTCP: control and QoS reports{1}
+UDP (even port){1} | UDP (odd port){1}
+IP
+```
 
 **Exam tip.** Explain why RTP runs over UDP, describe mixers and translators, draw the RTP header with field roles, and list RTCP's functions and packet types.

@@ -1,4 +1,3 @@
-
 <div class="pb"></div>
 
 ## OOSE - CAT-II Question Paper - Max. Marks 50
@@ -9,508 +8,384 @@
 
 ### Q1. What is a System Sequence Diagram (SSD)? State its purpose. <span class="m">2 Marks</span>
 
-An **SSD** is a UML sequence diagram that shows, for **one scenario of a use case**, the **events that external actors generate to the system** (treated as a **black box**), their order, and system responses - plus inter-system events.
-
-**Purpose:** to identify the **system events / system operations** (e.g., `makeNewSale()`, `enterItem(id, qty)`, `endSale()`, `makePayment(amount)`) that the software must handle; these become the starting points for operation contracts and for object design (interaction diagrams).
+An **SSD** shows, for one use-case scenario, the events actors send to the system (a **black box**) and its replies, in order.
+**Purpose:** find the **system operations** (makeNewSale, enterItem, endSale, makePayment) to be designed.
 
 ### Q2. List any two GRASP patterns and state the purpose of each. <span class="m">2 Marks</span>
 
-1. **Information Expert** - assign a responsibility to the class that **has the information** needed to fulfil it (e.g., Sale computes its total because it knows its line items).
-2. **Creator** - assign class B the responsibility to **create** instances of class A if B contains/aggregates, records, closely uses, or has the initialising data for A (e.g., Sale creates SalesLineItem).
-(Others: Controller, Low Coupling, High Cohesion, Polymorphism, Pure Fabrication, Indirection, Protected Variations.)
+1. **Information Expert** - give a responsibility to the class with the needed data (Sale computes its total).
+2. **Creator** - B creates A if B contains, records or closely uses A (Sale creates SalesLineItem).
 
 ### Q3. State the intent of the Singleton pattern. <span class="m">2 Marks</span>
 
-**Intent:** ensure that a class has **exactly one instance** and provide a **global point of access** to it (e.g., `ServicesFactory.getInstance()`), with the instance usually created lazily on first request.
+Ensure a class has **only one instance** and give a **global access point** to it (`ServicesFactory.getInstance()`).
 
 ### Q4. What is the Facade pattern? Give one use. <span class="m">2 Marks</span>
 
-**Facade** (structural GoF pattern) provides **a single unified, simplified interface to a set of interfaces in a subsystem**, so clients depend only on the facade instead of many subsystem classes - reducing coupling.
-
-**Use:** a `RuleEngineFacade` in the POS system through which all "pluggable business rules" (e.g., "no more than one gift certificate per sale") are checked; or a `HomeTheaterFacade.watchMovie()` that turns on projector, amplifier and player.
+**Facade** gives **one simple interface to a subsystem**, so clients depend only on it.
+**Use:** a `POSRuleEngineFacade` through which all business rules are checked.
 
 <div class="part">PART B - Answer ALL (3 × 6 = 18 Marks)</div>
 
 ### Q5 (A). Explain how conceptual classes are identified for a domain model with a suitable example. <span class="m">6 Marks</span>
 
-**Domain model** - a visual representation of **conceptual classes (real-world things)** in a domain, with associations and attributes; drawn as a UML class diagram **without operations** (conceptual perspective). Also called a conceptual model.
+A **domain model** is a class diagram of real-world concepts with associations and attributes, **no operations**.
 
-A **conceptual class** = an idea, thing or object, described by its **symbol** (name), **intension** (definition) and **extension** (set of examples).
+**Three strategies:**
 
-**Three strategies to find conceptual classes**
+1. **Reuse existing models** and analysis patterns.
+2. **Category list:**
 
-1. **Reuse or modify existing models** - published domain models and analysis patterns (e.g., for finance, inventory, health).
-2. **Use a category list** - check categories against the domain:
+| Category | POS example |
+|---|---|
+| business transactions | Sale, Payment |
+| line items | SalesLineItem |
+| product of a transaction | Item |
+| where recorded | Register |
+| roles | Cashier, Customer |
+| places | Store |
+| descriptions | ProductDescription |
+| catalogues | ProductCatalog |
+| other systems | CreditAuthorizationSystem |
 
-| Category | POS examples | Airline examples |
-|---|---|---|
-| Business transactions | Sale, Payment | Reservation |
-| Transaction line items | SalesLineItem | - |
-| Product/service related to a transaction | Item | Flight, Seat |
-| Where is the transaction recorded? | Register, Ledger | FlightManifest |
-| Roles of people/organisations | Cashier, Customer, Store | Passenger, Airline |
-| Place of transaction | Store | Airport |
-| Noteworthy events | Sale, Payment | Flight |
-| Physical objects | Item, Register | Airplane |
-| Descriptions of things | ProductDescription | FlightDescription |
-| Catalogs | ProductCatalog | FlightCatalog |
-| Containers of things | Store, Bin | Airplane |
-| Other collaborating systems | CreditAuthorizationSystem | AirTrafficControl |
-| Financial instruments | Cash, Check | - |
+3. **Noun phrases** from the use case: "*Customer* arrives at *checkout* with *goods*… *Cashier* starts a new *sale*… *item identifier*… *receipt*"; filter out attributes and synonyms.
 
-3. **Noun phrase identification (linguistic analysis)** - underline nouns in the fully dressed use case text: "*Customer* arrives at *POS checkout* with *goods*… *Cashier* starts a new *sale*… enters *item identifier*… *System* records *sale line item* and presents *item description*, *price*, and *running total*… *payment*… *receipt*". Candidates are filtered (some nouns are attributes, e.g., price; some are synonyms).
+**Result:** Sale, Cashier, Customer, Store, SalesLineItem, Item, ProductDescription, ProductCatalog, Register, CashPayment.
 
-**Resulting POS conceptual classes:** Sale, Cashier, CashPayment, Customer, Store, SalesLineItem, Item, ProductDescription, ProductCatalog, Register, Manager.
-
-**Guidelines:** use domain vocabulary (map-maker strategy); exclude irrelevant features; do not add things that are not there; if something is not a number or text in the real world, it is probably a class, not an attribute (e.g., Store, Flight destination → Airport); add **description classes** (ProductDescription) when information about items must exist even when no items are in stock.
+**Guidelines:** use domain words; if it is not a number or text in the real world it is a class, not an attribute; add **description classes** when item data must exist without items.
 
 ### Q5 (B). Explain adding associations and attributes to a domain model with an example. <span class="m">6 Marks</span>
 
-**Associations** - a relationship between classes indicating a meaningful, interesting connection that needs to be **remembered** for some duration ("need-to-know").
+**Associations:** meaningful relationships worth remembering ("need-to-know"); drawn with a verb-phrase name, reading arrow and **multiplicity** (1, \*, 0..1, 1..\*). Common ones: line item of, recorded in, described by, contains, member of.
 
-- **Notation:** line between classes with a **name** (verb phrase, e.g., *Records-current*), optional **reading direction arrow**, **multiplicity** (1, \*, 0..1, 1..\*), and optional **roles**.
-- **Common associations list:** A is a transaction related to B (CashPayment - Sale); A is a line item of B (SalesLineItem - Sale); A is a product for B (Item - SalesLineItem); A is recorded/logged/captured in B (Sale - Register); A is a member of B (Cashier - Store); A is described by B (Item - ProductDescription); A contains B; A uses or manages B; A is next to B.
-- **Guidelines:** focus on need-to-know associations; prefer conceptual relationships over implementation; avoid too many associations; name with TypeName-VerbPhrase-TypeName.
+**Attributes:** simple data values (Sale.dateTime); primitive or value types (Money, Date); derived ones with `/`; **no foreign keys** - use associations.
 
-**Attributes** - logical data values of an object (e.g., Sale.dateTime).
-
-- Show in the second compartment: `dateTime : DateTime`; derived attributes with `/` (e.g., `/quantity`).
-- Use **primitive data types** (number, string, boolean, date, time) or simple data types (Address, Color, Money, Quantity, PhoneNumber, UPC); a complex concept should be a **conceptual class with an association**, not an attribute.
-- **No foreign keys** as attributes (do not write Cashier.registerID - use an association).
-
-**POS example (partial domain model)**
-
-<pre>
- +------------------+ 1   Records-sale-of  0..1 +--------------------+
- | ProductCatalog   |<>--------------------------| ProductDescription |
- +------------------+ 1 contains  1..*           | description:Text   |
-                                                  | price : Money      |
-                                                  | itemID : ItemID    |
-                                                  +--------------------+
-                                                          ^ 1 Describes
-                                                          | *
- +---------------+ 1  Contained-in  1..* +-------------------+
- |     Sale      |<>---------------------| SalesLineItem     |
- | dateTime      |                       | quantity: Integer |
- | /total : Money|                       +-------------------+
- +---------------+
-   | 1 Paid-by                    * Captured-on  1
-   v 1                     Sale ------------------> Register (id)
- +---------------+
- | CashPayment   |         Register -- 1 Houses -- * -- Store (name, address)
- | amount: Money |         Cashier  -- * Works-on -- 1 -- Register
- +---------------+
-</pre>
+```mermaid
+classDiagram
+  direction LR
+  class ProductCatalog
+  class ProductDescription{description; price; itemID}
+  class Sale{dateTime; /total}
+  class SalesLineItem{quantity}
+  class CashPayment{amount}
+  class Register
+  class Store{name; address}
+  ProductCatalog "1" -- "1..*" ProductDescription : contains
+  ProductDescription "1" -- "*" SalesLineItem : describes
+  Sale "1" -- "1..*" SalesLineItem : contained-in
+  Sale "1" -- "1" CashPayment : paid-by
+  Sale "*" -- "1" Register : captured-on
+  Register "*" -- "1" Store : houses
+```
 
 ### Q6 (A). Explain system sequence diagrams for a use case model with an example. <span class="m">6 Marks</span>
 
-**SSD** - for a particular scenario of a use case, shows the external actors, the **system as a black box** (`:System`), and the **system events** (messages) in time order. Created during requirements/early elaboration; one SSD for the main success scenario plus frequent or complex alternatives.
+An **SSD** shows actors, the system as a black box and system events in time order for one scenario.
 
-**Steps to draw an SSD**
+**Steps:**
 
-1. Pick one use-case scenario (e.g., main success scenario of *Process Sale*).
-2. Draw lifelines for the primary actor and `:System`; add supporting external systems if needed.
-3. Read the use case text; each step where the actor acts on the system becomes a **system event** message with parameters; system responses are dashed return arrows.
-4. Use **loop/alt frames** (interaction frames) for repetition and alternatives.
-5. Name system events at the **intent level** (e.g., `enterItem(itemID, quantity)`, not `scan()`); start names with a verb.
-6. Record the operations in the glossary; later write **operation contracts** for complex ones.
+1. Pick a scenario (main success scenario).
+2. Draw the actor and `:System` lifelines.
+3. Turn each actor step into a system event with parameters; replies as dashed arrows.
+4. Use loop/alt frames.
+5. Name events by intent (`enterItem`, not `scan`).
+6. Write operation contracts for complex operations.
 
-**SSD - Process Sale scenario**
+```mermaid
+sequenceDiagram
+  actor C as Cashier
+  participant S as :System
+  C->>S: makeNewSale()
+  loop more items
+    C->>S: enterItem(itemID, quantity)
+    S-->>C: description, total
+  end
+  C->>S: endSale()
+  S-->>C: total with taxes
+  C->>S: makePayment(amount)
+  S-->>C: change due, receipt
+```
 
-<pre>
-  :Cashier                               :System
-     |                                       |
-     |------ makeNewSale() ----------------->|
-     |                                       |
-  +--|--- loop [more items] ----------------|----+
-  |  |------ enterItem(itemID, quantity) --->|    |
-  |  |<- - - description, total - - - - - - -|    |
-  +--|---------------------------------------|----+
-     |------ endSale() --------------------->|
-     |<- - - total with taxes - - - - - - - -|
-     |------ makePayment(amount) ----------->|
-     |<- - - change due, receipt - - - - - - |
-     |                                       |
-</pre>
-
-**Relationship to use cases:** the use case text is the source; the SSD is a visual summary of the **system operations** the system must support: `makeNewSale`, `enterItem`, `endSale`, `makePayment`. These are later realised by object designs (Controller → Register).
+These system operations are later designed starting from the controller (Register).
 
 ### Q6 (B). Compare sequence diagrams and communication diagrams as interaction diagrams. <span class="m">6 Marks</span>
 
-**Interaction diagrams** show how objects interact by sending messages; UML has two main types - **sequence** and **communication** diagrams - that convey the same information in different layouts.
+**Sequence:**
 
-**Sequence diagram (enterItem):**
+```mermaid
+sequenceDiagram
+  participant R as :Register
+  participant S as :Sale
+  participant L as :SalesLineItem
+  R->>S: makeLineItem(desc, qty)
+  S->>L: create(desc, qty)
+```
 
-<pre>
- :Register              :Sale                  :SalesLineItem
-    | makeLineItem(desc,qty)|                          |
-    |---------------------->| create(desc, qty)         |
-    |                       |-------------------------->|
-    |                       | add(sli)  (to lineItems)  |
-</pre>
+**Communication:**
 
-**Communication diagram (same interaction):**
+```dot
+rankdir=LR; node[shape=box,fillcolor="#ffffff"]; r[label=":Register"];s[label=":Sale"];l[label=":SalesLineItem"];
+r->s[label="1: makeLineItem(desc, qty)"]; s->l[label="1.1: create(desc, qty)"];
+```
 
-<pre>
-              enterItem(id, qty)
-                     |
-                     v
-              +-------------+  1: makeLineItem(desc, qty)  +--------+
-              | :Register   |----------------------------->| :Sale  |
-              +-------------+                              +--------+
-                                                               |  1.1: create(desc, qty)
-                                                               v
-                                                      +------------------+
-                                                      | sl: SalesLineItem|
-                                                      +------------------+
-</pre>
-
-| Basis | Sequence diagram | Communication diagram |
+| Basis | Sequence | Communication |
 |---|---|---|
-| Layout | **Fence format**: objects in columns, time flows downwards along lifelines | **Network/graph format**: objects placed anywhere, linked by lines |
-| Ordering | Shown by vertical position - clear time order | Shown by **sequence numbers** (1, 1.1, 1.2, 2) |
-| Strength | Easy to see message order, activation bars, frames (loop, alt, opt) | Space-efficient; easy to add new objects; shows **links (structural relationships)** |
-| Weakness | Uses horizontal space; adding objects on the right is awkward | Harder to follow sequence; fewer notation options |
-| Notation for conditions/loops | Interaction frames (loop, alt, opt, par) | Guards `[cond]` and iteration `*` on messages |
-| Best for | Documentation, complex flows, tool-generated diagrams | Whiteboard sketching, showing object structure |
-| UML tool support | Strong | Moderate |
+| Layout | objects in columns, time downwards | objects anywhere, linked |
+| Order | by vertical position | by numbers 1, 1.1, 2 |
+| Strength | clear order, frames (loop, alt) | saves space, shows links |
+| Weakness | uses width | order harder to follow |
+| Best for | documentation, complex flows | whiteboard sketches |
 
 ### Q7 (A). Explain the Singleton pattern with its structure and sample code. <span class="m">6 Marks</span>
 
-**Problem:** exactly **one instance** of a class is allowed (e.g., ServicesFactory, Logger, configuration, connection pool), and objects need a **global, single access point** without passing references everywhere.
+**Problem:** only one instance is allowed (factory, logger, configuration) and everyone needs access to it.
+**Solution:** private constructor and a static `getInstance()`.
 
-**Solution:** define a **static method** that returns the single instance; make the constructor **private**.
-
-<pre>
- +-------------------------------------------+
- |              ServicesFactory               |
- +-------------------------------------------+
- | - instance : ServicesFactory  {static}      |
- | - taxAdapter : ITaxCalculatorAdapter        |
- +-------------------------------------------+
- | - ServicesFactory()                        |
- | + getInstance() : ServicesFactory {static} |
- | + getTaxCalculatorAdapter()                |
- +-------------------------------------------+
-   UML: underline static members; "1" in top-right shows one instance
-</pre>
-
-**Sample code (Java, lazy and thread-safe):**
+```mermaid
+classDiagram
+  class ServicesFactory{
+    <<singleton>>
+    -ServicesFactory instance$
+    -ServicesFactory()
+    +getInstance()$ ServicesFactory
+    +getTaxCalculatorAdapter() ITaxCalculatorAdapter
+  }
+```
 
 ```java
 public class ServicesFactory {
-    private static ServicesFactory instance;          // the single instance
-    private ITaxCalculatorAdapter taxAdapter;
-
-    private ServicesFactory() { }                     // no outside creation
-
+    private static ServicesFactory instance;
+    private ServicesFactory() { }
     public static synchronized ServicesFactory getInstance() {
-        if (instance == null)
-            instance = new ServicesFactory();         // lazy initialisation
+        if (instance == null) instance = new ServicesFactory();   // lazy
         return instance;
     }
-
-    public ITaxCalculatorAdapter getTaxCalculatorAdapter() {
-        if (taxAdapter == null) {
-            String cls = System.getProperty("taxcalculator.class.name");
-            taxAdapter = (ITaxCalculatorAdapter) Class.forName(cls)
-                              .getDeclaredConstructor().newInstance();
-        }
-        return taxAdapter;
-    }
 }
-// client
 ITaxCalculatorAdapter t = ServicesFactory.getInstance().getTaxCalculatorAdapter();
 ```
 
-**Variants:** *eager initialisation* (`private static final ServicesFactory instance = new ServicesFactory();`), *double-checked locking* with `volatile`, *enum singleton* in Java, *static holder class*.
-
-**Consequences:** controlled access, reduced namespace pollution, can allow subclassing; **but** hidden global state, harder unit testing, concurrency care needed. Why not all static methods? A Singleton instance can implement interfaces, be subclassed and be passed as an object.
+**Variants:** eager creation, double-checked locking, enum singleton.
+**Pros:** controlled access, can implement interfaces. **Cons:** hidden global state, harder testing.
 
 ### Q7 (B). Explain the Factory pattern with a suitable example. <span class="m">6 Marks</span>
 
-**Problem:** who should create objects when creation logic is complex (choosing among classes, reading configuration), and we want to keep **cohesion** high and hide creation details from clients?
+**Problem:** who creates objects when creation is complex (choosing classes, reading configuration)?
+**Solution:** a **Factory** (pure fabrication) handles creation; GoF **Factory Method** lets subclasses decide the class.
 
-**Solution (Simple/Concrete Factory - Larman):** create a **Pure Fabrication** object called a **Factory** that handles creation. (GoF **Factory Method**: define an interface for creating an object, but let subclasses decide which class to instantiate.)
-
-**Example - POS external services adapters:** the POS must use different tax calculators (TaxMaster, GoodAsGoldTaxPro) and accounting systems, chosen at run time.
-
-<pre>
-        +---------------------------+
-        |     ServicesFactory       |
-        +---------------------------+
-        | getTaxCalculatorAdapter() |------creates-----+
-        | getAccountingAdapter()    |                  v
-        +---------------------------+     <<interface>> ITaxCalculatorAdapter
-                                           + getTaxes(Sale): List<TaxLineItem>
-                                              ^                     ^
-                                   TaxMasterAdapter      GoodAsGoldTaxProAdapter
-</pre>
-
-**Code (payment example - Factory Method style):**
+```mermaid
+classDiagram
+  class ServicesFactory{+getTaxCalculatorAdapter()}
+  class ITaxCalculatorAdapter{<<interface>> +getTaxes(Sale)}
+  class TaxMasterAdapter{+getTaxes(Sale)}
+  class GoodAsGoldTaxProAdapter{+getTaxes(Sale)}
+  ServicesFactory ..> ITaxCalculatorAdapter : creates
+  ITaxCalculatorAdapter <|.. TaxMasterAdapter
+  ITaxCalculatorAdapter <|.. GoodAsGoldTaxProAdapter
+```
 
 ```java
 interface Payment { void pay(Money amount); }
-class CashPayment   implements Payment { public void pay(Money m) { /* cash */ } }
-class CreditPayment implements Payment { public void pay(Money m) { /* card */ } }
-class UpiPayment    implements Payment { public void pay(Money m) { /* UPI  */ } }
-
+class CashPayment   implements Payment { public void pay(Money m) { } }
+class CreditPayment implements Payment { public void pay(Money m) { } }
 class PaymentFactory {
-    public static Payment createPayment(String type) {
+    static Payment create(String type) {
         switch (type) {
             case "CASH":   return new CashPayment();
             case "CREDIT": return new CreditPayment();
-            case "UPI":    return new UpiPayment();
             default: throw new IllegalArgumentException(type);
         }
     }
 }
-// client code does not know concrete classes
-Payment p = PaymentFactory.createPayment("UPI");
-p.pay(total);
+Payment p = PaymentFactory.create("CASH");
 ```
 
-**Benefits:** separates complex creation from business logic (high cohesion); clients depend on interfaces (low coupling); new types added in one place (protected variations); can cache objects or read class names from properties (data-driven design). **Liabilities:** extra classes; a large switch may need Abstract Factory or reflection.
-
-**Related:** Abstract Factory (families of related objects), Singleton (factory itself is often a singleton), Builder.
+**Benefits:** creation kept out of business logic, clients use interfaces, new types added in one place.
 
 <div class="part">PART C - Answer ALL (2 × 12 = 24 Marks)</div>
 
 ### Q8 (A). Explain the GRASP patterns (Information Expert, Creator, Controller, Low Coupling, High Cohesion) with use case realizations. <span class="m">12 Marks</span>
 
-**GRASP** (General Responsibility Assignment Software Patterns) - principles for assigning **responsibilities** (doing and knowing) to classes while designing interaction diagrams. A **use-case realisation** describes how a use case is realised in the design model using collaborating objects (interaction diagrams starting from system operations of the SSD).
+**GRASP** guides how to assign responsibilities; a **use-case realisation** shows how objects carry out each system operation.
 
-**1. Creator**
-*Problem:* who creates an instance of A? *Solution:* B creates A if B **contains/aggregates** A, **records** A, **closely uses** A, or **has the initialising data** for A.
-*Example:* Sale contains SalesLineItems → **Sale creates SalesLineItem**; Register records Sales → **Register creates Sale**.
+1. **Creator:** B creates A if B contains, records or closely uses A. Register creates Sale; Sale creates SalesLineItem.
+2. **Information Expert:** give the job to the class with the data. Sale `getTotal()`, SalesLineItem `getSubtotal()`, ProductDescription knows price.
+3. **Controller:** the first object after the UI that handles a system event - a facade controller (Register) or use-case controller (ProcessSaleHandler). Avoid bloated controllers.
+4. **Low Coupling:** Sale creates Payment, so Register need not know Payment.
+5. **High Cohesion:** Register delegates payments and saving instead of doing everything.
 
-**2. Information Expert**
-*Problem:* what is a general principle for assigning responsibilities? *Solution:* give it to the class that **has the information** needed.
-*Example:* who knows the sale total? Sale knows its line items → `Sale.getTotal()`; each SalesLineItem knows its quantity and ProductDescription → `getSubtotal()`; ProductDescription knows `price`.
+**Realisations - Process Sale:**
 
-**3. Controller**
-*Problem:* what first object beyond the UI layer receives and coordinates a system operation? *Solution:* an object representing either the **overall system/device/subsystem** (**façade controller**, e.g., Register, POSSystem) or a **use-case scenario** (**use-case/session controller**, e.g., ProcessSaleHandler).
-*Guideline:* the UI should not contain business logic; the controller delegates work to domain objects. *Bloated controller* (too many responsibilities) → add more controllers.
+(a) makeNewSale:
 
-**4. Low Coupling** - assign responsibilities so that (unnecessary) coupling stays low. Coupling measures how strongly one element depends on others. *Example:* should Register create Payment and pass it to Sale, or should Sale create Payment? Letting **Sale create Payment** avoids coupling Register to Payment → lower coupling.
+```dot
+rankdir=LR; node[shape=box,fillcolor="#ffffff"]; r[label=":Register"];s[label=":Sale"];l[label="lineItems : List<SalesLineItem>"];
+r->s[label="create()"]; s->l[label="create()"];
+```
 
-**5. High Cohesion** - keep each class's responsibilities focused and related. *Example:* if Register did payment creation, sale processing, and database saving, it would lose cohesion; delegating to Sale (and persistence to another class) keeps Register cohesive.
+(b) enterItem(id, qty):
 
-**Use-case realisations - Process Sale**
+```mermaid
+sequenceDiagram
+  participant R as :Register
+  participant P as :ProductCatalog
+  participant S as :Sale
+  participant L as :SalesLineItem
+  R->>P: 1: desc = getProductDescription(id)
+  R->>S: 2: makeLineItem(desc, qty)
+  S->>L: 2.1: create(desc, qty)
+  S->>S: 2.2: add(sl) to lineItems
+```
 
-*(a) makeNewSale:*
+(c) endSale / getTotal:
 
-<pre>
- :Register                    (Controller)
-    | makeNewSale()
-    |----create()-----> :Sale              (Creator: Register records Sale)
-                          |--create()----> lineItems : List<SalesLineItem>
-</pre>
+```mermaid
+sequenceDiagram
+  participant S as :Sale
+  participant L as :SalesLineItem
+  participant D as :ProductDescription
+  loop each line item
+    S->>L: st = getSubtotal()
+    L->>D: pr = getPrice()
+  end
+  Note over S: total = sum of subtotals
+```
 
-*(b) enterItem(itemID, qty):*
+(d) makePayment:
 
-<pre>
- :Register --1: desc = getProductDescription(itemID)--> :ProductCatalog  (Expert: catalog knows descriptions)
-     |                                                      |-1.1: d = get(itemID)-> :Map
-     |--2: makeLineItem(desc, qty)--> :Sale
-                                        |-2.1: create(desc, qty)--> sl:SalesLineItem   (Creator)
-                                        |-2.2: add(sl)-----------> lineItems:List
-</pre>
+```dot
+rankdir=LR; node[shape=box,fillcolor="#ffffff"]; r[label=":Register"];s[label=":Sale"];p[label=":Payment"];
+r->s[label="makePayment(cash)"]; s->p[label="create(cash)"];
+```
 
-*(c) endSale and getTotal:*
-
-<pre>
- :Register --endSale()--> :Sale  (sets isComplete = true; Expert)
- :Sale --getTotal()--> loop[each] :SalesLineItem --getSubtotal()--> :ProductDescription --getPrice()
-     tot = tot + sli.getSubtotal()          (Information Expert at each level)
-</pre>
-
-*(d) makePayment(cashTendered):*
-
-<pre>
- :Register --makePayment(cash)--> :Sale --create(cash)--> :Payment   (Low Coupling: Register not coupled to Payment)
-</pre>
-
-**Resulting design class (partial):** Register {endSale(), enterItem(id, qty), makeNewSale(), makePayment(cash)}; Sale {isComplete, time; getTotal(), makeLineItem(), makePayment()}; SalesLineItem {quantity; getSubtotal()}; ProductCatalog {getProductDescription(id)}; ProductDescription {description, price, itemID}.
+**Design classes:** Register {makeNewSale, enterItem, endSale, makePayment}; Sale {getTotal, makeLineItem, makePayment}; SalesLineItem {getSubtotal}; ProductCatalog {getProductDescription}.
 
 ### Q8 (B). Explain design class diagrams in each MVC layer and mapping design to code, with skeleton code for a case study. <span class="m">12 Marks</span>
 
-**Design Class Diagram (DCD)** - software (implementation/specification perspective) class diagram showing classes with **attributes, methods (with parameters and return types), associations with navigability, dependencies and interfaces**. Created in parallel with interaction diagrams: methods come from messages received.
+A **design class diagram** shows software classes with attributes, methods, navigable associations and interfaces; methods come from messages in interaction diagrams.
 
-**DCDs in each MVC (logical) layer - POS case study**
+```mermaid
+classDiagram
+  direction TB
+  class ProcessSaleFrame{<<View>> register; onEnterItem(); onEndSale(); update()}
+  class Register{<<Controller>> currentSale; catalog; makeNewSale(); enterItem(id, qty); endSale(); makePayment(amt)}
+  class Sale{lineItems; payment; getTotal(); makeLineItem(); makePayment(); getBalance()}
+  class SalesLineItem{quantity; getSubtotal()}
+  class ProductCatalog{descriptions; getProductDescription(id)}
+  class ProductDescription{description; price; itemID}
+  class Payment{amount}
+  class PersistenceFacade{<<Tech service>>}
+  ProcessSaleFrame --> Register
+  Register --> Sale
+  Register --> ProductCatalog
+  Sale "1" *-- "1..*" SalesLineItem
+  Sale --> Payment
+  SalesLineItem --> ProductDescription
+  ProductCatalog --> ProductDescription
+  Sale ..> PersistenceFacade
+```
 
-<pre>
- ---------------- VIEW / UI layer -----------------------------------------
-  ProcessSaleFrame (Swing/JavaFX/Web page)
-  - register : Register
-  + onEnterItem(), onEndSale(), onPay(), update(Observable)  (observer of Sale)
- ---------------- CONTROLLER layer (application) --------------------------
-  Register
-  - currentSale : Sale ; - catalog : ProductCatalog
-  + makeNewSale() ; + enterItem(id:ItemID, qty:int) ; + endSale()
-  + makePayment(cashTendered: Money)
- ---------------- MODEL / DOMAIN layer -------------------------------------
-  Sale {- isComplete: boolean; - time: DateTime; - lineItems: List<SalesLineItem>;
-        - payment: Payment ; + getTotal(): Money; + makeLineItem(); + makePayment(); + getBalance()}
-  SalesLineItem {- quantity:int; - description: ProductDescription; + getSubtotal(): Money}
-  ProductCatalog {- descriptions: Map<ItemID, ProductDescription>; + getProductDescription(id)}
-  ProductDescription {- description:String; - price:Money; - itemID:ItemID}
-  Payment {- amount: Money; + getAmount()}
- ---------------- TECHNICAL SERVICES (persistence, logging) ----------------
-  PersistenceFacade, Logger
-</pre>
+Navigability: Register → Sale, Register → ProductCatalog, Sale → SalesLineItem, SalesLineItem → ProductDescription, Sale → Payment.
 
-Associations with arrows show **visibility**: Register → Sale (1), Register → ProductCatalog (1), Sale → SalesLineItem (1..\*), SalesLineItem → ProductDescription (1), Sale → Payment (0..1), ProductCatalog → ProductDescription (1..\*).
+**Mapping to code:**
 
-**Mapping design to code**
-
-1. **Class definitions from DCDs:** each class → Java class; attributes → fields; methods → method signatures; associations with navigability → **reference attributes** (role names become field names).
-2. **Collection classes for multi-valued associations:** `List<SalesLineItem> lineItems = new ArrayList<>();`
-3. **Method bodies from interaction diagrams:** messages sent in an interaction diagram become statements in the method (e.g., the enterItem diagram → code of `Register.enterItem`).
-4. **Order of implementation:** from **least coupled to most coupled** classes - Payment, ProductDescription, ProductCatalog, SalesLineItem, Sale, Register - with test-first development (unit tests).
-5. **Exceptions and error handling** added as needed.
-
-**Skeleton code (Java)**
+1. Classes, fields and method signatures from the DCD; navigable associations become reference fields.
+2. One-to-many associations become collections.
+3. Method bodies come from interaction-diagram messages.
+4. Implement from least to most coupled (Payment … Register), test first.
 
 ```java
-public class ProductDescription {
-    private ItemID id;  private Money price;  private String description;
-    public ProductDescription(ItemID id, Money price, String description) {
-        this.id = id; this.price = price; this.description = description; }
-    public ItemID getItemID() { return id; }
-    public Money getPrice()   { return price; }
-    public String getDescription() { return description; }
-}
-
-public class ProductCatalog {
-    private Map<ItemID, ProductDescription> descriptions = new HashMap<>();
-    public ProductDescription getProductDescription(ItemID id) { return descriptions.get(id); }
-}
-
 public class SalesLineItem {
-    private int quantity;  private ProductDescription description;
-    public SalesLineItem(ProductDescription desc, int quantity) {
-        this.description = desc; this.quantity = quantity; }
+    private int quantity; private ProductDescription description;
+    public SalesLineItem(ProductDescription d, int q) { description = d; quantity = q; }
     public Money getSubtotal() { return description.getPrice().times(quantity); }
 }
-
-public class Payment {
-    private Money amount;
-    public Payment(Money cashTendered) { this.amount = cashTendered; }
-    public Money getAmount() { return amount; }
-}
-
 public class Sale {
     private List<SalesLineItem> lineItems = new ArrayList<>();
-    private Date date = new Date();  private boolean isComplete = false;  private Payment payment;
-    public void makeLineItem(ProductDescription desc, int qty) { lineItems.add(new SalesLineItem(desc, qty)); }
-    public Money getTotal() {
-        Money total = new Money();
-        for (SalesLineItem sli : lineItems) total.add(sli.getSubtotal());
-        return total; }
+    private boolean isComplete; private Payment payment;
+    public void makeLineItem(ProductDescription d, int q) { lineItems.add(new SalesLineItem(d, q)); }
+    public Money getTotal() { Money t = new Money(); for (SalesLineItem s : lineItems) t.add(s.getSubtotal()); return t; }
     public void becomeComplete() { isComplete = true; }
-    public void makePayment(Money cashTendered) { payment = new Payment(cashTendered); }
-    public Money getBalance() { return payment.getAmount().minus(getTotal()); }
+    public void makePayment(Money cash) { payment = new Payment(cash); }
 }
-
-public class Register {                       // controller
-    private ProductCatalog catalog;  private Sale currentSale;
-    public Register(ProductCatalog catalog) { this.catalog = catalog; }
+public class Register {
+    private ProductCatalog catalog; private Sale currentSale;
+    public Register(ProductCatalog c) { catalog = c; }
     public void makeNewSale() { currentSale = new Sale(); }
-    public void enterItem(ItemID id, int quantity) {
-        ProductDescription desc = catalog.getProductDescription(id);
-        currentSale.makeLineItem(desc, quantity); }
+    public void enterItem(ItemID id, int qty) {
+        currentSale.makeLineItem(catalog.getProductDescription(id), qty); }
     public void endSale() { currentSale.becomeComplete(); }
-    public void makePayment(Money cashTendered) { currentSale.makePayment(cashTendered); }
+    public void makePayment(Money cash) { currentSale.makePayment(cash); }
 }
 ```
 
-UI code (view) only calls `register.enterItem(...)` and displays `sale.getTotal()` - Model–View separation is maintained.
+The UI only calls `register.enterItem(...)` - Model-View separation is kept.
 
 ### Q9 (A). Explain the Pure Fabrication and Indirection patterns with suitable examples. <span class="m">12 Marks</span>
 
-**A. Pure Fabrication (GRASP)**
+**A. Pure Fabrication**
 
-*Problem:* What object should have a responsibility when assigning it to a domain class (Information Expert) would **violate High Cohesion or Low Coupling**, or other goals?
+- **Problem:** Information Expert would hurt cohesion or coupling.
+- **Solution:** give the duties to an **invented class** that is not a domain concept.
+- **Example:** saving a Sale. If Sale saved itself it would hold SQL (low cohesion), depend on the database, and the code would repeat in many classes. So create **PersistentStorage**.
 
-*Solution:* assign a highly cohesive set of responsibilities to an **artificial or convenience class that does not represent a problem-domain concept** - something "made up" (fabricated) to support high cohesion, low coupling and reuse.
-
-*Example - saving a Sale in a database:* by Information Expert, Sale has the data, so Sale could save itself. But then:
-
-- Sale must contain **database-oriented code** (SQL/JDBC) → low cohesion;
-- Sale is **coupled** to the database interface;
-- saving objects is a general task - the same code would be duplicated in many classes.
-
-Solution: invent a **PersistentStorage** (or `SaleDAO`, `PersistenceFacade`) class.
-
-<pre>
-   +---------------------------+
-   |    PersistentStorage      |   <-- pure fabrication (not a domain concept)
-   +---------------------------+
-   | + save(Object)            |
-   | + get(oid, Class) : Object|
-   +---------------------------+
-        uses JDBC / ORM
-   Sale stays a pure domain class (high cohesion).
-</pre>
+```mermaid
+classDiagram
+  class PersistentStorage{
+    <<pure fabrication>>
+    +save(Object)
+    +get(oid, Class) Object
+  }
+```
 
 ```java
 public class PersistentStorage {
-    public void save(Object obj) { /* map object to table, execute SQL */ }
-    public Object get(OID oid, Class<?> type) { /* load from DB */ return null; }
+    public void save(Object o) { /* map to table, run SQL */ }
 }
 storage.save(currentSale);
 ```
 
-*Other examples:* ServicesFactory, TaxCalculatorAdapter, Strategy objects, Observer subjects, **all GoF patterns that introduce helper objects** (Adapter, Strategy, Command) are pure fabrications.
+- Other examples: ServicesFactory, adapters, Strategy objects.
+- **Caution:** too many fabrications split behaviour from data.
 
-*Benefits:* high cohesion, reuse, low coupling. *Contraindication:* overuse leads to "function objects" - behaviour separated from the data in many tiny classes; use Expert by default and fabrications when there is a clear reason.
+**B. Indirection**
 
-**B. Indirection (GRASP)**
+- **Problem:** how to avoid direct coupling between two parts?
+- **Solution:** put an **intermediate object** between them.
+- **Example:** TaxCalculatorAdapter between Sale and external tax products.
 
-*Problem:* where to assign a responsibility to **avoid direct coupling** between two (or more) things? How to de-couple objects so that low coupling is supported and reuse potential remains high?
+```mermaid
+classDiagram
+  direction LR
+  class Sale
+  class ITaxCalculatorAdapter{<<interface>> +getTaxes(Sale)}
+  class TaxMasterAdapter{+getTaxes(Sale)}
+  class TaxMaster{<<external system>>}
+  Sale ..> ITaxCalculatorAdapter : uses
+  ITaxCalculatorAdapter <|.. TaxMasterAdapter
+  TaxMasterAdapter --> TaxMaster : socket protocol
+```
 
-*Solution:* assign the responsibility to an **intermediate object** that mediates between the other components or services so that they are not directly coupled. "Most problems in computer science can be solved by another level of indirection."
+- Other examples: PersistentStorage, the Controller between UI and domain, Observer, Facade, Proxy.
+- **Benefit:** lower coupling, easy replacement of services; **cost:** extra objects and calls.
 
-*Example 1 - TaxCalculatorAdapter:* the POS needs taxes from different external tax products with different APIs. Instead of Sale calling each product directly, an adapter object acts as the intermediary:
-
-<pre>
-  :Sale --getTaxes(sale)--> :TaxMasterAdapter --TCP socket protocol--> TaxMaster system
-   (Sale depends only on the ITaxCalculatorAdapter interface)
-</pre>
-
-*Example 2 - PersistentStorage* is also an indirection between Sale and the database.
-*Example 3 - Controller* - the UI does not talk directly to domain objects but via Register.
-*Example 4 - Observer/Event bus, Facade, Proxy, Mediator* - all add an intermediate object.
-
-*Benefits:* lower coupling between components; easier replacement of external services; supports **Protected Variations**. *Cost:* extra objects and calls (slight performance cost).
-
-**Relationship:** Pure Fabrication answers *which class gets an awkward responsibility* (a made-up one), Indirection answers *how to decouple* (put something in between). The intermediary created for Indirection is often a Pure Fabrication.
+Pure Fabrication decides *which made-up class* takes a duty; Indirection decides *how to decouple*; the intermediary is often a pure fabrication.
 
 ### Q9 (B). Discuss the Facade and Publish-Subscribe patterns with suitable examples. <span class="m">12 Marks</span>
 
-**A. Facade (GoF - structural)**
+**A. Facade**
 
-*Context/Problem:* a common, unified interface to a **disparate set of implementations or interfaces** - such as a subsystem - is needed; there may be undesirable coupling to many things in the subsystem, or the implementation may change.
+- **Problem:** clients need one interface to a varied subsystem and should not couple to its parts.
+- **Solution:** a facade object is the **single point of contact** and delegates inside.
 
-*Solution:* define **a single point of contact** to the subsystem - a facade object that wraps the subsystem. The facade presents a simple interface and delegates to the internal components. Clients are coupled only to the facade.
-
-**POS example - pluggable business rules:** stores may need rules such as "when a gift certificate is used, only one item can be bought", "a new sale may not exceed a limit for a particular customer". Rules are implemented in a rule-engine subsystem; domain objects call only the facade:
-
-<pre>
-         :Sale                       +-------------------------------+
-           | isInvalid(lineItem)     |   POSRuleEngineFacade         |
-           |------------------------>|  + isInvalid(SalesLineItem,   |
-                                     |              Sale) : boolean  |
-                                     +---------------|---------------+
-                                        delegates to | (hidden)
-                         +---------------+------------+-------------+
-                         | RuleRepository | Rule1    | Rule2  | XML rule loader
-</pre>
+```dot
+rankdir=LR; s[label=":Sale"];f[label="POSRuleEngineFacade\nisInvalid(lineItem)",fillcolor="#fefcbf",color="#b7791f"];
+subgraph cluster_h{label="Hidden subsystem";style="rounded,dashed"; rr[label="RuleRepository"];r1[label="Rule1"];r2[label="Rule2"]}
+s->f; f->{rr;r1;r2};
+```
 
 ```java
 public class POSRuleEngineFacade {
-    private static POSRuleEngineFacade instance;            // usually a Singleton
+    private static POSRuleEngineFacade instance;
     private List<IRule> rules = RuleLoader.load("rules.xml");
     public static synchronized POSRuleEngineFacade getInstance() {
         if (instance == null) instance = new POSRuleEngineFacade();
@@ -519,61 +394,42 @@ public class POSRuleEngineFacade {
         for (IRule r : rules) if (r.violates(sli, sale)) return true;
         return false; }
 }
-// in Sale.makeLineItem(...)
-if (POSRuleEngineFacade.getInstance().isInvalid(sli, this)) return;
 ```
 
-*Other uses:* compiler facade (`compile()` hides scanner, parser, code generator); home-theatre facade; JDBC/Hibernate session as a facade to persistence; service layer facade in web applications.
+- Other uses: compiler facade, home-theatre facade, service layer.
+- **Benefits:** hides complexity, low coupling, subsystem can change freely.
 
-*Benefits:* hides subsystem complexity; low coupling; the subsystem can change freely (protected variations); layering. *Note:* facades are often accessed via Singleton.
+**B. Publish-Subscribe (Observer)**
 
-**B. Publish–Subscribe / Observer (GoF - behavioural)**
+- **Problem:** many subscribers want to react to a publisher's events, but the publisher should stay loosely coupled.
+- **Solution:** subscribers implement a **listener interface** and register; the publisher notifies them all.
 
-*Problem:* different kinds of **subscriber objects** are interested in state changes or events of a **publisher object**, and want to react in their own way when the publisher generates an event. The publisher should maintain **low coupling** to the subscribers.
-
-*Solution:* define a **subscriber (listener) interface**. Subscribers implement it. The publisher can dynamically **register** subscribers interested in an event and **notifies** them when the event occurs.
-
-**POS example - updating the GUI when the sale total changes (Model–View separation):**
-
-<pre>
-  <<interface>> PropertyListener
-     + onPropertyEvent(source, name, value)
-            ^                         ^
-   SaleFrame1 (GUI window)      SaleTotalLogger
-            ^ registers                ^ registers
-            |  addPropertyListener()   |
-         +---------------------------------------+
-         | Sale  (publisher)                     |
-         | - listeners : List<PropertyListener>  |
-         | + addPropertyListener(l)              |
-         | - publishPropertyEvent(name, value)   |
-         +---------------------------------------+
-</pre>
+```mermaid
+classDiagram
+  class PropertyListener{<<interface>> +onPropertyEvent(source, name, value)}
+  class SaleFrame1{+onPropertyEvent()}
+  class SaleTotalLogger{+onPropertyEvent()}
+  class Sale{<<publisher>> -listeners; +addPropertyListener(lis); -publishPropertyEvent()}
+  PropertyListener <|.. SaleFrame1
+  PropertyListener <|.. SaleTotalLogger
+  Sale o--> "*" PropertyListener : notifies
+```
 
 ```java
-public interface PropertyListener { void onPropertyEvent(Object src, String name, Object value); }
-
+public interface PropertyListener { void onPropertyEvent(Object src, String name, Object v); }
 public class Sale {
-    private List<PropertyListener> listeners = new ArrayList<>();
-    private Money total;
-    public void addPropertyListener(PropertyListener l) { listeners.add(l); }
-    private void publishPropertyEvent(String name, Object value) {
-        for (PropertyListener l : listeners) l.onPropertyEvent(this, name, value); }
-    public void setTotal(Money t) { total = t; publishPropertyEvent("sale.total", total); }
+    private List<PropertyListener> ls = new ArrayList<>();
+    public void addPropertyListener(PropertyListener l) { ls.add(l); }
+    public void setTotal(Money t) { for (PropertyListener l : ls) l.onPropertyEvent(this, "sale.total", t); }
 }
-
 public class SaleFrame1 extends JFrame implements PropertyListener {
-    private Sale sale;
-    public void initialize(Sale s) { sale = s; sale.addPropertyListener(this); }
-    public void onPropertyEvent(Object src, String name, Object value) {
-        if (name.equals("sale.total")) totalTextField.setText(value.toString()); }
+    public void initialize(Sale s) { s.addPropertyListener(this); }
+    public void onPropertyEvent(Object src, String n, Object v) {
+        if (n.equals("sale.total")) totalTextField.setText(v.toString()); }
 }
 ```
 
-*Sequence:* (1) SaleFrame1 subscribes to Sale; (2) Sale's total changes; (3) Sale publishes event to all listeners through the interface; (4) the frame refreshes the display.
+- Variants: message brokers (JMS, Kafka, MQTT), Java listeners.
+- **Benefits:** loose coupling, subscribers added at run time, supports MVC. **Risks:** update cascades, leaks if not unsubscribed.
 
-*Variants:* **event channel / message broker** (publish–subscribe over a topic, e.g., JMS, Kafka, MQTT) - publisher and subscribers do not know each other at all; Java's listener model (ActionListener), C# events.
-
-*Benefits:* loose coupling (publisher knows only the interface), dynamic addition of subscribers, supports MVC and protected variations. *Liabilities:* unexpected update cascades, memory leaks if subscribers are not removed, harder debugging.
-
-**Facade vs Publish–Subscribe:** Facade *simplifies access* to a subsystem (client calls inward through one object); Publish–Subscribe *distributes events outward* to many interested objects without coupling. Both reduce coupling and are often combined (a facade publishing events).
+**Facade** simplifies calls *into* a subsystem; **Observer** spreads events *out* to many objects.

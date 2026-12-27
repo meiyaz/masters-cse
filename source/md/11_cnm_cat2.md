@@ -1,4 +1,3 @@
-
 <div class="pb"></div>
 
 ## CNM - CAT-II Question Paper - Max. Marks 50
@@ -9,341 +8,258 @@
 
 ### Q1. State Karn's algorithm. Why is it needed in TCP retransmission? <span class="m">2 Marks</span>
 
-**Karn's algorithm:** (1) Do **not** use the RTT sample of a segment that was retransmitted when updating SRTT. (2) After a timeout, keep the **backed-off RTO** for the next segment until an ACK arrives for a segment that was *not* retransmitted.
-
-**Need:** when an ACK arrives for a retransmitted segment, the sender cannot tell whether it acknowledges the first or the second transmission (**retransmission ambiguity**), so the RTT sample may be wrong and RTO would be miscalculated.
+**Karn's algorithm:** do not use the RTT of a retransmitted segment to update SRTT, and keep the backed-off RTO until a segment is acknowledged without retransmission.
+**Need:** an ACK for a resent segment may belong to either copy (retransmission ambiguity), so its RTT sample is unreliable.
 
 ### Q2. What are RM cells? State their role in ABR traffic management. <span class="m">2 Marks</span>
 
-**Resource Management (RM) cells** are special ATM control cells (PT = 110) that an ABR source inserts in its cell stream (one every N<sub>rm</sub> = 32 cells); the destination turns them back to the source.
-
-**Role:** switches write congestion information into them - **CI** (congestion indication), **NI** (no increase) and **ER** (explicit rate) - so the source raises or lowers its Allowed Cell Rate (ACR) between MCR and PCR. They form the closed feedback loop of ABR.
+**RM (resource management) cells** are control cells an ABR source sends after every 32 data cells; the destination returns them.
+**Role:** switches set **CI, NI and ER** in them so the source raises or lowers its allowed cell rate between MCR and PCR.
 
 ### Q3. List the main components of the Integrated Services Architecture. <span class="m">2 Marks</span>
 
-<div class="fix">Correction: the original answer listed "policy control" as a core component. Use Stallings' list below.</div>
-
-**Background functions:** (1) Reservation protocol (**RSVP**), (2) **Admission control**, (3) **Management agent**, (4) **Routing protocol** (with routing database and traffic-control database).
-**Forwarding functions:** (5) **Classifier and route selection**, (6) **Packet scheduler** (queuing discipline + discard policy).
+- Background: **RSVP**, **admission control**, **management agent**, **routing protocol**.
+- Forwarding: **classifier and route selection**, **packet scheduler**.
 
 ### Q4. Define Random Early Detection (RED). State its purpose. <span class="m">2 Marks</span>
 
-**RED** is an active queue management scheme in which a router computes the **average queue length** and, when it lies between a minimum and maximum threshold, **drops or marks arriving packets with a probability** that grows with the average; above the maximum threshold all packets are dropped.
-
-**Purpose:** give TCP sources an early congestion warning, keep average queue (delay) low while absorbing bursts, avoid **global synchronisation** of TCP flows and avoid bias against bursty traffic.
+**RED:** a router drops or marks arriving packets with a probability that rises as the **average queue length** goes from a minimum to a maximum threshold.
+**Purpose:** warn TCP sources early, keep queues short and avoid global synchronisation.
 
 <div class="part">PART B - Answer ALL (3 × 6 = 18 Marks)</div>
 
 ### Q5 (A). Explain TCP flow control and window management using the sliding window (credit) mechanism. <span class="m">6 Marks</span>
 
-TCP uses a **credit allocation** scheme: each ACK carries (AN = i, W = j) meaning "all bytes up to i − 1 are received; you may send j more bytes, i.e., bytes i to i + j − 1". Acknowledgement and permission to send are **decoupled**, so the receiver can acknowledge data without granting new credit.
+TCP uses **credit allocation**: an ACK (AN = i, W = j) means "bytes up to i − 1 received; you may send bytes i to i + j − 1". Acknowledging and granting credit are separate.
 
-<pre>
- Sender's view of the byte stream
- |<-- sent & ACKed -->|<-- sent, not ACKed -->|<-- may send -->|<- cannot send ->
- ---------------------+-----------------------+----------------+----------------
-                LastByteAcked            LastByteSent      LastByteAcked + rwnd
-                      |<------------ window (credit W) ------------>|
-</pre>
+```dot
+n[shape=plaintext,style="",label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="8">
+<tr><td bgcolor="#c6f6d5">Sent and ACKed</td><td bgcolor="#fefcbf">Sent, not yet ACKed</td><td bgcolor="#bee3f8">Can send now</td><td bgcolor="#edf2f7">Cannot send yet</td></tr>
+<tr><td border="0"></td><td colspan="2" border="0">← window W = rwnd (from LastByteAcked) →</td><td border="0"></td></tr></table>>];
+```
 
-**Rules**
+- Sender keeps LastByteSent − LastByteAcked ≤ rwnd.
+- Each ACK slides the window right.
+- rwnd = free buffer space at the receiver.
+- **Zero window:** sender stops and sends 1-byte **window probes** on a persist timer.
 
-- Sender keeps **LastByteSent − LastByteAcked ≤ rwnd** (advertised window).
-- When an ACK arrives, the left edge moves right; a new W in the ACK moves the right edge - the window "slides".
-- Receiver sets rwnd = free buffer space = RcvBuffer − (LastByteRcvd − LastByteRead).
+**Example:** ACK (1001, 1400) → may send 1001–2400; then ACK (2001, 1400) → up to 3400.
 
-**Zero window:** if the receiving application is slow, rwnd becomes 0 and the sender stops. It starts a **persist timer** and sends 1-byte **window probes** so that a lost window-update ACK cannot cause deadlock.
-
-**Example:** receiver buffer 4000 bytes. ACK (AN = 1001, W = 1400) → sender may send bytes 1001–2400. After sending 1001–2000 it receives (AN = 2001, W = 1400) → may now send up to 3400.
-
-**Window-management policies:** *silly window syndrome* is avoided by Nagle's algorithm (sender waits to fill segments) and Clark's solution (receiver advertises only when a reasonable amount of space is free). Delayed ACKs reduce ACK traffic. Flow control protects the **receiver**; congestion control (cwnd) protects the **network**; the sender uses **min(cwnd, rwnd)**.
+Silly window syndrome is avoided by **Nagle's algorithm** (sender) and **Clark's solution** (receiver). The sender's limit is **min(cwnd, rwnd)**.
 
 ### Q5 (B). Explain TCP retransmission timer management with exponential RTO back-off and Karn's algorithm. <span class="m">6 Marks</span>
 
-TCP sets a retransmission timer (RTO) for each segment; if no ACK arrives before it expires, the segment is resent. RTO must follow the changing round-trip time.
+RTO must follow the changing round-trip time.
 
-**1. Simple average:** ARTT(K+1) = (1/(K+1)) Σ RTT(i).
+1. **Simple average:** ARTT = mean of all RTT samples.
+2. **Exponential average:** SRTT = α·SRTT + (1 − α)·RTT (α ≈ 0.875); RTO = β·SRTT (β ≈ 2).
+3. **Jacobson:** Err = RTT − SRTT; SRTT += Err/8; DEV += (|Err| − DEV)/4; **RTO = SRTT + 4·DEV**.
+4. **Exponential back-off:** on each timeout of the same segment, **RTO doubles**, so sources back off fast during congestion.
+5. **Karn's algorithm:** ignore RTT samples of retransmitted segments; keep the backed-off RTO until a clean ACK arrives.
 
-**2. Exponential average (RFC 793):** SRTT(K+1) = α·SRTT(K) + (1 − α)·RTT(K+1), α ≈ 0.8–0.9; RTO = min(UBOUND, max(LBOUND, β·SRTT)), β ≈ 1.3–2.0.
-
-**3. Jacobson's algorithm (RTT variance):**
-
-- Err = RTT − SRTT
-- SRTT ← SRTT + g·Err (g = 1/8)
-- DEV (RTTVAR) ← DEV + h·(|Err| − DEV) (h = 1/4)
-- **RTO = SRTT + 4·DEV**
-
-**4. Exponential RTO back-off:** each time the timer expires for the same segment, RTO is doubled (RTO = q·RTO, q = 2), up to a maximum. This makes all sources back off quickly when the network is congested, so retransmissions do not make congestion worse.
-
-**5. Karn's algorithm:** ignore RTT samples of retransmitted segments; keep the backed-off RTO until a segment is acknowledged without retransmission, then recompute RTO normally.
-
-**Example:** RTO = 300 ms. Segment sent at 0, timeout at 300 ms, resent with RTO = 600 ms. ACK arrives at 380 ms - RTT could be 380 ms (first copy) or 80 ms (second copy). Karn: discard this sample, use RTO = 600 ms for the next segment; only a clean sample updates SRTT.
+**Example:** RTO 300 ms → timeout → resend with RTO 600 ms; the ACK at 380 ms is ambiguous, so it is not used.
 
 ### Q6 (A). Explain the requirements and attributes of traffic and congestion control in ATM networks. <span class="m">6 Marks</span>
 
-**Why ATM needs new methods:** most traffic is not flow-controllable (voice/video), feedback is slow compared with cell times on high-speed links (large bandwidth-delay product), many applications with very different needs, and fast switching leaves little time for processing.
+**Why special methods:** much traffic (voice, video) cannot be flow-controlled; feedback is slow compared with cell times; applications differ widely; switching is very fast.
 
-**Requirements**
+**Requirements:** support many QoS classes; work independently of AAL and higher layers; keep complexity low while using capacity well; handle both CBR and bursty sources.
 
-1. Support a set of QoS classes for all services.
-2. Not depend on AAL or higher-layer protocols.
-3. Minimise network and end-system complexity while using the network efficiently.
-4. Work with both CBR and bursty VBR sources.
-
-**Traffic attributes (traffic descriptor)**
-
-| Parameter | Meaning |
+| Traffic parameter | Meaning |
 |---|---|
-| PCR | Peak Cell Rate - maximum rate |
-| CDVT | Cell Delay Variation Tolerance at the UNI |
-| SCR | Sustainable Cell Rate - upper bound on average rate |
-| MBS | Maximum Burst Size at PCR |
-| MCR | Minimum Cell Rate (ABR, GFR) |
+| PCR | peak cell rate |
+| SCR | sustainable (average) cell rate |
+| MBS | maximum burst size |
+| MCR | minimum cell rate |
+| CDVT | cell delay variation tolerance |
 
-**QoS parameters (network commitments):** Peak-to-peak Cell Delay Variation (CDV), maximum Cell Transfer Delay (maxCTD), Cell Loss Ratio (CLR).
+**QoS parameters:** cell delay variation, maximum cell transfer delay, cell loss ratio.
 
-**Latency/speed effects:** at 150 Mbps a 53-byte cell takes 2.8 µs, but a feedback message across a WAN takes milliseconds - thousands of cells are already in flight, so reactive control alone is too slow; ATM therefore relies mainly on **preventive** controls (admission control, policing, shaping) plus feedback (ABR) for elastic traffic.
+At 150 Mbps a cell takes 2.8 µs but WAN feedback takes ms, so ATM relies mainly on **preventive** control (admission, policing, shaping).
 
 ### Q6 (B). Analyse the performance of TCP over ATM. <span class="m">6 Marks</span>
 
-**Problem - fragmentation of packets into cells:** a TCP/IP packet of 1500 bytes plus AAL5 trailer is carried in ⌈1508/48⌉ = **32 cells**. If **one** cell is dropped at a switch, the whole AAL5 frame fails its CRC, and TCP must resend all 32 cells. During congestion a switch drops cells from *many* packets, so the **effective throughput (goodput) collapses** even though the link is busy carrying useless cells.
+**Problem:** a 1500-byte packet becomes about **32 cells**. Losing one cell ruins the whole frame, so TCP resends all 32; under congestion many partly-dropped frames waste the link and **goodput collapses**.
 
-**TCP over UBR**
+**TCP over UBR - fixes:**
 
-- *Plain UBR with tail drop:* poor goodput (can be below 50%) and unfair sharing.
-- **Partial Packet Discard (PPD):** once one cell of a packet is dropped, drop all remaining cells of that packet (except the last, which marks the frame end).
-- **Early Packet Discard (EPD):** when buffer occupancy crosses a threshold, drop *entire new packets* at their first cell. Goodput rises close to 100%.
-- **Selective drop / fair buffer allocation:** drop from VCs using more than their fair share of the buffer - improves fairness.
+- **Partial packet discard (PPD):** after one cell of a packet is lost, drop the rest of that packet.
+- **Early packet discard (EPD):** above a buffer threshold, drop whole new packets; goodput near 100%.
+- **Selective drop:** drop from VCs using more than their fair share of buffer.
 
-**TCP over ABR:** ABR feedback controls cell rate in the network, so switches need smaller buffers and losses move to the edge; but two control loops (TCP's window and ABR's rate) interact - good performance needs enough buffer at the edge and well-tuned ABR parameters.
+**TCP over ABR:** rate feedback keeps switch buffers small and moves loss to the edge, but TCP's window and ABR's rate loops interact; needs edge buffering and tuned parameters.
 
-**Other observations:** larger switch buffers improve throughput; TCP's coarse timers (e.g., 500 ms) cause idle periods after loss; SACK and fast retransmit help; GFR is designed specially to give frame-level guarantees for TCP.
-
-**Conclusion:** frame-aware discard (EPD/PPD) and frame-based services (GFR) are essential; otherwise cell loss wastes bandwidth and TCP throughput falls sharply.
+**Conclusion:** frame-aware discard and **GFR** are needed for good TCP throughput.
 
 ### Q7 (A). Describe the Integrated Services Architecture: its approach and components, with a neat diagram. <span class="m">6 Marks</span>
 
-**Approach:** IP was designed for best-effort service. ISA (IntServ, RFC 1633) adds QoS to IP for real-time traffic by managing **flows** (a stream of packets from one source with the same QoS needs). Each router uses **admission control**, **routing**, **queuing discipline** and **discard policy**, with resources reserved through **RSVP**, keeping per-flow state.
+**Approach:** ISA (IntServ) adds QoS to best-effort IP by treating traffic as **flows** and reserving resources per flow with **RSVP**, plus admission control, routing, queuing and discard policies in each router.
 
-<pre>
-                +---------------------------------------------+
-  Background    | Routing     Reservation    Admission  Mgmt. |
-  functions     | protocol    protocol(RSVP) control    agent |
-                +----|-------------|--------------|----------+
-                     v             v              v
-               Routing DB     Traffic-control DB
-                     |             |
-  Forwarding   +-----v-----+   +---v------------+
-  functions    | Classifier|-->| Packet         |---> output
-  (per packet) | & route   |   | scheduler      |     link
-   input ----> | selection |   | (queues, WFQ)  |
-               +-----------+   +----------------+
-</pre>
+```dot
+rankdir=LR;
+subgraph cluster_b{label="Background functions";style=rounded; r[label="Routing\nprotocol"];rs[label="RSVP"];ac[label="Admission\ncontrol"];ma[label="Management\nagent"]; rdb[label="Routing DB",shape=cylinder];tdb[label="Traffic control DB",shape=cylinder]}
+subgraph cluster_f{label="Forwarding functions";style=rounded; cl[label="Classifier &\nroute selection"];ps[label="Packet\nscheduler"]}
+in[label="Packets in",shape=plaintext,style=""];out[label="Out",shape=plaintext,style=""];
+r->rdb; rs->tdb; ac->tdb; ma->tdb; in->cl->ps->out; rdb->cl[style=dashed]; tdb->cl[style=dashed]; tdb->ps[style=dashed];
+```
 
-**Components**
-
-1. **Reservation protocol (RSVP)** - reserves resources for a flow along the path and keeps soft state at routers.
-2. **Admission control** - decides whether a new flow can be given the requested QoS without harming existing flows.
-3. **Management agent** - lets network management change the traffic-control database and set admission policies.
-4. **Routing protocol** - maintains the routing database (next hop for each destination and flow).
-5. **Classifier and route selection** - maps each arriving packet to a class/flow (using addresses, ports, protocol) and picks the next hop.
-6. **Packet scheduler** - manages the queues of each output port; decides order of transmission (e.g., WFQ) and which packets to drop.
+1. **RSVP** - reserves resources along the path (soft state).
+2. **Admission control** - accepts a flow only if its QoS can be met.
+3. **Management agent** - changes policies and the traffic-control database.
+4. **Routing protocol** - keeps the routing database.
+5. **Classifier** - maps each packet to its flow and next hop.
+6. **Packet scheduler** - orders transmission (e.g. WFQ) and drops packets.
 
 ### Q7 (B). Explain the services offered by the Integrated Services Architecture and the queuing discipline used. <span class="m">6 Marks</span>
 
-A flow's needs are described by a **TSpec** (traffic specification - usually a **token bucket**: rate R, bucket size B) and an **RSpec** (requested service).
+Flows are described by a **TSpec** (token bucket: rate R, size B) and an **RSpec** (service asked for).
 
-**1. Guaranteed service**
+1. **Guaranteed service** - assured rate, a **fixed upper bound on delay** and no queuing loss; for hard real-time traffic.
+2. **Controlled load** - service like best effort on an **unloaded network**; low loss, no numeric delay bound; for adaptive applications.
+3. **Best effort** - default.
 
-- Assured capacity (data rate), a **specified upper bound on queuing delay**, and **no queuing loss** for conforming packets.
-- The source traffic is limited by a token bucket (R, B); if the network reserves rate ≥ R, the maximum delay can be calculated (≈ B/R plus fixed delays).
-- Used by real-time applications with hard delay limits (e.g., interactive audio/video).
+**Token bucket:** tokens arrive at rate R into a bucket of size B; a packet is sent only if enough tokens exist, limiting rate to R and bursts to B.
 
-**2. Controlled-load service**
-
-- The flow gets service that closely approximates **best effort under unloaded conditions**: very few losses and delay near the minimum, but **no numerical delay bound**.
-- Suited to adaptive real-time applications (e.g., video that can buffer).
-
-**3. Best-effort service** - default for traffic without reservations.
-
-**Token bucket:** tokens arrive at rate R into a bucket of size B; a packet of size b can be sent only if b tokens are available. This limits long-term rate to R and bursts to B.
-
-**Queuing discipline:** FIFO cannot isolate flows (a greedy flow hurts all others, no priority for real-time packets). ISA routers use **Weighted Fair Queuing (WFQ)**: separate queue per flow (or class), each given a weight; the scheduler approximates bit-by-bit round robin so each flow receives its reserved share of capacity and a bounded delay, regardless of the behaviour of other flows. Discard policy decides which packet to drop when buffers are full (e.g., RED for best-effort queues).
+**Queuing discipline:** FIFO cannot isolate flows, so ISA uses **weighted fair queuing (WFQ)** - one queue per flow with a weight, giving each flow its reserved share and a bounded delay.
 
 <div class="part">PART C - Answer ALL (2 × 12 = 24 Marks)</div>
 
 ### Q8 (A). Explain the ATM traffic management framework and traffic control functions. Add a note on GFR traffic management. <span class="m">12 Marks</span>
 
-**Framework - timing levels:** ATM controls act at different time scales:
+**Framework (time scales):**
 
-| Time scale | Response time | Functions |
-|---|---|---|
-| Cell insertion time | µs | Policing (UPC), priority control, shaping, cell discard |
-| Round-trip propagation time | ms | Feedback controls (ABR, RM cells) |
-| Connection duration | s–min | Connection admission control (CAC) |
-| Long term | hours+ | Resource management, VP provisioning |
+| Time scale | Functions |
+|---|---|
+| Cell insertion time | policing, priority, shaping, cell discard |
+| Round-trip time | feedback (ABR RM cells) |
+| Connection duration | connection admission control |
+| Long term | resource management with virtual paths |
 
-**Traffic control functions**
+**Traffic control functions:**
 
-1. **Network resource management** - use of **virtual paths** to group connections with similar QoS; capacity is reserved on VPCs so individual VCCs can be accepted quickly.
-2. **Connection Admission Control (CAC)** - first line of defence. User specifies service category, traffic descriptor (PCR, SCR, MBS, CDVT) and QoS (CLR, CTD, CDV). The network accepts only if it can meet the request without degrading existing connections. The result is a **traffic contract**.
-3. **Usage Parameter Control (UPC) / policing** - monitors each connection at the UNI to check that it obeys its contract, using the **Generic Cell Rate Algorithm (GCRA)** (virtual scheduling or continuous-state leaky bucket). Non-conforming cells are discarded or tagged **CLP = 1**.
-4. **Selective cell discard** - in congestion, switches drop CLP = 1 cells first.
-5. **Traffic shaping** - smooths a cell stream (e.g., token bucket) to reduce cell clumping and match the contract.
-6. **Explicit forward congestion indication (EFCI)** - switches set a bit in the PT field; used by ABR end systems.
-7. **Frame discard (EPD/PPD)** - drop whole AAL5 frames rather than scattered cells.
+1. **Resource management** - group connections in VPs with reserved capacity.
+2. **Connection admission control (CAC)** - accept a connection only if its traffic descriptor and QoS can be met; result is a **traffic contract**.
+3. **Usage parameter control (UPC)** - police each connection with the **GCRA**; non-conforming cells are dropped or tagged **CLP = 1**.
+4. **Selective cell discard** - drop CLP = 1 cells first.
+5. **Traffic shaping** - smooth the cell stream (token bucket).
+6. **EFCI** - congestion bit set by switches.
+7. **Frame discard (EPD/PPD).**
 
-<pre>
-  Source --> [Shaper] --UNI--> [UPC/GCRA policer] --> Switch --> Switch --> Dest
-                                   | tag CLP=1 / drop     ^ CAC at setup
-                                   v                       | RM-cell feedback (ABR)
-</pre>
+```dot
+rankdir=LR; s[label="Source"];sh[label="Traffic\nshaper"];upc[label="UPC\n(policing)"];s1[label="Switch"];s2[label="Switch"];d[label="Destination"];
+s->sh->upc[label="UNI"]; upc->s1->s2->d; cac[label="CAC at\nconnection set-up",shape=note,fillcolor="#fffbea",color="#b7791f"]; cac->s1[style=dashed];
+td[label="Tag (CLP=1)\nor drop",shape=note,fillcolor="#fff5f5",color="#c53030"]; upc->td[style=dashed];
+```
 
-**GCRA (I, L):** I = increment (1/rate), L = limit (tolerance). For each arriving cell at time t<sub>a</sub>, with theoretical arrival time TAT: if t<sub>a</sub> < TAT − L the cell is non-conforming; otherwise it is conforming and TAT = max(t<sub>a</sub>, TAT) + I. PCR is policed with GCRA(1/PCR, CDVT); SCR with GCRA(1/SCR, BT + CDVT).
+**GCRA(I, L):** a cell arriving at t<sub>a</sub> is non-conforming if t<sub>a</sub> < TAT − L; otherwise TAT = max(t<sub>a</sub>, TAT) + I.
 
-**Note on GFR (Guaranteed Frame Rate) traffic management**
+**GFR traffic management:**
 
-- Designed for frame-based traffic (IP, Ethernet) over ATM; simpler for the user than ABR (no RM-cell feedback needed).
-- User specifies PCR, **MCR**, MBS and **Maximum Frame Size (MFS)**.
-- Network guarantees that frames at or below MCR are delivered; excess frames get a fair share of spare bandwidth.
-- **Mechanisms:** *tagging and policing* - frames above MCR have all cells marked CLP = 1; *buffer management* - whole frames are dropped (never partial frames), first the tagged ones, and per-VC buffer limits keep fairness; *scheduling* - per-VC queues give each connection its minimum rate.
-- **Frame-based GCRA (F-GCRA):** conformance is checked for the whole frame - a frame is "eligible for guarantee" only if all its cells pass.
+- For IP/Ethernet frames over ATM; no RM feedback needed.
+- User gives PCR, **MCR**, MBS and **maximum frame size**.
+- Frames within MCR are guaranteed; extra frames get a fair share of spare capacity.
+- Mechanisms: tag frames above MCR (all cells CLP = 1); drop **whole frames**, tagged ones first; per-VC queues and buffer limits for fairness; frame-based GCRA.
 
 ### Q8 (B). Explain ABR traffic management in detail: ABR rate control, RM cell format and ABR capacity allocation. <span class="m">12 Marks</span>
 
-**ABR goal:** carry elastic data efficiently by giving each connection at least its **MCR** and a fair share of leftover capacity, while keeping cell loss low - using **closed-loop, rate-based feedback**.
+**Goal:** give each connection at least its **MCR** plus a fair share of spare capacity using closed-loop rate feedback.
 
-**1. Rate control mechanism**
+**1. Rate control:**
 
-- Source keeps an **Allowed Cell Rate (ACR)** with MCR ≤ ACR ≤ PCR; starts at the **Initial Cell Rate (ICR)**.
-- It sends a **forward RM cell** after every N<sub>rm</sub> − 1 data cells (N<sub>rm</sub> = 32).
-- The destination returns them as **backward RM cells** (DIR = 1). Switches may set fields in either direction or create backward RM cells themselves.
+- Source keeps **ACR** between MCR and PCR, starting at ICR.
+- It sends a forward RM cell every 32 cells; the destination turns it back.
 
-<pre>
-  Source ==data==data==[FRM]==data==>  Switch  ==>  Switch ==>  Destination
-     ^                                   | sets CI/NI/ER          |
-     +------------[BRM]<-----------------+<-----------------------+ turns RM cell around
-</pre>
+```dot
+rankdir=LR; s[label="Source"];w1[label="Switch"];w2[label="Switch"];d[label="Destination"];
+s->w1[label="data + FRM"]; w1->w2[label="data + FRM"]; w2->d[label="data + FRM"];
+d->w2[label="BRM",color="#c05621",fontcolor="#c05621"]; w2->w1[label="BRM (sets CI/NI/ER)",color="#c05621",fontcolor="#c05621"]; w1->s[label="BRM",color="#c05621",fontcolor="#c05621"];
+```
 
-**Source behaviour on receiving a backward RM cell:**
-
-| CI | NI | Action |
+| CI | NI | Source action |
 |---|---|---|
-| 1 | x | **Decrease:** ACR ← max(MCR, ACR − ACR × RDF) |
-| 0 | 1 | No change |
-| 0 | 0 | **Increase:** ACR ← min(PCR, ACR + RIF × PCR) |
+| 1 | any | decrease: ACR = max(MCR, ACR − ACR·RDF) |
+| 0 | 1 | no change |
+| 0 | 0 | increase: ACR = min(PCR, ACR + RIF·PCR) |
 
-Then always ACR ← max(MCR, min(ACR, ER)). (RDF = Rate Decrease Factor, RIF = Rate Increase Factor.) If no backward RM cell returns for a long time the source lowers its rate.
+Then ACR = max(MCR, min(ACR, ER)).
 
-**Switch feedback types:** (a) **EFCI marking** - set congestion bit in data cells; destination sets CI in backward RM cell. (b) **Relative rate marking** - switch sets CI or NI directly in RM cells. (c) **Explicit rate marking** - switch reduces the **ER** field to the rate it can support.
+**2. RM cell format:**
 
-**2. RM cell format (53 bytes)**
+| Field | Meaning |
+|---|---|
+| Header (PT = 110) | marks an RM cell |
+| Protocol ID | 1 for ABR |
+| DIR, BN, CI, NI | direction, switch-made, congestion, no increase |
+| ER | explicit rate |
+| CCR | source's current rate |
+| MCR | minimum cell rate |
+| CRC-10 | error check |
 
-| Field | Size | Meaning |
-|---|---|---|
-| ATM header | 5 bytes | PT = 110 identifies RM cell |
-| Protocol ID | 1 byte | = 1 for ABR |
-| Message type | 1 byte | DIR (0 forward/1 backward), BN (BECN cell generated by switch), CI, NI, RA |
-| ER | 2 bytes | Explicit rate |
-| CCR | 2 bytes | Current Cell Rate of the source (= ACR) |
-| MCR | 2 bytes | Minimum Cell Rate |
-| QL | 4 bytes | Queue length (not used in ATM Forum ABR) |
-| SN | 4 bytes | Sequence number (not used) |
-| Reserved | 30 bytes + 6 bits | - |
-| CRC-10 | 10 bits | Error check over payload |
+**3. Capacity allocation by switches:**
 
-**3. ABR capacity allocation (switch side)** - two approaches:
+- **Binary feedback:** mark CI/NI when the queue passes a threshold; simple but oscillates and is unfair.
+- **Explicit rate:** ABR capacity = link − CBR/VBR use; fair share = ABR capacity / active VCs; ER = min(ER, fair share); e.g. ERICA.
 
-- **Binary feedback (EFCI / CI-NI)** - the switch monitors its queue; above a threshold it marks congestion. Simple, but causes rate oscillations and unfairness (long-path VCs are marked more often).
-- **Explicit rate feedback** - the switch computes a fair share and writes it into ER. Steps:
-  1. Measure **ABR capacity** = link capacity − capacity used by CBR/VBR (target utilisation, e.g., 95%).
-  2. **Fair share** = ABR capacity / number of active ABR VCs (with max-min fairness).
-  3. **Load factor** z = input rate / ABR capacity; VC share = CCR / z.
-  4. ER ← min(ER, max(fair share, VC share)) - e.g., the **ERICA** algorithm.
-  - Gives fast convergence, max-min fairness and stable queues.
-
-**Example:** link 150 Mbps, CBR uses 50 → ABR capacity 100 Mbps; 4 active ABR VCs → fair share 25 Mbps; a VC with CCR 40 Mbps receives ER = 25 Mbps and slows down; one with CCR 10 may increase.
+**Example:** 150 Mbps link, CBR 50 → ABR 100 Mbps, 4 VCs → fair share 25 Mbps; a VC at 40 Mbps is told 25.
 
 ### Q9 (A). Explain the queuing disciplines FQ, PS, BRFQ, GPS and WFQ with suitable examples. <span class="m">12 Marks</span>
 
-**Problem with FIFO:** no special treatment for high-priority or delay-sensitive packets; a greedy flow can take most of the bandwidth; large packets get better service; bursts from one flow delay all others.
+**Problem with FIFO:** no priority for urgent packets, a greedy flow takes most capacity, and large packets get more service.
 
-**1. Fair Queuing (FQ)** - Nagle: a **separate queue per flow**; the router serves the queues in **round robin**, one packet from each non-empty queue in turn. Empty queues are skipped. Greedy flows only hurt themselves.
-*Drawback:* flows with large packets get more bandwidth (bits per turn differ).
-*Example:* flow A sends 1000-byte packets, flow B sends 100-byte packets → A gets 10 times B's bandwidth.
+1. **Fair queuing (FQ):** one queue per flow, served round robin one packet each. *Drawback:* flows with large packets get more bandwidth (1000-byte vs 100-byte packets → 10 times more).
+2. **Processor sharing (PS):** ideal fluid model; N flows each get exactly 1/N of capacity, bit by bit. Fair but not implementable.
+3. **Bit-round fair queuing (BRFQ):** emulates PS with packets. Round number R(t); for packet i: S<sub>i</sub> = max(F<sub>i−1</sub>, R(t<sub>i</sub>)), **F<sub>i</sub> = S<sub>i</sub> + P<sub>i</sub>**; send the smallest F first. Small packets are not penalised.
+4. **Generalised processor sharing (GPS):** PS with weights; flow i gets C·w<sub>i</sub>/Σw. Ideal, not implementable.
+5. **Weighted fair queuing (WFQ):** packet version of GPS: **F<sub>i</sub> = S<sub>i</sub> + P<sub>i</sub>/w<sub>i</sub>**. Used in IntServ.
 
-**2. Processor Sharing (PS)** - ideal fluid model: with N active flows, each gets exactly **1/N of capacity** at every instant, served "one bit at a time" from every queue simultaneously. Perfectly fair but **not implementable** (packets cannot be split).
+**Example (WFQ):** 10 Mbps, weights 2, 1, 1 → 5, 2.5, 2.5 Mbps; if flow 3 is idle → 6.67 and 3.33 Mbps.
 
-**3. Bit-Round Fair Queuing (BRFQ)** - packet-based emulation of PS. Define **round number R(t)**: number of rounds of bit-by-bit round robin completed. For packet i of a flow with length P<sub>i</sub>, arriving at time t<sub>i</sub>:
-
-- Start: S<sub>i</sub> = max(F<sub>i−1</sub>, R(t<sub>i</sub>))
-- Finish: **F<sub>i</sub> = S<sub>i</sub> + P<sub>i</sub>**
-- The scheduler sends the packet with the **smallest F** next.
-
-*Example:* R = 0, two flows: A's packet of 300 bits (F = 300), B's packets of 100 bits (F = 100, 200, 300). Order: B1, B2, A1/B3 - B is not penalised for small packets.
-
-**4. Generalized Processor Sharing (GPS)** - PS with **weights**: flow i gets capacity C × w<sub>i</sub> / Σ w<sub>j</sub> (sum over active flows). Ideal fluid model; gives guaranteed rate and a delay bound for token-bucket traffic (Parekh–Gallager), but again not implementable directly.
-
-**5. Weighted Fair Queuing (WFQ)** - packet-by-packet approximation of GPS (and weighted BRFQ). Finish number with weight w: **F<sub>i</sub> = S<sub>i</sub> + P<sub>i</sub> / w<sub>i</sub>**; send smallest F first. Used in IntServ routers to give each reserved flow its rate and delay bound.
-
-*Example:* link 10 Mbps; flows 1, 2, 3 with weights 2, 1, 1 → rates 5, 2.5, 2.5 Mbps. If flow 3 becomes idle, flows 1 and 2 get 6.67 and 3.33 Mbps (unused share is redistributed in proportion to weights).
-
-| Discipline | Model | Fair to packet size? | Weights? | Implementable? |
-|---|---|---|---|---|
-| FQ | Packet round robin | No | No | Yes |
-| PS | Fluid, equal share | Yes | No | No (ideal) |
-| BRFQ | Packet emulation of PS | Yes | No | Yes |
-| GPS | Fluid, weighted share | Yes | Yes | No (ideal) |
-| WFQ | Packet emulation of GPS | Yes | Yes | Yes |
+| Discipline | Fair to packet size | Weights | Implementable |
+|---|---|---|---|
+| FQ | no | no | yes |
+| PS | yes | no | no |
+| BRFQ | yes | no | yes |
+| GPS | yes | yes | no |
+| WFQ | yes | yes | yes |
 
 ### Q9 (B). Discuss Random Early Detection and the Differentiated Services architecture. <span class="m">12 Marks</span>
 
-**A. Random Early Detection (RED)** - Floyd and Jacobson, 1993.
+**A. RED**
 
-**Motivation:** with tail drop, a full buffer drops packets from many TCP flows together; all flows halve their windows at the same time and then grow together → **global synchronisation**, poor link use, and long queuing delay. Tail drop is also biased against bursty flows.
+**Why:** tail drop discards packets of many TCP flows at once, so all slow down and speed up together (**global synchronisation**); queues stay long; bursty flows suffer.
 
-**Design goals:** congestion avoidance, avoid global synchronisation, avoid bias against bursty traffic, keep an upper bound on average queue length.
+**Algorithm:**
 
-**Algorithm (for each arriving packet):**
+1. avg = (1 − w)·avg + w·q.
+2. avg < TH<sub>min</sub> → queue the packet.
+3. TH<sub>min</sub> ≤ avg < TH<sub>max</sub> → drop with probability P<sub>b</sub> = P<sub>max</sub>(avg − TH<sub>min</sub>)/(TH<sub>max</sub> − TH<sub>min</sub>) (adjusted by count).
+4. avg ≥ TH<sub>max</sub> → drop.
 
-1. avg ← (1 − w<sub>q</sub>)·avg + w<sub>q</sub>·q (exponentially weighted average, w<sub>q</sub> ≈ 0.002)
-2. If avg < TH<sub>min</sub>: queue the packet.
-3. If TH<sub>min</sub> ≤ avg < TH<sub>max</sub>: P<sub>b</sub> = P<sub>max</sub>(avg − TH<sub>min</sub>)/(TH<sub>max</sub> − TH<sub>min</sub>); P<sub>a</sub> = P<sub>b</sub>/(1 − count·P<sub>b</sub>); drop (or ECN-mark) with probability P<sub>a</sub>.
-4. If avg ≥ TH<sub>max</sub>: drop the packet.
+```plot
+q=np.linspace(0,10,200);p=np.where(q<3,0,np.where(q<7,0.1*(q-3)/4,1))
+ax.plot(q,p,lw=2);ax.axvline(3,ls=':',color='gray');ax.axvline(7,ls=':',color='gray')
+ax.set_xticks([3,7]);ax.set_xticklabels(['THmin','THmax']);ax.set_yticks([0,0.1,1]);ax.set_yticklabels(['0','Pmax','1'])
+ax.set_xlabel('Average queue length');ax.set_ylabel('Drop probability')
+```
 
-<pre>
- drop prob ^
-      1.0  |                    +------------
-           |                    |
-     Pmax  |               _.-''|
-           |          _.-''     |
-       0   +---------+----------+----------->  average queue
-                   THmin      THmax
-</pre>
+**B. Differentiated Services**
 
-Using the *average* lets short bursts pass; random drops spread over flows so only a few slow down at a time.
+**Why:** IntServ's per-flow state does not scale; DiffServ gives QoS to **classes** using a 6-bit **DSCP** in the IP header, agreed in an **SLA**.
 
-**B. Differentiated Services (DiffServ, RFC 2475)**
+```dot
+rankdir=LR; in[label="Packets",shape=plaintext,style=""];
+subgraph cluster_b{label="Boundary node";style=rounded; c[label="Classifier"];m[label="Meter"];k[label="Marker\n(sets DSCP)"];sd[label="Shaper /\ndropper"]}
+subgraph cluster_i{label="Interior nodes";style=rounded; i1[label="Read DSCP,\napply PHB"]}
+in->c->m->k->sd->i1;
+```
 
-**Why:** IntServ keeps per-flow state and signalling in every router - does not scale to the core of the Internet. DiffServ gives QoS to **aggregates** of traffic using a simple label in the IP header.
+- **Boundary nodes** classify, meter, mark, shape and drop traffic.
+- **Interior nodes** only apply the **per-hop behaviour (PHB)**.
 
-**Characteristics:** uses the 6-bit **DS codepoint (DSCP)** in the IPv4 TOS / IPv6 Traffic Class byte; a **Service Level Agreement (SLA)** between customer and provider sets the service; no change needed in applications; built-in aggregation; routers treat packets by DSCP only.
+**PHBs:**
 
-<pre>
-   DS domain
-  +-----------------------------------------------------------+
-  | Boundary (ingress) node             Interior nodes        |
-  | classifier -> meter -> marker ->    look at DSCP only,    |
-  |              shaper/dropper         apply PHB (queueing)  |
-  +-----------------------------------------------------------+
-</pre>
+- **Expedited forwarding (EF):** low loss, delay and jitter - a virtual leased line.
+- **Assured forwarding (AF):** 4 classes × 3 drop precedences; higher precedence dropped first (often by RED).
+- **Default:** best effort.
 
-**Functions at boundary nodes (traffic conditioning):** *classifier* (sort packets by header fields), *meter* (measure against the traffic profile), *marker* (set/re-mark DSCP), *shaper* (delay packets to fit the profile), *dropper* (discard excess). Interior nodes just apply the **Per-Hop Behaviour (PHB)** for the DSCP.
-
-**Standard PHBs**
-
-- **Expedited Forwarding (EF, DSCP 101110)** - low loss, low latency, low jitter, assured bandwidth: a "virtual leased line" (served with priority, arrival rate kept below service rate).
-- **Assured Forwarding (AF)** - 4 classes (AF1–AF4), each with 3 drop-precedence levels (e.g., AF11, AF12, AF13). Each class gets a share of resources; within a class, packets with higher drop precedence are dropped first (often with RED per precedence).
-- **Default (best effort, DSCP 000000)**; Class Selector codepoints for compatibility with old IP precedence.
-
-**IntServ vs DiffServ:** IntServ - per-flow, RSVP signalling, hard guarantees, poor scalability; DiffServ - per-class, no signalling, relative/statistical guarantees, highly scalable. RED is commonly used inside AF classes to manage queues.
+**IntServ vs DiffServ:** per-flow with signalling and hard guarantees vs per-class, no signalling, scalable.

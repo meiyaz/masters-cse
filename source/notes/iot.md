@@ -27,7 +27,7 @@
 
 **Exam tip.** Define both terms, give the comparison table, and describe the vision as a loop: sense → connect → analyse → act.
 
-@topic M2M towards IoT - the global context | c1:Q5 (A); a1:A-I Q1
+@topic M2M towards IoT - the global context | c1:Q5 (A); a1:A-I Q1; e:Q6 (A); e:Q11 (A)
 **Why M2M is evolving into IoT now: the drivers.**
 
 *Technology drivers*
@@ -54,6 +54,12 @@
 
 **Remaining challenges.** Interoperability, security and privacy, scalability, device management at scale, data ownership, regulation.
 
+**Diagram.**
+
+```dot
+rankdir=LR; a[label="Isolated M2M\n(one application)"];b[label="Connected M2M\n(vertical silo)"];c[label="Internet of Things\n(IP, shared platforms)"];d[label="Web / Cloud of Things\n(web services, AI)"]; a->b->c->d;
+```
+
 **Exam tip.** Organise the answer under technology, societal and business drivers, then mention standardisation and challenges.
 
 @topic A use case example and differing characteristics | c1:Q5 (B); c1:Q8 (B)
@@ -78,9 +84,18 @@
 
 **Benefits of the IoT approach.** Earlier detection of problems, care at home instead of in hospital, lower costs, more independence for the patient. **Concerns**: privacy of health data, security, reliability, regulation of medical devices.
 
+**Diagram.**
+
+*Use case: assisted living at home*
+
+```dot
+rankdir=TB; h[label="Home: wearable, bed sensor,\ndoor sensor, smart meter"];g[label="Home gateway",fillcolor="#fefcbf",color="#b7791f"];p[label="IoT platform",shape=cylinder];
+h->g[label="BLE / Zigbee"]; g->p[label="4G"]; p->{hs[label="Hospital"];fa[label="Family app"];em[label="Emergency service"]};
+```
+
 **Exam tip.** Describe the same use case twice (M2M and IoT), then summarise the differences in a table.
 
-@topic Market perspective: definitions, M2M and IoT value chains | c1:Q2; c1:Q6 (A); c1:Q8 (A); a1:A-I Q2
+@topic Market perspective: definitions, M2M and IoT value chains | c1:Q2; c1:Q6 (A); c1:Q8 (A); a1:A-I Q2; e:Q6 (B)
 **Definitions.**
 
 - **Value chain** (Porter): the series of activities a company performs to create a product or service of value for customers. Each step adds value.
@@ -111,9 +126,27 @@ In M2M, the chain is mostly inside one company (one vertical solution): the prov
 
 **Key difference.** In M2M, value is in the solution; in IoT, value increasingly comes from **data and its reuse** across applications and organisations, which creates the need for marketplaces, open interfaces and trust.
 
+**Diagrams.**
+
+*M2M value chain*
+
+```dot
+rankdir=LR; node[shape=cds,fillcolor="#e8f4fd",margin="0.18,0.08"];
+a[label="Inputs\n(devices)"];b[label="Production\n(network, platform)"];c[label="Processing\n(data aggregated)"];d[label="Packaging\n(one application)"];e[label="Distribution\n(operators, resellers)"];f[label="Marketing\n(end user)"];
+a->b->c->d->e->f[style=invis];
+```
+
+*IoT value chain*
+
+```dot
+rankdir=LR; node[shape=cds,fillcolor="#e6fffa",color="#2c7a7b",margin="0.18,0.08"];
+a[label="Inputs\nsensors, open data,\ncorporate, web data"];b[label="Production / Processing\ncollect, store,\nclean, analyse"];c[label="Packaging\ninformation products\nfrom many sources"];d[label="Distribution & Marketing\napps, APIs,\nmarketplaces"];
+a->b->c->d[style=invis];
+```
+
 **Exam tip.** Define value chain, list the stages for M2M and for IoT, and explain the shift from closed solutions to data as a product with new actors.
 
-@topic Emerging industrial structure for IoT | c1:Q6 (B); a1:A-I Q2
+@topic Emerging industrial structure for IoT | c1:Q6 (B); a1:A-I Q2; e:Q11 (B)
 **From vertical to horizontal.** Early M2M markets were **vertically integrated**: each solution provider did everything (devices, network, application) for one sector. As IoT grows, the industry is reorganising into **horizontal layers**, each served by specialists, much as the computer industry changed from integrated mainframes to separate chip, PC, operating system and software markets.
 
 **Typical horizontal layers.**
@@ -136,9 +169,20 @@ In M2M, the chain is mostly inside one company (one vertical solution): the prov
 
 **Implications.** Lower costs and faster innovation, but also risks: dependence on platform owners, data ownership questions, and the need for trust and security across many parties.
 
+**Diagram.**
+
+```stack
+# Emerging IoT industrial structure
+Applications and services (energy, health, city)
+Data, analytics, marketplaces, data brokers
+Horizontal IoT platforms / cloud (XaaS)
+Connectivity: cellular, LPWAN, fixed
+Devices, sensors, modules, gateways
+```
+
 **Exam tip.** Draw vertical silos becoming horizontal layers, name the players in each layer, and explain ecosystems and marketplaces.
 
-@topic International global value chain and global information monopolies | c1:Q8 (A); a1:A-I Q3
+@topic International global value chain and global information monopolies | c1:Q8 (A); a1:A-I Q3; e:Q1
 **Global value chains (GVCs).** In a globalised economy, the activities that create a product are spread across many countries: design in one, components in another, assembly elsewhere, services and data processing in yet another. The IoT is a strong example: chips may be designed in the US, made in Taiwan, modules assembled in China, deployed in Europe, with data stored in cloud data centres anywhere.
 
 **How value is distributed.** The "smile curve" idea: most value lies at the two ends of the chain, research and design on one side and services, brands and data on the other, while manufacturing and assembly in the middle earn less. In IoT, the biggest share of value tends to go to whoever controls the **platform and the data**.
@@ -194,7 +238,7 @@ In M2M, the chain is mostly inside one company (one vertical solution): the prov
 
 **Exam tip.** List the principles with a one-line meaning each, then the capabilities grouped as device, communication, data, security, and application functions.
 
-@topic IoT architecture outline and standards considerations | c1:Q7 (A); c1:Q9 (A); a1:A-I Q4; a1:A-I Q5
+@topic IoT architecture outline and standards considerations | c1:Q7 (A); c1:Q9 (A); a1:A-I Q4; a1:A-I Q5; e:Q7 (A)
 **High-level architecture outline (ETSI M2M).** Three domains:
 
 1. **Device and gateway domain**
@@ -233,9 +277,18 @@ In M2M, the chain is mostly inside one company (one vertical solution): the prov
 
 **Considerations when choosing standards.** Maturity and adoption, openness and licensing, fit for constrained devices, interoperability, security features, long product life cycles, and the risk of fragmentation from too many competing standards.
 
+**Diagram.**
+
+```stack
+# IoT architecture outline (ETSI M2M)
+Application domain: business applications, analytics, ERP
+Network domain: access and core network, M2M service capabilities, management
+Device and gateway domain: sensors, M2M area network, gateways
+```
+
 **Exam tip.** Draw the ETSI three-domain diagram with mIa, dIa and mId marked, then give the standards table.
 
-@topic Technology fundamentals: devices, gateways, local and wide-area networking | c1:Q7 (B); c1:Q9 (B); a1:A-I Q5
+@topic Technology fundamentals: devices, gateways, local and wide-area networking | c1:Q7 (B); c1:Q9 (B); a1:A-I Q5; e:Q2; e:Q12 (A)
 **Devices.** An IoT device typically has:
 
 - **Microcontroller** (MCU) with small memory (kilobytes of RAM, tens to hundreds of KB of flash).
@@ -276,9 +329,18 @@ In M2M, the chain is mostly inside one company (one vertical solution): the prov
 
 **IP for constrained devices.** **6LoWPAN** compresses IPv6 headers to fit 802.15.4 frames; **RPL** routes in lossy mesh networks; **CoAP** gives REST over UDP. Application protocols: **MQTT** (publish/subscribe via a broker over TCP), CoAP, HTTP, AMQP, LwM2M for management.
 
+**Diagram.**
+
+*Devices, gateway and cloud*
+
+```dot
+rankdir=LR; s[label="Sensors /\nactuators"];g[label="Gateway\ntranslate · filter · secure",fillcolor="#fefcbf",color="#b7791f"];c[label="IoT cloud",shape=cylinder];
+s->g[label="Zigbee / BLE"]; g->c[label="Cellular / Ethernet"];
+```
+
 **Exam tip.** Describe a device and a gateway's functions, then compare local and wide-area options in tables, and mention 6LoWPAN, CoAP and MQTT.
 
-@topic Data management, business processes, XaaS, analytics, knowledge management | c1:Q4; c1:Q9 (B)
+@topic Data management, business processes, XaaS, analytics, knowledge management | c1:Q4; c1:Q9 (B); e:Q7 (B); e:Q12 (B)
 **Data management.** IoT data is high-volume, high-velocity, varied, time-stamped and often noisy. The **data life cycle**:
 
 1. **Generation/collection** at devices.
@@ -319,6 +381,19 @@ Analytics can run at the **edge** (fast, local), in the **fog**, or in the **clo
 
 **Knowledge management.** Turning data into information and knowledge (the DIKW pyramid: data → information → knowledge → wisdom). Uses **semantics and ontologies** (e.g. W3C SSN/SOSA for sensors) so data from different sources can be understood and combined automatically; knowledge bases and rules support decisions.
 
+**Diagram.**
+
+```stack
+# Knowledge management framework (smart enterprise)
+6. Decision and action: dashboards, alerts, ERP/MES workflows, automatic control
+5. Knowledge: ontology / knowledge graph, rules, ML models, lessons learnt
+4. Analytics: descriptive, diagnostic, predictive, prescriptive
+3. Information: cleaned, contextualised data (time, location, asset, units)
+2. Data management: time-series DB, data lake, stream processing
+1. Data acquisition: sensors, machines, gateways (edge filtering)
+Cross-cutting: security, privacy, governance, data quality
+```
+
 **Exam tip.** Give the data life cycle steps, an example of an event-driven business process, XaaS types, the four analytics levels in a table, and the DIKW idea.
 
 @unit IOT ARCHITECTURE - STATE OF THE ART
@@ -348,7 +423,7 @@ Analytics can run at the **edge** (fast, local), in the **fog**, or in the **clo
 
 **Exam tip.** Explain the need for reference models, list the main efforts in a table, and add current trends.
 
-@topic Reference model: domain, information, functional, communication models | c2:Q1; c2:Q2; c2:Q5 (A); c2:Q5 (B); c2:Q6 (A); a2:A-II Q2
+@topic Reference model: domain, information, functional, communication models | c2:Q1; c2:Q2; c2:Q5 (A); c2:Q5 (B); c2:Q6 (A); a2:A-II Q2; e:Q3; e:Q8 (A)
 The IoT-A **reference model** has several sub-models.
 
 **1. Domain model.** Defines the main concepts and their relationships:
@@ -394,9 +469,57 @@ Relationships: a device monitors/acts on a PE; a resource is hosted by a device 
 
 **5. Trust, security and privacy model** (also part of IoT-A): trust between entities, security of communication, privacy of personal data.
 
+**Diagrams.**
+
+*IoT domain model*
+
+```dot
+rankdir=TB; u[label="User\n(human or software)"];
+s[label="Service"];ve[label="Virtual Entity"];pe[label="Physical Entity"];r[label="Resource"];d[label="Device\n(sensor · actuator · tag)"];
+u->s[label="invokes"]; u->pe[label="interacts with"]; s->ve[label="relates to"]; ve->pe[label="represents"]; s->r[label="exposes"]; r->d[label="hosted on"]; d->pe[label="monitors / acts on"];
+ae[label="Augmented Entity = VE + PE",shape=note,fillcolor="#fffbea",color="#b7791f"]; {rank=same;ve;pe;ae}
+```
+
+*Information model*
+
+```dot
+rankdir=LR; node[shape=record];
+ve[label="Virtual Entity|identifier, entityType"];at[label="Attribute|name, type"];v[label="Value"];md[label="MetaData|name, type, value"];as[label="Association"];sd[label="Service Description"];
+ve->at[label="1 .. *",arrowhead=diamond,dir=back]; at->v[label="1 .. *"]; v->md[label="0 .. *"]; ve->as[label="0 .. *"]; as->sd;
+```
+
+*Functional model*
+
+```dot
+n[shape=plaintext,style="",label=<<table border="0" cellborder="1" cellspacing="2" cellpadding="8">
+<tr><td colspan="4" bgcolor="#bee3f8">Application</td></tr>
+<tr><td rowspan="4" bgcolor="#fefcbf">Management</td><td colspan="2" bgcolor="#e8f4fd">Process management</td><td rowspan="4" bgcolor="#fed7d7">Security</td></tr>
+<tr><td colspan="2" bgcolor="#e8f4fd">Service organisation</td></tr>
+<tr><td bgcolor="#e8f4fd">Virtual entity</td><td bgcolor="#e8f4fd">IoT service</td></tr>
+<tr><td colspan="2" bgcolor="#e8f4fd">Communication</td></tr>
+<tr><td colspan="4" bgcolor="#c6f6d5">Device</td></tr></table>>];
+```
+
+*Communication model*
+
+```stack
+# Interoperability stack
+End-to-end (application)
+Network and ID (routing, identifiers)
+Link (802.15.4, BLE, Wi-Fi, 4G)
+Physical
+```
+
+```dot
+rankdir=LR; subgraph cluster_c{label="Constrained network (802.15.4, 6LoWPAN)";style=rounded; d1[label="Device"];d2[label="Device"]}
+g[label="Gateway",fillcolor="#fefcbf",color="#b7791f"];
+subgraph cluster_u{label="Unconstrained network (Internet)";style=rounded; s[label="Server"]}
+d1->d2[label="hop",dir=none]; d2->g[dir=none]; g->s[penwidth=2.5,dir=none];
+```
+
 **Exam tip.** Draw the domain model diagram (user, service, resource, device, PE, VE), then explain the information model with an example, list the FGs, and describe the communication model.
 
-@topic Reference architecture: functional, information, deployment & operational views | c2:Q6 (B); c2:Q8 (A); a2:A-II Q3
+@topic Reference architecture: functional, information, deployment & operational views | c2:Q6 (B); c2:Q8 (A); a2:A-II Q3; e:Q13 (B)
 **Views and perspectives.** A **reference architecture** describes the system from several **views** (each showing one aspect of the structure) and **perspectives** (quality properties that cut across views).
 
 **1. Functional view.** Describes the functional components (FCs) within each Functional Group and their interactions:
@@ -433,9 +556,49 @@ Relationships: a device monitors/acts on a PE; a resource is hosted by a device 
 | Trust, security and privacy | protects data, users and devices |
 | Performance and scalability | meets response times and handles growth |
 
+**Diagrams.**
+
+*Functional view*
+
+```dot
+n[shape=plaintext,style="",label=<<table border="0" cellborder="1" cellspacing="2" cellpadding="7">
+<tr><td colspan="3" bgcolor="#bee3f8">Application</td></tr>
+<tr><td rowspan="5" bgcolor="#fefcbf">Management<br/>configuration, fault,<br/>member, reporting,<br/>state</td><td bgcolor="#e8f4fd">Process management: modelling, execution</td><td rowspan="5" bgcolor="#fed7d7">Security<br/>authentication,<br/>authorisation,<br/>keys, trust,<br/>identity</td></tr>
+<tr><td bgcolor="#e8f4fd">Service organisation: orchestration, composition</td></tr>
+<tr><td bgcolor="#e8f4fd">Virtual entity: VE resolution, VE monitoring, VE service</td></tr>
+<tr><td bgcolor="#e8f4fd">IoT service: IoT service, IoT service resolution</td></tr>
+<tr><td bgcolor="#e8f4fd">Communication: hop-to-hop, network, end-to-end</td></tr>
+<tr><td colspan="3" bgcolor="#c6f6d5">Device</td></tr></table>>];
+```
+
+*Information view: publish and subscribe*
+
+```mermaid
+sequenceDiagram
+  participant A as Application
+  participant V as VE service
+  participant R as VE resolution
+  participant S as IoT service
+  participant D as Device
+  A->>V: subscribe(temperature of Room 3)
+  V->>R: find services for Room 3
+  R-->>V: temperature service
+  V->>S: subscribe
+  S->>D: read sensor
+  D-->>S: 23.4 °C
+  S-->>A: notify(23.4 °C, 10:05)
+```
+
+*Deployment view*
+
+```dot
+rankdir=LR; s[label="Parking sensors"];g[label="Gateway",fillcolor="#fefcbf",color="#b7791f"];c[label="Cloud: services,\nresolution, DB",shape=cylinder];a[label="App"];
+s->g[label="802.15.4"]; g->c[label="3G"]; c->a;
+```
+
 **Exam tip.** Explain the difference between views and perspectives, then describe each view (functional components by FG, interaction patterns, deployment choices) and list the four perspectives.
 
-@topic Real-world design constraints; data representation and visualisation | c2:Q3; c2:Q8 (B); a2:A-II Q4
+@topic Real-world design constraints; data representation and visualisation | c2:Q3; c2:Q8 (B); a2:A-II Q4; e:Q8 (B); e:Q13 (A)
 **Real-world design constraints.** Architectures must cope with real limits:
 
 | Constraint | Effect on design |
@@ -469,7 +632,7 @@ The textbook also notes **technical design constraints**: devices are physically
 **Exam tip.** Give the constraints table, then compare data formats (JSON, CBOR, SenML) with their trade-offs, and list visualisation techniques with examples.
 
 @unit IOT IMPLEMENTATION EXAMPLES
-@topic Industrial automation: SOA-based device integration | c2:Q7 (A); a2:A-II Q5
+@topic Industrial automation: SOA-based device integration | c2:Q7 (A); a2:A-II Q5; e:Q4; e:Q9 (A); e:Q14 (A)
 **Traditional industrial automation (ISA-95 pyramid).** Factories are organised in levels:
 
 | Level | Systems |
@@ -497,9 +660,18 @@ Communication is mostly **hierarchical**: information passes level by level thro
 
 **Benefits.** Plug-and-play reconfiguration; easier integration with enterprise IT; reuse of services; real-time visibility for business; reduced engineering cost. **Challenges**: real-time and determinism requirements, resource-constrained devices, legacy equipment, security in safety-critical environments.
 
+**Diagram.**
+
+*SOA-based device integration*
+
+```dot
+rankdir=TB; e[label="ERP / MES / business processes"];m[label="Middleware: discovery, eventing, device management, security",fillcolor="#fefcbf",color="#b7791f"];
+e->m[label="SOAP / REST",dir=both]; m->{p[label="Smart PLC"];r[label="Robot"];s[label="Sensor"];l[label="Legacy device\n+ gateway"]}[label="DPWS / OPC UA / REST",dir=both];
+```
+
 **Exam tip.** Draw the ISA-95 pyramid, explain how SOA exposes device functions as services (DPWS/OPC UA), and list the middleware functions and benefits.
 
-@topic SOCRADES: the enterprise-integrated Web of Things | c2:Q4; c2:Q7 (B); a3:A-III Q1
+@topic SOCRADES: the enterprise-integrated Web of Things | c2:Q4; c2:Q7 (B); a3:A-III Q1; e:Q14 (B)
 **SOCRADES** (Service-Oriented Cross-layer infRAstructure for Distributed smart Embedded devices) was an EU project (2006–2009) that showed how smart industrial devices could be integrated directly with enterprise systems using web services.
 
 **SOCRADES Integration Architecture (SIA).** Middleware that sits between devices and enterprise applications. Main layers and services:
@@ -524,9 +696,19 @@ Communication is mostly **hierarchical**: information passes level by level thro
 
 **Results and lessons.** Demonstrated feasibility of web services on devices; showed benefits of loose coupling; highlighted the need for lightweight protocols for very constrained devices (leading to interest in REST/CoAP), and for security and performance at scale.
 
+**Diagram.**
+
+*SOCRADES integration architecture*
+
+```dot
+rankdir=TB; e[label="ERP / MES / dashboards"];m[label="SIA middleware\ndevice management · discovery · service catalogue\nbusiness process monitoring · security",fillcolor="#fefcbf",color="#b7791f"];
+d[label="DPWS devices"];l[label="Legacy devices"];
+e->m[label="web services",dir=both]; m->d[label="DPWS / REST",dir=both]; m->l[label="service mediator",dir=both];
+```
+
 **Exam tip.** Expand the acronym, draw the SIA layers from devices to ERP, and explain discovery, catalogue, eventing and business process integration with an example.
 
-@topic IMC-AESOP: from the Web of Things to the Cloud of Things | c2:Q9 (A); c2:Q9 (B); a3:A-III Q2
+@topic IMC-AESOP: from the Web of Things to the Cloud of Things | c2:Q9 (A); c2:Q9 (B); a3:A-III Q2; e:Q9 (B)
 **IMC-AESOP** (ArchitecturE for Service-Oriented Process monitoring and control) was an EU project (2010–2013) that followed SOCRADES. It applied SOA and **cloud** ideas to large-scale **process control systems** (SCADA and DCS) in industries such as oil and gas, mining and district heating, with thousands to tens of thousands of devices.
 
 **Idea: Cloud of Things.** Instead of monolithic SCADA/DCS systems, the functions are offered as **services** that can run on devices, in the network, or in the cloud. The **cyber-physical cloud** combines physical devices and cloud services.
@@ -559,6 +741,17 @@ Communication is mostly **hierarchical**: information passes level by level thro
 
 **Benefits.** Scalability, flexibility, integration across enterprise levels, easier maintenance and upgrades, better use of data. **Challenges**: real-time guarantees, security of cloud-based control, network reliability.
 
+**Diagram.**
+
+*IMC-AESOP cloud of things*
+
+```dot
+rankdir=TB; e[label="Enterprise (ERP, BI)"];
+c[shape=plaintext,style="",label=<<table border="0" cellborder="1" cellspacing="2" cellpadding="6"><tr><td colspan="5" bgcolor="#bee3f8"><b>Cloud services</b></td></tr><tr><td bgcolor="#e8f4fd">Historian</td><td bgcolor="#e8f4fd">Alarms</td><td bgcolor="#e8f4fd">Configuration</td><td bgcolor="#e8f4fd">HMI</td><td bgcolor="#e8f4fd">Simulation</td></tr><tr><td bgcolor="#e8f4fd">Topology</td><td bgcolor="#e8f4fd">Model</td><td bgcolor="#e8f4fd">Lifecycle</td><td bgcolor="#e8f4fd">Discovery</td><td bgcolor="#e8f4fd">Migration</td></tr></table>>];
+n[label="In-network cloud: smart PLCs, sensors (DPWS / OPC UA)",fillcolor="#fefcbf",color="#b7791f"];p[label="Physical plant",shape=box3d,fillcolor="#edf2f7",color="#4a5568"];
+e->c[dir=both]; c->n[label="service / event bus",dir=both]; n->p[dir=both];
+```
+
 **Exam tip.** Explain the move from Web of Things (SOCRADES) to Cloud of Things, list the service groups, explain the in-network/in-cloud split, and the migration approach.
 
 @unit CASE STUDY
@@ -590,9 +783,18 @@ Communication is mostly **hierarchical**: information passes level by level thro
 
 **Stakeholders.** Building owners, facility managers, tenants and occupants, energy suppliers, maintenance companies, system integrators.
 
+**Diagram.**
+
+```stack
+# Building automation levels
+Management level: BMS server, workstations, analytics
+Automation level: DDC controllers, PLCs (BACnet/IP)
+Field level: sensors (temperature, CO₂, occupancy), actuators, meters
+```
+
 **Exam tip.** Define BMS, list the subsystems and protocols, and give the benefits and stakeholders.
 
-@topic Phase one: commercial building automation today | a3:A-III Q4
+@topic Phase one: commercial building automation today | a3:A-III Q4; e:Q5; e:Q10 (B); e:Q15 (B)
 **How it works today** (the textbook's phase one):
 
 - **Siloed subsystems**: HVAC, lighting, security and fire systems are often installed by different vendors with separate controllers and interfaces; they share little data.
@@ -611,9 +813,18 @@ Communication is mostly **hierarchical**: information passes level by level thro
 - Occupants have little control or feedback.
 - Difficult to adapt when building use changes.
 
+**Diagram.**
+
+*Phase one: separate systems*
+
+```dot
+rankdir=TB; b[label="On-premise BMS server and console",fillcolor="#fefcbf",color="#b7791f"];
+{h[label="HVAC\n(BACnet)"];l[label="Lighting\n(DALI)"];s[label="Security\n(proprietary)"];f[label="Fire\n(proprietary)"]}->b[dir=none];
+```
+
 **Exam tip.** Describe today's state in points (silos, protocols, schedules, on-premise, limited data) and then the resulting problems.
 
-@topic Phase two: commercial building automation in the future | a3:A-III Q5
+@topic Phase two: commercial building automation in the future | a3:A-III Q5; e:Q10 (A); e:Q15 (A)
 **Future building automation with IoT** (the textbook's phase two):
 
 - **Converged IP-based networks**: all subsystems connect over IP (wired and wireless), using open standards (BACnet/IP, IPv6/6LoWPAN, CoAP, MQTT), so data can be shared across systems.
@@ -628,5 +839,14 @@ Communication is mostly **hierarchical**: information passes level by level thro
 **Benefits.** Large energy savings, better comfort and productivity, lower costs, flexibility and new services.
 
 **Challenges.** Security of connected buildings (cyber attacks on building systems), privacy of occupant data, interoperability between vendors, integrating legacy equipment, and skills of facility staff.
+
+**Diagram.**
+
+*Phase two: one IP platform*
+
+```dot
+rankdir=BT; c[label="Cloud / edge platform\nanalytics · digital twin · ML · apps · grid link",shape=cylinder];
+{o[label="Occupancy\nsensors"];l[label="Smart\nlights"];h[label="HVAC\ncontrollers"];m[label="Sub-meters"];e[label="EV chargers"]}->c[label="IP + MQTT / REST",fontsize=9];
+```
 
 **Exam tip.** Contrast phase one and phase two in a table (network, sensing, control, data, users, grid), then list the benefits and challenges.

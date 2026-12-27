@@ -29,10 +29,11 @@ SUBJ = [
  dict(sid='nplab', abbr='NP Lab', name='Network Protocols Lab', code='45125C82', cat='CC-C', ltpc='0 0 4 2', kind='lab',
       outcomes=['Develop programs using UDP and TCP.', 'Simulate the sliding window protocol.', 'Implement routing protocols.', 'Implement network management protocols.', 'Use network simulator packages.'], books=[]),
 ]
-PREF = {'c1': 'cat-i', 'c2': 'cat-ii', 'a1': 'a-i', 'a2': 'a-ii', 'a3': 'a-iii'}
-PLAB = {'cat-i': 'CAT-I', 'cat-ii': 'CAT-II', 'a-i': 'Asg I', 'a-ii': 'Asg II', 'a-iii': 'Asg III'}
+PREF = {'c1': 'cat-i', 'c2': 'cat-ii', 'a1': 'a-i', 'a2': 'a-ii', 'a3': 'a-iii', 'e': 'ese'}
+PLAB = {'cat-i': 'CAT-I', 'cat-ii': 'CAT-II', 'a-i': 'Asg I', 'a-ii': 'Asg II', 'a-iii': 'Asg III', 'ese': 'Jan 2026 exam'}
 
 def md2html(md):
+    import diag; md = diag.preprocess(md)
     return subprocess.run(['pandoc', '-f', 'markdown+pipe_tables+raw_html-smart', '-t', 'html5'], input=md.encode(), capture_output=True).stdout.decode()
 
 def qslug(label):
@@ -64,8 +65,9 @@ for s in SUBJ:
                 pid = f"{s['sid']}-{PREF[k]}"
                 if pid not in papers or lab not in papers[pid]['qs']:
                     missing.append((s['sid'], r)); continue
-                links.append(dict(pid=pid, id=qslug(lab), t=f"{PLAB[PREF[k]]} {lab.replace('A-I ','').replace('A-II ','').replace('A-III ','').replace('A1 ','').replace('A2 ','').replace('A3 ','')}"))
-            topics.append(dict(name=name.strip(), html=md2html(body.strip()), links=links))
+                links.append(dict(lab=lab, pid=pid, id=qslug(lab), t=f"{PLAB[PREF[k]]} {lab.replace('A-I ','').replace('A-II ','').replace('A-III ','').replace('A1 ','').replace('A2 ','').replace('A3 ','')}"))
+            import abbr
+            topics.append(dict(name=name.strip(), html=abbr.expand(s['sid'], re.sub(r'<p><strong>Exam tip',"<p class='tip'><strong>Exam tip",md2html(body.strip()))), links=links))
         units.append(dict(title=title.strip().title().replace('Iot', 'IoT').replace('Ilp', 'ILP').replace('Pert', 'PERT').replace('Cpm', 'CPM').replace('Qos', 'QoS').replace('Tcp', 'TCP').replace('Atm', 'ATM').replace('M2M To', 'M2M to').replace('And', 'and').replace('Of', 'of').replace('By', 'by').replace('In ', 'in ').replace('With', 'with').replace('For', 'for').replace('I/O', 'I/O').replace('Uml', 'UML'), topics=topics))
     s['units'] = units
     s['papers'] = [dict(pid=pid, label=papers[pid]['label'], pdf=papers[pid]['pdf'], qs=papers[pid]['qs']) for pid in papers if pid.startswith(s['sid'] + '-')]
@@ -111,7 +113,7 @@ def syl_html(s, for_pdf=False):
              ''.join(f'<tr><td>{i+1}</td><td>{e(n)}</td><td>{e(d)}</td><td>{c}</td></tr>' for i, (n, d, c) in enumerate(O['designers'])) + '</tbody></table>')
     return '\n'.join(o)
 
-def notes_html(s, for_pdf=False):
+def notes_html(s, for_pdf=False, only=None):
     O = OFFICIAL[s['sid']]
     e = H.escape
     nt = sum(len(u['topics']) for u in s['units'])
@@ -120,6 +122,7 @@ def notes_html(s, for_pdf=False):
          ('aim, concept, algorithm, tested program, sample output and viva questions for each experiment' if s['kind'] == 'lab'
           else 'each topic explained with worked examples and an exam tip') + "</div>"]
     for ui, u in enumerate(s['units']):
+        if only is not None and ui != only: continue
         o.append(f"<h3 class='unit'>{unit_label(s, ui)}{e(u['title'])}</h3>")
         if s['kind'] == 'theory' and ui < len(O['units']):
             o.append("<p class='small syl'><b>Official syllabus:</b> " + e(O['units'][ui][1]) + '</p>')
@@ -133,9 +136,10 @@ def notes_html(s, for_pdf=False):
                 else:
                     o.append("<p class='prac'>Practise: " + ' '.join(f"<a href='#{l['pid']}' data-go='{l['id']}'>{e(l['t'])}</a>" for l in t['links']) + '</p>')
             o.append('</div>')
+        import abbr; o.append(abbr.listing(s['sid'], ' '.join(x['html'] for x in u['topics'])))
     return '\n'.join(o)
 
-EXTRA = '.syltab{border-collapse:collapse;width:100%;margin:6px 0;font-size:10pt}.syltab th,.syltab td{border:1px solid #c9d5e3;padding:4px 7px;text-align:left;vertical-align:top}.syltab th{background:#eef3f9}.map td,.map th{text-align:center}.glance li{margin:3px 0}.unit{background:#0b3d6e!important;color:#fff!important;border:0!important}.topic h4{font-size:11pt}.syl{background:#f4f7fb;padding:6px 10px;border:1px solid #d3dfec}pre{white-space:pre-wrap;page-break-inside:auto}.topic{page-break-inside:auto}.tlist li{margin:2px 0}'
+EXTRA = '.ab{font-weight:400;font-style:normal;color:#445}.abl{border:1px solid #c9d5e3;border-radius:6px;padding:8px 12px;margin:14px 0}.abl summary{font-weight:700;list-style:none}.abl dl{margin:6px 0 0;columns:2}.abl dl div{break-inside:avoid;margin:2px 0;font-size:9.5pt}.abl dt{display:inline;font-weight:700}.abl dd{display:inline;margin:0 0 0 6px}.tip{background:#fff8e1;border-left:5px solid #f0b429;padding:8px 12px}.syltab{border-collapse:collapse;width:100%;margin:6px 0;font-size:10pt}.syltab th,.syltab td{border:1px solid #c9d5e3;padding:4px 7px;text-align:left;vertical-align:top}.syltab th{background:#eef3f9}.map td,.map th{text-align:center}.glance li{margin:3px 0}.unit{background:#0b3d6e!important;color:#fff!important;border:0!important}.topic h4{font-size:11pt}.syl{background:#f4f7fb;padding:6px 10px;border:1px solid #d3dfec}pre{white-space:pre-wrap;page-break-inside:auto}.topic{page-break-inside:auto}.tlist li{margin:2px 0}'
 def to_pdf(html, name, fn):
     doc = f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}{EXTRA}</style></head><body class="print">{html}</body></html>'
     open(f'{W}/tmp_{name}.html', 'w').write(doc)
@@ -147,6 +151,8 @@ for s in SUBJ:
     s['sylpdf'] = f"{ab}_Syllabus.pdf"; s['notespdf'] = f"{ab}_{'Manual' if s['kind']=='lab' else 'Notes'}.pdf"
     to_pdf(syl_html(s, True), f"syl_{s['sid']}", s['sylpdf'])
     to_pdf(notes_html(s, True), f"notes_{s['sid']}", s['notespdf'])
+    if s['kind'] == 'theory':
+        for i in range(len(s['units'])): to_pdf(notes_html(s, True, i).replace(' topics · each', ' topics in the subject · each', 1), f"unit_{s['sid']}{i+1}", f"{ab}_Unit_{i+1}_Notes.pdf")
 
 # combined PDF
 order = []
@@ -154,8 +160,12 @@ for s in SUBJ:
     order.append(f"{W}/site/pdf/{s['sylpdf']}"); order.append(f"{W}/site/pdf/{s['notespdf']}")
     order += [f"{W}/site/pdf/{p['pdf']}" for p in s['papers']]
 subprocess.run(['pdfunite'] + order + [f'{W}/site/pdf/All_Papers.pdf'], check=True)
+# the notes download starts with the syllabus (done after All_Papers so it is not repeated there)
+for s in SUBJ:
+    n = f"{W}/site/pdf/{s['notespdf']}"
+    subprocess.run(['pdfunite', f"{W}/site/pdf/{s['sylpdf']}", n, n + '.tmp'], check=True); os.replace(n + '.tmp', n)
 
-data = dict(sems=[dict(id='s1', name='Semester I (2026–27)', subjects=[{k: s[k] for k in ('sid', 'abbr', 'name', 'code', 'kind', 'sylpdf', 'notespdf', 'papers')} | dict(units=[dict(title=u['title'], n=len(u['topics']), names=[t['name'] for t in u['topics']]) for u in s['units']]) for s in SUBJ])],
+data = dict(sems=[dict(id='s1', name='Semester I (2026–27)', subjects=[{k: s[k] for k in ('sid', 'abbr', 'name', 'code', 'kind', 'sylpdf', 'notespdf', 'papers')} | dict(units=[dict(title=u['title'], n=len(u['topics']), names=[t['name'] for t in u['topics']], links=[[[l['pid'], l['lab']] for l in t['links']] for t in u['topics']]) for u in s['units']]) for s in SUBJ])],
             syl={s['sid']: s['syl'] for s in SUBJ}, notes={s['sid']: s['notes'] for s in SUBJ}, papers={pid: p['html'] for pid, p in papers.items()})
 json.dump(data, open(W + '/data3.json', 'w'))
 print('ok', os.path.getsize(W + '/data3.json'))

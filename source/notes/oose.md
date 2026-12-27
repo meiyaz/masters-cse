@@ -31,6 +31,12 @@ In iterative development, **all disciplines are performed in every iteration**, 
 
 **Why OOAD.** Models that mirror the domain (low representational gap) are easier to understand and change; objects encapsulate data and behaviour; responsibility assignment produces maintainable designs.
 
+**Diagram.**
+
+```dot
+rankdir=LR; a[label="Use cases"];b[label="Domain model"];c[label="Interaction diagrams"];d[label="Design class diagrams"]; a->b->c->d;
+```
+
 **Exam tip.** Define OOA and OOD with an example, walk through the four activities using the dice game, and list the UP disciplines.
 
 @topic Iterative development and the Unified Process | c1:Q2; c1:Q5 (A); c1:Q5 (B); a1:A-I Q2
@@ -58,6 +64,33 @@ In iterative development, **all disciplines are performed in every iteration**, 
 Inception is not a requirements phase; elaboration is not a design phase; each phase contains iterations, each with all disciplines (shown in the UP "hump" chart).
 
 **Agile UP.** Use a small set of artifacts, plan iteration by iteration, avoid big up-front design, model with sketches. **Misunderstandings to avoid**: "we do requirements in inception and design in elaboration" (that is waterfall).
+
+**Diagrams.**
+
+*UP phases and iterations*
+
+```plot
+fig.set_size_inches(6.4,2.2)
+ph=[('Inception',0,1,'#bee3f8'),('Elaboration',1,3,'#c6f6d5'),('Construction',3,7,'#fefcbf'),('Transition',7,9,'#fed7d7')]
+it=['I1','E1','E2','C1','C2','C3','C4','T1','T2']
+for n,a,b,c in ph: ax.add_patch(plt.Rectangle((a,1.1),b-a,0.8,facecolor=c,edgecolor='#4a5568'));ax.text((a+b)/2,1.5,n,ha='center',va='center',fontsize=10)
+for i,s in enumerate(it): ax.add_patch(plt.Rectangle((i+0.05,0.2),0.9,0.7,facecolor='white',edgecolor='#2b6cb0'));ax.text(i+0.5,0.55,s,ha='center',va='center',fontsize=9)
+ax.text(4.5,-0.2,'Iterations: every discipline runs in every iteration, with changing effort',ha='center',fontsize=8.5)
+ax.set_xlim(-0.1,9.1);ax.set_ylim(-0.4,2);ax.axis('off')
+```
+
+*Effort by discipline*
+
+```plot
+fig.set_size_inches(6,2.8)
+x=np.linspace(0,4,200)
+g=lambda m,s,h:h*np.exp(-((x-m)/s)**2)
+for i,(n,y) in enumerate([('Requirements',g(1.0,0.6,0.9)+0.1),('Design',g(1.4,0.6,0.9)+0.1),('Implementation',g(2.5,0.7,0.95)+0.05),('Test',g(2.9,0.7,0.9)+0.1)]):
+    ax.fill_between(x,3*(3-i),3*(3-i)+2*y,alpha=0.6);ax.text(-0.05,3*(3-i)+0.4,n,ha='right',fontsize=9)
+for xx,n in [(0.5,'Inception'),(1.5,'Elaboration'),(2.5,'Construction'),(3.5,'Transition')]: ax.text(xx,12.3,n,ha='center',fontsize=9)
+for xx in [1,2,3]: ax.axvline(xx,color='gray',lw=0.6,ls=':')
+ax.set_xlim(0,4);ax.set_ylim(0,13);ax.set_xticks([]);ax.set_yticks([]);ax.spines['left'].set_visible(False);ax.set_xlabel('Time (phases) → height = effort')
+```
 
 **Exam tip.** Contrast waterfall and iterative development, list UP practices, and describe the four phases with their goals; draw the phases-disciplines chart.
 
@@ -99,6 +132,14 @@ The same class notation means different things in each perspective: "Sale" in th
 | Design | **design model**: interaction diagrams (sequence, communication), **design class diagrams**, package diagrams; software architecture document; data model |
 | Implementation | source code, deployment and component diagrams |
 | Test, deployment | test cases, deployment diagrams |
+
+**Diagram.**
+
+```dot
+rankdir=TB; u[label="UML diagrams"];s[label="Structural"];b[label="Behavioural"];i[label="Interaction"];
+s1[label="Class · Object · Package\nComponent · Deployment",fillcolor="#ffffff"];b1[label="Use case · Activity\nState machine",fillcolor="#ffffff"];i1[label="Sequence · Communication\nTiming · Interaction overview",fillcolor="#ffffff"];
+u->{s;b}; s->s1; b->b1; b->i; i->i1;
+```
 
 **Exam tip.** Define UML, list the three ways and the perspectives, give the diagram table, and map each discipline to its artifacts.
 
@@ -156,6 +197,15 @@ The book focuses on the domain layer, where OO design matters most.
 Flow: the user acts on the view → the controller interprets the action and calls the model → the model changes state → the view is updated (by pulling from the model or being notified).
 
 **Model-View Separation principle.** Domain (model) objects **should not know about or directly call** UI (view) objects. Benefits: domain logic can be reused with different UIs, tested without a UI, and UI changes do not affect the model. When the model must inform the view of changes, use the **Observer (publish-subscribe)** pattern: views register as listeners with the model through an interface, so the model depends only on the interface, not on concrete UI classes.
+
+**Diagram.**
+
+*MVC*
+
+```dot
+rankdir=LR; u[label="User",shape=circle];c[label="Controller"];m[label="Model",fillcolor="#fefcbf",color="#b7791f"];v[label="View",fillcolor="#e6fffa",color="#2c7a7b"];
+u->c[label="input"]; c->m[label="invokes"]; c->v[label="selects view"]; m->v[label="notify (Observer)",style=dashed]; v->m[label="query state"]; v->u[label="displays"];
+```
 
 **Exam tip.** Describe the NextGen POS case briefly, then define M, V and C with a flow diagram, and explain Model-View separation with Observer.
 
@@ -303,6 +353,21 @@ Example: **Process Sale**: "A customer arrives at a checkout with items to purch
 - Use cases are recorded in the **use-case model**; **system sequence diagrams** and **operation contracts** are derived from them in elaboration.
 - Requirements workshops with stakeholders write and refine use cases iteratively.
 
+**Diagram.**
+
+*Use case diagram of NextGen POS*
+
+```dot
+rankdir=LR; node[fillcolor="#ffffff"];
+ca[label="Cashier",shape=plaintext,style="",image=""];cu[label="Customer",shape=plaintext,style=""];mg[label="Manager",shape=plaintext,style=""];ad[label="System admin",shape=plaintext,style=""];
+subgraph cluster_s{label="NextGen POS";style=rounded;node[shape=ellipse,fillcolor="#e8f4fd"];
+ps[label="Process Sale"];hp[label="Handle Payment"];dc[label="Apply Discount"];pr[label="Process Return"];su[label="Start Up"];cio[label="Cash In / Out"];mu[label="Manage Users"]}
+pay[label="Payment\nauthorisation service",shape=box];acc[label="Accounting",shape=box];inv[label="Inventory",shape=box];tax[label="Tax calculator",shape=box];
+ca->ps[dir=none]; cu->ps[dir=none]; ca->pr[dir=none]; mg->su[dir=none]; ca->cio[dir=none]; ad->mu[dir=none];
+ps->hp[label="«include»",style=dashed]; pr->hp[label="«include»",style=dashed]; dc->ps[label="«extend»",style=dashed];
+hp->pay[dir=none]; ps->{acc;inv;tax}[dir=none];
+```
+
 **Exam tip.** Draw a POS use case diagram with boundary, actors, ovals and an include, then explain how use cases drive UP and evolve across iterations (with the percentages).
 
 @topic Additional requirements and writing requirements for the case study | c1:Q9 (B)
@@ -355,20 +420,19 @@ Example: **Process Sale**: "A customer arrives at a checkout with items to purch
 
 **Process Sale SSD (main success scenario).**
 
-```
-Cashier                        :System
-   | makeNewSale()                |
-   |----------------------------->|
-   | loop [more items]            |
-   | enterItem(itemID, quantity)  |
-   |----------------------------->|
-   |<- - - description, total - - |
-   | endSale()                    |
-   |----------------------------->|
-   |<- - - total with taxes - - - |
-   | makePayment(amount)          |
-   |----------------------------->|
-   |<- - - change due, receipt - -|
+```mermaid
+sequenceDiagram
+  actor C as Cashier
+  participant S as :System
+  C->>S: makeNewSale()
+  loop more items
+    C->>S: enterItem(itemID, quantity)
+    S-->>C: description, total
+  end
+  C->>S: endSale()
+  S-->>C: total with taxes
+  C->>S: makePayment(amount)
+  S-->>C: change due, receipt
 ```
 
 **System operations**: `makeNewSale()`, `enterItem(itemID, quantity)`, `endSale()`, `makePayment(amount)`. Name system events at the level of **intent** ("enterItem", not "scan" or "keyPress"), so they stay valid if the UI changes.
@@ -445,6 +509,28 @@ Postconditions are written in the past tense, describe state not actions, and us
 
 **Process Sale domain model summary.** Register Captures Sale; Sale Contained-in SalesLineItem; SalesLineItem Records-sale-of ProductDescription; ProductCatalog Contains ProductDescription; Sale Paid-by Payment; Store Houses Register; Customer and Cashier initiate/record; attributes: Sale(dateTime), SalesLineItem(quantity), ProductDescription(description, price, itemID), Payment(amount), Store(name, address).
 
+**Diagram.**
+
+*Partial domain model of the POS*
+
+```mermaid
+classDiagram
+  direction LR
+  class ProductCatalog
+  class ProductDescription{description; price; itemID}
+  class Sale{dateTime; /total}
+  class SalesLineItem{quantity}
+  class CashPayment{amount}
+  class Register
+  class Store{name; address}
+  ProductCatalog "1" -- "1..*" ProductDescription : contains
+  ProductDescription "1" -- "*" SalesLineItem : describes
+  Sale "1" -- "1..*" SalesLineItem : contained-in
+  Sale "1" -- "1" CashPayment : paid-by
+  Sale "*" -- "1" Register : captured-on
+  Register "*" -- "1" Store : houses
+```
+
 **Exam tip.** Define the domain model, give the category list and noun phrase methods, explain description classes with ProductDescription, and draw a small model with multiplicities and attributes (no methods, no foreign keys).
 
 @topic Interaction diagrams | c2:Q6 (B); a2:A-II Q3
@@ -468,9 +554,9 @@ Postconditions are written in the past tense, describe state not actions, and us
 
 **Example (makePayment).**
 
-```
-:Register --1: makePayment(cashTendered)--> :Sale
-:Sale --1.1: create(cashTendered)--> :Payment
+```dot
+rankdir=LR; node[shape=box,fillcolor="#ffffff"]; r[label=":Register"];s[label=":Sale"];p[label=":Payment"];
+r->s[label="1: makePayment(cashTendered)"]; s->p[label="1.1: create(cashTendered)"];
 ```
 
 **Comparison.**
@@ -510,6 +596,36 @@ Postconditions are written in the past tense, describe state not actions, and us
 - `endSale()`: Sale.becomeComplete() sets isComplete = true (Expert).
 - `getTotal()`: Sale sums subtotals of its line items, each asking its ProductDescription for the price (Expert, distributed).
 - `makePayment(cash)`: Register sends to Sale; Sale creates Payment (Creator, Low Coupling); `getBalance()` = payment amount − total.
+
+**Diagrams.**
+
+*enterItem realisation*
+
+```mermaid
+sequenceDiagram
+  participant R as :Register
+  participant P as :ProductCatalog
+  participant S as :Sale
+  participant L as :SalesLineItem
+  R->>P: 1: desc = getProductDescription(id)
+  R->>S: 2: makeLineItem(desc, qty)
+  S->>L: 2.1: create(desc, qty)
+  S->>S: 2.2: add(sl) to lineItems
+```
+
+*getTotal realisation*
+
+```mermaid
+sequenceDiagram
+  participant S as :Sale
+  participant L as :SalesLineItem
+  participant D as :ProductDescription
+  loop each line item
+    S->>L: st = getSubtotal()
+    L->>D: pr = getPrice()
+  end
+  Note over S: total = sum of subtotals
+```
 
 **Exam tip.** Give the GRASP table with problem, solution and NextGen example, and draw at least the enterItem interaction showing Controller, Expert and Creator together.
 
@@ -600,6 +716,31 @@ public class Register {
 }
 ```
 
+**Diagram.**
+
+*Design class diagram*
+
+```mermaid
+classDiagram
+  direction TB
+  class ProcessSaleFrame{<<View>> register; onEnterItem(); onEndSale(); update()}
+  class Register{<<Controller>> currentSale; catalog; makeNewSale(); enterItem(id, qty); endSale(); makePayment(amt)}
+  class Sale{lineItems; payment; getTotal(); makeLineItem(); makePayment(); getBalance()}
+  class SalesLineItem{quantity; getSubtotal()}
+  class ProductCatalog{descriptions; getProductDescription(id)}
+  class ProductDescription{description; price; itemID}
+  class Payment{amount}
+  class PersistenceFacade{<<Tech service>>}
+  ProcessSaleFrame --> Register
+  Register --> Sale
+  Register --> ProductCatalog
+  Sale "1" *-- "1..*" SalesLineItem
+  Sale --> Payment
+  SalesLineItem --> ProductDescription
+  ProductCatalog --> ProductDescription
+  Sale ..> PersistenceFacade
+```
+
 **Exam tip.** Explain DCD elements (methods, navigability, visibility), show how methods come from messages, place classes in MVC layers, and give code for Sale and Register with the implementation order.
 
 @unit DESIGN PATTERNS
@@ -624,6 +765,33 @@ public class Register {
 - "Most problems in computer science can be solved by another level of indirection" (with the caveat that too much indirection adds complexity and can hurt performance).
 
 **Relationship.** Pure Fabrication answers "what new class?" for cohesion/coupling reasons; Indirection answers "how to decouple?" by inserting an intermediary. They often apply together, and support **Protected Variations**.
+
+**Diagrams.**
+
+*Pure Fabrication*
+
+```mermaid
+classDiagram
+  class PersistentStorage{
+    <<pure fabrication>>
+    +save(Object)
+    +get(oid, Class) Object
+  }
+```
+
+*Indirection*
+
+```mermaid
+classDiagram
+  direction LR
+  class Sale
+  class ITaxCalculatorAdapter{<<interface>> +getTaxes(Sale)}
+  class TaxMasterAdapter{+getTaxes(Sale)}
+  class TaxMaster{<<external system>>}
+  Sale ..> ITaxCalculatorAdapter : uses
+  ITaxCalculatorAdapter <|.. TaxMasterAdapter
+  TaxMasterAdapter --> TaxMaster : socket protocol
+```
 
 **Exam tip.** For each, give problem, solution, the NextGen example (PersistentStorage, TaxCalculatorAdapter), benefits and contraindications.
 
@@ -666,6 +834,19 @@ ITaxCalculatorAdapter t = ServicesFactory.getInstance().getTaxCalculatorAdapter(
 
 **Drawbacks.** It is a global state, which can hide dependencies and make **unit testing** harder; overuse leads to tight coupling. Dependency injection is often preferred in modern code.
 
+**Diagram.**
+
+```mermaid
+classDiagram
+  class ServicesFactory{
+    <<singleton>>
+    -ServicesFactory instance$
+    -ServicesFactory()
+    +getInstance()$ ServicesFactory
+    +getTaxCalculatorAdapter() ITaxCalculatorAdapter
+  }
+```
+
 **Exam tip.** Give problem and solution, draw the UML with `1` and underlined `getInstance()`, write the Java code, and discuss thread safety and drawbacks.
 
 @topic Factory | c2:Q7 (B)
@@ -706,6 +887,19 @@ class WebDialog     extends Dialog { Button createButton() { return new HtmlButt
 
 **Abstract Factory (GoF)** creates **families of related objects** (e.g. a GUI toolkit factory producing Buttons and Windows of one look and feel) through one interface with a factory method per product.
 
+**Diagram.**
+
+```mermaid
+classDiagram
+  class ServicesFactory{+getTaxCalculatorAdapter()}
+  class ITaxCalculatorAdapter{<<interface>> +getTaxes(Sale)}
+  class TaxMasterAdapter{+getTaxes(Sale)}
+  class GoodAsGoldTaxProAdapter{+getTaxes(Sale)}
+  ServicesFactory ..> ITaxCalculatorAdapter : creates
+  ITaxCalculatorAdapter <|.. TaxMasterAdapter
+  ITaxCalculatorAdapter <|.. GoodAsGoldTaxProAdapter
+```
+
 **Exam tip.** State the problem and solution, give the ServicesFactory example with configuration-driven class choice, and distinguish Simple Factory, Factory Method and Abstract Factory.
 
 @topic Facade | c2:Q4; c2:Q9 (B); a3:A-III Q1
@@ -737,6 +931,14 @@ The domain objects depend only on the facade; the rules subsystem behind it can 
 - Does not prevent advanced clients from using subsystem classes directly if needed.
 
 **Facade versus Adapter.** A facade **simplifies** a whole subsystem behind a new interface; an adapter **converts** one existing interface into another that clients expect.
+
+**Diagram.**
+
+```dot
+rankdir=LR; s[label=":Sale"];f[label="POSRuleEngineFacade\nisInvalid(lineItem)",fillcolor="#fefcbf",color="#b7791f"];
+subgraph cluster_h{label="Hidden subsystem";style="rounded,dashed"; rr[label="RuleRepository"];r1[label="Rule1"];r2[label="Rule2"]}
+s->f; f->{rr;r1;r2};
+```
 
 **Exam tip.** Give problem and solution, draw clients → facade → subsystem classes, use the POSRuleEngineFacade example with code, and compare with Adapter.
 
@@ -790,6 +992,19 @@ public class SaleFrame1 extends JFrame implements PropertyListener {
 
 **Cautions.** Unexpected update cascades; memory leaks when subscribers forget to unregister; notification order not guaranteed.
 
+**Diagram.**
+
+```mermaid
+classDiagram
+  class PropertyListener{<<interface>> +onPropertyEvent(source, name, value)}
+  class SaleFrame1{+onPropertyEvent()}
+  class SaleTotalLogger{+onPropertyEvent()}
+  class Sale{<<publisher>> -listeners; +addPropertyListener(lis); -publishPropertyEvent()}
+  PropertyListener <|.. SaleFrame1
+  PropertyListener <|.. SaleTotalLogger
+  Sale o--> "*" PropertyListener : notifies
+```
+
 **Exam tip.** Give problem and solution, draw the class diagram (Publisher with add/notify, Listener interface, concrete subscribers), write the Sale/SaleFrame code, and list benefits.
 
 @unit UML DIAGRAMS
@@ -806,11 +1021,19 @@ public class SaleFrame1 extends JFrame implements PropertyListener {
 
 **Example: telephone.**
 
-```
-[*] --> Idle
-Idle --off hook / play dial tone--> Active
-Active --on hook--> Idle
-Active contains: PlayingDialTone --digit--> Dialing --digit [complete]--> Connecting --connected--> Talking
+```mermaid
+stateDiagram-v2
+  direction LR
+  [*] --> Idle
+  Idle --> Active : off hook / play dial tone
+  Active --> Idle : on hook
+  state Active {
+    direction LR
+    [*] --> PlayingDialTone
+    PlayingDialTone --> Dialing : digit
+    Dialing --> Connecting : digit [complete]
+    Connecting --> Talking : connected
+  }
 ```
 
 **Example: Sale.** `[*] → WaitingForSale --makeNewSale--> EnteringItems --enterItem--> EnteringItems (self) --endSale--> WaitingForPayment --makePayment [amount ≥ total]--> [*]`.
@@ -831,6 +1054,48 @@ Active contains: PlayingDialTone --digit--> Dialing --digit [complete]--> Connec
 **Example: Process Order.** Receive order → fork → [Fill order → Ship order] ∥ [Send invoice → Receive payment] → join → Close order; with a decision [priority] for overnight versus regular delivery.
 
 **Statechart versus activity diagram.** A state machine follows **one object's states** over events; an activity diagram follows **a process's actions** and flows, possibly across many objects.
+
+**Diagrams.**
+
+*State chart of an order*
+
+```mermaid
+stateDiagram-v2
+  direction LR
+  [*] --> New
+  New --> Paid : pay / invoice
+  Paid --> Shipped : ship
+  Shipped --> Delivered : deliver
+  Delivered --> [*]
+  New --> Cancelled : cancel
+  Paid --> Cancelled : cancel / refund
+```
+
+*Activity diagram: order processing*
+
+```mermaid
+flowchart TB
+  subgraph Customer
+    A([Start]) --> B[Place order]
+    K[Receive order] --> Z([End])
+  end
+  subgraph System
+    C{In stock?}
+    D[Charge card]
+    F[Ship order]
+    N[Notify customer] --> Z2([End])
+  end
+  subgraph Warehouse
+    E[Pack items]
+  end
+  B --> C
+  C -- no --> N
+  C -- yes --> D
+  C -- yes --> E
+  D --> F
+  E --> F
+  F --> K
+```
 
 **Exam tip.** Draw one example of each with the key notation (event [guard]/action; decision, fork/join, swimlanes), and explain when to use each.
 
@@ -865,6 +1130,31 @@ Use: planning infrastructure, distribution, scalability and security; showing cl
 
 Use: illustrating complex class diagrams with a concrete example, checking that a class diagram allows the intended structures, and test-case data.
 
+**Diagrams.**
+
+*Component diagram*
+
+```dot
+rankdir=LR; node[shape=component,fillcolor="#e8f4fd"]; c[label="POS Client"];s[label="Sales Service"];p[label="Persistence"];
+c->s[label="IPayment",arrowhead=odot]; s->p[label="IPersistence",arrowhead=odot];
+```
+
+*Deployment diagram*
+
+```dot
+rankdir=LR; node[shape=box3d,fillcolor="#edf2f7",color="#4a5568"];
+t[label="«device» POS Terminal\n«exec env» JVM\nPOSClient.jar"];a[label="«device» App Server\n«exec env» Tomcat\npos.war"];d[label="«device» DB Server\n«DBMS» MySQL\nschema.sql"];
+t->a[label="HTTP",dir=none]; a->d[label="JDBC",dir=none];
+```
+
+*Object diagram*
+
+```dot
+rankdir=LR; node[shape=record,fillcolor="#ffffff"];
+s[label="{s1 : Sale|time = 10:05}"];l[label="{li1 : SalesLineItem|quantity = 2}"];p[label="{pd7 : ProductDescription|price = 40}"];
+s->l[dir=none]; l->p[dir=none];
+```
+
 **Exam tip.** For each diagram, give the purpose, key notation and a small example, especially provided/required interfaces and device versus execution environment nodes.
 
 @topic Use case relationships and generalisation | a3:A-III Q4
@@ -896,6 +1186,14 @@ Use: illustrating complex class diagrams with a concrete example, checking that 
 | Purpose | reuse common steps | add optional behaviour without changing base | variants of a use case or actor |
 
 **Guideline.** The **text** of use cases matters more than relationships; avoid "functional decomposition" with deep chains of includes, which loses user goals.
+
+**Diagram.**
+
+```dot
+rankdir=LR; node[shape=ellipse];
+ps[label="Process Sale"];hc[label="Handle Credit Payment"];gc[label="Handle Gift Certificate"];mp[label="Make Payment"];pc[label="Pay by Card"];
+ps->hc[label="«include»",style=dashed]; gc->ps[label="«extend»",style=dashed]; pc->mp[arrowhead=onormal,label="generalisation"];
+```
 
 **Exam tip.** Define each relationship with a POS example, draw the arrow directions correctly, and give the comparison table.
 
@@ -938,5 +1236,14 @@ Package design guidelines:
 - Factor out **independent types** into separate packages.
 - Use factories to reduce dependency on concrete packages.
 - **No cycles in packages**: if packages depend on each other in a cycle, they must be released together; break cycles by factoring out the classes in the cycle into a new package or by applying the dependency inversion principle (introduce interfaces).
+
+**Diagram.**
+
+*Layers as packages*
+
+```dot
+rankdir=TB; node[shape=tab,fillcolor="#e8f4fd"]; u[label="UI"];a[label="Application (controllers)"];d[label="Domain (Sale, Payment)"];t[label="Technical services"];f[label="Foundation"];
+u->a->d->t->f[style=dashed];
+```
 
 **Exam tip.** Explain the 100% and is-a rules with the Payment hierarchy, give the ServiceContract association class example, distinguish composition from aggregation, then describe layers and the package guidelines with "no cycles".
