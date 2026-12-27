@@ -1,0 +1,503 @@
+= iot:0:0
+story 🏠 Smart home | 📱 | Every machine talks to one app only | o
+C From one wire to a whole network
+E First, one machine sends a message to one app. Later, every thing in the house, the lights, the fan and the gate, joins the Internet.
+T முதல்ல ஒரு machine ஒரு app-க்கு மட்டும் message அனுப்பும். அப்புறம் வீட்ல light, fan, gate எல்லாமே Internet-ல சேருது.
+word 🌐 M2M to IoT | 🔗 M2M: machine talks to machine | 🌍 IoT: things share data on the Internet
+C Machine-to-machine to Internet of Things
+E M2M is one device talking to one application. IoT is many things sharing their data with many applications.
+T M2M-னா ஒரு device ஒரு application கூட பேசும். IoT-னா பல பொருள்கள் பல application கூட data share பண்ணும்.
+cmp M2M ; One purpose ; Closed, one company ; Point to point | IoT ; Many purposes ; Open, IP based ; Data is reused
+C M2M against IoT
+E M2M is closed and made for one job. IoT is open, uses the Internet protocol, and the same data is used again.
+T M2M மூடினது, ஒரே வேலைக்கு. IoT திறந்தது, IP use பண்ணும், அதே data திரும்ப திரும்ப உதவும்.
+flow 📡 | 🌡️ Sensor feels something | 📶 Network carries it | ☁️ Cloud stores and thinks | 💡 Something useful happens
+C The path of IoT data
+E A sensor feels, the network carries, the cloud thinks, and something useful happens.
+T Sensor உணரும், network தூக்கிட்டு போகும், cloud யோசிக்கும், அப்புறம் உபயோகமா ஏதாவது நடக்கும்.
+last 🔗 M2M is a private wire | 🌍 IoT is an open road
+C Private wire, open road
+E M2M is a private wire. IoT is an open road that everyone can use.
+T M2M தனி wire. IoT எல்லாரும் போற open ரோடு.
+
+= iot:0:1
+story 📱 Phones became cheap | 📱 | Now everyone has one | o
+C Why did it happen now?
+E Twenty years ago few people had a phone. Then it became cheap, the network came everywhere, and now everyone has one. Sensors are the same.
+T 20 வருஷம் முன்னாடி சில பேர் கிட்ட தான் phone. விலை குறைஞ்சு, network வந்ததும் எல்லார் கிட்டயும். Sensor-உம் அதே கதை.
+word 🚀 Why M2M becomes IoT now | 🔧 Technology is ready | 🌍 The world needs it
+C Technology push and need pull
+E Two forces work together. Technology is ready and cheap, and the world has problems that need it.
+T ரெண்டு சக்தி. Technology தயார், மலிவு. உலகத்துக்கு தேவையும் இருக்கு.
+cards Technology drivers | 🌡️ Cheap sensors ; run for years on a battery | 📶 Connectivity ; 4G, NB-IoT, LoRaWAN | 🔢 IPv6 ; an address for every thing | ☁️ Cloud and AI ; cheap storage, smart use
+C Four technology drivers
+E Sensors are cheap, networks are everywhere, IPv6 gives enough addresses, and the cloud can store and think.
+T Sensor மலிவு, network எங்கயும், IPv6-ல address நிறைய, cloud சேமிச்சு யோசிக்கும்.
+cards Needs of the world | 🏙️ Cities are growing ; traffic, water, power | 👵 Older people ; care at home | 🌱 Environment ; save energy | 🏭 Business ; cut cost, new services
+C Why the world needs it
+E Cities grow, people live longer, energy must be saved, and business wants lower cost.
+T நகரம் வளருது, வயசானவங்க கூடறாங்க, energy மிச்சம் பண்ணனும், business-க்கு செலவு குறையணும்.
+last 💰 Cheap enough | 📶 Connected enough | 🌍 Needed enough
+C Cheap, connected, needed
+E Cheap enough, connected enough, and needed enough. That is why it is now.
+T மலிவு, network, தேவை, மூணும் சேர்ந்தது. அதனால தான் இப்போ.
+
+= iot:0:2
+story 👵 Grandmother at home | 🚨 | Only one red button | x
+C One red button is not enough
+E Grandmother lives alone with a red button. If she falls and cannot press it, nobody will know.
+T பாட்டி தனியா இருக்காங்க, ஒரு சிவப்பு button மட்டும். கீழ விழுந்து அத அழுத்த முடியலனா யாருக்கும் தெரியாது.
+word 🏥 Remote patient monitoring | 🚨 M2M: a button and one centre | 🩺 IoT: many sensors, many helpers
+C One example, two worlds
+E This example from the book shows the difference. In M2M, a button calls one centre. In IoT, many sensors help many people.
+T Book-ல இருக்க இந்த example வித்தியாசத்த காட்டும். M2M-ல ஒரு button, ஒரு centre. IoT-ல பல sensor, பல பேர்.
+flow 🚨 | 🚨 Button or one device | 📞 Gateway and phone line | 🏢 One monitoring centre
+C The M2M way
+E The M2M way is a closed line. One company, one purpose, and the data is not used anywhere else.
+T M2M ஒரு மூடின வழி. ஒரே company, ஒரே வேலை, data வேற எங்கயும் use ஆகாது.
+graph Sensors@0,1 Cloud@2,1 Doctor@4,0 Family@4,1 Hospital@4,2 | Sensors>Cloud Cloud>Doctor Cloud>Family Cloud>Hospital | Sensors>Cloud Cloud>Doctor Cloud>Family Cloud>Hospital | Shared with her permission
+C The IoT way
+E Heart rate, motion and bed sensors send to the cloud. With her permission, the doctor, the family and the hospital all can see.
+T Heart rate, motion, bed sensor எல்லாம் cloud-க்கு. பாட்டி அனுமதியோட doctor, family, hospital எல்லாரும் பார்க்கலாம்.
+cmp M2M ; Reacts after the fall ; One supplier | IoT ; Warns before the fall ; Many partners ; Data is reused
+C Characteristics that differ
+E M2M reacts after something happens. IoT can see a pattern and warn before it happens.
+T M2M நடந்த அப்புறம் தான் சொல்லும். IoT pattern பார்த்து முன்னாடியே எச்சரிக்கும்.
+last 🚨 M2M: one button, one centre | 🩺 IoT: a circle of care
+C One button or a circle of care
+E M2M is one button to one centre. IoT is a full circle of care around her.
+T M2M ஒரு button. IoT பாட்டிய சுத்தி ஒரு அக்கறை வட்டம்.
+
+= iot:0:3
+story ☕ From coffee bean to cup | ☕ | Value grows at each step | o
+C Value grows at every step
+E A farmer sells beans for ten rupees. After roasting, packing and serving, the same coffee is two hundred. Each step added value.
+T விவசாயி coffee கொட்டைய 10 ரூபாய்க்கு விற்கறார். வறுத்து, pack பண்ணி, பரிமாறினா அதே coffee 200 ரூபாய்!
+word ⛓️ Value chain | ⛓️ Steps that turn raw into useful | 💰 Each step adds value
+C A chain of useful steps
+E A value chain is a series of steps, and each one adds value. In IoT the raw material is data.
+T Value chain-னா ஒவ்வொரு step-லயும் மதிப்பு கூடற ஒரு சங்கிலி. IoT-ல மூலப்பொருள் data தான்.
+flow 📊 | 🌡️ Inputs: sensor data | ⚙️ Production: clean and process | 📦 Packaging: combine for a use | 🚚 Distribution: deliver and sell
+C M2M value chain
+E In M2M the four steps are inputs, production, packaging and distribution, mostly inside one company.
+T M2M-ல நாலு step: inputs, production, packaging, distribution. பெரும்பாலும் ஒரே company-க்குள்ள.
+cards IoT brings more inputs | 📡 Devices ; sensors, meters | 🌍 Open data ; maps, weather | 🏢 Company systems ; sales, stock | 👥 People ; phones, social media
+C IoT value chain: many inputs
+E In IoT the inputs come from many places. Devices, open data, company systems and people.
+T IoT-ல inputs பல இடத்துல இருந்து: device, open data, company system, மக்கள்.
+cmp M2M chain ; Inside one company ; One product | IoT chain ; Many companies ; Data is bought, mixed and sold
+C From a chain to a network
+E In M2M the chain stays in one company. In IoT many companies buy, mix and sell the information.
+T M2M-ல ஒரே company. IoT-ல பல company data-வ வாங்கி, கலந்து, விற்கும்.
+last ☕ Raw data is only a bean | 💰 Information is the hot cup
+C Data is the bean, information the cup
+E Raw data is only a bean. Useful information is the hot cup that people pay for.
+T Raw data வெறும் கொட்டை. உபயோகமான information தான் சூடான coffee, அதுக்கு தான் காசு.
+
+= iot:0:4
+story 🏪 One shop or a big mall | 🛍️ | Each one does one thing well | o
+C Specialists in one mall
+E Long ago one shop sold everything. Now a mall has a food shop, a shoe shop and a book shop, each doing one thing well.
+T முன்னாடி ஒரே கடையில எல்லாமே. இப்போ mall-ல சாப்பாடு, shoe, book-னு ஒவ்வொருத்தரும் ஒண்ண நல்லா செய்றாங்க.
+word ↔️ Vertical to horizontal | ↕️ Vertical: one company does all | ↔️ Horizontal: each layer has specialists
+C Industry changes its shape
+E Early M2M companies did everything alone. In IoT, each layer is done by specialists.
+T முன்னாடி M2M company எல்லாத்தையும் தனியா செஞ்சுது. IoT-ல ஒவ்வொரு layer-க்கும் ஒரு specialist.
+stack Horizontal layers | Applications and services ; start-ups, integrators | Data and analytics ; analysis firms | Platforms ; device management, storage | Connectivity ; mobile operators | Devices ; chip and sensor makers
+C Five layers, many players
+E Device makers, network operators, platforms, analytics firms and application companies.
+T Device செய்றவங்க, network, platform, analytics, application, இப்படி அஞ்சு layer.
+cmp Vertical ; Quick to start ; Hard to join with others | Horizontal ; Cheaper, reuse of parts ; Needs common standards
+C What we gain and need
+E Horizontal is cheaper and flexible, but it works only with common standards.
+T Horizontal மலிவு, flexible. ஆனா பொதுவான standard இருந்தா தான் வேலை செய்யும்.
+last 🖥️ It happened to computers | 🌐 Now it happens to IoT
+C Like the computer industry
+E The same thing happened in computers. One big company became chip, PC, operating system and software companies.
+T Computer-லயும் இதே நடந்துச்சு. ஒரே பெரிய company chip, PC, OS, software-னு பிரிஞ்சுது.
+
+= iot:0:5
+story 👕 One T-shirt, many countries | 👕 | Who earns the most? | o
+C Who earns the most?
+E A T-shirt is designed in one country, stitched in another and sold in a third. The person who stitches earns the least.
+T ஒரு T-shirt ஒரு நாட்டுல design, இன்னொரு நாட்டுல தையல், மூணாவதுல விற்பனை. தைக்கறவருக்கு தான் கம்மி காசு.
+word 🌍 Global value chain | 🌍 The steps are spread over countries | 💰 The value is not shared equally
+C Work spread over the world
+E A global value chain spreads the steps over many countries. IoT is a strong example, from chip to cloud.
+T Steps பல நாட்டுல பரவி இருக்கும். IoT-ல chip-ல இருந்து cloud வரைக்கும் இதே தான்.
+bars Value earned (smile curve, only the shape) | Design:9 | Parts:5 | Assembly:2! lowest | Sales:5 | Data, services:9
+C The smile curve
+E Draw it as a smile. High at the design end, low in the middle for assembly, and high again for services and data.
+T சிரிப்பு மாதிரி வரைங்க. Design-ல அதிகம், நடுவுல assembly-ல கம்மி, services, data-ல மறுபடியும் அதிகம்.
+loop 👥 | 👥 More users | 📱 More devices and apps | 📊 More data | ⭐ Better service
+C How a data monopoly is born
+E More users bring more devices, more data and better service, which brings more users. So one platform becomes very big.
+T Users கூடினா device கூடும், data கூடும், service நல்லாகும், திரும்ப users கூடும். ஒரே platform பெருசாயிடும்.
+cards The risks | 🔒 Lock-in ; hard to leave | 👁️ Privacy ; one company knows all | ⚖️ Answer ; open standards, data laws
+C Risks and answers
+E It is hard to leave, and one company knows too much. Open standards and data laws are the answer.
+T விட்டு வர்றது கஷ்டம், ஒரே company-க்கு எல்லாம் தெரியும். Open standards, data சட்டம் தான் தீர்வு.
+last 😊 Value sits at the two ends | 📊 Who has the data has the power
+C Data is power
+E Value sits at the two ends, and whoever has the data has the power.
+T மதிப்பு ரெண்டு முனையில. Data யார் கிட்டயோ அவங்க கிட்ட தான் power.
+
+= iot:1:0
+story 🧱 Lego blocks | 🧱 | Any block fits any other | o
+C Blocks that always fit
+E Lego blocks from any box fit together because the size is fixed. IoT parts from different companies also need such a common design.
+T எந்த box Lego-வும் பொருந்தும், ஏன்னா size fix. IoT-ல வேற வேற company பொருளும் அப்படி பொருந்தணும்.
+word 🏗️ IoT architecture | 🧱 The main blocks | 🔗 How they are connected | 📜 Rules for the design
+C Blocks, links and rules
+E An architecture tells the main blocks, how they connect, and the rules we follow while designing.
+T Architecture-னா முக்கியமான blocks, எப்படி இணையும், design rules என்னனு சொல்றது.
+cards Design principles | 🔌 Interoperability ; different makers work together | 📈 Scalability ; from ten to millions | 🔐 Security by design ; not added later | 🧩 Loose coupling ; change one, not all
+C Four principles to write
+E Work with any maker, grow to millions, build security from the beginning, and keep the parts loosely joined.
+T எந்த company கூடவும் வேலை, லட்சக்கணக்குல வளரணும், security ஆரம்பத்துல இருந்தே, parts தளர்வா இணையணும்.
+cards Needed capabilities | 🆔 Identify and find ; which device, where | 📡 Connect ; in many ways | 🛠️ Manage remotely ; update, repair | 📊 Handle data ; store, analyse, share
+C What the system must be able to do
+E It must find devices, connect them, manage them from far, and handle the data.
+T Device-ஐ கண்டுபிடிக்கணும், இணைக்கணும், தூரத்துல இருந்து manage பண்ணனும், data-வ கையாளணும்.
+last 🧱 Common size, any block | 🔐 Security from day one
+C Common size, security from day one
+E Give all blocks a common size, and plan security from day one.
+T எல்லா block-க்கும் ஒரே size, security முதல் நாள்ல இருந்து.
+
+= iot:1:1
+story 🏘️ Village, road, city | 📮 | Local first, then the long road | o
+C Local streets, then the highway
+E In the village, letters are collected at the post office. From there one van takes the highway to the city.
+T ஊர்ல letter எல்லாம் post office-ல சேரும். அங்க இருந்து ஒரு van highway-ல city-க்கு போகும்.
+word 🗺️ ETSI M2M architecture | 🏠 Device and gateway domain | 🛣️ Network domain | 🖥️ Application domain
+C Three domains
+E ETSI divides it in the same way. Devices and gateway, then the network, then the applications.
+T ETSI-உம் அப்படியே பிரிக்குது. Device-gateway, network, application.
+stack The three domains | Application ; M2M applications, client apps | Network ; access, core, service capabilities | Device and gateway ; devices, area network, gateway
+C What is inside each domain
+E Below are devices, a small area network and a gateway. In the middle, access and core network with common services. On top, the applications.
+T கீழ device, area network, gateway. நடுவுல access, core network, பொதுவான service. மேல application.
+flow 📡 | 🌡️ Device on Zigbee | 📦 Gateway translates | 📶 Mobile network | ☁️ Service and application
+C The gateway is the translator
+E A small device speaks Zigbee. The gateway translates it into the Internet protocol and sends it further.
+T சின்ன device Zigbee பேசும். Gateway அத IP-க்கு மொழிபெயர்த்து அனுப்பும்.
+cards Who makes the standards? | 🇪🇺 ETSI, oneM2M ; service layer | 🌐 IETF ; IPv6, 6LoWPAN, CoAP | 📻 IEEE ; 802.15.4, 802.11 | 📱 3GPP ; NB-IoT, LTE-M
+C Standards to remember
+E ETSI and oneM2M for services, IETF for Internet protocols, IEEE for radio, and 3GPP for mobile.
+T Service-க்கு ETSI, oneM2M. Internet protocol-க்கு IETF. Radio-க்கு IEEE. Mobile-க்கு 3GPP.
+last 🏘️ Village: devices | 📮 Post office: gateway | 🏙️ City: applications
+C Village, post office, city
+E Village is the devices, post office is the gateway, city is the application.
+T ஊர் devices, post office gateway, city application.
+
+= iot:1:2
+story 🏫 School tour | 🚌 | Teacher speaks for the class | o
+C The teacher speaks for the class
+E Thirty children do not call the office one by one. They tell the teacher, and she makes one phone call.
+T 30 பசங்களும் தனித்தனியா office-க்கு phone பண்ண மாட்டாங்க. Teacher கிட்ட சொல்வாங்க, அவங்க ஒரே call.
+word 🔧 Device, gateway, network | 🌡️ Device: senses or acts | 📦 Gateway: collects and translates | 📡 Network: local and wide
+C Three technology parts
+E The child is the device, the teacher is the gateway, and the phone line is the wide area network.
+T பசங்க device, teacher gateway, phone line wide area network.
+cards Two kinds of devices | 🔋 Basic ; small, battery, one sensor | 💪 Advanced ; strong chip, runs apps, may be a gateway
+C Basic and advanced devices
+E A basic device has little memory and a battery. An advanced one can run applications and even act as a gateway.
+T Basic device-ல memory கம்மி, battery. Advanced application run பண்ணும், gateway-ஆவும் இருக்கும்.
+cards What a gateway does | 🔁 Translate ; Zigbee to IP | 🧹 Filter ; send only what matters | 💾 Store ; when the link is down | 🔐 Protect ; first security check
+C Four jobs of a gateway
+E It translates, filters, stores when the link is down, and protects.
+T Translate, filter, link இல்லனா store, பாதுகாப்பு.
+table Network ; Range ; Use / Bluetooth LE ; 10s of m ; watch, phone / Zigbee ; 10 to 100 m ; home, building / LoRaWAN ; several km ; farm, city / NB-IoT ; mobile network ; meters | 0,1 1,1 2,1 3,1 | Local first, then wide area
+C Local and wide area networks
+E Bluetooth and Zigbee for short distances. LoRaWAN and NB-IoT for long distances with small batteries.
+T பக்கத்துக்கு Bluetooth, Zigbee. தூரத்துக்கு LoRaWAN, NB-IoT, சின்ன battery-ல.
+last 👧 Device whispers | 👩‍🏫 Gateway speaks loudly
+C Device whispers, gateway speaks
+E The device whispers nearby, and the gateway speaks to the world.
+T Device பக்கத்துல மெதுவா பேசும், gateway உலகத்துக்கே பேசும்.
+
+= iot:1:3
+story 🌾 Farm soil sensor | 🌱 | A number is not yet an answer | o
+C From a number to an action
+E The sensor says twenty two. Alone it means nothing. When you know it is soil moisture and rain is not coming, you water the field.
+T Sensor 22-னு சொல்லுது. தனியா அர்த்தமே இல்ல. அது மண் ஈரம், மழையும் வராதுனு தெரிஞ்சா தண்ணி விடுவீங்க.
+word 📊 Data to knowledge | 🔢 Data: 22 | ℹ️ Information: moisture is low | 🧠 Knowledge: water it today
+C Data, information, knowledge
+E Data is the number. Information gives it a meaning. Knowledge tells you what to do.
+T Data-னா number. Information-னா அதோட அர்த்தம். Knowledge-னா என்ன செய்யணும்.
+flow 📊 | 📡 Collect | 🧹 Clean and combine | 💾 Store | 📈 Analyse | 🗑️ Archive or delete
+C The life of data
+E Data is collected, cleaned, stored, analysed, and one day archived or deleted.
+T Data-வ சேர்த்து, சுத்தம் பண்ணி, store பண்ணி, analyse பண்ணி, ஒரு நாள் archive இல்ல delete.
+cards Everything as a service | 💻 SaaS ; ready software | 🛠️ PaaS ; a platform to build on | 🗄️ IaaS ; rented machines | 🌡️ Sensing as a service ; rent the data
+C XaaS: rent, do not buy
+E XaaS means renting instead of buying. Software, platform, machines, and now even sensor data.
+T XaaS-னா வாங்காம வாடகைக்கு. Software, platform, machine, இப்போ sensor data கூட.
+cards Four kinds of analytics | 📋 Descriptive ; what happened? | 🔍 Diagnostic ; why? | 🔮 Predictive ; what will happen? | 🎯 Prescriptive ; what should we do?
+C Four questions of analytics
+E What happened, why, what will happen, and what should we do.
+T என்ன நடந்துச்சு, ஏன், என்ன நடக்கும், என்ன செய்யணும்.
+last 🔢 22 is only a number | 🌱 Watering in time is the value
+C The action is the value
+E Twenty two is only a number. Watering in time is the value, because it changes the business process.
+T 22 வெறும் number. சரியான நேரத்துல தண்ணி விடறது தான் மதிப்பு.
+
+= iot:2:0
+story 🗣️ Many languages in one meeting | 💬 | Nobody understands | x
+C Everyone uses different words
+E In a meeting, one says thing, another says asset, another says object. They mean the same, but nobody understands.
+T ஒரு meeting-ல ஒருத்தர் thing, இன்னொருத்தர் asset, இன்னொருத்தர் object-ங்கறார். எல்லாம் ஒண்ணு தான், ஆனா யாருக்கும் புரியல.
+word 📚 Reference architecture | 📚 Common words | 🗺️ Common structure | 🏗️ Then build your own system from it
+C A common language for IoT
+E A reference model gives common words. A reference architecture gives a common structure. Real systems are built from them.
+T Reference model பொதுவான வார்த்தை குடுக்கும். Reference architecture பொதுவான அமைப்பு. அத வச்சு நிஜ system.
+cards Main efforts | 🔧 ETSI M2M, oneM2M ; common service layer | 🇪🇺 IoT-A ; the ARM reference model | 🌐 ITU-T ; IoT layers | 🔗 OGC ; sensor web standards
+C State of the art
+E ETSI and oneM2M gave a service layer. IoT-A gave the reference model. ITU and OGC also have their own.
+T ETSI, oneM2M service layer குடுத்தாங்க. IoT-A reference model. ITU, OGC-க்கும் சொந்தமா இருக்கு.
+cmp Reference model ; Words and ideas ; Very general | Reference architecture ; Blocks and views ; Closer to building
+C Model first, then architecture
+E The model is about ideas. The architecture is about blocks. From it we make a concrete design.
+T Model ideas பத்தி. Architecture blocks பத்தி. அதுல இருந்து நிஜ design.
+flow 🏗️ | 💭 Reference model | 🗺️ Reference architecture | 📐 Concrete architecture | 🏭 Real system
+C From idea to a real system
+E Go step by step. Model, reference architecture, concrete architecture, and the real system.
+T Model, reference architecture, concrete architecture, கடைசியா நிஜ system.
+last 📚 Same words, less confusion | 🗺️ Same map, many houses
+C Same words, same map
+E Same words, less confusion. Same map, and many different houses.
+T ஒரே வார்த்தை, குழப்பம் கம்மி. ஒரே map, பல வீடு.
+
+= iot:2:1
+story 🚗 Your car and its RC book | 🚗 | Two forms of the same car | o
+C The real car and its record
+E Your car stands outside. In the office computer there is a record with its number, owner and kilometres. The same car in two forms.
+T உங்க car வெளிய நிக்குது. Office computer-ல அதோட number, owner, km எல்லாம் record. ஒரே car, ரெண்டு வடிவம்.
+word 🧩 Domain model of IoT-A | 🚗 Physical entity: the real thing | 📄 Virtual entity: its digital copy | 👤 User: a person or a program
+C Physical and virtual entity
+E The real car is the physical entity. The record is the virtual entity. Both together are called the augmented entity.
+T நிஜ car physical entity. Record virtual entity. ரெண்டும் சேர்ந்தா augmented entity.
+graph User@0,1 Service@1.4,1 Resource@2.8,1 Device@4.2,0 Car@4.2,2 | User>Service Service>Resource Resource>Device Device>Car | User>Service Service>Resource Resource>Device Device>Car | From the user down to the real car
+C User, service, resource, device
+E The user calls a service. The service uses a resource, the software on a device. The device is attached to the car.
+T User service-ஐ கூப்பிடுவார். Service resource-ஐ, resource device-ஐ, device car-ல ஒட்டி இருக்கும்.
+cards The sub-models | 🧩 Domain ; the main concepts | ℹ️ Information ; how data is described | ⚙️ Functional ; groups of functions | 📡 Communication ; how they talk
+C Four models, plus security
+E Domain gives the concepts, information the structure of data, functional the groups, communication the links. And trust, security, privacy.
+T Domain concepts, information data அமைப்பு, functional groups, communication எப்படி பேசும். கூடவே trust, security, privacy.
+stack Functional groups | Application ; uses everything | Process management, service organisation ; joins services | Virtual entity, IoT service ; the middle | Communication ; carries messages | Device ; senses and acts
+C Functional model in layers
+E From device to application, with management on one side and security on the other side for all layers.
+T Device-ல இருந்து application வரைக்கும். Management ஒரு பக்கம், security இன்னொரு பக்கம், எல்லா layer-க்கும்.
+last 🚗 Real thing | 📄 Its digital copy | 🔗 A device joins them
+C Real, digital, and the link
+E A real thing, its digital copy, and a device that joins them.
+T நிஜ பொருள், அதோட digital copy, ரெண்டையும் இணைக்கற device.
+
+= iot:2:2
+story 🏥 One hospital, many maps | 🗺️ | Doctor, electrician, fire officer | o
+C Each person needs a different map
+E In one hospital, the doctor needs a map of rooms, the electrician of wires, and the fire officer of exits.
+T ஒரே hospital. Doctor-க்கு room map, electrician-க்கு wire map, fire officer-க்கு exit map.
+word 👓 Views | 👓 One system seen from many sides | ⚙️ Functional | ℹ️ Information | 🖥️ Deployment and operational
+C One system, many views
+E A view shows one side of the system. IoT-A uses functional, information, and deployment and operational views.
+T View-னா system-ஓட ஒரு பக்கம். Functional, information, deployment-operational.
+cards What each view answers | ⚙️ Functional ; which parts, what do they do? | ℹ️ Information ; what data, how does it flow? | 🖥️ Deployment ; where does each part run?
+C Three questions
+E Which parts and what do they do? What data and how does it flow? And where does each part run?
+T எந்த பகுதி என்ன செய்யும்? எந்த data எப்படி போகும்? எந்த பகுதி எங்க ஓடும்?
+flow ℹ️ | 📤 Push: device sends to the server | 🙋 Request-response: ask and get | 🔔 Subscribe-notify: tell me on change | 📰 Publish-subscribe: through a broker
+C Four ways data flows
+E Push, request and response, subscribe and notify, and publish subscribe through a broker like MQTT.
+T Push, கேட்டு வாங்கறது, மாறினா சொல்றது, broker வழியா (MQTT மாதிரி) publish-subscribe.
+cards Perspectives cut across | 📈 Performance and growth ; many devices | 🔐 Trust, security, privacy ; in every view | 🟢 Availability ; always working | 🔄 Evolution ; can change and join others
+C Perspectives touch every view
+E Performance, security, availability and evolution touch every view.
+T Performance, security, availability, evolution எல்லா view-ஐயும் தொடும்.
+last 👓 View: one side | 🌈 Perspective: a quality in all sides
+C View and perspective
+E A view is one side. A perspective is a quality that must be there on all sides.
+T View ஒரு பக்கம். Perspective எல்லா பக்கத்துலயும் இருக்க வேண்டிய குணம்.
+
+= iot:2:3
+story 🏕️ Camping trip | 🔋 | Small battery, weak signal | x
+C Little power, little space
+E On a camping trip you have one small battery and a weak signal. So you switch on the phone only when needed and send short messages.
+T Camping-ல ஒரு சின்ன battery, signal கம்மி. அதனால தேவைப்படும்போது மட்டும் phone on, சின்ன message.
+word ⛺ Real-world constraints | 🔋 Energy | 💾 Memory | 📶 Bandwidth | 💰 Cost
+C IoT devices live like campers
+E IoT devices live like that. Small battery, little memory, slow network and low price.
+T IoT device-உம் அப்படி தான். சின்ன battery, கம்மி memory, மெதுவான network, மலிவு விலை.
+cards Limit and answer | 🔋 Energy ; sleep most of the time | 💾 Memory ; light protocols, CoAP, MQTT-SN | 📶 Lossy link ; resend, compress | 🔐 Security ; light crypto, safe updates
+C Each limit has an answer
+E Sleep to save energy. Use light protocols. Compress and resend. And keep a way for safe updates.
+T Energy-க்கு தூங்கு. Light protocol. Compress, resend. பாதுகாப்பான update-க்கு வழி வை.
+table Format ; For / XML ; rich, but heavy / JSON ; easy to read, common / CBOR, EXI ; small, for tiny devices / SenML, SensorML ; sensor values and meaning | 0,1 1,1 2,1 3,1 | Send the unit and the time too
+C Data representation
+E JSON is easy, CBOR is small. And always send the unit and the time. Twenty two of what, and when?
+T JSON சுலபம், CBOR சின்னது. Unit, நேரம் எப்பவும் அனுப்பு. 22 எது, எப்போ?
+cards Visualisation | 📈 Line ; change over time | 🗺️ Map ; where it is | 🎯 Gauge ; value now | 🚨 Colour alert ; act now
+C Show the right picture
+E Line for time, map for place, gauge for now, and a colour alert when someone must act.
+T நேரத்துக்கு line, இடத்துக்கு map, இப்போ-க்கு gauge, உடனே செய்ய colour alert.
+last 🔋 Speak less, sleep more | 📈 Show only what helps
+C Speak less, sleep more
+E Speak less, sleep more, and show only what helps the user.
+T கம்மியா பேசு, நிறைய தூங்கு, உதவறத மட்டும் காட்டு.
+
+= iot:3:0
+story 🏢 Asking the boss | 📨 | Every letter goes floor by floor | x
+C Every message goes floor by floor
+E In an old office a worker cannot talk to the manager directly. The letter goes to each floor, and it takes days.
+T பழைய office-ல worker நேரா manager கிட்ட பேச முடியாது. Letter ஒவ்வொரு floor-ஆ போகும், நாள் கணக்கு ஆகும்.
+word 🏭 Industrial automation | 🔺 Old way: a pyramid of levels | 🔌 New way: every device offers a service
+C From a pyramid to services
+E Factories work like that office. The new idea is to let every device offer its work as a service.
+T Factory-உம் அந்த office மாதிரி. புது ஐடியா: ஒவ்வொரு device-உம் தன் வேலைய service-ஆ குடுக்கும்.
+stack The ISA-95 pyramid | Level 4 ; ERP, business planning | Level 3 ; MES, manufacturing | Level 2 ; SCADA, supervision | Level 1 ; PLC, control | Level 0 ; sensors, actuators
+C Five levels to write
+E From sensors at the bottom, to PLC, SCADA, MES, and ERP at the top.
+T கீழ sensor, அப்புறம் PLC, SCADA, MES, மேல ERP.
+graph ERP@2,0 Robot@0,2 Sensor@2,2 Conveyor@4,2 | ERP-Robot ERP-Sensor ERP-Conveyor Robot-Sensor Sensor-Conveyor | ERP-Sensor Robot-Sensor ERP-Robot ERP-Conveyor | Each device is a service that anyone can call
+C SOA: anyone can call the service
+E With service oriented architecture, a robot or sensor offers a service with a standard interface. ERP can call it directly.
+T SOA-ல robot, sensor எல்லாம் standard interface-ல service குடுக்கும். ERP நேரா கூப்பிடலாம்.
+vs Good ; Easy to add or change a machine ; Less custom code ; Live data for business | Careful ; Hard real time stays local ; Security at each device ; Old machines need a gateway
+C Benefits and cautions
+E Changes become easy and the business sees live data. But fast control must stay local, and old machines need a gateway.
+T மாத்தறது சுலபம், business-க்கு live data. ஆனா வேகமான control local-ஆ இருக்கணும், பழைய machine-க்கு gateway.
+last 🔺 Pyramid: floor by floor | 🔌 Service: just call it
+C Do not climb, just call
+E In the pyramid you climb floor by floor. With services you just call.
+T Pyramid-ல floor floor-ஆ ஏறணும். Service-ல கூப்பிட்டா போதும்.
+
+= iot:3:1
+story 🏭 The machine calls the office | 📞 | I am hot, please check | o
+C The machine tells the office itself
+E A motor becomes hot. In place of waiting for a worker to notice, the motor itself informs the office software, and the order is moved.
+T Motor சூடாகுது. யாராவது பார்ப்பாங்கனு காத்திருக்காம motor-ஏ office software-க்கு சொல்லுது, வேலைய மாத்திடறாங்க.
+word 🔗 SOCRADES | 🇪🇺 EU project, 2006 to 2009 | 🏭 Devices talk to business software | 🌐 Using web services
+C Devices joined to the enterprise
+E SOCRADES was a European project. It joined factory devices directly to business software, using web services.
+T SOCRADES ஒரு European project. Factory device-ஐ web service வழியா business software-ஓட நேரா இணைச்சுது.
+stack SOCRADES Integration Architecture | Application interface ; ERP and others connect | Service management ; find, combine, monitor | Platform abstraction ; hides differences | Devices and protocols ; DPWS, REST
+C SIA: the middle layer
+E Devices are below. A layer hides their differences. Above that, services are found, joined and watched. On top, ERP connects.
+T கீழ device. அதோட வித்தியாசத்த ஒரு layer மறைக்கும். மேல service-ஐ கண்டுபிடிச்சு, சேர்த்து, கவனிக்கும். உச்சியில ERP.
+talk 🤖 Robot | 🏢 ERP | > Hello, I am here (discovery) | < What can you do? | > I offer: status, speed | < Tell me if the temperature > 80 | > Event: 82 degrees!
+C Discover, describe, subscribe
+E The device says hello, tells its services, and then sends an event when something happens. No one keeps asking.
+T Device hello சொல்லும், என்ன service-னு சொல்லும், ஏதாவது நடந்தா event அனுப்பும். யாரும் கேட்டுட்டே இருக்க வேண்டாம்.
+cmp DPWS ; Web services for devices ; Rich, but heavier | REST ; Simple web links ; Light, for small devices
+C Two ways to be on the web
+E DPWS is full web services for devices. REST is simple and light, like opening a web link.
+T DPWS முழு web service. REST simple, ஒரு web link திறக்கற மாதிரி.
+last 📞 The machine itself calls the office | 🌐 Web of Things in the factory
+C The machine calls the office
+E The machine itself calls the office. That is the enterprise integrated web of things.
+T Machine-ஏ office-க்கு phone பண்ணுது. அது தான் enterprise-integrated Web of Things.
+
+= iot:3:2
+story 🎵 Songs from your phone to the cloud | ☁️ | Now play from anywhere | o
+C From my device to the cloud
+E Earlier your songs were only on your phone. Now they are in the cloud, and any device can play them.
+T முன்னாடி பாட்டு phone-ல மட்டும். இப்போ cloud-ல, எந்த device-லயும் கேக்கலாம்.
+word ☁️ IMC-AESOP | 🇪🇺 EU project, 2010 to 2013 | 🏭 For very large plants | ☁️ Control functions as cloud services
+C Cloud of Things
+E IMC-AESOP came after SOCRADES. It moved the functions of large control systems into services, some in the device and some in the cloud.
+T SOCRADES-க்கு அப்புறம் வந்துச்சு. பெரிய plant-ஓட control functions-ஐ service ஆக்கி, சிலது device-ல, சிலது cloud-ல.
+cmp SOCRADES ; Web of Things ; Devices to ERP ; Factory floor | IMC-AESOP ; Cloud of Things ; SCADA and DCS as services ; Oil, mining, heating plants
+C What is different from SOCRADES
+E SOCRADES joined devices to ERP. AESOP took the full SCADA and DCS and made them services for thousands of devices.
+T SOCRADES device-ஐ ERP-ஓட இணைச்சுது. AESOP முழு SCADA, DCS-ஐயே service ஆக்குச்சு.
+cards Some service groups | 🚨 Alarms ; set and handle | 📈 Data management ; history, events | 🧩 Integration ; old systems too | 🔐 Security ; who may do what | 🎛️ HMI ; screens anywhere
+C Service groups
+E Alarms, data, integration of old systems, security, and screens that open anywhere.
+T Alarm, data, பழைய system integration, security, எங்க வேணும்னாலும் திறக்கற screen.
+vs Good ; Pay for what you use ; Add functions easily ; Works for thousands of devices | Careful ; Delay to the cloud ; Fast control stays in the plant ; Security is critical
+C What can go to the cloud?
+E Monitoring and history can go to the cloud. Fast control must stay in the plant.
+T Monitoring, history cloud-க்கு போகலாம். வேகமான control plant-லயே இருக்கணும்.
+last 🌐 Web of Things: devices on the web | ☁️ Cloud of Things: control as a service
+C Web of Things to Cloud of Things
+E First, devices came to the web. Then the control functions went to the cloud.
+T முதல்ல device web-க்கு வந்துச்சு. அப்புறம் control functions cloud-க்கு போச்சு.
+
+= iot:4:0
+story 🏢 A big office | 💡 | Who switches off everything? | x
+C Lights on in empty rooms
+E In a big office, the AC and lights run in empty rooms all night. Nobody can walk to each room and switch them off.
+T பெரிய office-ல யாருமே இல்லாத room-ல ராத்திரி முழுசா AC, light ஓடுது. ஒவ்வொரு room-க்கும் போய் off பண்ண முடியுமா?
+word 🏢 Building automation | 👀 Watches the building | 🎛️ Controls the building | 😊 Comfort, safety, low energy
+C A brain for the building
+E A building management system is the brain. It watches and controls everything for comfort, safety and less energy.
+T Building management system தான் மூளை. வசதி, பாதுகாப்பு, energy மிச்சம், எல்லாத்துக்கும்.
+cards What it controls | ❄️ HVAC ; the biggest energy user | 💡 Lighting ; by time and people | 🔐 Security ; cards, cameras | 🔥 Fire safety ; detectors, alarms
+C HVAC, lighting, security, fire
+E Heating and cooling use the most energy. Then lighting, security and fire safety.
+T AC, heating தான் அதிக energy. அப்புறம் light, security, fire safety.
+flow 🌡️ | 🌡️ Sensors and actuators | 🎛️ Local controller | 🖥️ BMS server | 👨‍💼 Operator's screen
+C From the sensor to the screen
+E Sensors tell the local controller, it tells the server, and the operator sees it on the screen.
+T Sensor local controller-க்கு, அது server-க்கு, operator screen-ல பார்ப்பார்.
+cards Protocols | 🏢 BACnet ; open, most common | 🔌 LonWorks ; field network | 🇪🇺 KNX ; homes, buildings | 🏭 Modbus ; old and simple
+C BACnet, LonWorks, KNX, Modbus
+E BACnet is the most common open one. Remember also LonWorks, KNX and Modbus.
+T BACnet தான் பொதுவா அதிகம். LonWorks, KNX, Modbus-உம் ஞாபகம் வைங்க.
+last 🏢 A building with a brain | ❄️ Start with HVAC: it eats the most
+C A building with a brain
+E A building with a brain. Start with cooling, because it eats the most energy.
+T மூளை இருக்கற building. AC-ல ஆரம்பி, அது தான் அதிகம் சாப்பிடும்.
+
+= iot:4:1
+story ⏰ AC by the clock | ❄️ | Holiday, but the AC runs | x
+C The clock does not know it is a holiday
+E The AC starts at nine every day. Today is a holiday and nobody came, but it still runs. The clock does not know.
+T தினமும் 9 மணிக்கு AC on. இன்னைக்கு லீவு, யாரும் இல்ல, ஆனாலும் ஓடுது. Clock-க்கு என்ன தெரியும்!
+word 1️⃣ Phase one: today | 🧱 Separate systems | ⏰ Work by timetable | 👀 Very few sensors
+C Buildings of today
+E Today cooling, lighting and security are separate systems. They work by a timetable and do not talk to each other.
+T இன்னைக்கு AC, light, security எல்லாம் தனித்தனி. Timetable படி ஓடும், ஒண்ணோட ஒண்ணு பேசாது.
+stack Silos, side by side | Cooling system ; own controller, own screen | Lighting system ; own controller, own screen | Security system ; own controller, own screen
+C Three brains that never talk
+E Each has its own maker, its own controller and its own screen.
+T ஒவ்வொண்ணுக்கும் தனி company, தனி controller, தனி screen.
+cards The problems | 🔌 Wired sensors ; costly to add | 🔒 Own protocols ; hard to join | 🖥️ Local server ; little remote access | 📉 Little analysis ; energy is wasted
+C Four problems to write
+E Adding a sensor needs new wires. The protocols are closed, remote access is little, and data is not analysed.
+T Sensor சேர்க்க wire இழுக்கணும். Protocol மூடினது, remote access கம்மி, data analyse ஆகறதில்ல.
+flow 🏢 | ✅ Good: comfort and safety are fine | ⚠️ But energy is wasted | 🌐 First step: a gateway to IP | ☁️ Then share the data
+C The first step forward
+E We need not throw everything away. First put a gateway that brings the old systems to the Internet protocol.
+T எல்லாத்தையும் தூக்கி போட வேண்டாம். முதல்ல பழைய system-ஐ IP-க்கு கொண்டு வர ஒரு gateway.
+last ⏰ Works by the clock | 🧱 Systems do not talk
+C Clock based and separate
+E Phase one works by the clock, and its systems do not talk.
+T Phase one: clock படி ஓடும், systems பேசாது.
+
+= iot:4:2
+story 🧍 The room knows you | 🚪 | Come in, the light is on | o
+C The room knows that you came
+E You enter the meeting room. The light comes on, the cooling starts, and the booking is confirmed. When you leave, all of it stops.
+T Meeting room-க்கு போறீங்க. Light on, AC start, booking confirm. வெளிய வந்தா எல்லாம் off.
+word 2️⃣ Phase two: future | 🌐 One IP network for all | 📡 Many wireless sensors | 🧠 Decide by people, not by the clock
+C Buildings of tomorrow
+E In phase two all systems share one IP network, with many cheap wireless sensors, and decide by looking at people.
+T Phase two-ல எல்லாம் ஒரே IP network, நிறைய wireless sensor, ஆட்கள பார்த்து முடிவு எடுக்கும்.
+graph Badge@0,0 Presence@0,2 Platform@2,1 Light@4,0 Cooling@4,1 Lift@4,2 | Badge>Platform Presence>Platform Platform>Light Platform>Cooling Platform>Lift | Badge>Platform Presence>Platform Platform>Light Platform>Cooling | One platform joins everything
+C All systems share one platform
+E The badge and presence sensors tell the platform, and it controls light, cooling and lifts together.
+T Badge, presence sensor platform-க்கு சொல்லும், அது light, AC, lift எல்லாத்தையும் சேர்த்து control பண்ணும்.
+cards What becomes possible | 🔮 Predict faults ; repair before it breaks | ⚡ Smart grid ; use power when cheap | 📱 Personal comfort ; from your phone | 🏙️ Many buildings ; managed from the cloud
+C New services
+E Repair before it breaks, use power when it is cheap, control from the phone, and manage many buildings from the cloud.
+T உடையறதுக்கு முன்னாடி repair, மலிவான நேரத்துல current, phone-ல control, பல building cloud-ல இருந்து.
+cmp Phase one ; Separate systems ; Timetable ; Few wired sensors ; Local server | Phase two ; One IP network ; Real use by people ; Many wireless sensors ; Cloud and analytics
+C Phase one against phase two
+E Write this comparison in the exam. Separate against joined, clock against people, wired against wireless, local against cloud.
+T Exam-ல இந்த comparison எழுதுங்க. தனி-சேர்ந்தது, clock-ஆட்கள், wire-wireless, local-cloud.
+last ⏰ Today: follow the clock | 🧍 Tomorrow: follow the people
+C From the clock to the people
+E Today the building follows the clock. Tomorrow it follows the people. But then privacy must be protected.
+T இன்னைக்கு clock-ஐ follow பண்ணுது. நாளைக்கு ஆட்களை. ஆனா privacy-ஐ காப்பாத்தணும்.

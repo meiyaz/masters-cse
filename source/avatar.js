@@ -79,7 +79,9 @@ export function create(host) {
   /* ---- what he is doing ---- */
   let mode = 'idle', text = '', pos = 0, speed = 14, talking = false, on = false, raf = 0, last = 0, t = 0, blink = 1.5, cur = [0, 1, 1], look = [0, 0], size = 0;
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let src = null;
   function viseme(dt) {
+    if (src) { const v = src(); return v[0] < .04 ? [0, 1] : [clamp(v[0] * 1.05, 0, 1), 1.18 - .5 * v[0] + .25 * v[1]]; }
     if (!talking) return [0, 1];
     pos += dt * speed; const i = Math.floor(pos), ch = (text[i] || '').toLowerCase();
     if (i >= text.length) { const w = Math.abs(Math.sin(t * 9)); return [.15 + .45 * w, 1]; }      /* the voice is a little slower than expected */
@@ -109,7 +111,9 @@ export function create(host) {
     mode(m) { mode = m || 'idle'; },
     speak(s, rate = 1) { text = s; pos = 0; speed = 14.5 * rate; talking = true; },
     at(i) { if (talking && Math.abs(i - pos) > 1) pos = i; },
-    hush() { talking = false; },
+    hush() { if (!src) talking = false; },
+    /* a real voice is playing: the mouth follows its loudness */
+    live(f) { src = f; talking = !!f; },
     run(yes) { if (yes === on) return; on = yes; cancelAnimationFrame(raf); if (on) { last = performance.now(); raf = requestAnimationFrame(frame); } },
     still(m, o) { mode = m; fit(); if (o) { talking = true; text = o.repeat(400); pos = 0; speed = 1; } else talking = false; for (let i = 0; i < 60; i++) step(.03); blink = 1; step(.001); renderer.render(scene, cam); return canvas.toDataURL('image/png'); }
   };

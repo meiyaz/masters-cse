@@ -1,0 +1,753 @@
+= or:0:0
+story 🏭 Door factory | 🚪 | Only 18 hours in a week | x
+C Few hours, big wish
+E A small factory makes doors and windows. Windows give more money, but the machines have only a few hours. How many of each?
+T ஒரு சின்ன factory கதவும் ஜன்னலும் செய்யுது. ஜன்னல்ல லாபம் அதிகம், ஆனா machine-க்கு கொஞ்ச நேரம் தான். எத்தனை எத்தனை செய்யணும்?
+word 📐 Linear programming | 🎯 Objective: earn the most | 🚧 Constraints: the limits | 📏 Everything is a straight line
+C Best answer within limits
+E Linear programming finds the best answer within limits, when everything is a straight line.
+T Limit-க்குள்ள best answer கண்டுபிடிக்கறது தான் linear programming. எல்லாமே நேர் கோடு தான்.
+formula Max Z = 3x₁ + 5x₂ | x₁ ≤ 4 ; plant 1, doors | 2x₂ ≤ 12 ; plant 2, windows | 3x₁+2x₂ ≤ 18 ; plant 3, both
+C Write the profit and the limits
+E Door gives three, window gives five. Three plants give three limits.
+T கதவுக்கு 3, ஜன்னலுக்கு 5. மூணு plant, மூணு limit.
+plot x₁ doors | x₂ windows | L 4,0 4,8 x₁ = 4 | L 0,6 5.5,6 x₂ = 6 | L 0,9 6,0 | A 0,0 4,0 4,3 2,6 0,6 | D 2,6 (2, 6) Z = 36
+C The best point is always a corner
+E Draw the lines. The green area is allowed. Check only the corners. At two and six, the profit is thirty six, the highest.
+T கோடுகள வரைங்க. பச்சை பகுதி தான் allowed. மூலைகள மட்டும் பாருங்க. (2, 6)-ல லாபம் 36, அது தான் அதிகம்.
+table Corner ; Z / (0, 0) ; 0 / (4, 0) ; 12 / (4, 3) ; 27 / (2, 6) ; 36 / (0, 6) ; 30 | 0,1 1,1 2,1 4,1 3,1 | Maximum is 36
+C Check each corner
+E Put each corner into the profit. Zero, twelve, twenty seven, thirty six, thirty. The answer is two doors and six windows.
+T ஒவ்வொரு மூலையையும் போடுங்க. 0, 12, 27, 36, 30. Answer: 2 கதவு, 6 ஜன்னல்.
+last 📐 Draw the lines | 🔲 Shade the area | 📍 Test only the corners
+C Lines, area, corners
+E Draw the lines, shade the area, and test only the corners.
+T கோடு வரை, பகுதிய shade பண்ணு, மூலைகள மட்டும் test பண்ணு.
+
+= or:0:1
+story 🪣 Fill to the line | 💧 | Add water to make it equal | o
+C Make both sides equal
+E The bucket has a five litre line, and you poured only three. Add two more and it touches the line exactly.
+T Bucket-ல 5 லிட்டர் கோடு. 3 தான் ஊத்தினீங்க. இன்னும் 2 சேர்த்தா சரியா கோட்ட தொடும்.
+word 🟰 Standard form | 🟰 Every constraint becomes an equation | ➕ No negative variable | 🔼 Usually a Max problem
+C Turn every limit into an equation
+E Simplex needs equations, not inequalities. So we first change everything to the standard form.
+T Simplex-க்கு equation தான் வேணும். அதனால முதல்ல எல்லாத்தையும் standard form-க்கு மாத்தறோம்.
+cards What to add | ≤ Add slack s ; unused part | ≥ Subtract surplus s ; then add artificial A | 🟰 Add artificial A ; only to start
+C Slack, surplus and artificial
+E For less than, add a slack. For greater than, subtract a surplus and add an artificial. For equal, add an artificial.
+T ≤ னா slack கூட்டு. ≥ னா surplus கழிச்சு artificial கூட்டு. = னா artificial மட்டும்.
+table Before ; After / x₁+x₂ ≤ 4 ; x₁+x₂+s₁ = 4 / x₁+x₂ ≥ 2 ; x₁+x₂−s₂+A₁ = 2 / Min Z ; Max (−Z) | 0,1 1,1 2,1 | s₁, s₂, A₁ are not negative
+C See the change
+E See each line. The slack is the unused part, like the empty room in a bus.
+T ஒவ்வொரு line-ஐயும் பாருங்க. Slack-னா use ஆகாத பகுதி, bus-ல காலியா இருக்க seat மாதிரி.
+cards Kinds of solutions | 🧮 Basic ; n − m variables are zero | ✅ Basic feasible ; none is negative | 🥇 Optimal ; the best of them
+C Basic, feasible and optimal
+E With n variables and m equations, set n minus m of them to zero. If none is negative, it is a basic feasible solution, a corner.
+T n variable, m equation இருந்தா, n − m variable-ஐ 0 ஆக்கு. எதுவும் negative இல்லனா அது ஒரு corner.
+last ➕ Slack fills the gap | 🚶 Artificial only helps to start
+C Fill the gap, then begin
+E Slack fills the gap. The artificial only helps you start, and must be zero at the end.
+T Slack இடைவெளிய நிரப்பும். Artificial ஆரம்பிக்க மட்டும், கடைசியில 0 ஆயிடணும்.
+
+= or:0:2
+story ⛰️ Climbing a hill | 🥾 | Always go up to the next corner | o
+C Walk from corner to corner, always up
+E You climb a hill with many corners. At each corner, take a path that goes up. When no path goes up, you are at the top.
+T பல மூலை இருக்கற மலை ஏறுறீங்க. ஒவ்வொரு மூலையிலயும் மேல போற வழிய எடுங்க. மேல போக வழியே இல்லனா அது தான் உச்சி.
+word 📊 Simplex method | 📍 Start at one corner | ⬆️ Move to a better corner | 🛑 Stop when nothing improves
+C From corner to better corner
+E Simplex does exactly this. It starts at the origin and moves to a better corner each time.
+T Simplex இதையே தான் செய்யும். Origin-ல ஆரம்பிச்சு ஒவ்வொரு தடவயும் நல்ல corner-க்கு போகும்.
+flow 🔢 | ⬅️ Entering: most negative Z − C | ➗ Leaving: smallest ratio | 🔄 Pivot: make a new table | ✅ All Z − C ≥ 0? Stop
+C Enter, leave, pivot, check
+E Most negative enters. Smallest ratio leaves. Make the pivot one, and check again.
+T ரொம்ப negative-ஆ இருக்கறது உள்ள வரும். சின்ன ratio வெளிய போகும். Pivot பண்ணி திரும்ப check.
+table Basis ; x₁ ; x₂ ; RHS ; Ratio / s₁ ; 1 ; 0 ; 4 ; - / s₂ ; 0 ; 2 ; 12 ; 6 / s₃ ; 3 ; 2 ; 18 ; 9 / Z ; −3 ; −5 ; 0 ;   | 3,2 1,4 1,2 | x₂ enters, s₂ leaves
+C First table
+E Minus five is the most negative, so x two enters. Ratios are six and nine. Six is smaller, so s two leaves.
+T −5 தான் ரொம்ப negative, x₂ உள்ள வருது. Ratio 6, 9. 6 சின்னது, s₂ வெளிய போகுது.
+bars Profit Z at each corner | (0,0):0 | (0,6):30 | (2,6):36! nothing better
+C 0, then 30, then 36
+E The profit climbs. Zero, thirty, thirty six. Now no value is negative, so we stop. X one is two and x two is six.
+T லாபம் ஏறுது: 0, 30, 36. இப்போ negative எதுவும் இல்ல, நிறுத்திடலாம். x₁ = 2, x₂ = 6.
+last ⬅️ Most negative enters | ➗ Smallest ratio leaves
+C Negative enters, small ratio leaves
+E Most negative enters, smallest ratio leaves. Repeat until no negative is left.
+T Negative உள்ள, சின்ன ratio வெளிய. Negative தீர்ற வரைக்கும் repeat.
+
+= or:0:3
+story 🎒 Carry only today's books | 📚 | Not the full shelf | o
+C Carry only what you need
+E Kavin used to carry all his books every day. Now he sees the timetable and carries only what he needs today.
+T Kavin தினமும் எல்லா book-ஐயும் தூக்கிட்டு போவான். இப்போ timetable பார்த்து இன்னைக்கு வேணுங்கறத மட்டும் எடுக்கறான்.
+word 🧾 Revised simplex | 🎒 Keep only B inverse, not the full table | 💻 Better for a computer
+C Same method, less to carry
+E Simplex rewrites the whole table each time. The revised method keeps only the inverse of the basis matrix, B inverse.
+T Simplex ஒவ்வொரு தடவயும் முழு table எழுதும். Revised method B inverse-ஐ மட்டும் வச்சுக்கும்.
+flow 🔢 | 💰 y = c_B × B⁻¹ | 🔍 d = y × a − c, most negative enters | ➗ α = B⁻¹ × a, smallest ratio leaves | 🔄 Update B⁻¹
+C Four steps in each round
+E Find the prices y. Use them to find who enters. Make only that column, find who leaves, and update B inverse.
+T முதல்ல y கண்டுபிடி. யார் உள்ள வர்றாங்கனு பாரு. அந்த column மட்டும் எழுதி யார் வெளியனு பாரு. B⁻¹ update பண்ணு.
+cmp Simplex ; Updates every column ; Errors build up | Revised ; Only the entering column ; Data stays original, fewer errors
+C What we save
+E We compute only the column we need. The original data is not touched, so rounding errors are smaller.
+T தேவையான column மட்டும் கணக்கு. Original data மாறாது, அதனால rounding error கம்மி.
+last 🎒 Carry B⁻¹, leave the rest | 💻 Best when columns are many
+C Carry B inverse, leave the rest
+E Carry only B inverse. It helps most when there are many more columns than rows.
+T B⁻¹-ஐ மட்டும் தூக்கிட்டு போ. Column நிறைய, row கம்மியா இருந்தா ரொம்ப நல்லது.
+
+= or:0:4
+story 🗺️ Strange directions | 🚶 | Some roads never end | x
+C Sometimes the map is strange
+E You ask the way to a hotel. One person shows two equal roads, one shows a road that never ends, and one says there is no such hotel.
+T Hotel-க்கு வழி கேக்கறீங்க. ஒருத்தர் ரெண்டு சமமான வழி காட்டறார், ஒருத்தர் முடிவே இல்லாத ரோடு, ஒருத்தர் அப்படி hotel-ஏ இல்லங்கறார்.
+word ⚠️ Special cases of LP | 🔀 Many best answers | ♾️ Unbounded | 🚫 No answer | 0️⃣ Degenerate
+C Four special cases
+E An LP can also surprise you in four ways. Many answers, no limit, no answer, or degeneracy.
+T LP-யும் நாலு விதமா ஆச்சரியம் குடுக்கும். நிறைய answer, limit இல்ல, answer-ஏ இல்ல, degeneracy.
+plot x₁ | x₂ | L 0,4 4,0 best line | A 0,0 3,0 3,1 1,3 0,3 | D 3,1 | D 1,3 every point between is best
+C Many best answers
+E If the profit line lies on an edge, every point on that edge is equally good. In the table, a non basic variable shows zero.
+T Profit கோடு ஒரு edge மேலயே படுத்தா, அந்த edge முழுசும் best தான். Table-ல non-basic variable-க்கு 0 வரும்.
+plot x₁ | x₂ | L 0,2 2,0 x₁ + x₂ ≤ 2 | L 0,5 5,0 x₁ + x₂ ≥ 5
+C No common area: infeasible
+E One rule says the sum is at most two. Another says at least five. Both cannot be true, so there is no answer.
+T ஒரு rule கூட்டல் 2-க்குள்ளனு சொல்லுது, இன்னொண்ணு 5-க்கு மேலனு. ரெண்டும் சேராது, answer இல்ல.
+table Case ; Sign in the simplex table / Many answers ; Z − C = 0, non-basic / Unbounded ; no positive ratio / Infeasible ; artificial stays > 0 / Degenerate ; tie in the ratios | 0,1 1,1 2,1 3,1 | How to recognise each one
+C How to see it in the table
+E In the exam, write the sign of each case. No ratio means unbounded. An artificial left behind means infeasible. A tie means degenerate.
+T Exam-ல ஒவ்வொண்ணுக்கும் அடையாளம் எழுதுங்க. Ratio இல்லனா unbounded. Artificial மிச்சம் இருந்தா infeasible. Tie வந்தா degenerate.
+last ♾️ No ratio: unbounded | 🚫 Artificial left: infeasible | 0️⃣ Tie: degenerate
+C Know the sign of each case
+E Learn the sign of each case, and one small graph for each.
+T ஒவ்வொரு case-க்கும் ஒரு அடையாளம், ஒரு சின்ன graph. அது போதும்.
+
+= or:0:5
+story 🛒 Buyer and seller | 🤝 | Same goods, two views | o
+C One deal, two sides
+E A carpenter wants the most profit from his wood and hours. A buyer wants to buy the same wood and hours for the least money. Same deal, two sides.
+T ஒரு carpenter தன்னோட மரம், நேரத்துல அதிக லாபம் பாக்கறார். ஒரு buyer அதே மரத்தையும் நேரத்தையும் கம்மி விலைக்கு கேக்கறார். ஒரே deal, ரெண்டு பக்கம்.
+word 🪞 Duality | 🔼 Primal: Max profit | 🔽 Dual: Min price | 🟰 Both give the same number
+C Every LP has a mirror
+E Every LP has a mirror called the dual. If one is a maximum, the other is a minimum, and the best values are equal.
+T ஒவ்வொரு LP-க்கும் ஒரு கண்ணாடி இருக்கு, அது தான் dual. ஒண்ணு Max-னா இன்னொண்ணு Min. Best value ரெண்டுலயும் ஒண்ணு.
+table Primal ; Dual / Max 3x₁+5x₂ ; Min 4y₁+12y₂+18y₃ / x₁ ≤ 4 ; y₁ + 3y₃ ≥ 3 / 2x₂ ≤ 12 ; 2y₂ + 2y₃ ≥ 5 / 3x₁+2x₂ ≤ 18 ; all y ≥ 0 | 0,1 1,1 2,1 | Right sides become the costs
+C How to write the dual
+E The right side numbers become the costs. Rows become columns. Less than becomes greater than.
+T வலது பக்க number எல்லாம் cost ஆகும். Row, column ஆகும். ≤ எல்லாம் ≥ ஆகும்.
+formula 3(2) + 5(6) = 36 = 12(1.5) + 18(1) | primal ; x = (2, 6) | dual ; y = (0, 1.5, 1)
+C Both sides give 36
+E The primal gives thirty six. The dual also gives thirty six. That is strong duality.
+T Primal-ல 36. Dual-லயும் 36. இது தான் strong duality.
+cards What y means | 0️⃣ y₁ = 0 ; plant 1 has spare hours | 💰 y₂ = 1.5 ; one more hour earns 1.5 | 💰 y₃ = 1 ; one more hour earns 1
+C y is the shadow price
+E Y tells the value of one more hour. Plant one has spare time, so an extra hour is worth nothing.
+T y-னா இன்னும் ஒரு மணி நேரத்தோட மதிப்பு. Plant 1-ல நேரம் மிச்சம் இருக்கு, அதனால அதுக்கு மதிப்பு 0.
+last 🪞 Max on one side, Min on the other | 🟰 They meet at the same value
+C Two sides, one value
+E Maximum on one side, minimum on the other, and they meet at the same value.
+T ஒரு பக்கம் Max, இன்னொரு பக்கம் Min, ரெண்டும் ஒரே இடத்துல சந்திக்கும்.
+
+= or:0:6
+story 🏥 Fit but not at the hospital | 🩹 | Good price, broken rule | x
+C Cheap, but breaks a rule
+E Meera finds the cheapest plan for a function, but it breaks two rules. She repairs one rule at a time and keeps it cheap.
+T Meera function-க்கு cheapest plan போட்டுட்டா, ஆனா ரெண்டு rule தப்பு. ஒவ்வொரு rule-ஆ சரி பண்றா, cheap-ஆவும் வச்சுக்கறா.
+word 🔁 Dual simplex | ✅ Already optimal by sign | ❌ But some b is negative | 🩹 Repair the negatives one by one
+C Optimal first, feasible later
+E Simplex starts feasible and becomes optimal. Dual simplex starts optimal but not feasible, and then repairs it.
+T Simplex feasible-ல ஆரம்பிச்சு optimal ஆகும். Dual simplex optimal-ல ஆரம்பிச்சு feasible ஆக்கும்.
+formula Min 2x₁ + x₂ → Max −2x₁ − x₂ | 3x₁+x₂ ≥ 3 ; becomes −3x₁ − x₂ ≤ −3 | 4x₁+3x₂ ≥ 6 ; becomes −4x₁ − 3x₂ ≤ −6
+C Change every ≥ into ≤
+E Multiply each greater than row by minus one. Now no artificial variable is needed.
+T ஒவ்வொரு ≥ row-ஐயும் −1-ஆல பெருக்கு. இப்போ artificial variable தேவையில்ல.
+flow 🩹 | ⬅️ Leaving: most negative b | ➗ Entering: smallest ratio (ignore the sign) | 🔄 Pivot | ✅ No negative b? Stop
+C Leaving first, then entering
+E The order is reversed. First choose who leaves, the most negative b. Then the smallest ratio decides who enters.
+T Order தலைகீழ். முதல்ல யார் வெளிய, ரொம்ப negative b. அப்புறம் சின்ன ratio பார்த்து யார் உள்ள.
+table Basis ; x₁ ; x₂ ; b / s₁ ; −3 ; −1 ; −3 / s₂ ; −4 ; −3 ; −6 / s₃ ; 1 ; 2 ; 3 / Z ; 2 ; 1 ; 0 | 1,3 1,2 | s₂ leaves; ratios 0.5 and 0.33, so x₂ enters
+C First step of the example
+E Minus six is the most negative, so s two leaves. Ratios are point five and point three three. So x two enters.
+T −6 ரொம்ப negative, s₂ வெளிய. Ratio 0.5, 0.33. சின்னது 0.33, x₂ உள்ள.
+last ⬅️ First who leaves | ➡️ Then who enters | 🥇 Answer: x₁ = 3/5, x₂ = 6/5
+C Leave first, enter next
+E First who leaves, then who enters. The answer is three by five and six by five.
+T முதல்ல யார் வெளிய, அப்புறம் யார் உள்ள. Answer x₁ = 3/5, x₂ = 6/5.
+
+= or:1:0
+story 🥭 Mangoes to the market | 🚚 | Many farms, many markets | o
+C Which farm sends to which market?
+E Three farms have mangoes and four markets need them. Each road has a different cost. Who should send how much, and where?
+T மூணு தோட்டத்துல மாம்பழம், நாலு market-க்கு வேணும். ஒவ்வொரு ரோடுக்கும் ஒவ்வொரு செலவு. யார் எங்க எவ்வளவு அனுப்பணும்?
+word 🚚 Transportation problem | 🏭 Supply on one side | 🏪 Demand on the other | 💰 Lowest total cost
+C Lowest cost to move goods
+E We must use all the supply, meet all the demand, and spend the least. If the totals differ, add a dummy.
+T Supply எல்லாம் போகணும், demand எல்லாம் நிறையணும், செலவு கம்மியா இருக்கணும். மொத்தம் சமமா இல்லனா dummy சேர்.
+bars Total cost of the first plan | NWCR:116 | Least cost:112 | VAM:102! closest to the best | best:100
+C Three ways to begin
+E North west corner ignores the cost, so it gives one sixteen. Least cost gives one twelve. VAM gives one hundred and two, very near the best.
+T NWCR செலவையே பார்க்காது, 116. Least cost 112. VAM 102, best-க்கு ரொம்ப பக்கம்.
+flow 💡 | ➖ Penalty = two smallest costs, subtracted | 🔝 Choose the biggest penalty | 📦 Fill the cheapest cell there | 🔁 Cross out and repeat
+C How VAM thinks
+E VAM asks, where will I regret most? It finds the penalty for each row and column, and fills the cheapest cell of the biggest one.
+T VAM கேக்கும்: எங்க விட்டா ரொம்ப வருத்தப்படுவோம்? Penalty பெருசா இருக்க row-ல cheapest cell-ஐ நிரப்பும்.
+formula Δ = cost − (u + v) | u, v ; found from filled cells, u₁ = 0 | Δ ≥ 0 ; all cells: optimal | Δ < 0 ; make a loop and shift
+C MODI test: can we do better?
+E Now test it by MODI. If any empty cell has a negative delta, make a loop and shift some load. Here one hundred is the best.
+T இப்போ MODI test. காலி cell-ல Δ negative வந்தா loop போட்டு மாத்து. இங்க best 100.
+last 💡 VAM to start | 🔍 MODI to check | 🔁 Loop to improve
+C VAM, MODI, loop
+E Start with VAM, check with MODI, and improve with a loop. And count the cells, m plus n minus one.
+T VAM-ல ஆரம்பி, MODI-ல check, loop-ல improve. Filled cell m + n − 1 இருக்கானு எண்ணு.
+
+= or:1:1
+story 🚉 Changing at the junction | 📦 | Direct is costlier | o
+C Going through a junction is cheaper
+E Sending a parcel directly costs five. Sending it through the junction costs two plus one, only three. So stop on the way.
+T Parcel-ஐ நேரா அனுப்ப 5. Junction வழியா அனுப்ப 2 + 1 = 3 தான். அப்போ நடுவுல ஒரு stop போட்டா லாபம்.
+word 🔁 Transshipment | 🏬 Goods may stop in between | 🔄 A place can receive and also send
+C Stops are allowed on the way
+E In transportation, goods go directly. In transshipment, they may pass through a warehouse or even another factory.
+T Transportation-ல நேரா போகும். Transshipment-ல warehouse வழியாவோ, இன்னொரு factory வழியாவோ போகலாம்.
+graph F1@0,0 F2@0,2 W@1.5,1 M1@3,0 M2@3,2 | F1>W:2 W>M2:1 F1>M2:5 F2>W W>M1 F1>M1 | F1>W W>M2 | 2 + 1 = 3 is cheaper than 5
+C F1 to W to M2 costs only 3
+E From F one to M two directly costs five. Through the warehouse W it is three.
+T F1-ல இருந்து M2-க்கு நேரா 5. W warehouse வழியா 3.
+flow 📋 | 📋 Put every place in rows and columns | ➕ Add buffer B to each supply and demand | 0️⃣ Cost from a place to itself = 0 | 🧮 Solve as a transportation problem
+C Change it to a transportation table
+E Put every place in both rows and columns. Add a buffer to all. Then solve it like a normal transportation problem.
+T எல்லா இடத்தையும் row-லயும் column-லயும் போடு. எல்லாத்துக்கும் buffer B கூட்டு. அப்புறம் வழக்கமான transportation தான்.
+table Place ; Supply + B ; Demand + B / F1 ; 100 + 300 ;  / F2 ; 200 + 300 ;  / W ; 300 ; 300 / M1 ;  ; 150 + 300 / M2 ;  ; 150 + 300 | 0,1 1,1 2,1 3,2 4,2 | B = total supply = 300
+C Buffer B = 300
+E Total supply is three hundred, so B is three hundred. The warehouse has no goods of its own, so it gets only B.
+T மொத்த supply 300, அதனால B = 300. Warehouse-க்கு சொந்த சரக்கு இல்ல, அதனால B மட்டும்.
+last 🚉 A stop can save money | ➕ Add B, then solve as usual
+C Stop on the way, save money
+E A stop on the way can save money. Add the buffer and solve as usual.
+T நடுவுல ஒரு stop காச மிச்சப்படுத்தும். Buffer சேர்த்து வழக்கம் போல solve பண்ணு.
+
+= or:1:2
+story 🧹 Function duties | 📋 | Each person, one duty | o
+C One person, one duty
+E For the college function there are four duties and four students. Each one is good at something else. Who should do what?
+T College function-க்கு 4 வேலை, 4 பேர். ஒவ்வொருத்தருக்கும் ஒவ்வொண்ணு நல்லா வரும். யார் எத செய்யணும்?
+word 👷 Assignment problem | 1️⃣ One worker, one job | 💰 Lowest total cost | 🇭🇺 Solved by the Hungarian method
+C One worker for one job
+E Each worker gets exactly one job, and the total cost must be lowest. We solve it by the Hungarian method.
+T ஒரு ஆளுக்கு ஒரு வேலை, மொத்த செலவு கம்மி. Hungarian method வச்சு solve பண்றோம்.
+table Cost ; J1 ; J2 ; J3 ; J4 / W1 ; 10 ; 12 ; 19 ; 11 / W2 ; 5 ; 10 ; 7 ; 8 / W3 ; 12 ; 14 ; 13 ; 11 / W4 ; 8 ; 15 ; 11 ; 9 | 0,1 1,1 2,4 3,1 | Row minimums: 10, 5, 11, 8
+C Step 1: subtract the row minimum
+E Find the smallest in each row, ten, five, eleven, eight, and subtract it from that row. Now every row has a zero.
+T ஒவ்வொரு row-லயும் சின்னது 10, 5, 11, 8. அத அந்த row-ல கழி. இப்போ ஒவ்வொரு row-லயும் ஒரு 0.
+flow 0️⃣ | ➖ Subtract each row minimum | ➖ Subtract each column minimum | 📏 Cover all zeros with few lines | ✅ Lines = n? Assign on zeros
+C Zeros show the best places
+E Do the same for columns. Then cover all zeros with the fewest lines. If the lines equal n, assign on the zeros.
+T Column-க்கும் அதே. அப்புறம் எல்லா 0-ஐயும் கம்மியான கோடுல மூடு. கோடு n இருந்தா 0-ல assign.
+cards Lines fewer than n? | 🔍 Find ; smallest uncovered number | ➖ Subtract ; from all uncovered cells | ➕ Add ; where two lines cross
+C Adjust and try again
+E If the lines are fewer, take the smallest uncovered number. Subtract it from the uncovered, and add it where two lines cross.
+T கோடு கம்மினா, மூடாத இடத்துல சின்ன number எடு. மூடாத cell-ல கழி, ரெண்டு கோடு சேர்ற இடத்துல கூட்டு.
+table Cost ; J1 ; J2 ; J3 ; J4 / W1 ; 10 ; 12 ; 19 ; 11 / W2 ; 5 ; 10 ; 7 ; 8 / W3 ; 12 ; 14 ; 13 ; 11 / W4 ; 8 ; 15 ; 11 ; 9 | 0,2 1,3 2,4 3,1 | 12 + 7 + 11 + 8 = 38
+C Best assignment costs 38
+E The answer is W one to J two, W two to J three, W three to J four, W four to J one. The total is thirty eight.
+T Answer: W1-J2, W2-J3, W3-J4, W4-J1. மொத்தம் 38.
+last 0️⃣ Make zeros | 📏 Cover them | 👷 Assign on them
+C Make zeros, cover, assign
+E Make zeros, cover them with lines, and assign on them.
+T 0 உருவாக்கு, கோடு போட்டு மூடு, அதுல assign பண்ணு.
+
+= or:1:3
+story 🛵 Delivery boy | 📦 | Visit all and come home | o
+C Visit everyone once, then come home
+E A delivery boy must visit every house once and come back to the shop. Which order gives the shortest ride?
+T Delivery boy எல்லா வீட்டுக்கும் ஒரு தடவ போய் கடைக்கு திரும்பணும். எந்த order-ல போனா தூரம் கம்மி?
+word 🧳 Travelling salesman | 1️⃣ Each city only once | 🏠 Return to the start | 📏 Shortest total distance
+C One full round trip
+E That is the travelling salesman problem. Each city once, back to the start, with the shortest total distance.
+T இது தான் travelling salesman problem. ஒவ்வொரு ஊரும் ஒரு தடவ, திரும்ப ஆரம்பிச்ச இடம், தூரம் கம்மி.
+graph A@0,0 B@2,0 D@2,2 C@0,2 | A-B:10 B-D:25 C-D:30 A-C:15 A-D:20 B-C:35 | A-B B-D D-C C-A | 10 + 25 + 30 + 15 = 80
+C Best tour: A, B, D, C, A
+E With four cities there are three different tours. Ninety five, eighty and ninety five. A, B, D, C is the best with eighty.
+T 4 ஊருக்கு 3 விதமான tour தான். 95, 80, 95. A-B-D-C-A தான் best, 80.
+bars Different tours to check | 4 cities:3 | 5:12 | 6:60 | 7:360! grows like a factorial
+C It grows very fast
+E Checking all tours looks easy. But seven cities already need three hundred and sixty, and ten need more than one lakh eighty thousand.
+T எல்லா tour-ஐயும் பார்க்கலாம்னு தோணும். ஆனா 7 ஊருக்கே 360, 10 ஊருக்கு 1 லட்சத்து 80 ஆயிரத்துக்கு மேல!
+flow 🧮 | 🧮 Solve it as an assignment problem | 🔍 Is it one single tour? | ✅ Yes: that is the answer | 🔀 Subtours: branch and bound
+C Assignment, then fix the subtours
+E First solve it as an assignment problem. If you get two small loops in place of one big tour, use branch and bound.
+T முதல்ல assignment-ஆ solve பண்ணு. ஒரு பெரிய tour-க்கு பதிலா சின்ன சின்ன loop வந்தா branch and bound.
+last 🏠 Go once, come home | 🚫 No small loops inside
+C One big loop, no small loops
+E Visit once, come home, and allow no small loops.
+T ஒரு தடவ போ, வீட்டுக்கு வா, நடுவுல சின்ன loop கூடாது.
+
+= or:1:4
+story 📍 Map on the phone | 🚗 | Straight road is not always best | o
+C The direct road is not always shortest
+E The map shows a direct road and a road with a turn. Sometimes the road with a turn is shorter. How does the map know?
+T Map-ல ஒரு நேர் ரோடு, ஒரு திரும்பி போற ரோடு. சில நேரம் திரும்பி போறது தான் சின்னது. Map-க்கு எப்படி தெரியும்?
+word 🧭 Dijkstra's algorithm | 📌 Permanent label: final | ✏️ Temporary label: may improve
+C Labels that slowly become final
+E Dijkstra gives each place a label with its distance. The nearest one becomes permanent, and it may improve the others.
+T Dijkstra ஒவ்வொரு இடத்துக்கும் தூரம் எழுதும். பக்கத்துல இருக்கறது permanent ஆகும், மத்தத improve பண்ணும்.
+graph A@0,1 C@1,0 B@1,2 E@2.2,0 D@2.2,2 F@3.4,1 | A>B:4 A>C:2 C>B:1 B>D:5 C>D:8 C>E:10 D>E:2 D>F:6 E>F:3 | A>C C>B B>D D>E E>F | Total 2 + 1 + 5 + 2 + 3 = 13
+C A to F: 13
+E Direct A to B is four, but through C it is three. Going on like this, the best way to F is A, C, B, D, E, F, thirteen.
+T A-ல இருந்து B நேரா 4, C வழியா 3. இப்படியே போனா F-க்கு A-C-B-D-E-F, மொத்தம் 13.
+table Fixed ; B ; D ; E ; F / A ; 4 ; ∞ ; ∞ ; ∞ / C (2) ; 3 ; 10 ; 12 ; ∞ / B (3) ; 3 ; 8 ; 12 ; ∞ / D (8) ; 3 ; 8 ; 10 ; 14 / E (10) ; 3 ; 8 ; 10 ; 13 | 1,1 2,2 3,3 4,4 | Each row fixes the nearest place
+C Fill this table in the exam
+E In each row the nearest place is fixed, and the others get better. Write this table in the exam.
+T ஒவ்வொரு row-லயும் பக்கத்துல இருக்கறது fix ஆகும், மத்தது குறையும். Exam-ல இந்த table எழுதுங்க.
+cmp Dijkstra ; One start point ; No negative distance | Floyd ; All pairs together ; Allows negative, no negative loop
+C Dijkstra or Floyd?
+E Dijkstra is from one start. Floyd finds the shortest way between all pairs in one go.
+T Dijkstra ஒரு இடத்துல இருந்து. Floyd எல்லா ஜோடிக்கும் ஒரே தடவ.
+last 📌 Fix the nearest | ✏️ Improve the others
+C Fix the nearest, improve the others
+E Fix the nearest, improve the others, and repeat.
+T பக்கத்துல இருக்கறத fix பண்ணு, மத்தத improve பண்ணு, repeat.
+
+= or:1:5
+story 💧 Village water pipe | 🚰 | Every house, least pipe | o
+C Reach every house with the least pipe
+E A village must connect every house with a water pipe. Pipe is costly. No house should get two different ways.
+T ஊர்ல எல்லா வீட்டையும் pipe-ல இணைக்கணும். Pipe விலை அதிகம். எந்த வீட்டுக்கும் ரெண்டு வழி தேவையில்ல.
+word 🌳 Minimal spanning tree | 🏘️ Joins all nodes | 🚫 No loops | 💰 Smallest total length
+C Join all, no loops, least cost
+E A minimal spanning tree joins all the points without any loop, with the smallest total length.
+T எல்லா point-ஐயும் loop இல்லாம, மொத்த நீளம் கம்மியா இணைக்கறது தான் minimal spanning tree.
+graph A@0,0 B@0,2 C@1.5,1 D@3,1 E@4.4,1 | A-B:1 B-D:2 B-C:3 A-C:4 C-D:5 D-E:6 C-E:7 | A-B B-D B-C D-E | 1 + 2 + 3 + 6 = 12
+C Kruskal: smallest edge first
+E Kruskal takes the smallest edge each time. One, two, three. Four would make a loop, so skip it. Five also. Take six. Total twelve.
+T Kruskal சின்ன edge-ஐ எடுக்கும். 1, 2, 3. 4 எடுத்தா loop, வேண்டாம். 5-உம் loop. 6 எடு. மொத்தம் 12.
+cmp Kruskal ; Smallest edge anywhere ; Skip if it makes a loop | Prim ; Grow from one node ; Take the nearest new node
+C Kruskal or Prim
+E Kruskal picks the smallest edge from anywhere. Prim starts at one house and grows to the nearest new house. Both give the same total.
+T Kruskal எங்க இருந்தாலும் சின்ன edge. Prim ஒரு வீட்ல ஆரம்பிச்சு பக்கத்து வீடா வளரும். ரெண்டுக்கும் மொத்தம் ஒண்ணு தான்.
+formula Edges in the tree = n − 1 | n = 5 ; five houses | 4 ; pipes are enough
+C Always n − 1 edges
+E For five houses you need exactly four pipes. If you have n minus one edges and no loop, you are done.
+T 5 வீட்டுக்கு சரியா 4 pipe. n − 1 edge, loop இல்ல, அப்போ முடிஞ்சது.
+last 1️⃣ Smallest edge first | 🚫 Never close a loop
+C Smallest first, never close a loop
+E Smallest edge first, never close a loop.
+T சின்ன edge முதல்ல, loop மட்டும் வரக்கூடாது.
+
+= or:1:6
+story 🚰 Tank to town | 💧 | The thin pipe decides | x
+C The thinnest pipe decides
+E Water flows from the tank to the town through many pipes. However big the tank is, the thin pipes decide how much arrives.
+T Tank-ல இருந்து ஊருக்கு பல pipe வழியா தண்ணி. Tank எவ்வளவு பெருசா இருந்தாலும் குறுகின pipe தான் முடிவு பண்ணும்.
+word 🌊 Maximum flow | 🚿 Source: where it starts | 🏁 Sink: where it ends | 📏 Capacity: limit of each pipe
+C How much can go through?
+E Each pipe has a capacity. We want the greatest flow from the source to the sink.
+T ஒவ்வொரு pipe-க்கும் ஒரு capacity. Source-ல இருந்து sink-க்கு அதிகபட்சம் எவ்வளவு போகும்?
+graph S@0,1 A@1.4,0 B@1.4,2 C@2.6,1 T@4,1 | S>A:10 S>B:8 A>B:2 A>T:6 A>C:5 C>T:4 B>T:10 | S>A A>T A>C C>T S>B B>T | 6 + 4 + 8 = 18
+C Push flow along open paths
+E Send six by A. Send four by A and C. Send eight by B. The total is eighteen, and no more path is open.
+T A வழியா 6. A, C வழியா 4. B வழியா 8. மொத்தம் 18, இனி திறந்த வழி இல்ல.
+loop 💧 | 🔍 Find a path with free room | 📏 Take its smallest free room | ➕ Push that much | 🔁 Look for another path
+C Ford-Fulkerson: find, push, repeat
+E This is the Ford Fulkerson method. Find a path with free room, push as much as its thinnest pipe allows, and repeat.
+T இது தான் Ford-Fulkerson. இடம் இருக்கற path தேடு, குறுகின pipe அளவுக்கு அனுப்பு, repeat.
+formula Max flow = min cut = 10 + 8 = 18 | cut ; pipes that separate S from T | 10 + 8 ; both pipes leaving S are full
+C Max flow = min cut
+E Cut the two pipes that leave S. Their capacity is ten plus eight, eighteen, the same as our flow. So it is the maximum.
+T S-ல இருந்து கிளம்பற ரெண்டு pipe-ஐ வெட்டினா 10 + 8 = 18. நம்ம flow-உம் 18. அதனால இது தான் maximum.
+last 📏 The thinnest pipe decides | 🟰 Max flow = min cut
+C Thin pipes decide
+E The thinnest place decides. Maximum flow equals minimum cut.
+T குறுகின இடம் தான் முடிவு பண்ணும். Max flow = min cut.
+
+= or:2:0
+story 🏠 Building a house | 🧱 | Wall before roof | o
+C Some work must wait for other work
+E To build a house you need a foundation, then walls, then the roof. But wiring and plumbing can go on together.
+T வீடு கட்ட முதல்ல அஸ்திவாரம், அப்புறம் சுவர், அப்புறம் கூரை. ஆனா wiring-உம் plumbing-உம் ஒரே நேரத்துல நடக்கலாம்.
+word 🗂️ Project network | ➡️ Activity: work that takes time | ⭕ Event: a moment, start or finish
+C Arrows are work, circles are moments
+E In a network, an arrow is an activity that takes time. A circle is an event, just a moment.
+T Network-ல arrow-னா activity, நேரம் எடுக்கும். வட்டம்-னா event, ஒரு கணம் மட்டும்.
+cards Words you must know | ⬅️ Predecessor ; must finish before | ➡️ Successor ; can start only after | 👥 Concurrent ; can go together | 👻 Dummy ; zero time, only shows order
+C Four words to know
+E Predecessor comes before. Successor comes after. Concurrent go together. A dummy takes no time and only shows the order.
+T Predecessor முன்னாடி. Successor பின்னாடி. Concurrent ஒண்ணா. Dummy-க்கு நேரமே இல்ல, order காட்ட மட்டும்.
+cmp CPM ; One known time ; Building, repair work | PERT ; Three time guesses ; Research, new work
+C CPM or PERT?
+E If you have done the work before, use CPM with one time. If it is new and uncertain, use PERT with three guesses.
+T முன்னாடி செஞ்ச வேலைனா CPM, ஒரே நேரம். புதுசு, உறுதி இல்லனா PERT, மூணு guess.
+flow 📋 | 📝 Plan: list the work | 📅 Schedule: give the times | 👀 Control: watch and correct
+C Plan, schedule, control
+E Every project has three phases. Plan the work, schedule it, and control it.
+T ஒவ்வொரு project-க்கும் மூணு கட்டம். Plan, schedule, control.
+last ➡️ Arrow = work | ⭕ Circle = moment | 👻 Dummy = order only
+C Arrow, circle, dummy
+E Arrow is work, circle is a moment, and dummy only shows the order.
+T Arrow வேலை, வட்டம் ஒரு கணம், dummy order மட்டும்.
+
+= or:2:1
+story 🍽️ Cooking a feast | 🍛 | What comes after what? | o
+C First list what waits for what
+E For a feast, vegetables must be cut before cooking, but rice can boil at the same time. First write who waits for whom.
+T விருந்துக்கு காய் வெட்டினா தான் சமைக்கலாம், ஆனா சாதம் அதே நேரம் வேகலாம். முதல்ல எது எதுக்கு காத்திருக்குனு எழுதுங்க.
+word ✏️ Drawing the network | 1️⃣ One start, one end | ➡️ Time goes left to right | 🚫 No loops
+C Three simple rules
+E One starting circle, one ending circle, arrows from left to right, and never a loop.
+T ஒரே start வட்டம், ஒரே end வட்டம், arrow left-ல இருந்து right-க்கு, loop கூடவே கூடாது.
+graph 1@0,1 2@1.5,0 3@1.5,2 4@3,0 5@3,2 | 1>2:A 1>3:B 2>3:dummy 2>4:C 3>5:D | 1>2 1>3 2>3 2>4 3>5 | C needs A. D needs both A and B
+C When do we need a dummy?
+E C needs only A. D needs both A and B. So we draw a dummy from two to three, and D now waits for both.
+T C-க்கு A மட்டும். D-க்கு A, B ரெண்டும். அதனால 2-ல இருந்து 3-க்கு dummy. இப்போ D ரெண்டுக்கும் காத்திருக்கும்.
+flow 🔢 | 1️⃣ Number the start event 1 | ✂️ Imagine its arrows removed | 🔢 Number the new start events next | 🔁 Repeat to the end
+C Fulkerson's numbering rule
+E Number the start as one. Remove its arrows in your mind. The circles with no incoming arrow get the next numbers.
+T Start-க்கு 1. அதோட arrow-வ மனசுல எடுத்துடுங்க. இப்போ உள்ள வர்ற arrow இல்லாத வட்டத்துக்கு அடுத்த number.
+vs Do ; Use a dummy only when needed ; Tail number < head number | Avoid ; Loops ; Dangling circles ; Two arrows between the same circles
+C Common mistakes
+E Avoid loops, dangling circles, and two arrows between the same two circles.
+T Loop, தொங்கற வட்டம், ஒரே ரெண்டு வட்டத்துக்கு நடுவுல ரெண்டு arrow, இதெல்லாம் தப்பு.
+last 📝 List who waits for whom | 👻 Dummy to share a wait
+C List first, then draw
+E First list who waits for whom, and then draw. A dummy helps when a wait is shared.
+T முதல்ல யார் யாருக்கு காத்திருக்காங்கனு list, அப்புறம் வரை. பொதுவான காத்திருப்புக்கு dummy.
+
+= or:2:2
+story 👰 Wedding day | ⏰ | One delay delays everything | x
+C One late work delays all
+E On a wedding day some work can be late by an hour and nobody notices. But if the cook is late, the whole function is late.
+T கல்யாணத்துல சில வேலை ஒரு மணி நேரம் லேட்டானாலும் யாருக்கும் தெரியாது. ஆனா சமையல் லேட்டானா function-ஏ லேட்.
+word 🔴 Critical path | 🔴 The longest path | ⏰ No spare time on it | 📅 It decides the finish date
+C The longest path decides the finish
+E The critical path is the longest path in the network. Any delay on it delays the project.
+T Critical path-னா network-ல நீளமான path. அதுல ஒரு நாள் லேட்டானா project-ஏ லேட்.
+graph 1@0,1 2@1,0 3@1,2 4@2,1 5@3,1 6@4,1 | 1>2:A4 1>3:B6 2>4:C5 3>4:D2 2>5:E7 4>5:F4 5>6:G2 | 1>2 2>4 4>5 5>6 | A, C, F, G = 4 + 5 + 4 + 2 = 15 days
+C Critical path is 15 days
+E Add the days on each path. A, C, F, G gives fifteen. That is the longest, so the project needs fifteen days.
+T ஒவ்வொரு path-லயும் நாள கூட்டுங்க. A-C-F-G = 15. அது தான் நீளம், அதனால project-க்கு 15 நாள்.
+table Event ; Earliest ; Latest / 1 ; 0 ; 0 / 2 ; 4 ; 4 / 3 ; 6 ; 7 / 4 ; 9 ; 9 / 5 ; 13 ; 13 / 6 ; 15 ; 15 | 0,1 1,1 3,1 4,1 5,1 2,2 | Event 3 has one spare day
+C Forward for earliest, backward for latest
+E Go forward and take the biggest for earliest. Go backward and take the smallest for latest. Event three has one spare day.
+T முன்னாடி போகும்போது பெருச எடு, earliest. பின்னாடி வரும்போது சின்னத எடு, latest. Event 3-க்கு ஒரு நாள் மிச்சம்.
+formula Total float = L(j) − E(i) − days | B ; 7 − 0 − 6 = 1 day | D ; 9 − 6 − 2 = 1 day | A, C, F, G ; 0 days: critical
+C Float is the spare time
+E Float is the spare time. B and D have one day. Critical work has zero.
+T Float-னா மிச்ச நேரம். B, D-க்கு 1 நாள். Critical வேலைக்கு 0.
+last ➡️ Forward: biggest | ⬅️ Backward: smallest | 🔴 Zero float = critical
+C Biggest forward, smallest backward
+E Forward biggest, backward smallest, and zero float is critical.
+T முன்னாடி பெருசு, பின்னாடி சின்னது, float 0 னா critical.
+
+= or:2:3
+story 🌧️ How long is the trip? | 🚌 | It depends on the traffic | x
+C It depends
+E How long to reach Chennai? With no traffic, four hours. Usually, six. If it rains, ten. So nobody can say one number.
+T Chennai போக எவ்வளவு நேரம்? Traffic இல்லனா 4, வழக்கமா 6, மழை பெஞ்சா 10. ஒரே number சொல்ல முடியாது.
+word 🎲 PERT: three time guesses | 😀 t₀: optimistic | 😐 tₘ: most likely | 😟 tₚ: pessimistic
+C Three guesses for each work
+E PERT takes three guesses for each activity. The best, the usual and the worst.
+T PERT ஒவ்வொரு activity-க்கும் மூணு guess கேக்கும். நல்லா நடந்தா, வழக்கமா, மோசமானா.
+formula tₑ = (t₀ + 4tₘ + tₚ) / 6 | A: 2, 4, 6 ; (2 + 16 + 6) / 6 = 4 | B: 3, 5, 13 ; (3 + 20 + 13) / 6 = 6 | σ² ; ((tₚ − t₀) / 6)²
+C The usual guess counts four times
+E The expected time gives four votes to the usual guess. For A it is four, and for B it is six.
+T Expected time-ல வழக்கமான guess-க்கு நாலு ஓட்டு. A-க்கு 4, B-க்கு 6.
+graph 1@0,1 2@1.3,0 3@1.3,2 4@2.6,1 5@4,1 | 1>2:A4 1>3:B6 2>4:C6 3>4:D3 4>5:E3 | 1>2 2>4 4>5 | A, C, E = 13 weeks
+C Critical path A, C, E = 13 weeks
+E Now use the expected times like CPM. A, C, E gives thirteen weeks. The other path gives twelve.
+T இப்போ CPM மாதிரியே. A-C-E = 13 weeks. இன்னொரு path 12.
+formula Z = (14 − 13) / 1.633 = 0.61 | 14 ; the date you promise | 13 ; the expected date | 1.633 ; standard deviation
+C Can we finish in 14 weeks?
+E Z is point six one. From the normal table, that is about seventy three percent. So there is a good chance.
+T Z = 0.61. Normal table-ல பார்த்தா கிட்டத்தட்ட 73%. அதாவது முடிக்க நல்ல வாய்ப்பு இருக்கு.
+last 4️⃣ Four votes for the usual | 🎲 Z gives the chance
+C Expected time, then the chance
+E Find the expected time, then the critical path, then the chance.
+T Expected time, அப்புறம் critical path, அப்புறம் வாய்ப்பு எவ்வளவு.
+
+= or:3:0
+story 🧮 Sum on your fingers | ✋ | Remember, do not count again | o
+C Do not count again
+E I ask, what is one plus one plus one plus one? You say four. Now add one more. You say five at once, because you remembered four.
+T 1 + 1 + 1 + 1 எவ்வளவு? 4. இன்னும் ஒண்ணு சேர்த்தா? உடனே 5-னு சொல்வீங்க. ஏன்னா 4-ஐ ஞாபகம் வச்சிருந்தீங்க!
+word 🧠 Dynamic programming | 🧩 Break into stages | 📝 Remember each small answer
+C Solve once, remember, reuse
+E That is dynamic programming. Break the problem into stages, solve each once, and remember the answer.
+T இது தான் dynamic programming. Problem-ஐ stage-ஆ பிரி, ஒரு தடவ solve பண்ணு, answer-ஐ ஞாபகம் வை.
+cards Four words | 🪜 Stage ; where you are in the steps | 📍 State ; what is left with you | 🎛️ Decision ; what you choose now | 🧮 f(s) ; best value from here
+C Stage, state, decision, f(s)
+E Stage is which step. State is what is left. Decision is what you choose. And f is the best value from here.
+T Stage: எந்த step. State: மிச்சம் என்ன. Decision: இப்போ என்ன செய்யறோம். f: இங்க இருந்து best எவ்வளவு.
+graph Salem@0,1 Trichy@1.6,1 Madurai@3.2,1 | Salem>Trichy Trichy>Madurai | Salem>Trichy Trichy>Madurai | If the whole trip is best, Trichy to Madurai is also best
+C Bellman's principle of optimality
+E If the best way from Salem to Madurai goes through Trichy, then the part from Trichy to Madurai must also be the best.
+T Salem-ல இருந்து Madurai best வழி Trichy வழியானா, Trichy-ல இருந்து Madurai பகுதியும் best-ஆ தான் இருக்கணும்.
+formula Split c into 3 parts: (c/3)³ | f₁(c) = c ; one part | f₂(c) = (c/2)² ; two equal parts | f₃(c) = (c/3)³ ; three equal parts
+C Example: biggest product
+E Split a number into three parts so that the product is biggest. Use the answer for two parts to get three. Equal parts win.
+T ஒரு number-ஐ மூணா பிரிச்சு பெருக்கல் அதிகமா வரணும். ரெண்டு பகுதி answer வச்சு மூணு கண்டுபிடி. சமமா பிரிச்சா ஜெயிக்கும்.
+last 📝 Remember every small answer | 🛣️ Best road is made of best roads
+C Best road is made of best roads
+E Remember every small answer. A best road is made of best smaller roads.
+T சின்ன answer-ஐ ஞாபகம் வை. Best road-க்குள்ள எல்லா பகுதியும் best தான்.
+
+= or:3:1
+story 🧗 From home or from college? | 🚏 | Two ends of the same trip | o
+C Start from either end
+E To plan the trip, Arun starts from home and moves ahead. Meera starts from the college and comes back. Both get the same best route.
+T Trip plan பண்ண Arun வீட்ல இருந்து ஆரம்பிக்கறான். Meera college-ல இருந்து பின்னாடி வர்றா. ரெண்டு பேருக்கும் ஒரே best route.
+word ↔️ Two directions | ⬅️ Backward: from the last stage | ➡️ Forward: from the first stage
+C Backward and forward recursion
+E Backward recursion starts at the last stage. Forward recursion starts at the first. The answer is the same.
+T Backward கடைசி stage-ல ஆரம்பிக்கும். Forward முதல் stage-ல. Answer ஒண்ணு தான்.
+graph 1@0,1 2@1,0 3@1,2 4@2,0 5@2,2 6@3,1 | 1>2:2 1>3:1 2>4:2 2>5:3 3>4:6 3>5:7 4>6:4 5>6:2 | 5>6 2>5 1>2 | Backward: f(5) = 2, f(2) = 5, f(1) = 7
+C Backward: distance to the end
+E Go backward. From five it is two. From two it is three plus two, five. From one it is two plus five, seven.
+T பின்னாடி இருந்து: 5-ல இருந்து 2. 2-ல இருந்து 3 + 2 = 5. 1-ல இருந்து 2 + 5 = 7.
+table Node ; Forward (from 1) ; Backward (to 6) / 1 ; 0 ; 7 / 2 ; 2 ; 5 / 5 ; 5 ; 2 / 6 ; 7 ; 0 | 0,2 1,2 2,2 0,1 1,1 2,1 3,1 | Both give 7
+C Forward: distance from the start
+E Forward adds from the start. Zero, two, five, seven. The same seven.
+T Forward ஆரம்பத்துல இருந்து கூட்டும். 0, 2, 5, 7. அதே 7.
+cmp Backward ; f = min (cost + next f) ; Common in books | Forward ; f = min (previous f + cost) ; Natural when the start is fixed
+C When to use which
+E Use backward when the end is fixed, and forward when the start is fixed.
+T முடிவு fix-ஆ இருந்தா backward, ஆரம்பம் fix-ஆ இருந்தா forward.
+last ⬅️ From the end, or | ➡️ from the start: same answer
+C Two ends, same answer
+E Start from any end, the answer is the same. Just do not mix them.
+T எந்த பக்கம் ஆரம்பிச்சாலும் அதே answer. ரெண்டையும் கலக்காதீங்க, அவ்வளவு தான்.
+
+= or:3:2
+story 🎓 Study plan | 📚 | 4 days, 3 subjects | o
+C Four days, three subjects
+E Meera has four days and three subjects. One more day helps each subject differently. How should she share the days?
+T Meera-க்கு 4 நாள், 3 subject. ஒவ்வொரு subject-க்கும் ஒரு நாள் கூடினா வேற வேற அளவுல mark ஏறும். எப்படி பிரிக்கறது?
+word 🧰 Applications of DP | 🎒 Capital budgeting, knapsack | 🚌 Shortest route | 🔧 Replacement
+C One idea, many problems
+E Whenever we must share something limited step by step, dynamic programming helps.
+T கொஞ்சமா இருக்கறத step step-ஆ பிரிக்கணும்னா DP உதவும்.
+table Days ; Subject 1 ; Subject 2 ; Subject 3 / 0 ; 0 ; 0 ; 0 / 1 ; 3 ; 5 ; 4 / 2 ; 7 ; 8 ; 6 / 3 ; 9 ; 9 ; 9 | 2,1 1,2 1,3 | Best: 2 + 1 + 1 days = 7 + 5 + 4 = 16
+C A small allocation example
+E Read the marks gained. Two days for subject one, one each for the others, gives seven plus five plus four, sixteen.
+T Table-ல mark பாருங்க. Subject 1-க்கு 2 நாள், மத்ததுக்கு 1, 1. மொத்தம் 7 + 5 + 4 = 16.
+flow 🪜 | 🪜 Stage = one subject | 📍 State = days still left | 🎛️ Decision = days for this subject | 📝 f(s) = best marks from here
+C Say these four for any problem
+E In any application, first write stage, state, decision, and the recursion. That itself brings marks.
+T எந்த problem-ஆ இருந்தாலும் stage, state, decision, recursion நாலையும் முதல்ல எழுதுங்க. அதுக்கே mark.
+cards Common applications | 💰 Capital budgeting ; money among projects | 🎒 Knapsack ; space among items | 🔧 Replacement ; keep or replace each year | 🏭 Inventory ; how much to make each month
+C Name a few in the exam
+E Money among projects, space among items, keep or replace a machine, and how much to produce each month.
+T Project-க்கு பணம், bag-ல இடம், machine மாத்தறதா வேண்டாமா, மாசம் எவ்வளவு தயாரிக்கறது.
+last 🧰 Something limited, step by step | 📝 Stage, state, decision
+C Limited things, step by step
+E Something limited, shared step by step. That is where DP works.
+T கொஞ்சமா இருக்கு, step step-ஆ பிரிக்கணும். அங்க தான் DP.
+
+= or:3:3
+story 📚 Too many combinations | 👕 | Shirts, pants, shoes, watches | x
+C Every new choice multiplies
+E Ten shirts give ten choices. Add ten pants, and it is hundred. Add ten shoes, and it is thousand. Soon you cannot check all.
+T 10 shirt-னா 10 choice. 10 pant சேர்ந்தா 100. 10 shoe சேர்ந்தா 1000. சீக்கிரமே எல்லாத்தையும் பார்க்க முடியாது.
+word 📈 Curse of dimensionality | 1️⃣ One state variable: easy | 3️⃣ Three: huge table
+C The table grows too big
+E In DP, if the state has many variables, the table becomes huge. Bellman called it the curse of dimensionality.
+T DP-ல state-ல variable நிறைய இருந்தா table பிரம்மாண்டம் ஆயிடும். Bellman இதை curse of dimensionality-னு சொன்னார்.
+table Resources ; States in each stage / 1 ; 100 / 2 ; 10,000 / 3 ; 1,000,000 | 0,1 1,1 2,1 | Each resource has 100 levels
+C 100, then 10,000, then 10 lakh
+E With hundred levels, one resource gives hundred states. Two give ten thousand. Three give ten lakh.
+T 100 level வச்சா, ஒரு resource-க்கு 100 state. ரெண்டுக்கு 10 ஆயிரம். மூணுக்கு 10 லட்சம்.
+cards What it hurts | 💾 Memory ; store the big table | ⏱️ Time ; fill every cell | 📏 Finer steps ; make it even bigger
+C Memory and time both explode
+E Both memory and time explode, and finer steps make it worse.
+T Memory-உம் நேரமும் வெடிச்சிடும். Step-ஐ சின்னதாக்கினா இன்னும் மோசம்.
+cards How to reduce it | 🔗 Lagrange multiplier ; removes one constraint | 📏 Coarse grid first ; then finer near the best | 🧭 Fewer states ; keep only what matters
+C Three ways to manage
+E Use a Lagrange multiplier to remove a constraint, start with a rough grid, and keep only the states that matter.
+T Lagrange multiplier வச்சு ஒரு constraint-ஐ எடு, முதல்ல பெரிய step-ல பாரு, தேவையான state மட்டும் வை.
+last 👕 Each new choice multiplies | ✂️ Keep the state small
+C Keep the state small
+E Each new variable multiplies the work. So keep the state small.
+T ஒவ்வொரு புது variable-உம் வேலைய பெருக்கும். State-ஐ சின்னதா வச்சுக்கோங்க.
+
+= or:4:0
+story 🏏 Bowler and batsman | 🏏 | Each guesses the other | o
+C Each one guesses the other
+E The bowler thinks what the batsman will do. The batsman thinks what the bowler will do. What one gains, the other loses.
+T Bowler batsman என்ன செய்வார்னு யோசிக்கறார். Batsman bowler என்ன போடுவார்னு. ஒருத்தருக்கு லாபம்னா இன்னொருத்தருக்கு நஷ்டம்.
+word 🎮 Game theory | 👥 Two players | ➕➖ Zero sum: my gain is your loss | 📊 Payoff matrix
+C My gain is your loss
+E This is a two person zero sum game. The payoff matrix shows how much A wins from B for every pair of moves.
+T இது two person zero sum game. ஒவ்வொரு move-க்கும் A எவ்வளவு ஜெயிப்பார்னு payoff matrix காட்டும்.
+table ; B1 ; B2 ; Row min / A1 ; 5 ; 2 ; 2 / A2 ; 6 ; 3 ; 3 / Col max ; 6 ; 3 ;   | 0,3 1,3 2,1 2,2 1,2 | Maximin = 3 = minimax
+C Find the saddle point
+E A looks at the worst of each row and takes the best, three. B looks at the worst of each column and takes the least, also three.
+T A ஒவ்வொரு row-ல மோசமானத பார்த்து அதுல best எடுப்பார், 3. B ஒவ்வொரு column-ல பெருச பார்த்து சின்னத எடுப்பார், அதுவும் 3.
+cards The words | 🔼 Maximin ; best of the row minimums | 🔽 Minimax ; least of the column maximums | 🎯 Saddle point ; where both are equal | ⚖️ Fair game ; value is zero
+C Maximin, minimax, saddle point
+E When maximin and minimax are equal, that cell is the saddle point, and its number is the value of the game.
+T Maximin-உம் minimax-உம் சமமானா அந்த cell தான் saddle point. அந்த number தான் game value.
+flow 🎯 | 📝 Write the row minimums | 🔼 Mark the biggest of them | 📝 Write the column maximums | 🔽 Mark the smallest: equal?
+C Four steps in the exam
+E Row minimums, take the biggest. Column maximums, take the smallest. Equal means a saddle point.
+T Row minimum-ல பெருசு. Column maximum-ல சின்னது. சமமானா saddle point.
+last 🛡️ Prepare for the worst | 🎯 Both agree at the saddle point
+C Both prepare for the worst
+E Both players prepare for the worst, and they meet at the saddle point.
+T ரெண்டு பேரும் மோசமானதுக்கு தயாரா இருப்பாங்க, saddle point-ல சந்திப்பாங்க.
+
+= or:4:1
+story ⚽ Penalty kick | 🥅 | Never kick the same side | x
+C Always the same side? You lose
+E If a player always kicks to the left, the goalkeeper will simply wait there. So he must mix, some left and some right.
+T ஒருத்தர் எப்பவும் left-லயே உதைச்சா goalkeeper அங்கயே நிப்பார். அதனால left, right கலந்து உதைக்கணும்.
+word 🎲 Mixed strategy | 1️⃣ Pure: always one move | 🎲 Mixed: moves with a chance
+C Mix the moves with a chance
+E When there is no saddle point, a pure strategy fails. So each player mixes the moves with some probability.
+T Saddle point இல்லனா ஒரே move வேலை செய்யாது. ஒவ்வொருத்தரும் moves-ஐ ஒரு probability-ல கலக்கணும்.
+table ; B1 ; B2 ; Row min / A1 ; 5 ; 1 ; 1 / A2 ; 3 ; 4 ; 3 / Col max ; 5 ; 4 ;   | 1,3 2,2 | Maximin 3, minimax 4: no saddle point
+C First check: no saddle point
+E Maximin is three, minimax is four. Not equal, so no saddle point. We need mixing.
+T Maximin 3, minimax 4. சமம் இல்ல, saddle point இல்ல. கலக்கணும்.
+formula p = (d − c) / (a + d − b − c) = 1/5 | A plays ; A1 one time, A2 four times in 5 | B plays ; B1 three times, B2 two times in 5 | v ; (ad − bc) / 5 = 17/5 = 3.4
+C The 2 × 2 formulas
+E A should play the first move once in five, and the second four times. The value of the game is three point four.
+T A முதல் move-ஐ 5-ல ஒரு தடவ, ரெண்டாவத நாலு தடவ. Game value 3.4.
+bars Value lies between the two | maximin:3 | value:3.4! always in between | minimax:4
+C Check: 3 < 3.4 < 4
+E Always check. The value must lie between maximin and minimax. Three point four is between three and four. Correct.
+T எப்பவும் check பண்ணுங்க. Value maximin-க்கும் minimax-க்கும் நடுவுல இருக்கணும். 3.4 சரி.
+last 🎯 Saddle point? Pure | 🎲 No saddle point? Mix
+C Pure or mix
+E If there is a saddle point, play pure. If not, mix.
+T Saddle point இருந்தா ஒரே move. இல்லனா கலக்கு.
+
+= or:4:2
+story 🎯 Many choices, two of us | 🃏 | Too many cards to think | x
+C Too many choices for one side
+E A has only two moves, but B has four. The small formula works only for two by two. So draw a picture.
+T A-க்கு ரெண்டே move, B-க்கு நாலு. சின்ன formula 2 × 2-க்கு மட்டும் தான். அதனால படம் வரைவோம்.
+word 📉 Graphical method | 📏 One line for each move of B | 🔝 Find the best point | ✂️ Two lines are enough
+C Each move becomes a line
+E Draw one line for each move of the player with many moves. The picture shows which two lines matter.
+T நிறைய move இருக்கறவரோட ஒவ்வொரு move-க்கும் ஒரு கோடு. எந்த ரெண்டு கோடு முக்கியம்னு படம் சொல்லும்.
+plot p (chance of A1) | payoff to A | L 1,2 0,4 B1 | L 0.95,2.05 0,3 B2 | L 0,2 1,3 B3 | L 0,6 0.75,0 B4 | D 0.444,2.444 p = 4/9
+C Look at the lowest border
+E A is careful, so he looks at the lowest border, and picks its highest point. Lines B three and B four cross there, at p equal to four by nine.
+T A கவனமானவர், கீழ இருக்க border-ஐ பார்ப்பார், அதுல உயரமான point எடுப்பார். அங்க B3-உம் B4-உம் சந்திக்குது, p = 4/9.
+flow ✏️ | 📏 Two vertical axes: p = 0 and p = 1 | ✏️ Join the two payoffs for each move | 🔝 2×n: highest point of the lower border | 🔽 m×2: lowest point of the upper border
+C Steps to draw
+E For two by n, take the highest point of the lower border. For m by two, take the lowest point of the upper border.
+T 2 × n னா கீழ border-ல உயரமான point. m × 2 னா மேல border-ல தாழ்வான point.
+cards Then finish | ✂️ Keep only ; the two lines that cross | 🧮 Use ; the 2 × 2 formulas | 0️⃣ Others ; probability zero
+C Then it is only a 2 × 2 game
+E The two lines that cross there give a small two by two game. All other moves get zero.
+T அங்க சந்திக்கற ரெண்டு கோடு தான் சின்ன 2 × 2 game. மத்த move-க்கு 0.
+last 🧗 2×n: highest of the lowest | 🕳️ m×2: lowest of the highest
+C Highest of the lowest
+E Two by n, highest of the lowest. M by two, lowest of the highest.
+T 2 × n: கீழ இருக்கறதுல உயரம். m × 2: மேல இருக்கறதுல தாழ்வு.
+
+= or:4:3
+story 📱 Two phones in the shop | 📱 | One is worse in everything | o
+C Nobody buys the worse one
+E Two phones cost the same. One has a worse camera, worse battery and less memory. Will you ever choose it? Just remove it.
+T ரெண்டு phone ஒரே விலை. ஒண்ணுல camera, battery, memory எல்லாமே மோசம். அத எடுப்பீங்களா? List-ல இருந்தே எடுத்துடுங்க.
+word ✂️ Dominance | ✂️ Remove a move that is never better | 📉 The matrix becomes small
+C Remove the useless moves
+E Dominance means removing the moves that are never better. The matrix becomes small and easy.
+T எப்பவுமே நல்லா இல்லாத move-ஐ எடுத்துடறது தான் dominance. Matrix சின்னதாகி சுலபம் ஆயிடும்.
+cards The rules | ➡️ Row (player A) ; delete the smaller row | ⬇️ Column (player B) ; delete the bigger column | ➗ Average ; two together may beat a third
+C Small row out, big column out
+E A wants more, so a smaller row goes out. B wants to pay less, so a bigger column goes out.
+T A-க்கு அதிகம் வேணும், சின்ன row போகும். B-க்கு கம்மியா குடுக்கணும், பெரிய column போகும்.
+table ; B1 ; B2 ; B3 / A1 ; 1 ; 7 ; 2 / A2 ; 6 ; 2 ; 7 / A3 ; 5 ; 1 ; 6 | 2,1 2,2 2,3 | A3 is smaller than A2 everywhere: remove A3
+C Row A3 goes out
+E Compare A three with A two. Five, one, six against six, two, seven. Always smaller. So remove A three.
+T A3-ஐ A2 கூட பாருங்க. 5, 1, 6 எதிரா 6, 2, 7. எல்லாமே சின்னது. A3 வெளிய.
+table ; B1 ; B2 ; B3 / A1 ; 1 ; 7 ; 2 / A2 ; 6 ; 2 ; 7 | 0,3 1,3 | B3 is bigger than B1 everywhere: remove B3
+C Column B3 goes out
+E Now columns. B three is two and seven. B one is one and six. B three is always bigger, so B will never use it.
+T இப்போ column. B3: 2, 7. B1: 1, 6. B3 எப்பவும் பெருசு, B அத எடுக்கவே மாட்டார்.
+last ➡️ Small row out | ⬇️ Big column out | 🎲 Then solve the 2 × 2
+C Shrink it, then solve it
+E Small row out, big column out, and then solve the two by two game.
+T சின்ன row வெளிய, பெரிய column வெளிய, அப்புறம் 2 × 2 solve.
+
+= or:4:4
+story 🚗 Wash, then dry | 🧽 | Two workers, many cars | x
+C One washes, one dries
+E Five cars come for service. One boy washes and another dries. If the order is bad, the second boy just sits and waits.
+T 5 car service-க்கு வருது. ஒருத்தர் கழுவுவார், ஒருத்தர் துடைப்பார். Order தப்பானா ரெண்டாவது ஆள் சும்மா உட்காருவார்.
+word 🔢 Sequencing | ➡️ Every job: M1, then M2 | ⏱️ Finish everything early | 😴 Less idle time
+C Find the best order
+E Sequencing means finding the order of jobs that finishes everything earliest. For two machines we use Johnson's rule.
+T எல்லா வேலையும் சீக்கிரம் முடியற order கண்டுபிடிக்கறது தான் sequencing. ரெண்டு machine-க்கு Johnson rule.
+table Job ; M1 ; M2 / J1 ; 5 ; 2 / J2 ; 1 ; 6 / J3 ; 9 ; 7 / J4 ; 3 ; 8 / J5 ; 10 ; 4 | 1,1 0,2 3,1 4,2 | Pick the smallest each time: 1, 2, 3, 4
+C Pick the smallest number each time
+E One is smallest, on machine one, so J two goes first. Two is on machine two, so J one goes last. Then J four early, J five late.
+T 1 சின்னது, M1-ல, J2 முதல்ல. 2, M2-ல, J1 கடைசி. அப்புறம் J4 முன்னாடி, J5 பின்னாடி.
+cells J2 J4 J3 J5 J1 | 0 Smallest is on M1: first place | 4 Smallest is on M2: last place | 1 Next on M1: second place | 3 Next on M2: fourth place | 2 The last job fills the gap
+C Order: J2, J4, J3, J5, J1
+E Fill from both ends, and the last job takes the gap. J two, J four, J three, J five, J one.
+T ரெண்டு பக்கத்துல இருந்தும் நிரப்பு, மிச்சம் நடுவுல. J2, J4, J3, J5, J1.
+table Job ; M1 out ; M2 out / J2 ; 1 ; 7 / J4 ; 4 ; 15 / J3 ; 13 ; 22 / J5 ; 23 ; 27 / J1 ; 28 ; 30 | 0,2 1,2 2,2 3,2 4,2 | Total time 30 hours
+C Everything ends at 30 hours
+E Now write the times. Everything ends at thirty hours. Machine one rests two hours and machine two rests three.
+T இப்போ நேரம் எழுதுங்க. 30 மணி நேரத்துல எல்லாம் முடியும். M1 2 மணி, M2 3 மணி சும்மா இருக்கும்.
+last ⏩ Small on M1: go early | ⏪ Small on M2: go late
+C Small on M1 early, small on M2 late
+E Small on machine one, go early. Small on machine two, go late.
+T M1-ல சின்னதுனா முன்னாடி, M2-ல சின்னதுனா பின்னாடி.
+
+= or:4:5
+story 🧁 Bakery with three steps | 🍰 | Mix, bake, pack | x
+C Three steps, one line
+E In a bakery every cake is mixed, baked and packed. Three machines now, but Johnson's rule knows only two. What to do?
+T Bakery-ல ஒவ்வொரு cake-உம் mix, bake, pack. இப்போ மூணு machine, ஆனா Johnson rule-க்கு ரெண்டு தான் தெரியும். என்ன பண்றது?
+word 🔗 n jobs, m machines | 2️⃣ Turn three machines into two | ➕ G = M1 + M2 and H = M2 + M3
+C Join the machines into two
+E The trick is to join them. Make two imaginary machines G and H, and then use Johnson's rule.
+T Trick என்னனா சேர்த்துடறது. G, H-னு ரெண்டு கற்பனை machine உருவாக்கி Johnson rule போடு.
+cards First check one condition | ✅ min M1 ≥ max M2 ; or | ✅ min M3 ≥ max M2 ; one is enough
+C The middle machine must be quick
+E First check. The smallest of machine one or of machine three must be at least the biggest of machine two.
+T முதல்ல check. M1-ஓட சின்னது இல்ல M3-ஓட சின்னது, M2-ஓட பெருசுக்கு குறையாம இருக்கணும்.
+table Job ; M1 ; M2 ; M3 ; G ; H / J1 ; 3 ; 3 ; 5 ; 6 ; 8 / J2 ; 8 ; 4 ; 8 ; 12 ; 12 / J3 ; 7 ; 2 ; 10 ; 9 ; 12 / J4 ; 5 ; 1 ; 7 ; 6 ; 8 / J5 ; 2 ; 5 ; 6 ; 7 ; 11 | 0,4 3,4 4,4 2,4 | min M3 = 5 and max M2 = 5: allowed
+C Make G and H
+E Smallest of machine three is five, and biggest of machine two is five, so it is allowed. Add to get G and H.
+T M3-ல சின்னது 5, M2-ல பெருசு 5, சரி. கூட்டி G, H எழுதுங்க.
+cells J1 J4 J5 J3 J2 | 0,1 G = 6 is smallest: go first | 2 Next, G = 7 | 3 Next, G = 9 | 4 J2 goes last
+C Order: J1, J4, J5, J3, J2
+E Now Johnson's rule on G and H gives J one, J four, J five, J three, J two. Everything ends at forty two hours.
+T G, H மேல Johnson rule போட்டா J1, J4, J5, J3, J2. 42 மணி நேரத்துல முடியும்.
+last ✅ Check the middle machine | ➕ Make G and H | 🔢 Use Johnson's rule
+C Check, join, Johnson
+E Check the condition, make G and H, and use Johnson. Find the real times with the three real machines.
+T Condition check, G-H உருவாக்கு, Johnson போடு. நேரத்த மட்டும் நிஜமான மூணு machine வச்சு எழுது.
+
+= or:4:6
+story 🍳 Two dishes, one stove | 🍲 | Both need the same pan | x
+C Two dishes want the same stove
+E Two dishes are being cooked, but in different orders. Sometimes both want the stove at the same time. One must wait.
+T ரெண்டு dish சமைக்கறோம், order வேற வேற. சில நேரம் ரெண்டுக்கும் ஒரே நேரத்துல அடுப்பு வேணும். ஒண்ணு காத்திருக்கணும்.
+word 📐 Two jobs, many machines | ➡️ Job 1 on the x axis | ⬆️ Job 2 on the y axis | ⬛ Blocks: same machine, not allowed
+C Draw it like a road map
+E Put job one on the x axis and job two on the y axis. A block is drawn where both want the same machine.
+T Job 1 x axis-ல, job 2 y axis-ல. ரெண்டும் ஒரே machine கேக்கற இடத்துல ஒரு block.
+plot Job 1 time | Job 2 time | A 0,6 2,6 2,2 0,2 | A 3,8 6,8 6,5 3,5 | L 0,0 2,2 3,3 3,5 | L 3,5 3,8 6,11 | D 6,11 finish
+C Walk to the far corner, avoid the blocks
+E Walk from the bottom to the far corner. Never cross a block, because one machine cannot do two jobs.
+T கீழ இருந்து மேல மூலைக்கு நடங்க. Block-ஐ தாண்டக்கூடாது, ஒரு machine ரெண்டு வேலை செய்ய முடியாது.
+cards How to read the walk | ↗️ Diagonal ; both jobs run together | ➡️ Horizontal ; only job 1 runs | ⬆️ Vertical ; only job 2 runs
+C Diagonal is the best walk
+E Diagonal means both are working. Horizontal means only job one, vertical means only job two. So take the most diagonal walk.
+T குறுக்கே போனா ரெண்டும் வேலை செய்யுது. நேரா போனா job 1 மட்டும், மேல போனா job 2 மட்டும். குறுக்கே அதிகமா போங்க.
+formula Total time = job 1 time + vertical moves | job 1 time ; its own work | vertical moves ; time job 1 is waiting
+C Count the waiting
+E The total time is the time of job one plus all the vertical moves, when job one is waiting.
+T மொத்த நேரம் = job 1 நேரம் + மேல போன நேரம். அது job 1 காத்திருந்த நேரம்.
+last ↗️ Go diagonal when you can | ⬛ Never cross a block
+C Go diagonal, avoid the blocks
+E Go diagonal when you can, and never cross a block.
+T முடிஞ்ச வரை குறுக்கே போ, block-ஐ மட்டும் தாண்டாத.

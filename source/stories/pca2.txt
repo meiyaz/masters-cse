@@ -1,0 +1,449 @@
+= pca:2:1
+story ☔ Umbrella rule | 🌂 | One fixed rule for all days | o
+C One rule for every day
+E Meera has a simple rule, always carry an umbrella. She does not check the news. Most days the rule is good enough.
+T Meera-க்கு ஒரே rule, எப்பவும் குடை எடு. News பார்க்க மாட்டா. பெரும்பாலும் சரியா இருக்கும்.
+word 📌 Static branch prediction | 📌 Decided before the program runs | 🚫 Does not learn while running
+C Guess fixed by the compiler
+E In static prediction the guess is fixed before running. It does not change with what happens.
+T Static-ல guess program ஓடறதுக்கு முன்னாடியே fix. ஓடும்போது மாறாது.
+cards Three simple ways | ✅ Always taken ; wrong about 34% | ↩️ Backward taken ; loops go back | 📊 Profile based ; use an earlier run
+C Taken, backward taken, profile
+E Always taken is wrong about one in three. Backward taken suits loops. Profile based uses an earlier run and is the best.
+T Always taken மூணுல ஒரு தடவ தப்பாகும். Backward taken loop-க்கு நல்லது. Profile, முன்னாடி run பண்ணத வச்சு, best.
+flow 🔁 | ▶️ Run once with sample data | 📊 Count each branch | 📌 Compiler marks taken or not | ⚡ Run with fewer stalls
+C Profile: learn from one run
+E Run once, count the branches, let the compiler mark them, and run again with fewer stalls.
+T ஒரு தடவ run, branch எண்ணு, compiler mark பண்ணும், அடுத்து stall கம்மி.
+cmp Static ; Fixed before running ; No extra hardware | Dynamic ; Learns while running ; Needs tables, more accurate
+C Static against dynamic
+E Static needs no hardware. Dynamic learns while running and is more accurate, but needs tables.
+T Static-க்கு hardware வேண்டாம். Dynamic ஓடும்போதே கத்துக்கும், துல்லியம், ஆனா table வேணும்.
+last ☔ One rule for all days | 📊 Profile makes the rule better
+C A good rule from the past
+E One rule for all days, and a profile makes that rule better.
+T எல்லா நாளுக்கும் ஒரே rule. Profile அந்த rule-ஐ நல்லதாக்கும்.
+
+= pca:2:2
+story 🍱 Meals box | 🥘 | Mother packs it, you just eat | o
+C Already packed for you
+E Amma packs rice, sambar and poriyal in one box, each in its own place. At lunch you just open it. No thinking.
+T அம்மா ஒரே box-ல சாதம், sambar, பொரியல் எல்லாம் அதது இடத்துல வச்சு குடுக்கறாங்க. Lunch-ல திறந்து சாப்பிட்டா போதும்.
+word 📦 VLIW: Very Long Instruction Word | 👩‍🍳 The compiler packs many operations | ⚙️ Hardware just runs the packet
+C The compiler packs, hardware runs
+E In VLIW, the compiler packs many independent operations in one long instruction. The hardware does not check anything.
+T VLIW-ல compiler பல independent operations-ஐ ஒரே நீளமான instruction-ல pack பண்ணும். Hardware check பண்ணாது.
+stack One packet, five slots | Memory 1 ; load or store | Memory 2 ; load or store | FP 1 ; add or multiply | FP 2 ; add or multiply | Integer ; add or branch
+C Five slots go together
+E A typical packet has two memory slots, two floating point slots and one integer slot. All five go together.
+T ஒரு packet-ல 2 memory, 2 floating point, 1 integer. அஞ்சும் ஒண்ணா போகும்.
+bars Cycles for each element of the loop | original:9 | unrolled:3.5 | VLIW:1.29! 9 cycles for 7
+C Only 1.29 cycles for each element
+E The same loop, unrolled seven times, runs in nine cycles. That is only one point two nine for each element.
+T அதே loop-ஐ 7 தடவ unroll பண்ணா 9 cycle-ல 7 element. ஒண்ணுக்கு 1.29 தான்.
+vs Good ; Simple, cool hardware ; Many operations at once | Limits ; Empty slots: about half wasted ; Bigger code ; Old binaries do not run on a wider one
+C Half the slots were empty
+E But here about half the slots were empty, the code is bigger, and a new wider machine needs a recompile.
+T ஆனா பாதி slot காலி, code பெருசு, புது machine-க்கு திரும்ப compile பண்ணனும்.
+last 🍱 Packed at home, eaten quickly | 📦 Compiler works, hardware rests
+C Compiler works, hardware rests
+E The compiler works hard so that the hardware can rest.
+T Compiler கஷ்டப்படும், hardware நிம்மதியா இருக்கும்.
+
+= pca:2:3
+story 🏭 T-shirt factory | 👕 | Three shirts at three steps | o
+C Different shirts at different steps
+E In a factory, one shirt is being cut, another stitched and a third packed, all in the same minute.
+T Factory-ல ஒரே நிமிஷத்துல ஒரு shirt வெட்டறாங்க, இன்னொண்ணு தைக்கறாங்க, மூணாவது pack ஆகுது.
+word 🧠 Advanced compiler support | 🔍 Find loop-carried dependence | 🏭 Software pipelining | 🛤️ Trace scheduling
+C What a clever compiler does
+E The compiler first checks if the turns of a loop depend on each other. Then it can mix work from different turns.
+T Loop-ஓட ஒரு turn இன்னொரு turn-ஐ நம்பி இருக்கானு compiler பார்க்கும். இல்லனா கலந்து வேலை செய்யலாம்.
+formula GCD test: does GCD(c, a) divide d − b? | X[2i+3] = X[2i] ; a = 2, b = 3, c = 2, d = 0 | GCD(2,2) = 2 ; does not divide −3 | result ; no dependence, run in parallel
+C The GCD test
+E Write to two i plus three, read from two i. One is odd, the other is even. They never meet, so no dependence.
+T 2i + 3-ல எழுதறோம், 2i-ல படிக்கறோம். ஒண்ணு odd, இன்னொண்ணு even. சந்திக்கவே சந்திக்காது!
+table Cycle ; Turn 1 ; Turn 2 ; Turn 3 / 1 ; Load ;  ;  / 2 ; Add ; Load ;  / 3 ; Store ; Add ; Load | 2,1 2,2 2,3 | Cycle 3 does store, add and load together
+C Software pipelining
+E In cycle three, turn one stores, turn two adds, and turn three loads. One small loop body now does all three.
+T Cycle 3-ல turn 1 store, turn 2 add, turn 3 load. ஒரே சின்ன loop மூணையும் செய்யும்.
+cmp Software pipelining ; Mixes turns of a loop ; Code stays small | Trace scheduling ; Follows the most used path ; Fix-up code for other paths
+C Trace scheduling follows the busy road
+E Trace scheduling picks the most used path through the branches and schedules it as one straight piece.
+T Trace scheduling அதிகம் use ஆகற path-ஐ எடுத்து ஒரே நேர் கோடா schedule பண்ணும்.
+last 🔍 Check the dependence first | 🏭 Then overlap the turns
+C Check, then overlap
+E First check the dependence, then overlap the turns.
+T முதல்ல dependence check, அப்புறம் turns-ஐ மேல மேல வை.
+
+= pca:2:4
+story 🎁 Two gifts ready | 🎁 | Decide at the door | o
+C Do both, keep one
+E Is it a boy or a girl? Instead of waiting for the news, Meera packs both gifts. At the door she gives the right one.
+T பையனா பொண்ணா தெரியல. காத்திருக்காம Meera ரெண்டு gift-உம் pack பண்றா. வாசல்ல சரியானத குடுப்பா.
+word 🏷️ Predicated instructions | 🏷️ Each instruction carries a condition | ✅ True: it works | 🚫 False: it does nothing
+C An instruction with a condition
+E A predicated instruction carries a condition. If it is true, it works. If false, it becomes nothing. So no branch is needed.
+T Instruction கூடவே ஒரு condition. True-னா வேலை செய்யும், false-னா ஒண்ணும் செய்யாது. Branch-ஏ தேவையில்ல.
+cmp With a branch ; BNEZ R1, L ; ADDU R2, R3, R0 ; L: ... | Without a branch ; CMOVZ R2, R3, R1 ; Move only if R1 = 0
+C if (A == 0) S = T;
+E Three lines with a branch become one line. Move R three to R two only if R one is zero.
+T Branch கூட மூணு line, ஒரே line ஆயிடுச்சு. R1 0-ஆ இருந்தா மட்டும் R3-ஐ R2-க்கு மாத்து.
+cards Speculation with help | ☠️ Poison bit ; hide a fault until used | 🧾 Sentinel ; check at the old place | 📍 ALAT ; did a store change my load?
+C Moving loads up safely
+E The compiler may move a load above a branch. Poison bits hide a false fault, and a table checks if a store changed it.
+T Compiler load-ஐ branch-க்கு மேல நகர்த்தலாம். Poison bit தப்பான fault-ஐ மறைக்கும், ALAT table store மாத்துச்சானு பார்க்கும்.
+vs Good ; Removes hard branches ; Gives longer straight code | Limits ; False ones still use a slot ; Best for short ifs only
+C Good only for short ifs
+E It is best for short ifs. For long ones, too many useless instructions run.
+T சின்ன if-க்கு நல்லது. பெருசுனா நிறைய வேஸ்ட் instruction ஓடும்.
+last 🎁 Pack both, give one | 🏷️ Condition travels with the instruction
+C Pack both, give one
+E Pack both, give one. The condition travels with the instruction.
+T ரெண்டையும் pack பண்ணு, ஒண்ணை குடு. Condition instruction கூடவே போகும்.
+
+= pca:2:5
+story 🗺️ Paper map or live map | 📍 | Plan before, or decide on the way | o
+C Plan before or decide on the way
+E One friend plans the full route on paper. Another follows the live map and changes the way when there is traffic.
+T ஒருத்தர் வீட்லயே paper map-ல plan. இன்னொருத்தர் live map பார்த்து traffic வந்தா வழி மாத்துவார்.
+word ⚔️ Hardware or software speculation | 📍 Hardware: decides while running | 🗺️ Software: compiler decides before
+C Two ways to speculate
+E Hardware speculation is the live map. Software speculation is the paper map made by the compiler.
+T Hardware speculation live map. Software speculation compiler போட்ட paper map.
+table Point ; Hardware ; Software / Addresses ; real, exact ; careful guess / Prediction ; learns, better ; fixed or profile / Exceptions ; precise ; needs poison bits / Old programs ; run faster ; recompile / Hardware ; big, hot ; simple | 0,1 1,1 2,1 3,1 4,2 | Hardware wins except in cost
+C Compare point by point
+E Hardware sees real addresses, learns the branches and keeps exceptions precise. Software wins only in simple, cool hardware.
+T Hardware நிஜமான address பார்க்கும், branch கத்துக்கும், exception துல்லியம். Software-க்கு simple hardware தான் plus.
+cmp Itanium (IA-64) ; Compiler makes bundles ; Predication, 128 registers ; Compiler carries the load | Pentium 4 and later ; Hardware reorders ; Runs old programs ; Won the market
+C Two case studies
+E Itanium trusted the compiler. The Intel x eighty six line trusted the hardware, ran old programs, and won the market.
+T Itanium compiler-ஐ நம்புச்சு. x86 hardware-ஐ நம்புச்சு, பழைய program ஓடுச்சு, market-ல ஜெயிச்சுது.
+last 📍 Live map wins on the busy road | 🗺️ Paper map is cheap and simple
+C Live map or paper map
+E On a busy road the live map wins. The paper map is cheap and simple.
+T Traffic ரோடுல live map ஜெயிக்கும். Paper map மலிவு, simple.
+
+= pca:3:0
+story 📋 Shared notice board | 📝 | Everyone has an old copy | x
+C My copy is old
+E Three friends copied the exam timetable. Later Arun changed his copy. Meera and Kavin still read the old one.
+T மூணு பேரும் timetable copy எடுத்தாங்க. அப்புறம் Arun அவன் copy-ய மாத்திட்டான். Meera, Kavin இன்னும் பழசையே பார்க்கறாங்க.
+word 🧠 Cache coherence | 🖥️ Each processor has its own cache | 📝 Old copies must not be used
+C All copies must agree
+E Each processor keeps a copy in its cache. When one writes, the other copies become old. Coherence fixes this.
+T ஒவ்வொரு processor-உம் cache-ல copy வச்சிருக்கும். ஒண்ணு எழுதினா மத்தது பழசு. அத சரி பண்றது coherence.
+cmp UMA (symmetric) ; One shared memory ; Same time for all ; Few processors | NUMA (distributed) ; Memory near each processor ; Near is fast, far is slow ; Many processors
+C Shared memory: together or spread
+E In symmetric, one memory is equally far from all. In distributed, each processor has its own near memory.
+T Symmetric-ல ஒரே memory, எல்லாருக்கும் ஒரே தூரம். Distributed-ல ஒவ்வொருத்தருக்கும் பக்கத்துல ஒரு memory.
+talk 🖥️ P1 | 🖥️ P2 | > I want to write X | > Bus: invalidate X! | < My copy of X is now invalid | < Later I read X: miss | > Here is the new value
+C Snooping: everyone listens to the bus
+E In snooping, everyone listens to the bus. Before writing, P one shouts, throw away your copy.
+T Snooping-ல எல்லாரும் bus-ஐ கேட்டுட்டே இருப்பாங்க. எழுதறதுக்கு முன்னாடி P1 கத்தும்: உங்க copy-ய தூக்கி போடுங்க!
+cards MSI states of a block | ✍️ Modified ; only I have it, changed | 👥 Shared ; many can read | ❌ Invalid ; do not use
+C Modified, Shared, Invalid
+E Each block is in one of three states. Modified, shared or invalid. Draw this state diagram in the exam.
+T ஒவ்வொரு block-உம் மூணுல ஒரு state. Modified, Shared, Invalid. இந்த diagram exam-ல வரைங்க.
+cmp Snooping ; Shout to everyone ; Good for a few | Directory ; Keep a list of who has it ; Good for many
+C Directory: a list in place of shouting
+E With many processors, shouting is too noisy. So a directory keeps a list of who has a copy, and informs only them.
+T நிறைய processor இருந்தா கத்தினா இரைச்சல். அதனால directory யார் கிட்ட copy இருக்குனு list வச்சு அவங்களுக்கு மட்டும் சொல்லும்.
+last 📢 Few people: shout (snooping) | 📒 Many people: keep a list (directory)
+C Shout for few, list for many
+E Few people, shout. Many people, keep a list.
+T கொஞ்ச பேர்னா கத்து. நிறைய பேர்னா list வை.
+
+= pca:3:1
+story 📓 One notebook, two writers | 📓 | It keeps moving between them | x
+C The notebook keeps moving
+E Arun writes in page one and Meera in page two of the same notebook. They do not share a page, but the notebook keeps moving.
+T ஒரே notebook-ல Arun page 1, Meera page 2 எழுதறாங்க. ஒரே page இல்ல, ஆனா notebook மாறி மாறி போயிட்டே இருக்கு.
+word 🐌 Coherence misses | 3️⃣ Usual misses: compulsory, capacity, conflict | 4️⃣ New one: coherence
+C A fourth kind of miss
+E In a single processor there are three kinds of misses. Many processors add a fourth, the coherence miss.
+T ஒரே processor-ல மூணு விதமான miss. நிறைய processor வந்தா நாலாவது, coherence miss.
+cmp True sharing ; Both use the same word ; Real communication ; Cannot avoid | False sharing ; Different words, same block ; Useless traffic ; Can be avoided
+C True and false sharing
+E If both use the same word, it is true sharing. If they use different words in the same block, it is false sharing.
+T ரெண்டு பேரும் ஒரே word-ஐ use பண்ணா true sharing. வேற வேற word, ஆனா ஒரே block-னா false sharing.
+table Time ; P1 ; P2 ; Miss / 1 ; write x1 ;  ; true / 2 ;  ; read x2 ; false / 3 ; write x1 ;  ; false / 4 ;  ; write x2 ; false / 5 ; read x2 ;  ; true | 1,3 2,3 3,3 0,3 4,3 | x1 and x2 are in the same block
+C A classic example
+E X one and x two sit in one block. Three of the five misses are false. Nobody needed that data.
+T x1, x2 ஒரே block-ல இருக்கு. 5-ல 3 miss பொய்யானது. அந்த data யாருக்கும் தேவையே இல்ல.
+cards What changes the misses | 📏 Bigger block ; more false sharing | 💾 Bigger cache ; fewer capacity misses only | 👥 More processors ; more coherence misses
+C Block size matters
+E Bigger blocks increase false sharing. A bigger cache does not remove coherence misses. More processors increase them.
+T Block பெருசானா false sharing கூடும். Cache பெருசானாலும் coherence miss போகாது. Processor கூடினா இன்னும் கூடும்.
+last 📓 Give each writer a notebook | 📏 Pad data into separate blocks
+C Give each one a separate notebook
+E The cure is simple. Give each processor its own block by adding padding.
+T தீர்வு simple. Padding சேர்த்து ஒவ்வொரு processor-க்கும் தனி block குடு.
+
+= pca:3:2
+story 🚿 One bathroom | 🔑 | Check and lock in one move | x
+C Two people see it free
+E Arun sees the bathroom is free. Meera also sees it free. Both go in at the same time. Looking and locking must be one action.
+T Bathroom காலினு Arun பார்க்கறான், Meera-வும் பார்க்கறா. ரெண்டு பேரும் ஒண்ணா போறாங்க! பார்க்கறதும் பூட்டறதும் ஒரே வேலையா இருக்கணும்.
+word 🔐 Synchronisation | ⚛️ Atomic: read and write in one step | 🔑 0 = free, 1 = locked
+C One step that nobody can break
+E We need an atomic instruction. It reads and writes in one step, and nobody can come in between.
+T Atomic instruction வேணும். படிக்கறதும் எழுதறதும் ஒரே step, நடுவுல யாரும் வர முடியாது.
+talk 🖥️ P1 | 🔐 Lock | > Exchange 1 with the lock | < You got 0: it was free, enter | > Work inside | > Write 0: unlock
+C Atomic exchange makes a lock
+E Put one in, and see what comes out. If zero comes, it was free and it is yours. If one comes, someone is inside.
+T 1-ஐ உள்ள போடு, என்ன வெளிய வருதுனு பாரு. 0 வந்தா உங்களோடது. 1 வந்தா உள்ள யாரோ இருக்காங்க.
+cmp LL ; Load linked ; Read and remember the address | SC ; Store conditional ; Writes only if nobody touched it
+C Load linked, store conditional
+E Another way uses two instructions. Load linked reads. Store conditional writes only if nobody changed it in between.
+T இன்னொரு வழி ரெண்டு instruction. LL படிக்கும். SC நடுவுல யாரும் மாத்தலனா மட்டும் எழுதும்.
+cards Better ways to wait | 👀 Spin on own cache ; read first, then try | ⏳ Back off ; wait longer each time | 🎟️ Queue lock ; take a token | 🚧 Barrier ; wait till all arrive
+C Spin, back off, queue, barrier
+E Do not hit the bus again and again. Watch your own cached copy, back off, or take a token. A barrier waits for all.
+T Bus-ஐ திரும்ப திரும்ப தட்டாத. உன் cache copy-ய பாரு, கொஞ்சம் காத்திரு, இல்ல token எடு. Barrier எல்லாரும் வர்ற வரைக்கும் நிக்கும்.
+last 🔑 Check and lock in one move | 🚧 Barrier: all arrive, then all go
+C Check and lock together
+E Check and lock in one move, and at a barrier everyone waits for the last one.
+T பார்த்து பூட்டறது ஒரே அசைவு. Barrier-ல கடைசி ஆளுக்கு எல்லாரும் காத்திருப்பாங்க.
+
+= pca:3:3
+story 💌 Two messages cross | 💬 | Who saw what first? | x
+C What did the other one see first?
+E Arun posts, I am going, and looks if Meera posted. Meera does the same. Can both miss each other's post?
+T Arun, நான் போறேன்னு post போட்டுட்டு Meera போட்டாளானு பார்க்கறான். Meera-வும் அதே. ரெண்டு பேரும் ஒருத்தர் post-ஐ ஒருத்தர் பார்க்காம போகலாமா?
+word 📜 Memory consistency | 🕒 In what order do others see my writes? | 📜 The model is the promise
+C When will others see my write?
+E Coherence is about one location. Consistency is about the order in which others see all my writes.
+T Coherence ஒரே location பத்தி. Consistency, என் writes-ஐ மத்தவங்க எந்த order-ல பார்க்கறாங்க பத்தி.
+cmp P1 ; A = 1 ; if (B == 0) enter | P2 ; B = 1 ; if (A == 0) enter
+C Can both enter?
+E We think only one can enter. But if the writes are still waiting in a buffer, both may read zero, and both enter!
+T ஒருத்தர் தான் போக முடியும்னு நினைப்போம். ஆனா write buffer-ல காத்திருந்தா ரெண்டு பேரும் 0 படிச்சு உள்ள போயிடுவாங்க!
+word 🧵 Sequential consistency | 🧵 As if all ran in one single line | 🐢 Easy to think, but slow
+C Sequential consistency: one single line
+E Sequential consistency means it looks as if all operations ran in one line, keeping each program's order. It is simple but slow.
+T எல்லா operation-உம் ஒரே வரிசையில நடந்த மாதிரி தெரியணும். புரிய சுலபம், ஆனா மெதுவு.
+cards Relaxed models | 📤 TSO ; reads may pass earlier writes | ✍️ PSO ; writes may pass writes | 🔓 Weak, release ; order only at sync points
+C Relax the order to go faster
+E Relaxed models allow some reordering. TSO lets a read pass an earlier write. Release consistency keeps order only at locks.
+T Relaxed-ல order கொஞ்சம் மாறலாம். TSO-ல read, முந்தின write-ஐ தாண்டலாம். Release-ல lock இருக்க இடத்துல மட்டும் order.
+last 🚧 Use locks or fences | 📜 Then it behaves in order
+C Use a fence when order matters
+E When the order matters, use a lock or a fence. Then even a relaxed machine behaves properly.
+T Order முக்கியம்னா lock இல்ல fence போடு. அப்போ relaxed machine-உம் ஒழுங்கா நடக்கும்.
+
+= pca:3:4
+story 👩‍🍳 One cook, two dishes | 🍲 | Never stand idle | o
+C While one boils, cut for the other
+E While the rice boils, the cook cuts vegetables for the second dish. One cook, two dishes, no idle time.
+T சாதம் வேகும்போது cook அடுத்த dish-க்கு காய் வெட்டறார். ஒரே cook, ரெண்டு dish, சும்மா நேரமே இல்ல.
+word 🧵 Multithreading | 🧵 Many threads share one processor | ⏳ When one waits, another runs
+C Fill the waiting time
+E When one thread waits for memory, another thread uses the processor.
+T ஒரு thread memory-க்கு காத்திருக்கும்போது இன்னொரு thread processor-ஐ use பண்ணும்.
+cards Three kinds | ⏱️ Fine-grained ; switch every cycle | ⏳ Coarse-grained ; switch only on a long wait | 🔀 SMT ; many threads in the same cycle
+C Fine, coarse and SMT
+E Fine grained switches every cycle. Coarse switches only on a long wait. SMT runs many threads in the same cycle.
+T Fine ஒவ்வொரு cycle-உம் மாறும். Coarse நீண்ட காத்திருப்புக்கு மட்டும். SMT ஒரே cycle-ல பல thread.
+table Cycle ; Slot 1 ; Slot 2 ; Slot 3 ; Slot 4 / 1 ; A ; A ; B ; B / 2 ; A ; B ; B ; B / 3 ; A ; A ; A ; B | 0,3 0,4 1,2 1,3 1,4 2,4 | SMT: thread B fills the empty slots
+C SMT fills the empty slots
+E Thread A cannot fill all four slots. In SMT, thread B fills the empty ones in the same cycle.
+T Thread A-ஆல 4 slot-ஐயும் நிரப்ப முடியாது. SMT-ல அதே cycle-ல B மிச்சத்த நிரப்பும்.
+cmp SMT ; One core, many threads ; Little extra hardware ; Threads share everything | CMP (multicore) ; Many cores on one chip ; More area ; Each has its own core
+C SMT against CMP
+E SMT shares one core between threads and costs little. CMP puts many full cores on one chip.
+T SMT ஒரே core-ஐ பங்கு போடும், செலவு கம்மி. CMP ஒரே chip-ல பல முழு core.
+last 👩‍🍳 SMT: one cook, two dishes | 👩‍🍳👩‍🍳 CMP: two cooks
+C One cook or two cooks
+E SMT is one cook with two dishes. CMP is two cooks.
+T SMT ஒரே cook ரெண்டு dish. CMP ரெண்டு cook.
+
+= pca:3:5
+story 🏠 Sharing a flat | 🧊 | One fridge, separate rooms | o
+C What to share, what to keep separate
+E Friends share a flat. Kitchen and fridge are common, but each has a separate room. Decide well, or they will fight.
+T நண்பர்கள் ஒரே flat-ல. Kitchen, fridge பொது, room தனி. சரியா முடிவு பண்ணலனா சண்டை வரும்.
+word 🛠️ Design issues | 🤝 What do threads and cores share? | ⚖️ How do we keep it fair?
+C Share or separate?
+E In SMT and multicore the main question is the same. What to share, and how to keep it fair.
+T SMT-லயும் multicore-லயும் கேள்வி ஒண்ணு தான். எத share பண்ணலாம், எப்படி நியாயமா வைக்கலாம்.
+cards Issues in SMT | 📥 Fetch policy ; ICOUNT helps the light thread | 📦 Big register file ; for all threads | 🧮 Shared cache ; threads may push each other out
+C SMT: whom to fetch next?
+E Which thread should we fetch next? ICOUNT picks the thread with the fewest waiting instructions, so nobody blocks the others.
+T அடுத்து எந்த thread? ICOUNT கம்மியா waiting இருக்கறத எடுக்கும், யாரும் மத்தவங்கள block பண்ண மாட்டாங்க.
+cards Issues in multicore | 🧠 Cache ; private L1, shared last level | 🔗 Connection ; bus, ring or mesh | 📚 Memory bandwidth ; all cores want it | 🔥 Power ; many cores, one chip
+C Multicore: cache, connection, power
+E For multicore, decide the caches, how the cores are connected, the memory bandwidth, and the power.
+T Multicore-ல cache, core எப்படி இணையும், memory bandwidth, power எல்லாம் முடிவு பண்ணனும்.
+cmp IBM Power5 ; 2 cores ; SMT, 2 threads each ; Strong single thread | Sun Niagara (T1) ; 8 simple cores ; 4 threads each, fine-grained ; Great for web servers
+C Two styles of multicore
+E Power five has two strong cores with SMT. Niagara has eight simple cores with four threads each, good for servers.
+T Power5-ல 2 பலமான core, SMT. Niagara-ல 8 simple core, ஒவ்வொண்ணுலயும் 4 thread, server-க்கு நல்லது.
+last 💪 Few strong cores: one big job | 🐜 Many small cores: many small jobs
+C Few strong or many small
+E Few strong cores for one big job. Many small cores for many small jobs.
+T ஒரு பெரிய வேலைக்கு கொஞ்சம் பலமான core. நிறைய சின்ன வேலைக்கு நிறைய சின்ன core.
+
+= pca:4:0
+story 📚 Books on the table | 📖 | Library is far away | x
+C Keep the needed books near
+E You keep a few books on the table. If the book is there, you read at once. If not, you walk to the library, and that takes long.
+T Table-ல கொஞ்சம் book வச்சிருக்கோம். இருந்தா உடனே படிக்கலாம். இல்லனா library-க்கு நடக்கணும், நேரம் ஆகும்.
+word ⚡ Cache performance | 🎯 Hit: found on the table | 🐌 Miss: walk to the library
+C Hit is quick, miss is costly
+E A cache is that table. A hit is quick. A miss goes to the slow memory.
+T Cache தான் அந்த table. Hit-னா வேகம். Miss-னா மெதுவான memory-க்கு போகணும்.
+formula AMAT = 1 + 0.05 × 100 = 6 cycles | 1 ; hit time | 0.05 ; miss rate | 100 ; miss penalty
+C Average memory access time
+E Hit time one, miss rate five percent, penalty hundred. The average is six cycles. So only five misses in hundred make it six times slower!
+T Hit 1, miss rate 5%, penalty 100. Average 6 cycle. 100-ல 5 miss தான், ஆனா 6 மடங்கு மெதுவு!
+formula With L2: 1 + 0.04 × (10 + 0.5 × 200) = 5.4 | 10 ; L2 hit time | 0.5 ; L2 local miss rate | 200 ; main memory
+C A second level helps
+E Add a second level cache. Even with memory at two hundred cycles, the average is only five point four.
+T L2 cache சேர்த்தா, memory 200 cycle ஆனாலும் average 5.4 தான்.
+cards Reduce the miss rate (3 Cs) | 1️⃣ Compulsory ; bigger blocks | 📏 Capacity ; bigger cache | 🥊 Conflict ; more ways
+C Compulsory, capacity, conflict
+E Bigger blocks cut first time misses. A bigger cache cuts capacity misses. More ways cut conflicts.
+T Block பெருசானா முதல் தடவ miss குறையும். Cache பெருசானா capacity. Associativity கூடினா conflict.
+cards Reduce the miss penalty | 🪜 Second level ; an L2 cache | 📖 Critical word first ; send what is needed | ✍️ Write buffer ; reads go first
+C Make each miss cheaper
+E Use a second level, send the needed word first, and let reads go before writes.
+T L2 வை, தேவையான word-ஐ முதல்ல அனுப்பு, read-ஐ write-க்கு முன்னாடி விடு.
+last 🎯 Miss less often | 🪜 Pay less for each miss
+C Miss less, pay less
+E Two aims. Miss less often, and pay less for each miss.
+T ரெண்டே குறிக்கோள். Miss கம்மி ஆகணும், ஒவ்வொரு miss-உம் மலிவா இருக்கணும்.
+
+= pca:4:1
+story 👛 Small purse | 🪙 | Find the coin quickly | o
+C A small purse is quicker
+E In a big bag you search long for a coin. In a small purse you find it at once. That is why the first cache is small.
+T பெரிய bag-ல ஒரு coin தேட நேரம் ஆகும். சின்ன purse-ல உடனே கிடைக்கும். அதனால தான் L1 cache சின்னது.
+word ⚡ Reduce the hit time | ⚡ Every access pays the hit time | 📏 So L1 must be small and simple
+C Every access pays the hit time
+E Hit time is paid on every access, so it must be tiny. Keep the first level small and simple.
+T ஒவ்வொரு access-க்கும் hit time உண்டு, அதனால அது ரொம்ப சின்னதா இருக்கணும். L1 சின்னதா, simple-ஆ வை.
+cards Four ways | 📏 Small and simple ; fast circuit | 🗺️ No translation wait ; index with the page offset | 🔮 Way prediction ; guess the way | 🧾 Trace cache ; store decoded order
+C Four techniques
+E Small and simple cache, avoid the address translation, predict the way, and trace cache.
+T சின்ன simple cache, address translation காத்திருக்காம, way prediction, trace cache.
+flow 🔎 | 📍 Page offset does not change | 🧮 Use it to index the cache now | 🗺️ Translate the page number together | ✅ Compare the tag at the end
+C Do two things at the same time
+E The page offset is the same in both addresses. So index the cache with it, while the TLB translates the rest.
+T Page offset மாறாது. அத வச்சு cache-ஐ index பண்ணு, அதே நேரம் TLB மீதிய translate பண்ணும்.
+formula Cache size ≤ page size × associativity | 4 KB × 8 ways ; a 32 KB L1 cache | why ; the index must fit in the offset
+C Why L1 is 32 KB with 8 ways
+E Four kilobyte pages and eight ways give thirty two kilobytes. That is why many L one caches have this size.
+T 4 KB page × 8 way = 32 KB. பல L1 cache இந்த size-ல இருக்க காரணம் இது தான்.
+last 👛 Small purse, quick hand | 🔮 Guess the pocket
+C Small purse, quick hand
+E Small purse, quick hand, and guess the right pocket.
+T சின்ன purse, வேகமான கை, சரியான pocket-ஐ guess பண்ணு.
+
+= pca:4:2
+story 🧃 Bottles from the store | 🧃 | One bottle each trip | x
+C One bottle in each trip
+E The store is far. If one person brings one bottle at a time, four bottles need four trips. Four people bring four in one trip.
+T கடை தூரம். ஒருத்தர் ஒவ்வொரு bottle-ஆ கொண்டு வந்தா 4 trip. 4 பேர் போனா ஒரே trip.
+word 🧠 Main memory performance | ⏱️ Latency: how long for the first word | 🚚 Bandwidth: how many words together
+C Latency and bandwidth
+E Memory has two measures. Latency is the wait for the first word. Bandwidth is how much comes together.
+T Memory-க்கு ரெண்டு அளவு. Latency: முதல் word-க்கு காத்திருப்பு. Bandwidth: ஒண்ணா எவ்வளவு வரும்.
+bars Cycles to bring a block of 4 words | one word wide:256 | 4 banks:76 | 4 words wide:64! costly wires
+C 256, 76 or 64 cycles
+E One word at a time takes two hundred and fifty six cycles. Four interleaved banks take seventy six. A wide memory takes sixty four but costs more.
+T ஒவ்வொரு word-ஆ 256 cycle. 4 bank interleaved 76. அகலமான memory 64, ஆனா செலவு அதிகம்.
+formula Interleaved: 4 + 56 + 4 × 4 = 76 | 4 ; send the address once | 56 ; all banks work together | 4 × 4 ; send four words one by one
+C Why interleaving is clever
+E Send the address once. All four banks work at the same time. Then the words come one after another.
+T Address ஒரு தடவ. 4 bank-உம் ஒண்ணா வேலை செய்யும். அப்புறம் word ஒண்ணு ஒண்ணா வரும்.
+cards Memory technology | ⚡ SRAM ; fast, costly, for cache | 🧠 DRAM ; dense, needs refresh | 🔄 SDRAM, DDR ; clocked, both edges | 💾 Flash ; stays without power
+C SRAM, DRAM, DDR, flash
+E SRAM is fast and costly, for cache. DRAM is dense and needs refresh. DDR sends on both clock edges.
+T SRAM வேகம், விலை அதிகம், cache-க்கு. DRAM-க்கு refresh வேணும். DDR clock-ஓட ரெண்டு பக்கமும் அனுப்பும்.
+last 👥 Send four people together | 🧠 Banks give bandwidth cheaply
+C Four people, one trip
+E Send four people in one trip. Interleaved banks give bandwidth at a low cost.
+T ஒரே trip-ல 4 பேர அனுப்பு. Interleaved bank கம்மி செலவுல bandwidth குடுக்கும்.
+
+= pca:4:3
+story 💿 Finding a song on a record | 🎵 | Move the needle, wait, play | o
+C Move, wait, then play
+E On an old record player, you move the needle to the right ring, wait for the song to come around, and then it plays.
+T பழைய record player-ல ஊசிய சரியான வளையத்துக்கு நகர்த்தி, பாட்டு சுத்தி வர்ற வரைக்கும் காத்திருந்து, அப்புறம் கேப்போம்.
+word 💽 Magnetic disk | ↔️ Seek: move the arm | 🔄 Rotation: wait for the sector | 📤 Transfer: read it
+C Seek, rotate, transfer
+E A hard disk works the same way. Seek, rotational delay, and transfer.
+T Hard disk-உம் அதே மாதிரி. Seek, rotation, transfer.
+bars Time to read one 512 byte sector (ms) | seek:5! moving the arm | rotation:3 | controller:0.1 | transfer:0.005
+C About 8.1 ms, mostly movement
+E Seek five, rotation three, and the transfer is almost nothing. The total is eight point one milliseconds. Movement is the enemy.
+T Seek 5, rotation 3, transfer கிட்டத்தட்ட 0. மொத்தம் 8.1 ms. நகர்றது தான் எதிரி.
+formula Rotation = 0.5 / (10000 / 60) = 3 ms | 0.5 ; half a turn on average | 10000 RPM ; turns in a minute
+C How to find the rotation time
+E On average we wait half a turn. At ten thousand turns a minute, that is three milliseconds.
+T சராசரியா பாதி சுத்து காத்திருப்போம். 10000 RPM-ல அது 3 ms.
+cards Other devices | 💾 Flash, SSD ; no moving part, fast | 💿 Optical ; CD, DVD, sharing | 📼 Tape ; cheap, for backup
+C Flash, optical and tape
+E Flash has no moving part, so it is fast. Optical disks are for sharing. Tape is cheap and good for backup.
+T Flash-ல நகர்ற பாகம் இல்ல, வேகம். Optical share பண்ண. Tape மலிவு, backup-க்கு.
+last 💿 Moving parts take the time | 💾 SSD: nothing moves
+C Movement takes the time
+E In a disk, movement takes the time. In an SSD nothing moves.
+T Disk-ல நகர்றதுக்கு தான் நேரம். SSD-ல எதுவும் நகராது.
+
+= pca:4:4
+story 📒 Notes in two places | 📒 | One copy got wet | x
+C One copy is not safe
+E Meera keeps her notes in one book, and it falls in water. Kavin keeps a second copy at home. Who can sleep peacefully?
+T Meera notes ஒரே book-ல, தண்ணில விழுந்துடுச்சு. Kavin வீட்ல இன்னொரு copy வச்சிருக்கான். யாருக்கு நிம்மதி?
+word 🗄️ RAID: redundant disks | 💽 Many disks work as one | 🛟 Extra copy or parity saves the data
+C Many disks, safe data
+E RAID joins many disks. Work is shared for speed, and an extra copy or parity saves the data.
+T RAID பல disk-ஐ சேர்க்கும். வேகத்துக்கு வேலைய பங்கு போடும், extra copy இல்ல parity data-வ காப்பாத்தும்.
+cards RAID levels | 0️⃣ RAID 0 ; striping, no safety | 1️⃣ RAID 1 ; mirror, full copy | 5️⃣ RAID 5 ; parity spread on all disks | 6️⃣ RAID 6 ; survives two failures
+C RAID 0, 1, 5 and 6
+E Zero is only speed. One is a full copy. Five spreads parity over all disks. Six survives two failures.
+T 0 வேகம் மட்டும். 1 முழு copy. 5 parity எல்லா disk-லயும். 6 ரெண்டு disk போனாலும் தாங்கும்.
+table Disk 1 ; Disk 2 ; Disk 3 ; Parity / 1 ; 0 ; 1 ; 0 / 1 ; lost ; 1 ; 0 | 0,3 1,1 | 1 XOR 1 XOR 0 = 0, the lost bit
+C Parity brings back a lost disk
+E Parity is the XOR of the bits. If disk two is lost, XOR the others and you get zero, the lost bit.
+T Parity-னா bits-ஓட XOR. Disk 2 போச்சுனா மீதிய XOR பண்ணு, தொலைஞ்ச 0 வந்துடும்.
+formula Availability = MTTF / (MTTF + MTTR) | MTTF ; time until it fails | MTTR ; time to repair | 0.999976 ; for 10⁶ h and 24 h
+C Reliability and availability
+E Reliability is how long it runs without failing. Availability is how much of the time it is ready.
+T Reliability: எவ்வளவு நேரம் fail ஆகாம ஓடும். Availability: எவ்வளவு நேரம் தயாரா இருக்கும்.
+cmp Synchronous bus ; Has a clock ; Fast and short ; Processor to memory | Asynchronous bus ; Uses handshake ; Longer, mixed devices ; I/O
+C Two kinds of buses
+E A synchronous bus uses a clock, short and fast. An asynchronous bus uses a handshake and suits many devices.
+T Synchronous bus-ல clock, சின்னது, வேகம். Asynchronous-ல handshake, பல device-க்கு.
+last 📒 Keep a second copy | ✖️ Or parity to rebuild it
+C A copy or parity
+E Keep a second copy, or enough parity to rebuild it.
+T இன்னொரு copy வை, இல்ல திரும்ப உருவாக்க parity வை.
+
+= pca:4:5
+story 💈 One barber | 💇 | The shop is 80% busy | x
+C Busy barber, long wait
+E A haircut takes twenty minutes and the barber is busy eighty percent of the time. How long will you wait? Much more than twenty!
+T முடி வெட்ட 20 நிமிஷம், barber 80% நேரம் busy. எவ்வளவு காத்திருப்பீங்க? 20-ஐ விட ரொம்ப அதிகம்!
+word 📊 I/O performance | 🚚 Throughput: requests in a second | ⏱️ Response time: wait + service
+C Throughput and response time
+E Two measures. Throughput is how many requests in a second. Response time is waiting plus service.
+T ரெண்டு அளவு. Throughput: ஒரு second-ல எத்தனை request. Response time: காத்திருப்பு + service.
+formula ρ = 40 × 0.02 = 0.8 | 40 ; requests in a second | 0.02 s ; service time, 20 ms | 0.8 ; the disk is 80% busy
+C First find how busy it is
+E Forty requests a second, each twenty milliseconds. So the disk is eighty percent busy.
+T Second-க்கு 40 request, ஒவ்வொண்ணும் 20 ms. Disk 80% busy.
+formula Wait = 20 × 0.8 / 0.2 = 80 ms | 80 ms ; time in the queue | + 20 ms ; service | = 100 ms ; response time
+C Response time is 100 ms
+E The waiting alone is eighty milliseconds. With the service it is hundred. Five times the real work!
+T காத்திருப்பு மட்டும் 80 ms. Service சேர்ந்தா 100. நிஜ வேலையோட 5 மடங்கு!
+flow 🛠️ | 📋 List the devices and buses | 💰 Cost of each | 🔍 Find the slowest part | ⚖️ Balance and check again
+C Design: find the bottleneck
+E To design an I/O system, list the parts, find which one is the slowest, and balance around it.
+T I/O system design பண்ண, parts-ஐ list பண்ணு, எது மெதுவோ அத கண்டுபிடி, அத சுத்தி balance பண்ணு.
+last 💈 Busy server, long queue | 🔍 The slowest part decides
+C The slowest part decides
+E A busy server means a long queue, and the slowest part decides the whole system.
+T Busy server-னா நீண்ட வரிசை. மெதுவான பகுதி தான் முழு system-ஐயும் முடிவு பண்ணும்.

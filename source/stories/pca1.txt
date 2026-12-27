@@ -1,0 +1,341 @@
+= pca:0:0
+story 🏍️ Bike showroom | 🏍️ | Speed, mileage or price? | o
+C What do you want from the machine?
+E Arun wants speed, Meera wants mileage, Kavin wants low price. The same company must design different bikes for each.
+T Arun-க்கு speed, Meera-க்கு mileage, Kavin-க்கு விலை கம்மி. ஒரே company ஒவ்வொருத்தருக்கும் வேற வேற bike design பண்ணனும்.
+word 🖥️ Computer design | 🎯 Best performance | 💰 Within cost, power and reliability
+C Fast, but within limits
+E Computer design is the same. Give the best performance, but within cost, power and reliability.
+T Computer design-உம் அப்படி தான். Speed வேணும், ஆனா cost, power, நம்பகத்தன்மை எல்லாம் limit-க்குள்ள.
+cards Classes of computers | 📱 Mobile ; cost, battery | 🖥️ Desktop ; price and performance | 🗄️ Server ; never stop, big load | 🔌 Embedded ; low price, one job
+C Each class wants something else
+E A phone cares for battery. A desktop for price and speed. A server must never stop. An embedded chip must be cheap.
+T Phone-க்கு battery. Desktop-க்கு விலை, speed. Server நிக்கவே கூடாது. Embedded chip மலிவா இருக்கணும்.
+stack Architecture has three parts | Instruction set (ISA) ; what the programmer sees | Organisation ; pipeline, cache, buses | Hardware ; logic, chip, cooling
+C ISA, organisation, hardware
+E Architecture has three parts. The instruction set, the organisation inside, and the actual hardware.
+T Architecture-ல மூணு பகுதி. Instruction set, உள்ள இருக்க organisation, நிஜமான hardware.
+formula Power ∝ ½ × C × V² × f | V ; voltage, counts twice (squared) | f ; clock frequency | C ; capacitive load
+C Lower voltage saves the most
+E Power depends on the square of the voltage. So a small cut in voltage saves a lot. That is why we moved to many cores.
+T Power voltage-ஓட square-ஐ பொறுத்தது. Voltage கொஞ்சம் குறைச்சாலே நிறைய மிச்சம். அதனால தான் multicore வந்துச்சு.
+last 🎯 Know who will use it | ⚡ Power is the wall today
+C Design for the user, watch the power
+E First know who will use it, then design. And always watch the power.
+T யாருக்காகனு முதல்ல தெரிஞ்சுக்கோ, அப்புறம் design. Power-ஐ எப்பவும் கவனி.
+
+= pca:0:1
+story 🏃 Who runs faster? | ⏱️ | Only the clock tells the truth | o
+C Trust only the stopwatch
+E One runner has long legs. Another moves his legs very fast. Who is faster? Only the stopwatch can tell.
+T ஒருத்தருக்கு நீளமான கால். இன்னொருத்தர் காலை வேகமா அசைப்பார். யார் வேகம்? Stopwatch மட்டும் தான் சொல்லும்.
+word ⏱️ Performance | ⏱️ Execution time is the only true measure | 📈 Performance = 1 / time
+C Less time is more performance
+E Performance is one divided by execution time. MHz or MIPS alone can cheat you.
+T Performance-னா 1 / execution time. MHz, MIPS மட்டும் பார்த்தா ஏமாந்துடுவோம்.
+formula CPU time = IC × CPI × clock cycle | IC ; how many instructions | CPI ; cycles for each one | cycle ; length of one tick
+C The iron law of performance
+E Time is the number of instructions, times cycles per instruction, times the length of a cycle. All three matter.
+T நேரம் = எத்தனை instruction × ஒவ்வொண்ணுக்கும் எத்தனை cycle × ஒரு cycle எவ்வளவு நேரம். மூணும் முக்கியம்.
+formula 10⁹ × 2 × 0.5 ns = 1 second | 10⁹ ; instructions | 2 ; CPI | 0.5 ns ; a 2 GHz clock
+C A small calculation
+E Hundred crore instructions, two cycles each, at two gigahertz. The time is exactly one second.
+T 100 கோடி instruction, ஒவ்வொண்ணுக்கும் 2 cycle, 2 GHz clock. சரியா 1 second.
+formula Geometric mean = (2 × 8 × 4)^(1/3) = 4 | 2, 8, 4 ; SPEC ratios of three programs | 1/3 ; cube root, because three
+C Use the geometric mean for ratios
+E For benchmark ratios, multiply them and take the root. Two, eight and four give a geometric mean of four.
+T Benchmark ratio-க்கு பெருக்கி root எடுங்க. 2, 8, 4-க்கு geometric mean 4.
+last ⏱️ Time is the truth | ✖️ IC × CPI × cycle
+C Time is the truth
+E Remember. Time is the truth, and time is I C, C P I and the clock together.
+T ஞாபகம் வைங்க. நேரம் தான் உண்மை. IC × CPI × clock cycle.
+
+= pca:0:2
+story 🚕 Trip with a boat ride | ⛴️ | A faster car cannot help the boat | x
+C One slow part spoils the trip
+E The trip is forty minutes by car and sixty minutes by boat. You buy a car ten times faster. But the boat still takes sixty minutes.
+T பயணம் car-ல 40 நிமிஷம், படகுல 60. 10 மடங்கு வேகமான car வாங்கினீங்க. ஆனா படகு இன்னும் 60 நிமிஷம் தான்!
+word 📏 Amdahl's law | 🐢 The part you do not improve decides | 🎯 So improve the common case
+C The slow part sets the limit
+E Amdahl's law says the part you do not improve limits the whole speed.
+T நீங்க improve பண்ணாத பகுதி தான் மொத்த வேகத்த முடிவு பண்ணும். இது தான் Amdahl's law.
+formula Speedup = 1 / (0.6 + 0.4 / 10) = 1.56 | 0.6 ; waiting for I/O, no change | 0.4 / 10 ; computing, 10 times faster
+C 10 times faster gives only 1.56
+E Forty percent of the work became ten times faster. But the total became only one point five six times faster.
+T 40% வேலை 10 மடங்கு வேகம் ஆச்சு. ஆனா மொத்தம் 1.56 மடங்கு தான்.
+bars Overall speedup when 40% is made faster by | 2x:1.25 | 5x:1.47 | 10x:1.56 | ∞:1.67! this is the wall
+C Even infinite speed gives 1.67
+E Even if that part takes zero time, the total is only one point six seven times faster. That is the wall.
+T அந்த பகுதி 0 நேரம் ஆனாலும் மொத்தம் 1.67 மடங்கு தான். அது தான் சுவர்.
+cards Four principles | 🔀 Parallelism ; do many things together | 📍 Locality ; 90% time in 10% code | 🎯 Common case ; make it fast | 📏 Amdahl ; know the limit
+C Four quantitative principles
+E Use parallelism, use locality, make the common case fast, and check with Amdahl's law.
+T Parallelism, locality, common case-ஐ வேகமாக்கு, Amdahl வச்சு check பண்ணு.
+last ⛴️ The boat decides the trip | 🎯 Improve what is used most
+C Improve what is used most
+E Improve what is used most, and remember the boat.
+T அதிகமா use ஆகறத improve பண்ணுங்க. படகை மறக்காதீங்க.
+
+= pca:0:3
+story 🗣️ Orders to a cook | 📝 | One long order or many short ones? | o
+C Short orders or one long order
+E You can tell the cook, make biryani. Or you can say, wash rice, cut onion, light the stove. Long order, or many small ones?
+T Cook கிட்ட biryani செய்னு ஒரே வரியில சொல்லலாம். இல்ல அரிசி கழுவு, வெங்காயம் வெட்டு, அடுப்பு பத்த வைனு சின்ன சின்னதா.
+word 📜 Instruction set architecture | 🤝 The contract between software and hardware | 🔤 The words a processor understands
+C The words the processor knows
+E The ISA is the list of orders a processor understands. Software and hardware both depend on it.
+T Processor-க்கு புரியற orders-ஓட list தான் ISA. Software, hardware ரெண்டும் இதை நம்பி இருக்கு.
+cards Where are the operands? | 📚 Stack ; on top of the stack | 1️⃣ Accumulator ; one fixed register | 🧮 Register-memory ; one may be in memory | 📦 Load-store ; only in registers
+C Four classes of ISA
+E For C equals A plus B, a stack pushes both, an accumulator uses one register, and load store keeps everything in registers.
+T C = A + B-க்கு stack ரெண்டையும் push பண்ணும், accumulator ஒரே register, load-store எல்லாம் register-ல.
+cmp RISC (load-store) ; Fixed 32-bit instructions ; Only load and store touch memory ; Easy to pipeline | CISC ; Different lengths ; Any instruction may use memory ; Smaller code
+C Why load-store won
+E Today almost all new designs are load store. Registers are faster than memory, and fixed length is easy to pipeline.
+T இப்போ புது design எல்லாம் load-store தான். Register வேகம், fixed length pipeline-க்கு சுலபம்.
+cards Things to decide | 📍 Addressing modes ; register, immediate, displacement | 🔢 Data types ; byte, word, float | ➕ Operations ; add, load, branch | 📏 Encoding ; fixed or variable
+C Design issues of an ISA
+E We must decide addressing modes, data types, operations, and how to encode the instruction.
+T Addressing mode, data type, operation, instruction-ஐ எப்படி encode பண்றது, இதெல்லாம் முடிவு பண்ணனும்.
+last 🗣️ Small, simple orders | 📦 Only load and store touch memory
+C Small, simple orders win
+E Small, simple orders, and only load and store touch memory.
+T சின்ன, simple orders. Memory-ஐ தொடறது load-உம் store-உம் மட்டும்.
+
+= pca:0:4
+story 🧺 Laundry day | 👕 | Do not wait for the first load to finish | o
+C Start the next load early
+E Wash, dry, fold. While the first load is drying, the washer is free. So put the second load in now.
+T துவை, உலர்த்து, மடி. முதல் துணி உலரும்போது washer காலி. அப்பவே ரெண்டாவது துணிய போடுங்க.
+word 🏭 Pipelining | 🔀 Many instructions at different stages | ⏱️ One finishes every cycle
+C One finishes every cycle
+E A pipeline works on many instructions at the same time, each in a different stage. One finishes in every cycle.
+T Pipeline-ல பல instruction ஒரே நேரத்துல வேற வேற stage-ல இருக்கும். ஒவ்வொரு cycle-க்கும் ஒண்ணு முடியும்.
+table  ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 / I1 ; IF ; ID ; EX ; ME ; WB ;  / I2 ;  ; IF ; ID ; EX ; ME ; WB / I3 ;  ;  ; IF ; ID ; EX ; ME | 0,1 1,2 0,3 1,4 2,5 | Five stages, overlapping
+C Fetch, decode, execute, memory, write back
+E See how they overlap. When the first is in decode, the second is being fetched.
+T எப்படி ஒண்ணு மேல ஒண்ணு வருதுனு பாருங்க. முதலாவது decode-ல இருக்கும்போது ரெண்டாவது fetch ஆகுது.
+cards Three hazards | 🏗️ Structural ; two want the same unit | 🔗 Data ; needs a result not yet ready | 🔀 Control ; branch not decided yet
+C What can stop the pipeline
+E Three things disturb it. Same unit wanted by two, a result not yet ready, and a branch not decided.
+T மூணு தொல்லை. ஒரே unit-க்கு சண்டை, result இன்னும் வரல, branch இன்னும் முடிவாகல.
+talk 🧮 ADD R1 | ➖ SUB R4, R1 | > R1 is ready after EX | > Forward it now, do not wait for WB | < Thanks, no stall | < But after a LOAD: 1 stall
+C Forwarding saves the wait
+E Forwarding sends the result straight to the next instruction. Only after a load, one stall is still needed.
+T Forwarding result-ஐ நேரா அடுத்த instruction-க்கு குடுக்கும். LOAD-க்கு அப்புறம் மட்டும் ஒரு stall வேணும்.
+formula Speedup = depth / (1 + stalls per instruction) | depth ; number of stages | stalls ; lost cycles
+C Stalls eat the speed
+E With no stalls, five stages give five times the speed. Every stall reduces it.
+T Stall இல்லனா 5 stage-க்கு 5 மடங்கு வேகம். ஒவ்வொரு stall-உம் குறைக்கும்.
+last 🧺 Never keep a machine idle | ⏩ Forward the result early
+C Keep every stage busy
+E Keep every stage busy, and pass the result as early as you can.
+T எந்த stage-உம் சும்மா இருக்கக்கூடாது. Result-ஐ முடிஞ்ச அளவு சீக்கிரம் குடு.
+
+= pca:0:5
+story 🍰 Quick tea, slow cake | ☕ | Different work, different time | o
+C Some orders take longer
+E In a hotel, tea takes one minute and cake takes ten. If one counter does both, tea customers wait behind the cake.
+T Hotel-ல tea 1 நிமிஷம், cake 10 நிமிஷம். ஒரே counter-னா tea வாங்க வந்தவர் cake பின்னாடி காத்திருக்கணும்.
+word ⏳ Multicycle operations | ⚡ Integer add: 1 cycle | 🐢 FP multiply, divide: many cycles
+C Floating point needs more cycles
+E Integer add takes one cycle, but floating point multiply or divide takes many. So we give them separate units.
+T Integer add ஒரே cycle, ஆனா floating point multiply, divide-க்கு நிறைய. அதனால தனி தனி unit.
+bars Execute cycles (typical MIPS) | Integer:1 | FP add:4 | FP mul:7 | FP div:25! not pipelined
+C 1, 4, 7 and 25 cycles
+E In the usual MIPS example, integer takes one, add four, multiply seven, and divide twenty five.
+T வழக்கமான MIPS-ல integer 1, FP add 4, multiply 7, divide 25 cycle.
+stack Four units side by side | EX ; integer, 1 stage | A1 to A4 ; FP adder, pipelined | M1 to M7 ; FP and integer multiply, pipelined | DIV ; divider, one at a time
+C Parallel units after decode
+E After decode, the instruction goes to its own unit. The adder and multiplier are pipelined. The divider is not.
+T Decode-க்கு அப்புறம் அதோட unit-க்கு போகும். Adder, multiplier pipeline ஆனது. Divider இல்ல.
+cards New problems | 🔗 Longer RAW stalls ; results come late | ✍️ WAW hazard ; two writes in wrong order | 🏗️ Structural ; divider busy, one write port | 🚨 Exceptions ; finish out of order
+C What becomes harder
+E Results come late, writes may happen in the wrong order, the divider may be busy, and exceptions become imprecise.
+T Result லேட்டா வரும், write order மாறலாம், divider busy-யா இருக்கலாம், exception துல்லியமா இருக்காது.
+last ☕ Tea counter and cake counter | ⚠️ Finishing order can change
+C Separate counters, watch the order
+E Separate counters are fast, but the finishing order can change. Watch it.
+T தனி counter வேகம், ஆனா முடியற order மாறும். கவனிக்கணும்.
+
+= pca:1:0
+story 👨‍🍳 Three cooks | 🍳 | Work that does not wait | o
+C Work that does not depend can go together
+E Cutting onion and boiling rice can go together. But frying must wait for the cut onion. Find what can go together.
+T வெங்காயம் வெட்டறதும் சாதம் வேகறதும் ஒண்ணா நடக்கலாம். ஆனா வதக்க, வெட்டின வெங்காயம் வேணும்.
+word 🔀 Instruction-level parallelism | 🔀 Run independent instructions together | 🔗 Dependent ones must wait
+C ILP: overlap what is independent
+E ILP means running instructions together when they do not depend on each other.
+T ஒண்ணை ஒண்ணு நம்பாத instructions-ஐ ஒண்ணா run பண்றது தான் ILP.
+cards Three dependences | ➡️ Data (true) ; uses the earlier result | 🏷️ Name ; same register, no real link | 🔀 Control ; depends on a branch
+C Data, name and control
+E Data dependence is real. Name dependence is only the same register name. Control depends on a branch.
+T Data dependence நிஜம். Name dependence வெறும் பேர் மட்டும் ஒண்ணு. Control branch-ஐ பொறுத்தது.
+table Hazard ; Order that must be kept / RAW ; read after write (true) / WAR ; write after read (anti) / WAW ; write after write (output) | 0,1 1,1 2,1 | RAR is not a hazard
+C RAW, WAR and WAW
+E RAW is the real one. WAR and WAW come only from names, so renaming the register removes them.
+T RAW தான் நிஜமானது. WAR, WAW பேரால வருது. Register பேர மாத்தினா (renaming) போயிடும்.
+cmp Basic block ; Code between two branches ; Only a few instructions | Loop ; Many turns of the same work ; Much more parallelism
+C Look inside loops
+E A block between two branches has only a few instructions. Real parallelism is across the turns of a loop.
+T ரெண்டு branch-க்கு நடுவுல கொஞ்சம் instruction தான். நிஜமான parallelism loop-ஓட சுத்துகளுக்கு நடுவுல இருக்கு.
+last 🧅 True dependence must wait | 🏷️ Name dependence: just rename
+C Wait for data, rename the names
+E Real data must wait. For names, just rename.
+T நிஜமான data-க்கு காத்திரு. பேர் பிரச்சனைனா பேர மாத்து.
+
+= pca:1:1
+story 🍽️ Busy restaurant | 🍲 | Serve what is ready first | o
+C Do not wait for the slow order
+E Table one ordered a slow dish. Table two ordered tea. A good waiter serves the tea first and does not wait.
+T Table 1 நேரம் ஆகற dish, table 2 tea. நல்ல waiter tea-ஐ முதல்ல குடுத்துடுவார், காத்திருக்க மாட்டார்.
+word 🔀 Dynamic scheduling | 📥 Issue in order | ⚡ Execute when the operands are ready
+C Hardware changes the order
+E In dynamic scheduling, the hardware lets a ready instruction go ahead, even if an earlier one is waiting.
+T Dynamic scheduling-ல தயாரா இருக்க instruction முன்னாடி போயிடும், முந்தினது காத்திருந்தாலும் பரவால்ல.
+flow 📥 | 📥 Issue: go to a reservation station | ⏳ Wait for the operands | ⚙️ Execute | 📢 Broadcast on the CDB
+C Tomasulo: issue, execute, write
+E In Tomasulo's method, an instruction waits in a reservation station. When its operands come, it runs and broadcasts the result.
+T Tomasulo-ல instruction reservation station-ல காத்திருக்கும். Operand வந்ததும் run ஆகி result-ஐ எல்லாருக்கும் சொல்லும்.
+talk 🏷️ DIV F0 | ➕ ADD F6, F0 | > My result has the tag Mult1 | < I will wait for the tag Mult1 | > CDB: Mult1 = 2.5 | < Got it, I start now
+C Tags replace register names
+E The ADD does not wait for a register. It waits for a tag. When the tag comes on the bus, it starts at once.
+T ADD register-க்கு காத்திருக்காது, tag-க்கு காத்திருக்கும். Bus-ல tag வந்ததும் உடனே start.
+cmp Scoreboard ; No renaming ; WAR and WAW cause stalls ; One central table | Tomasulo ; Renames with tags ; No WAR or WAW stalls ; Work is spread out
+C Scoreboard against Tomasulo
+E The scoreboard stalls for WAR and WAW. Tomasulo renames, so they disappear.
+T Scoreboard WAR, WAW-க்கு நிக்கும். Tomasulo பேர மாத்திடும், அந்த பிரச்சனையே இல்ல.
+last 🍵 Ready? Go first | 🏷️ Wait for a tag, not a register
+C Ready first, wait by tag
+E Whoever is ready goes first, and we wait for a tag, not for a register.
+T யார் தயாரோ அவங்க முதல்ல. Register-க்கு இல்ல, tag-க்கு காத்திரு.
+
+= pca:1:2
+story 🚌 Which way today? | 🔀 | Guess from yesterday | o
+C Guess from the past
+E Every morning the bus turns left. So Arun moves to the left side early. One day it may turn right, but mostly he is correct.
+T தினமும் bus left-ல திரும்பும். அதனால Arun முன்னாடியே left பக்கம் போயிடுவான். ஒரு நாள் மாறலாம், ஆனா பெரும்பாலும் சரி.
+word 🔮 Branch prediction | 🔀 A branch decides late | 🔮 So guess now and keep going
+C Guess the branch, do not wait
+E A branch is decided late in the pipeline. If we wait, cycles are lost. So the hardware guesses from history.
+T Branch முடிவு லேட்டா தான் தெரியும். காத்திருந்தா cycle வேஸ்ட். அதனால hardware பழசு வச்சு guess பண்ணும்.
+graph 00@0,1 01@1.3,1 10@2.6,1 11@3.9,1 | 00>01 01>10 10>11 | 00>01 01>10 10>11 | 00, 01 say not taken; 10, 11 say taken
+C 2-bit counter: change only after two mistakes
+E A two bit counter needs two mistakes before it changes its mind. So one odd day does not disturb it.
+T 2-bit counter ரெண்டு தடவ தப்பானா தான் மனசு மாத்தும். ஒரு நாள் மாறினா கண்டுக்காது.
+bars Wrong guesses in a loop that runs 10 times | 1-bit:2 | 2-bit:1! only the exit
+C Why 2 bits are better than 1
+E For a loop of ten turns, one bit is wrong twice each time, at the end and at the next start. Two bits are wrong only once.
+T 10 தடவ சுத்தற loop-ல 1-bit ரெண்டு தடவ தப்பாகும். 2-bit ஒரே தடவ, கடைசியில மட்டும்.
+cards Better predictors | 🔗 Correlating (m, n) ; looks at the last m branches | 🏆 Tournament ; picks the better of two | 🎯 BTB ; gives the target address early
+C Correlating, tournament and BTB
+E A correlating predictor looks at other branches. A tournament picks the better one. The branch target buffer tells where to go.
+T Correlating மத்த branch-ஐயும் பார்க்கும். Tournament ரெண்டுல நல்லத எடுக்கும். BTB எங்க போகணும்னு முன்னாடியே சொல்லும்.
+last 🔮 History repeats | ✌️ Two mistakes to change the mind
+C History repeats
+E History repeats, so guess from it. Change your mind only after two mistakes.
+T பழசு திரும்ப வரும், அத வச்சு guess பண்ணு. ரெண்டு தப்புக்கு அப்புறம் தான் மாத்து.
+
+= pca:1:3
+story 🛒 More billing counters | 🧾 | One counter is not enough | x
+C Open more counters
+E One billing counter can finish at most one customer at a time. To finish more, open more counters.
+T ஒரே billing counter-ல ஒரு நேரத்துல ஒருத்தர் தான். நிறைய பேர முடிக்க counter அதிகம் வேணும்.
+word 🚀 Multiple issue | 1️⃣ One issue: CPI can never be below 1 | 🚀 Issue 2 to 8 each cycle: CPI < 1
+C More than one in a cycle
+E If we issue only one in a cycle, CPI can never be less than one. So we issue many in the same cycle.
+T ஒரு cycle-க்கு ஒண்ணுனா CPI 1-க்கு கீழ போகாது. அதனால ஒரே cycle-ல பல instruction issue பண்றோம்.
+cards Three kinds | 📋 Static superscalar ; in order, hardware checks | 🔀 Dynamic superscalar ; out of order | 📦 VLIW ; compiler makes the packet
+C Superscalar and VLIW
+E In superscalar the hardware chooses. It may be in order or out of order. In VLIW the compiler makes the packet.
+T Superscalar-ல hardware முடிவு பண்ணும். VLIW-ல compiler packet பண்ணி குடுக்கும்.
+table Cycle ; Slot 1 (integer) ; Slot 2 (FP) / 1 ; LD F0 ;  / 2 ; LD F6 ;  / 3 ; LD F10 ; ADD F4 / 4 ; LD F14 ; ADD F8 / 5 ; SD F4 ; ADD F12 | 2,1 2,2 3,1 3,2 4,1 4,2 | From cycle 3, two in each cycle
+C Two instructions in one cycle
+E From cycle three both slots are filled. Two instructions finish in one cycle, so the CPI is near half.
+T Cycle 3-ல இருந்து ரெண்டு slot-உம் நிறையுது. ஒரே cycle-ல ரெண்டு, CPI 0.5 பக்கத்துல.
+vs Good ; CPI below 1 ; Old programs still run on superscalar | Limits ; Checking grows fast with width ; Empty slots are wasted ; More power
+C Width has a price
+E Wider is not free. Checking the dependences grows quickly, and empty slots are wasted.
+T அகலமாக்கினா free இல்ல. Dependency check வேகமா கூடும், காலி slot வேஸ்ட்.
+last 🛒 More counters, more customers | 📦 Hardware chooses, or compiler packs
+C More counters, CPI below one
+E More counters bring the CPI below one, but only if there are enough customers.
+T Counter கூடினா CPI 1-க்கு கீழ. ஆனா customer (independent instructions) இருக்கணும்.
+
+= pca:1:4
+story ✍️ Write in pencil first | ✏️ | Ink only when sure | o
+C Pencil first, ink later
+E Meera is not sure of an answer, so she writes in pencil and continues. When it is confirmed, she goes over it in ink.
+T Meera-க்கு answer உறுதி இல்ல. Pencil-ல எழுதிட்டு தொடர்றா. உறுதியானதும் ink-ல எழுதுவா.
+word 🔮 Hardware speculation | 🔮 Run beyond the branch on a guess | ✏️ Keep the results in a buffer | 🖊️ Commit when the guess is right
+C Run on a guess, commit when sure
+E Speculation runs instructions after a branch before it is decided. The results wait in the reorder buffer.
+T Branch முடிவு வர்றதுக்கு முன்னாடியே அடுத்தத run பண்ணும். Result reorder buffer-ல காத்திருக்கும்.
+flow 📥 | 📥 Issue: take a place in the ROB | ⚙️ Execute out of order | 📢 Write the result in the ROB | 🖊️ Commit in order
+C Issue, execute, write, commit
+E Four steps. Issue takes a place in the reorder buffer. Execute may be out of order. But commit is always in order.
+T நாலு step. Issue-ல ROB-ல ஒரு இடம். Execute எந்த order-லயும். ஆனா commit எப்பவும் வரிசையா.
+queue Reorder buffer (ROB) | 📄 6 | 5 Waiting in program order | 4 The oldest one commits | 0! Wrong guess: throw the rest away
+C Wrong guess? Empty the buffer
+E If the guess was wrong, just throw away the entries after the branch. The registers and memory were never touched.
+T Guess தப்பா? Branch-க்கு அப்புறம் இருக்கறத தூக்கி போடு. Register, memory எதுவும் மாறவே இல்ல.
+vs Good ; Goes past branches ; Exceptions stay precise | Limits ; Needs a big buffer ; Wrong work wastes power
+C Precise, but it costs power
+E Exceptions stay exact because commit is in order. But wrong work wastes power.
+T Commit வரிசையா இருக்கறதால exception துல்லியம். ஆனா தப்பான வேலை power-ஐ வேஸ்ட் பண்ணும்.
+last ✏️ Execute in pencil | 🖊️ Commit in ink, in order
+C Pencil, then ink
+E Execute in pencil, commit in ink, and always in order.
+T Pencil-ல execute, ink-ல commit, எப்பவும் வரிசையா.
+
+= pca:1:5
+story 🛣️ Ten lanes, one signal | 🚗 | Still everyone waits | x
+C Wide road, same red signal
+E They made the road ten lanes wide. But there is still one signal ahead, so the cars do not go ten times faster.
+T ரோடை 10 lane ஆக்கினாங்க. ஆனா முன்னாடி ஒரே signal. அதனால 10 மடங்கு வேகம் வராது.
+word 🧱 Limits of ILP | 🔗 True dependences remain | 🔮 Guesses are not perfect | 💾 Memory is slow
+C Why we cannot run hundreds together
+E Even a perfect machine is limited by true dependence. Real ones are limited by window size, prediction, and memory.
+T நிஜமான dependency எப்பவும் இருக்கும். அதோட window size, prediction, memory எல்லாம் தடை.
+cards What limits a real machine | 🪟 Window size ; how far it can look | 🔮 Branch prediction ; mistakes stop the flow | 🏷️ Registers ; for renaming | 📍 Memory aliases ; same address or not?
+C Four practical limits
+E How far it can look ahead, how well it guesses, how many registers it has, and whether two addresses are the same.
+T எவ்வளவு தூரம் பார்க்க முடியும், guess எவ்வளவு சரி, எத்தனை register, ரெண்டு address ஒண்ணா இல்லையா.
+flow 📉 | ♾️ Ideal machine: plenty of ILP | 🪟 Limited window: less | 🔮 Real prediction: still less | 🖥️ Real processors: about 2 to 4 per cycle
+C From ideal to real
+E Each real limit reduces it. Real processors finish only about two to four instructions in a cycle.
+T ஒவ்வொரு நிஜமான limit-உம் குறைக்கும். நிஜ processor ஒரு cycle-ல 2 to 4 instruction தான் முடிக்கும்.
+cards Case studies | 🔵 Pentium 4 ; very deep pipeline, high clock | 🟢 Later Intel cores ; shorter, wider, better per watt | 👥 Then multicore ; use threads, not only ILP
+C The road to multicore
+E Pentium four used a very deep pipeline and became hot. So designers moved to more cores and more threads.
+T Pentium 4 ரொம்ப deep pipeline, சூடாச்சு. அதனால பல core, பல thread பக்கம் போனாங்க.
+last 🚦 Widening one road has a limit | 👥 So build more roads: multicore
+C More roads, not a wider road
+E Widening one road has a limit. So we build more roads, and that is multicore.
+T ஒரே ரோடை அகலமாக்க limit இருக்கு. அதனால நிறைய ரோடு, அது தான் multicore.
+
+= pca:2:0
+story 🧱 Carrying bricks | 🧱 | One brick each trip | x
+C One brick per trip is silly
+E Kavin carries one brick at a time and walks back each time. The walking costs more than the brick. So carry four.
+T Kavin ஒவ்வொரு செங்கலா தூக்கி, ஒவ்வொரு தடவயும் நடந்து வர்றான். நடக்கறதே அதிகம். நாலு நாலா தூக்கு!
+word 🛠️ Compiler techniques | 🔀 Scheduling: move instructions into gaps | 🔁 Unrolling: do 4 turns in one
+C The compiler can help
+E The compiler can fill the waiting gaps with useful work, and it can unroll the loop.
+T Compiler காலி இடத்த வேலையால நிரப்பும், loop-ஐ விரிக்கும் (unroll).
+flow 🔁 | 📥 Load x[i] | ➕ Add s | 📤 Store x[i] | 🔁 Move the pointer, check, branch
+C Only three are real work
+E In this loop only load, add and store are real work. The pointer and the branch are only walking.
+T இந்த loop-ல load, add, store தான் நிஜ வேலை. Pointer, branch எல்லாம் நடக்கறது மாதிரி.
+bars Cycles for each element | original:9 | scheduled:7 | unrolled 4:6.75 | both:3.5! 14 cycles for 4
+C From 9 cycles to 3.5
+E The loop takes nine cycles. After scheduling, seven. Unrolled four times and scheduled, only three and a half.
+T Loop-க்கு 9 cycle. Schedule பண்ணா 7. 4 தடவ unroll பண்ணி schedule பண்ணா 3.5 தான்.
+vs Good ; Less loop overhead ; More room to schedule | Limits ; Code becomes bigger ; Needs more registers
+C Bigger code, more registers
+E But the code grows and it needs more registers. So we cannot unroll forever.
+T ஆனா code பெருசாகும், register நிறைய வேணும். அதனால எல்லையே இல்லாம unroll பண்ண முடியாது.
+last 🧱 Carry four at a time | 🔀 Fill the empty gaps
+C Carry more, walk less
+E Carry more in each trip, and fill the empty gaps.
+T ஒரு தடவ நிறைய தூக்கு, காலி இடத்த நிரப்பு.

@@ -1,0 +1,359 @@
+= cnm:0:0
+story 🏢 New office | 💻 | Cables need rules too | o
+C Machines and rules together
+E Arun, Meera and Kavin join a new office. They get computers and cables, but nobody has told the computers how to talk.
+T ஒரு புது office-ல Arun, Meera, Kavin சேர்றாங்க. Computer இருக்கு, cable இருக்கு. ஆனா எப்படி பேசணும்னு யாரும் சொல்லித்தரல!
+word 🌐 Network = hardware + software | 🔌 Hardware: things you can touch | 📜 Software: the rules of talking
+C Two halves of every network
+E Hardware carries the bits. Software gives the rules, which we call protocols. You need both.
+T Hardware bits-ஐ தூக்கிட்டு போகும். Software எப்படி பேசணும்னு rules சொல்லும், அதுக்கு பேர் தான் protocol. ரெண்டும் வேணும்.
+cards By size | 🏠 LAN ; one building | 🏙️ MAN ; one city | 🌍 WAN ; countries
+C LAN, MAN and WAN
+E We group networks by distance. LAN is one building, MAN is a city, and WAN joins countries.
+T Distance வச்சு பிரிக்கிறோம். ஒரு building-னா LAN, ஒரு ஊருனா MAN, நாடுகளை இணைச்சா WAN.
+lanes 📢 Broadcast: everyone hears it | ✉️ Point to point: one sender, one receiver
+C Two ways to send
+E In a broadcast network every machine hears the message. In point to point, it travels only between two machines.
+T Broadcast-ல ஒருத்தர் பேசினா எல்லாருக்கும் கேக்கும். Point to point-ல அனுப்புறவருக்கும் வாங்குறவருக்கும் நடுவுல மட்டும் தான்.
+stack Software is built in layers | Layer 3 ; asks the layer below | Layer 2 ; does its own small job | Layer 1 ; sends the real bits
+C Layers keep the design simple
+E Network software is built in layers. Each layer does one small job and gives a service to the layer above.
+T Software-ஐ layers-ஆ பிரிச்சு கட்டுறோம். ஒவ்வொரு layer-உம் ஒரு சின்ன வேலைய செஞ்சு, மேல இருக்க layer-க்கு உதவி பண்ணும்.
+flow ✉️ | ✍️ Message from the top layer | 📎 Each layer adds a header | 🔌 Wire carries it | 📭 Other side removes headers
+C Every layer adds its header
+E Going down, each layer adds a header. On the other side, the same layer reads it and removes it.
+T கீழ இறங்கும்போது ஒவ்வொரு layer-உம் ஒரு header ஒட்டும். அந்த பக்கம் அதே layer அத படிச்சுட்டு எடுத்துடும்.
+last 🔌 Hardware is the road | 📜 Software is the traffic rules
+C Road and traffic rules
+E Remember it like this. Hardware is the road, and software is the traffic rules.
+T இப்படி ஞாபகம் வச்சுக்கோங்க. Hardware தான் ரோடு, software தான் traffic rules.
+
+= cnm:0:1
+story 📮 Courier office | 📦 | One person per job | o
+C Many hands, one parcel
+E You give a parcel at the courier office. One person packs it, one writes the address, one drives the van. Each does only his job.
+T Courier office-ல ஒரு parcel குடுக்கறீங்க. ஒருத்தர் pack பண்ணுவார், ஒருத்தர் address எழுதுவார், ஒருத்தர் van ஓட்டுவார். அவங்கவங்க வேலை மட்டும்.
+word 🧱 Layered model | 📶 OSI has 7 layers | 🌐 TCP/IP has 4 layers
+C OSI and TCP/IP
+E Networks do the same. OSI, Open Systems Interconnection, splits the work into seven layers. TCP/IP uses four.
+T Network-உம் அதே மாதிரி தான். OSI model வேலைய ஏழு layer-ஆ பிரிக்குது. TCP/IP நாலு layer-லயே முடிச்சிடுது.
+stack OSI, top to bottom | Application ; what the user sees | Presentation ; format, encryption | Session ; keeps the talk going | Transport ; end to end delivery | Network ; finds the route | Data link ; hop to hop, errors | Physical ; bits on the wire
+C The seven OSI layers
+E From the bottom: physical, data link, network, transport, session, presentation and application.
+T கீழ இருந்து பாருங்க: physical, data link, network, transport, session, presentation, கடைசியா application.
+stack TCP/IP | Application ; HTTP, DNS, mail | Transport ; TCP, UDP | Internet ; IP | Host to network ; any link
+C The four TCP/IP layers
+E TCP/IP joins the top three OSI layers into one application layer. It is what the real Internet runs on.
+T TCP/IP-ல OSI-ஓட மேல் மூணு layer-உம் சேர்ந்து ஒரே application layer ஆயிடுச்சு. உண்மையான Internet இதுல தான் ஓடுது.
+flow 📦 | 📄 Data | 📎 + TCP header = segment | 🧭 + IP header = packet | 🎞️ + frame header = frame
+C Data gets wrapped on the way down
+E On the way down, each layer wraps the data once more. So data becomes a segment, then a packet, then a frame.
+T கீழ வர வர ஒவ்வொரு layer-உம் ஒரு cover போடும். Data முதல்ல segment, அப்புறம் packet, அப்புறம் frame ஆயிடும்.
+cmp OSI ; 7 layers ; Model came first ; Good for teaching | TCP/IP ; 4 layers ; Protocols came first ; Used in the real Internet
+C OSI against TCP/IP
+E In the exam, compare them. OSI made the model first. TCP/IP made the protocols first, and the model came later.
+T Exam-ல ரெண்டையும் compare பண்ணுங்க. OSI-ல model முதல்ல வந்துச்சு. TCP/IP-ல protocols முதல்ல, model அப்புறம்.
+last 📘 OSI is the textbook | 🌐 TCP/IP is the real road
+C Textbook and real road
+E OSI is the textbook map. TCP/IP is the road we really drive on.
+T OSI தான் பாடப்புத்தக map. TCP/IP தான் நாம உண்மையிலேயே ஓட்டுற ரோடு.
+
+= cnm:0:2
+story 🚌 Private bus for one person | 💺 | Empty seats all day | x
+C Paying for an empty bus
+E A company hires a private bus for one person who travels twice a day. The other seats go empty, but the full rent is paid.
+T ஒரு company ஒருத்தருக்காக தனி bus வாடகைக்கு எடுக்குது. அவர் ரெண்டு தடவ தான் போறார். மீதி நேரம் காலி, ஆனா வாடகை முழுசா!
+word 🖼️ Frame Relay | 👥 Many users share one line | ⚡ Very little checking, so it is fast
+C Share the line, keep it quick
+E A leased line is that private bus. Frame Relay lets many users share one network and sends frames with very little checking.
+T Leased line தான் அந்த தனி bus. Frame Relay-ல பல பேர் ஒரே network-ஐ share பண்றாங்க, checking கம்மி, அதனால வேகம்.
+cmp X.25 ; Checks errors at every hop ; Slow and safe | Frame Relay ; Drops a bad frame ; End systems recover it
+C Why it is faster than X.25
+E Old X.25 checked every packet at every hop. Lines are clean now, so Frame Relay simply drops a bad frame.
+T பழைய X.25 ஒவ்வொரு hop-லயும் check பண்ணுச்சு. இப்போ line சுத்தமா இருக்கு. அதனால Frame Relay தப்பான frame-ஐ drop பண்ணிடும், அவ்வளவு தான்.
+graph A@0,1 S1@1,0 S2@2,1 B@3,0 C@3,2 | A>S1 S1>S2 S2>B S2>C | A>S1 S1>S2 S2>B | DLCI chooses the way at each switch
+C DLCI marks the virtual circuit
+E Each frame carries a DLCI, a Data Link Connection Identifier. The switch reads it and knows the way.
+T ஒவ்வொரு frame-லயும் DLCI-னு ஒரு number இருக்கும். Switch அத பார்த்து எந்த பக்கம் அனுப்பணும்னு முடிவு பண்ணும்.
+bars Speed the user sends at (CIR = 64 kbps) | normal:48 | at CIR:64 | burst:96! marked DE, may be dropped
+C CIR is the promised speed
+E CIR, the Committed Information Rate, is the promised speed. Send more than that, and the extra frames are marked DE, discard eligible.
+T CIR-னா network உறுதி குடுக்கற speed. அதுக்கு மேல அனுப்பினா, அந்த frames-க்கு DE mark போடும். நெரிசல் வந்தா முதல்ல அது தான் போகும்.
+cards Three small bits | ➡️ FECN ; tells the receiver side | ⬅️ BECN ; tells the sender side | 🗑️ DE ; drop me first
+C FECN, BECN and DE
+E When it gets crowded, FECN warns the receiver, BECN warns the sender, and DE says drop me first.
+T நெரிசல் வந்தா FECN receiver-க்கு சொல்லும், BECN sender-க்கு சொல்லும், DE என்ன முதல்ல drop பண்ணிக்கோனு சொல்லும்.
+last 🚌 Leased line is a private bus | 🚍 Frame Relay is a shared bus
+C Shared bus, small fare
+E A leased line is a private bus. Frame Relay is a shared bus with a small fare.
+T Leased line தனி bus. Frame Relay எல்லாரும் போற share bus, காசும் கம்மி.
+
+= cnm:0:3
+story 🚛 Narrow bridge | 🏍️ | Bike stuck behind a long lorry | x
+C A long lorry blocks the bike
+E A bike must reach fast, but a very long lorry is crossing the narrow bridge. The bike has to wait behind it.
+T ஒரு bike அவசரமா போகணும். ஆனா குறுகலான பாலத்துல ஒரு நீளமான lorry போயிட்டு இருக்கு. Bike பின்னாடியே காத்திருக்கணும்.
+word 📦 ATM: Asynchronous Transfer Mode | 🔲 Every cell is 53 bytes | ⏱️ So voice never waits long
+C Cut everything into small cells
+E ATM cuts all traffic into small equal cells of fifty three bytes. So a voice cell never waits behind a long packet.
+T ATM எல்லா data-வையும் 53 bytes-ல சின்ன சின்ன cell-ஆ வெட்டிடும். அதனால voice cell பெரிய packet பின்னாடி காத்திருக்க வேண்டியதே இல்ல.
+bars Bytes in one cell | header:5 | data:48! this is the payload
+C 5 bytes header + 48 bytes data
+E Five bytes are the header and forty eight bytes are the data. Fixed size makes the switch hardware very fast.
+T 5 bytes header, 48 bytes data. எல்லாமே ஒரே size-ல இருக்கறதால switch hardware ரொம்ப வேகமா வேலை செய்யும்.
+stack Protocol architecture | AAL ; fits user data into cells | ATM layer ; moves cells by VPI and VCI | Physical layer ; bits on the fibre
+C Three layers of ATM
+E The adaptation layer fits user data into cells. The ATM layer moves the cells. The physical layer sends the bits.
+T AAL user data-வ cell-க்குள்ள பொருத்தும். ATM layer cell-ஐ அனுப்பும். Physical layer bits-ஐ fibre-ல அனுப்பும்.
+graph Home@0,1 S1@1,1 S2@2,0 S3@2,2 Office@3,1 | Home>S1 S1>S2 S1>S3 S2>Office S3>Office | Home>S1 S1>S2 S2>Office | The path is fixed before the first cell
+C A virtual channel is set up first
+E ATM is connection oriented. A path, called a virtual channel, is fixed before the first cell moves, so cells arrive in order.
+T ATM connection oriented. முதல் cell போறதுக்கு முன்னாடியே ஒரு path fix ஆயிடும், அது தான் virtual channel. அதனால cells வரிசையா வரும்.
+cmp VPI ; Virtual path ; Like the highway number | VCI ; Virtual channel ; Like the lane inside it
+C VPI is the highway, VCI the lane
+E Many virtual channels are bundled into one virtual path. VPI is the highway number, and VCI is the lane.
+T பல virtual channel சேர்ந்து ஒரு virtual path. VPI-னா highway number, VCI-னா அதுக்குள்ள இருக்க lane.
+last 🏍️ Small cells wait less | 📏 53 = 5 header + 48 data
+C Small cells, short wait
+E Make everything small and equal, and nobody waits long. Fifty three is five plus forty eight.
+T எல்லாத்தையும் சின்னதா, ஒரே size-ல வெட்டிட்டா யாரும் ரொம்ப நேரம் காத்திருக்க வேண்டாம். 53 = 5 + 48.
+
+= cnm:0:4
+story 🚆 Railway counter | 🎫 | Different classes, different promise | o
+C Not everyone needs the same seat
+E In a train, one person books AC, one books sleeper and one takes a general ticket. Each pays for a different promise.
+T Train-ல ஒருத்தர் AC, ஒருத்தர் sleeper, ஒருத்தர் general ticket. ஒவ்வொருத்தருக்கும் ஒவ்வொரு விதமான வசதி, ஒவ்வொரு காசு.
+word 🎟️ ATM service categories | 📋 You tell the network your need | 🤝 The network promises a quality
+C Ask for what you need
+E ATM works the same way. Each connection picks a service category, and the network keeps that promise.
+T ATM-உம் அப்படி தான். ஒவ்வொரு connection-உம் ஒரு service category எடுக்கும், network அந்த promise-ஐ காப்பாத்தும்.
+cards Real time and not real time | 📞 CBR ; fixed rate, phone call | 🎬 VBR ; rate changes, video | 📄 ABR ; uses free room, with feedback | 🌐 UBR ; no promise at all
+C CBR, VBR, ABR and UBR
+E CBR is constant rate, like a phone call. VBR varies, like video. ABR uses what is free, and UBR gets no promise.
+T CBR phone call மாதிரி ஒரே rate. VBR video மாதிரி மாறிட்டே இருக்கும். ABR காலியா இருக்கறத use பண்ணும். UBR-க்கு எந்த promise-உம் இல்ல.
+bars Example: share of the line (%) | CBR:40 | VBR:30 | ABR + UBR:30! takes only what is left
+C ABR and UBR fill the gaps
+E CBR and VBR get their share first. ABR and UBR fill only the room that is left.
+T முதல்ல CBR, VBR-க்கு இடம். மிச்சம் இருக்கற இடத்துல தான் ABR-உம் UBR-உம் ஓடும்.
+flow 📄 | 📄 User data, any size | ✂️ AAL cuts it into 48 bytes | 📎 ATM adds a 5 byte header | 📦 53 byte cells
+C AAL makes data fit the cell
+E Users send data of any size. AAL, the ATM Adaptation Layer, cuts it into forty eight byte pieces and joins them again at the end.
+T User எந்த size-லயும் data குடுப்பாங்க. AAL அத 48 bytes துண்டா வெட்டும், அந்த பக்கம் திரும்ப ஒட்டும்.
+cards AAL types | 📞 AAL 1 ; constant rate voice | 🎬 AAL 2 ; variable rate audio, video | 📡 AAL 3/4 ; old data service | 💻 AAL 5 ; simple, used for IP data
+C Four AAL types
+E AAL one is for constant voice, two for variable video, three four for older data, and five for IP data.
+T AAL 1 voice-க்கு, AAL 2 மாறுற video-க்கு, AAL 3/4 பழைய data-க்கு, AAL 5 தான் இப்போ IP data-க்கு.
+last 🎫 Category is your ticket class | ✂️ AAL makes you fit the seat
+C Ticket class and seat
+E The service category is your ticket class. AAL makes your data fit the seat.
+T Service category தான் உங்க ticket class. AAL உங்க data-வ அந்த seat-ல பொருத்தி உட்கார வைக்கும்.
+
+= cnm:0:5
+story 🛣️ Two lane road | 🚗 | Office time traffic | x
+C The old road is too small
+E The office had a two lane road for years. Now hundreds of cars come at nine o'clock, and nobody moves.
+T Office-க்கு வருஷக்கணக்கா ரெண்டு lane ரோடு தான். இப்போ காலைல 9 மணிக்கு நூத்துக்கணக்குல car வருது, யாரும் நகர முடியல.
+word 🚀 High-speed LAN | 💽 Files and backups grew huge | 🖥️ Old 10 Mbps Ethernet choked
+C Ten megabits is not enough
+E Old Ethernet gave ten megabits per second. Big files and servers needed much more, so faster LANs came.
+T பழைய Ethernet 10 Mbps தான். பெரிய files, server எல்லாம் வந்ததும் அது பத்தல. அதனால வேகமான LAN வந்துச்சு.
+bars Speed in Mbps | Ethernet:10 | Fast:100 | Gigabit:1000! ten times each step
+C Ten times faster each time
+E Fast Ethernet gives one hundred megabits. Gigabit Ethernet gives one thousand. Each step is ten times faster.
+T Fast Ethernet 100 Mbps, Gigabit Ethernet 1000 Mbps. ஒவ்வொரு படியும் பத்து மடங்கு வேகம்.
+cmp Hub ; Everyone shares the speed ; Collisions happen | Switch ; Each port gets full speed ; Full duplex, no collision
+C The switch changed everything
+E With a hub, all machines share the speed and collide. With a switch, each port gets the full speed.
+T Hub-ல எல்லாரும் ஒரே speed-ஐ பங்கு போடுவாங்க, collision ஆகும். Switch-ல ஒவ்வொரு port-க்கும் முழு speed.
+cards Gigabit in half duplex | 🧱 Carrier extension ; pads short frames to 512 bytes | 🚂 Frame bursting ; sends many short frames together
+C Two tricks of Gigabit Ethernet
+E Short frames finish too fast to notice a collision. So carrier extension makes them longer, and frame bursting sends many together.
+T சின்ன frame சீக்கிரம் முடிஞ்சிடுறதால collision தெரியாது. அதனால carrier extension அத நீளமாக்கும், frame bursting நிறைய frame-ஐ சேர்த்து அனுப்பும்.
+stack Fibre Channel | FC-4 ; maps SCSI, IP | FC-3 ; common services | FC-2 ; frames and flow control | FC-1 ; 8B/10B coding | FC-0 ; the physical link
+C Fibre Channel joins servers to storage
+E Fibre Channel links servers to storage. It mixes the speed of an I/O channel with the reach of a network, in five levels.
+T Fibre Channel server-ஐயும் storage-ஐயும் இணைக்கும். I/O channel-ஓட வேகம், network-ஓட தூரம், ரெண்டும் சேர்ந்தது. அஞ்சு level இருக்கு.
+last 🛣️ Same rules, wider road | 🔀 The switch gives each car a lane
+C Same Ethernet, wider road
+E The frame stays the same, only the road became wider. And the switch gives each car its own lane.
+T Frame அதே தான், ரோடு மட்டும் பெருசாச்சு. Switch ஒவ்வொரு car-க்கும் தனி lane குடுத்துடுச்சு.
+
+= cnm:0:6
+story 🏫 Classroom | 🗣️ | Two friends talk at once | x
+C Speaking at the same time
+E Arun and Kavin sit at two ends of the class. They cannot hear each other, so both talk to Meera at the same time.
+T Arun-உம் Kavin-உம் class-ல ரெண்டு மூலையில இருக்காங்க. ஒருத்தர் பேசுறது இன்னொருத்தருக்கு கேக்காது. ரெண்டு பேரும் ஒரே நேரத்துல Meera கிட்ட பேசுறாங்க!
+word 📶 Wireless LAN | 📡 IEEE 802.11, we call it Wi-Fi | 🔇 A radio cannot hear while it talks
+C Wi-Fi is IEEE 802.11
+E A wireless LAN uses radio in place of cable. A radio cannot listen while it sends, so it cannot notice a collision.
+T Wireless LAN-ல cable-க்கு பதிலா radio. பேசும்போதே கேக்க முடியாது, அதனால collision ஆனாலும் அதுக்கு தெரியாது.
+cmp Hidden station ; Cannot hear the other sender ; Both send, collision | Exposed station ; Hears a far sender ; Waits for no reason
+C Hidden and exposed stations
+E Arun and Kavin are hidden stations. An exposed station is the opposite. It hears someone else and waits for no reason.
+T Arun, Kavin தான் hidden station. Exposed station அதுக்கு எதிர். வேற யாரோ பேசுறத கேட்டு, தேவையே இல்லாம காத்திருக்கும்.
+talk 💻 Laptop | 📡 Access point | > RTS: may I send? | < CTS: yes, others wait | > Data | < ACK: got it
+C RTS, CTS, data, ACK
+E So ask first. RTS means may I send. CTS means yes, and everyone who hears it keeps quiet. Then data, then ACK.
+T அதனால முதல்ல கேளுங்க. RTS-னா அனுப்பட்டுமா? CTS-னா சரி, மத்தவங்க அமைதியா இருங்க. அப்புறம் data, அப்புறம் ACK.
+flow 📨 | 👂 Listen: is the air free? | ⏳ Wait DIFS + random time | 📨 Send the frame | ✅ ACK comes after SIFS
+C CSMA/CA avoids the collision
+E This is CSMA CA. Listen, wait a random time, send, and expect an ACK. No ACK means try again.
+T இது தான் CSMA/CA. முதல்ல கேளு, random time காத்திரு, அனுப்பு, ACK வரணும். வரலனா திரும்ப அனுப்பு.
+cards Building blocks | 📡 BSS ; one access point and its users | 🏢 ESS ; many BSS joined by a wire | 🤳 Ad hoc ; no access point at all
+C BSS, ESS and ad hoc
+E One access point with its users is a BSS. Many joined together make an ESS. Ad hoc has no access point.
+T ஒரு access point-உம் அதோட users-உம் சேர்ந்தா BSS. பல BSS சேர்ந்தா ESS. Access point-ஏ இல்லனா ad hoc.
+last ✋ Raise your hand first (RTS) | 👩‍🏫 Teacher says go ahead (CTS)
+C Raise your hand before you talk
+E In class, raise your hand and wait for the teacher. That is RTS and CTS.
+T Class-ல கை தூக்கிட்டு, teacher சரின்னு சொன்னதும் பேசுவோம்ல? அது தான் RTS-உம் CTS-உம்.
+
+= cnm:1:0
+story 🍛 Hostel mess | 🍽️ | One person serving | x
+C One counter, everyone hungry
+E The mess opens at one o'clock. Everyone comes together, but only one person is serving. The line grows and grows.
+T Mess 1 மணிக்கு திறக்குது. எல்லாரும் ஒண்ணா வர்றாங்க, ஆனா பரிமாற ஒரே ஆள் தான். வரிசை நீண்டுட்டே போகுது.
+word 🧮 Queuing analysis | 📥 λ: how fast people arrive | 📤 μ: how fast we serve
+C Finding the wait with maths
+E Queuing analysis tells us how long the line and the wait will be. Lambda is the arrival rate, and mu is the service rate.
+T எவ்வளவு நேரம் காத்திருக்கணும், வரிசை எவ்வளவு நீளம்னு கணக்கு போடறது தான் queuing analysis. λ வர்ற வேகம், μ பரிமாறுற வேகம்.
+flow 📦 | 📥 Packets arrive | ⏳ Wait in the queue | 🖥️ The server sends | 📤 Packet leaves
+C A router is a mess counter
+E A router is the same. Packets arrive, wait in the buffer, get sent on the link, and leave.
+T Router-உம் அதே மாதிரி தான். Packet வரும், buffer-ல காத்திருக்கும், link-ல போகும், அவ்வளவு தான்.
+formula r = λ·Tr = 100 × 0.02 = 2 | λ ; 100 packets arrive in a second | Tr ; each stays 0.02 second | r ; packets inside on average
+C Little's formula
+E Little's formula is very simple. Number inside is the arrival rate multiplied by the time each one stays. Here it is two packets.
+T Little's formula ரொம்ப simple. எவ்வளவு பேர் இருக்காங்கனா, வர்ற வேகத்த ஒருத்தர் இருக்கற நேரத்தோட பெருக்குங்க.
+plot Utilization ρ | Average delay | L 0,1 0.2,1.25 0.4,1.67 0.6,2.5 0.7,3.33 0.8,5 0.87,7.7 0.9,10 delay | D 0.8,5 80% busy
+C Delay shoots up near full load
+E Look at the curve. Up to eighty percent the delay is small. After that it shoots up like a rocket.
+T Curve-ஐ பாருங்க. 80% வரைக்கும் delay கம்மி தான். அதுக்கு மேல rocket மாதிரி ஏறிடும்.
+cards Kendall notation X/Y/N | 🎲 M/M/1 ; random arrivals and service | 📏 M/D/1 ; fixed service time, ATM cells | 📐 M/G/1 ; any service time
+C M/M/1, M/D/1 and M/G/1
+E The name tells the model. First letter is the arrivals, second is the service, and the number is how many servers.
+T பேர்லயே model இருக்கு. முதல் letter arrival, ரெண்டாவது service, number-னா எத்தனை server.
+last 🍛 Little: people = rate × time | 🚀 Never run a line near 100%
+C Keep some counters free
+E Never run a line near hundred percent. A little free time keeps everyone's wait short.
+T எந்த line-ஐயும் 100% பக்கத்துல ஓட்டாதீங்க. கொஞ்சம் free-ஆ இருந்தா தான் காத்திருக்கற நேரம் கம்மியா இருக்கும்.
+
+= cnm:1:1
+story ☕ Tea shop | 🥤 | One tea master | o
+C One tea master, one line
+E At the tea shop, eight people come every minute. The tea master can make ten. Will the line stay small?
+T Tea கடைக்கு நிமிஷத்துக்கு 8 பேர் வர்றாங்க. Master 10 tea போட முடியும். வரிசை சின்னதா இருக்குமா?
+word 1️⃣ Single-server queue | 🎲 M/M/1 is the simplest | 📈 ρ tells how busy he is
+C One server, one waiting line
+E One server and one line is a single server queue. When arrivals and service are both random, it is M M one.
+T ஒரே server, ஒரே வரிசை, அது தான் single server queue. வர்றதும் பரிமாறுறதும் random-ஆ இருந்தா அது M/M/1.
+formula ρ = λ / μ = 8 / 10 = 0.8 | ρ ; how busy the server is | λ ; arrivals = 8 | μ ; service = 10
+C Busy 80% of the time
+E First find rho. Eight divided by ten is zero point eight. So he is busy eighty percent of the time.
+T முதல்ல ρ கண்டுபிடிங்க. 8-ஐ 10-ஆல வகுத்தா 0.8. அதாவது 80% நேரம் அவர் busy.
+formula r = ρ / (1 − ρ) = 0.8 / 0.2 = 4 | r ; people in the shop on average | 1 − ρ ; how free he is
+C Four people on average
+E People in the shop is rho by one minus rho. That is zero point eight by zero point two, which is four.
+T கடையில சராசரியா எத்தனை பேர்? ρ-ஐ 1 மைனஸ் ρ-ஆல வகுக்கணும். 0.8 / 0.2, அதாவது 4 பேர்.
+bars People in the shop when ρ is | 0.5:1 | 0.6:1.5 | 0.8:4 | 0.9:9! only a little busier
+C A little busier, much longer line
+E At half load it is one person. At eighty percent four. At ninety percent it is already nine.
+T பாதி busy-னா 1 ஆள். 80% னா 4. 90% ஆனாலே 9 பேர்!
+cmp M/M/1 ; Service time is random ; Longer waiting line | M/D/1 ; Service time is fixed ; Waiting is half
+C Fixed service halves the waiting
+E If every tea takes exactly the same time, it is M D one. Then the average waiting in the line becomes half.
+T ஒவ்வொரு tea-க்கும் ஒரே நேரம் ஆனா அது M/D/1. அப்போ வரிசையில காத்திருக்கற நேரம் பாதியாயிடும்.
+last ➗ ρ = λ / μ | 👥 r = ρ / (1 − ρ)
+C Two formulas to remember
+E Remember two formulas. Rho is lambda by mu, and people inside is rho by one minus rho.
+T ரெண்டு formula போதும். ρ = λ / μ, உள்ள இருக்கறவங்க ρ / (1 − ρ).
+
+= cnm:1:2
+story 🎬 Cinema parking | 🛵 | Everyone leaves at once | x
+C The show ends, the gate jams
+E The show ends and every bike rushes to one small gate. The more people push, the fewer go out.
+T Show முடிஞ்சதும் எல்லா bike-உம் ஒரே சின்ன gate-க்கு ஓடுது. எவ்வளவு தள்ளுறாங்களோ, அவ்வளவு கம்மியா தான் வெளிய போகுது.
+word 🚦 Congestion | 📦 More packets than the network can carry | ⏳ Queues grow, delay grows
+C Too many packets at once
+E Congestion means the number of packets comes close to what the network can handle. Then the delay jumps.
+T Network தாங்குற அளவுக்கு பக்கத்துல packets வந்துட்டா, அது தான் congestion. Delay சடார்னு ஏறிடும்.
+queue Router buffer | 📦 8 | 2 Light load: no waiting | 6 Heavy load: long waiting | 8! Full: new packets are dropped
+C The buffer fills up
+E At light load the packet goes straight through. As the load grows the buffer fills, and when it is full, packets are lost.
+T Load கம்மியா இருந்தா packet நேரா போயிடும். Load ஏற ஏற buffer நிறையும், முழுசா நிறைஞ்சா புது packet போயிடும்.
+plot Offered load | Throughput | L 0,0 0.4,0.4 0.8,0.8 1,1 1.4,1 ideal | L 0,0 0.4,0.38 0.7,0.58 0.9,0.64 1.1,0.5 1.3,0.2 1.4,0.05 no control | D 0.9,0.64 collapse starts
+C Without control it collapses
+E Ideally the throughput stays at full. Without control it climbs, then falls down. This fall is called congestion collapse.
+T Ideal-ஆ throughput மேலயே நிக்கணும். Control இல்லனா ஏறிட்டு கீழ விழுந்துடும். இதுக்கு பேர் தான் congestion collapse.
+loop 📦 | 🗑️ Packet is dropped | 🔁 Sender sends it again | 📦 Even more packets | 🚦 Congestion gets worse
+C Dropping makes it worse
+E Why does it fall? A lost packet is sent again. That adds more packets, so even more get lost.
+T ஏன் விழுது? Drop ஆன packet-ஐ திரும்ப அனுப்புவாங்க. Packets இன்னும் கூடும், இன்னும் drop ஆகும்.
+cards What to write | ⏳ Delay ; grows without limit | 📉 Throughput ; rises, then falls | 🔁 Retransmission ; wastes the link | 🔒 Deadlock ; buffers wait for each other
+C Four effects for the exam
+E In the exam write delay, throughput, retransmission and deadlock, and draw that curve.
+T Exam-ல delay, throughput, retransmission, deadlock நாலும் எழுதுங்க. அந்த curve-ஐ கண்டிப்பா வரைங்க.
+last 🛵 Pushing harder empties slower | 📉 More load, less delivered
+C More push, less out
+E At the gate, pushing harder makes it slower. In a network, more load can deliver less.
+T Gate-ல தள்ள தள்ள மெதுவா தான் போகும். Network-லயும் load கூடினா வெளிய வர்றது குறையும்.
+
+= cnm:1:3
+story 🚦 Busy junction | 🚗 | Police man steps in | o
+C Someone must control the flow
+E At a busy junction a traffic police stops one side, warns the other, and lets the ambulance go. Now it moves.
+T Busy junction-ல traffic police ஒரு பக்கம் நிறுத்துறார், இன்னொரு பக்கம் எச்சரிக்கிறார், ambulance-ஐ விடுறார். இப்போ நகருது!
+word 👮 Congestion control | 🛑 Keep packets below the danger level | 📢 Tell senders to slow down
+C Keep the load below the danger level
+E Congestion control keeps the number of packets below the level where delay shoots up.
+T Delay சடார்னு ஏறுற அளவுக்கு கீழயே packets-ஐ வச்சுக்கறது தான் congestion control.
+cards Four ways to tell the sender | ◀️ Backpressure ; each hop slows the one before | 🤚 Choke packet ; router says slow down | 🕵️ Implicit signal ; sender notices delay, loss | 🏷️ Explicit signal ; a bit set in the packet
+C Four kinds of signals
+E There are four ways. Backpressure, choke packet, implicit signalling and explicit signalling.
+T நாலு வழி இருக்கு. Backpressure, choke packet, implicit signalling, explicit signalling.
+talk 💻 Sender | 📡 Router | > packet | > packet | > packet | < Choke packet: slow down! | > packet (slower)
+C A choke packet says slow down
+E The router is nearly full, so it sends a choke packet back to the sender. The sender then reduces its speed.
+T Router நிறைய போகுது. அது sender-க்கு ஒரு choke packet அனுப்பும். Sender உடனே வேகத்த குறைச்சிடும்.
+flow 💧 | 🚰 Bursty water comes in | 🪣 Bucket holds it | 💧 Leaves at one steady rate
+C The leaky bucket smooths a burst
+E Traffic shaping uses a leaky bucket. Water may rush in, but it drips out at one steady rate.
+T Traffic shaping-க்கு leaky bucket. தண்ணி வேகமா வந்தாலும் கீழ ஒரே அளவுல தான் சொட்டும்.
+cmp Leaky bucket ; Output is always steady ; No burst allowed | Token bucket ; Save tokens when idle ; Burst allowed up to a limit
+C Leaky bucket or token bucket
+E A token bucket is kinder. When you are idle you save tokens, and later you may send a small burst.
+T Token bucket கொஞ்சம் தாராளம். சும்மா இருக்கும்போது token சேர்த்து வச்சுக்கலாம், அப்புறம் ஒரே மூச்சுல கொஞ்சம் அனுப்பலாம்.
+last 👮 Signal early | 🪣 Shape the burst
+C Warn early and shape the traffic
+E A good policeman warns early. A good network signals early and shapes the traffic.
+T நல்ல police முன்னாடியே எச்சரிப்பார். நல்ல network-உம் முன்னாடியே signal குடுத்து traffic-ஐ சீராக்கும்.
+
+= cnm:1:4
+story 🚚 Highway toll | 📦 | Toll cannot open more lanes | x
+C The toll cannot slow the lorries
+E Lorries keep coming to a toll that has no way to stop them. It can only put up a board that says slow down.
+T Toll-க்கு lorry வந்துட்டே இருக்கு. நிறுத்த வழி இல்ல. மெதுவா வாங்கனு ஒரு board தான் வைக்க முடியும்.
+word 📮 Packet-switched congestion | 🤚 Control packets warn the source | 🏷️ Bits inside packets warn both ends
+C Tell the ends to slow down
+E In packet networks the nodes warn the ends. They use choke packets, routing information, or bits inside passing packets.
+T Packet network-ல node தான் end systems-ஐ எச்சரிக்கணும். Choke packet அனுப்பலாம், இல்ல போற packet-லயே ஒரு bit போடலாம்.
+cards Frame Relay tools | 🏷️ FECN, BECN ; warning bits | 🗑️ DE bit ; drop me first | 📝 CLLM ; a separate message | 📊 CIR ; the promised rate
+C The tools of Frame Relay
+E Frame Relay cannot control the sender by itself. So it only warns with bits and drops marked frames.
+T Frame Relay-ஆல sender-ஐ நேரா control பண்ண முடியாது. அதனால bits வச்சு எச்சரிக்கும், mark ஆன frame-ஐ drop பண்ணும்.
+talk 💻 Sender | 🖥️ Receiver | > Frame meets congestion | > FECN = 1 reaches receiver | < BECN = 1 reaches sender | > Sender slows down
+C FECN goes forward, BECN goes back
+E FECN goes forward to the receiver. BECN rides on frames going back, and it tells the sender to slow down.
+T FECN முன்னாடி receiver-க்கு போகும். BECN திரும்பி வர்ற frame-ல ஏறி sender-க்கு மெதுவா அனுப்புனு சொல்லும்.
+bars Bits sent in time T | up to Bc:60 | Bc to Bc + Be:85 | above:110! dropped at once
+C Bc, Be and the discard rule
+E Up to Bc, frames are safe. Between Bc and Be they get the DE mark. Above that they are dropped at once.
+T Bc வரைக்கும் safe. அதுக்கு மேல Be வரைக்கும் DE mark. அதையும் தாண்டினா உடனே drop.
+formula CIR = Bc / T | Bc ; committed burst size in bits | T ; the measuring time | Be ; extra burst you may try
+C CIR is Bc divided by T
+E The promised rate is the committed burst divided by the time. Write this formula in the exam.
+T CIR-னா committed burst-ஐ time-ஆல வகுக்கறது. Exam-ல இந்த formula கண்டிப்பா எழுதுங்க.
+last ➡️ FECN: forward, receiver | ⬅️ BECN: backward, sender
+C F for forward, B for backward
+E F is forward to the receiver. B is backward to the sender. DE says drop me first.
+T F-னா forward, receiver-க்கு. B-னா backward, sender-க்கு. DE-னா என்ன முதல்ல drop பண்ணு.

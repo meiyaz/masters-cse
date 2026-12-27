@@ -1,0 +1,60 @@
+= adslab:0:0
+story 🏥 Token by urgency | 🤕 | Most urgent on top | o
+C The most urgent one is on top
+E In the clinic the most urgent patient must be seen first, not the one who came first. He should always be on top.
+T Clinic-ல முதல்ல வந்தவர் இல்ல, அவசரமானவர் தான் முதல்ல. அவர் எப்பவும் மேல இருக்கணும்.
+word ⛰️ Min heap | 👑 The parent is never bigger than its children | 1️⃣ So the smallest is at the root
+C Smallest at the root
+E In a min heap every parent is smaller than or equal to its children. So the smallest is always at the root.
+T Min heap-ல ஒவ்வொரு parent-உம் பிள்ளைகளை விட சின்னது. அதனால சின்னது எப்பவும் root-ல.
+tree 5 / 10 8 / 20 15 12 9 | 5 10 8 | Stored in an array: 5 10 8 20 15 12 9
+C A tree kept in an array
+E We do not need pointers. Keep it in an array. Children of position i are at two i and two i plus one.
+T Pointer வேண்டாம், array போதும். i-ஓட பிள்ளைங்க 2i, 2i + 1-ல இருப்பாங்க.
+flow ➕ | ➕ Put the new key at the end | 👆 Smaller than the parent? | 🔄 Swap and go up | ✅ Stop when in order
+C Insert: bubble up
+E To insert, put it at the end and let it bubble up while it is smaller than its parent.
+T Insert பண்ண கடைசியில வை. Parent-ஐ விட சின்னதா இருக்கற வரைக்கும் மேல ஏறும்.
+flow 🗑️ | 👑 Take the root out | ⬆️ Move the last key to the root | 👇 Swap with the smaller child | ✅ Stop when in order
+C Delete-min: sink down
+E To delete, take the root, put the last key there, and let it sink by swapping with the smaller child.
+T Delete பண்ண root-ஐ எடு, கடைசி key-ஐ அங்க வை, சின்ன child கூட swap பண்ணி கீழ இறக்கு.
+last ⬆️ Insert climbs up | ⬇️ Delete sinks down | ⏱️ Both O(log n)
+C Insert climbs, delete sinks
+E Insert climbs up, delete sinks down, and both take log n.
+T Insert மேல ஏறும், delete கீழ இறங்கும், ரெண்டுக்கும் log n.
+
+= adslab:0:1 <- dsa:1:1
+= adslab:0:2 <- dsa:1:2
+= adslab:0:3 <- dsa:2:1
+= adslab:0:4 <- dsa:2:4
+= adslab:0:5
+story 🔎 Search suggestions | 🔤 | Type two letters, see the names | o
+C Two letters are enough
+E You type ka on your phone, and it shows Kavin, Kavya and Kala at once. How does it find them so fast?
+T Phone-ல ka-னு type பண்ணதும் Kavin, Kavya, Kala வந்துடுது. எப்படி இவ்வளவு வேகம்?
+word 🔤 Trie | 🔤 Each node is one letter | 🤝 Words share the same beginning | 🏁 A mark shows the end of a word
+C A tree of letters
+E A trie stores words letter by letter. Words with the same beginning share the same path.
+T Trie words-ஐ letter letter-ஆ வைக்கும். ஒரே ஆரம்பம் இருந்தா ஒரே path.
+graph ·@1,0 c@0.4,1 a@0.4,2 t@0,3 r@0.9,3 d@2,1 o@2,2 | ·>c c>a a>t a>r ·>d d>o | ·>c c>a a>r | cat and car share c, a
+C Insert car: only r is new
+E Cat is already there. To insert car, c and a are found, so only r is added.
+T cat ஏற்கனவே இருக்கு. car சேர்க்க c, a இருக்கு, r மட்டும் புதுசு.
+flow 🔍 | 🔤 Take the first letter | ❓ Is there a child for it? | ⬇️ Yes: go down | 🏁 At the end, is the mark set?
+C Search needs the end mark
+E Search goes down one letter at a time. At the end check the mark. Without it, ca would look like a word.
+T Search letter letter-ஆ கீழ போகும். கடைசியில mark இருக்கானு பாரு. இல்லனா ca கூட word மாதிரி தெரியும்.
+vs Good ; Time depends on word length only ; Easy to list by prefix | Limits ; Uses a lot of memory ; 26 pointers in each node
+C Fast, but hungry for memory
+E The time depends only on the word length. But each node keeps twenty six pointers, so it uses much memory.
+T நேரம் word நீளத்த மட்டும் பொறுத்தது. ஆனா ஒவ்வொரு node-க்கும் 26 pointer, memory அதிகம்.
+last 🔤 Walk letter by letter | 🏁 Mark the end of the word
+C Walk by letters, mark the end
+E Walk letter by letter and mark the end. That is all you need to code.
+T Letter letter-ஆ நட, கடைசியில mark போடு. Code பண்ண இவ்வளவு தான்.
+
+= adslab:0:6 <- dsa:3:0
+= adslab:0:7 <- dsa:3:2
+= adslab:0:8 <- dsa:4:1
+= adslab:0:9 <- dsa:4:4

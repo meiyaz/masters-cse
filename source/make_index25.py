@@ -325,7 +325,7 @@ function notes(s){const lab=s.kind==='lab';
   view.innerHTML=`<article class="doc" style="${scs(s)}">${D.notes[s.sid]}</article>`+prevNext();setPg(tkeys(s),lab?'experiments':'topics');
   const doc=view.querySelector('.doc'),pp=doc.querySelector('.paper');if(pp&&!lab&&s.units.length>1){const n=document.createElement('nav');n.className='ntoc';n.innerHTML='<ol>'+toc+'</ol>';pp.after(n)}
   addVerifiedRefs(s,true);view.querySelectorAll('input.tk').forEach(c=>{const k='t:'+c.dataset.k;c.dataset.k=k;c.checked=store.get(k);c.closest('.topic').classList.toggle('done',c.checked)});
-  wrapTables();
+  wrapTables();addVideos(view);
 }
 function checklist(s){if(MODE==='prep'&&s.kind==='theory')return prepList(s);setPg(null);
   crumb.textContent=`${SEM.name} › ${s.name} › Checklist`;setDl(null);
@@ -353,7 +353,7 @@ function unitPage(s,ui,qv){const u=s.units[ui],items=BK(s).filter(x=>x.u===ui),b
     const syl=doc.querySelector('p.syl');if(syl){const dt=document.createElement('details');dt.className='sylx';dt.innerHTML='<summary>Official syllabus for this unit</summary>';syl.before(dt);dt.appendChild(syl)}
     doc.querySelectorAll('.topic').forEach((t,ti)=>{const c=t.querySelector('input.tk'),k='t:'+c.dataset.k;c.dataset.k=k;c.checked=store.get(k);t.classList.toggle('done',c.checked);const pr=t.querySelector('.prac');if(pr)pr.remove();
       const L=(u.links||[])[ti]||[];if(L.length){const nq=items.filter(x=>x.ti===ti).length;const p=document.createElement('p');p.className='askd';p.innerHTML=`<b>Asked in:</b> ${L.map(([pid,q])=>{const P=s.papers.find(x=>x.pid===pid);return `<span>${esc(P.label.replace('Semester Exam','Jan 2026 exam'))} ${esc(q.replace(/^(A-I+|A[0-9]) /,''))}</span>`}).join('')} <a href="#${base}q" data-go="tq-${ui}-${ti}">See questions and answers →</a>`;t.appendChild(p)}});
-    view.insertAdjacentHTML('beforeend',prevNext());setPg(utk(s,ui),'topics');wrapTables();return}
+    view.insertAdjacentHTML('beforeend',prevNext());setPg(utk(s,ui),'topics');wrapTables();addVideos(view);return}
   const st=LS.get('selftest',false),ex=EXQ(s).filter(x=>x.u===ui),hasA=items.some(x=>x.ms.includes(0));setDl('pdf/'+s.abbr+'_Question_Bank.pdf',s.abbr+'_Question_Bank.pdf','Download '+s.abbr+' questions (PDF)');
   let h=`<article class="doc w3 un" style="${scs(s)}">${head}<div class="paper">From CAT, assignments${ese(s)?' and the Jan 2026 exam':''}. Similar questions are grouped under one topic.</div>
   <div class="qtools"><div class="seg" role="group" aria-label="Filter by marks">${[['','All'],['2','2 marks'],['6','6 marks'],['12','12 marks'],...(hasA?[['0','Assignment']]:[])].map(([m,l])=>`<button type="button" data-mf="${m}" aria-pressed="${m===''}">${l}</button>`).join('')}</div><label class="stl"><input type="checkbox" id="selft" ${st?'checked':''}> Hide answers (self-test)</label></div>`;
@@ -980,8 +980,10 @@ import hashlib as _h, os as _o
 def _v(f): return _h.md5(open(f,'rb').read()).hexdigest()[:8] if _o.path.exists(f) else '0'
 PACKV=_h.md5((_v(W+'/site/lessons-en.json')+_v(W+'/site/lessons-ta.json')).encode()).hexdigest()[:8]
 AVV=_v(W+'/vendor_x/semora-avatar.js')
-_tj=open(W+'/tutor.js').read().replace('/*PACKV*/',PACKV); _tj=re.sub(r"semora-avatar\.js\?v=\w+",'semora-avatar.js?v='+AVV,_tj)
-page = page.replace('/*TUTOR*/', _tj, 1).replace('</body></html>', '<style>'+open(W+'/tutor.css').read()+'</style></body></html>', 1)
+_pl=open(W+'/prepare_lessons.js').read(); _pl=_pl[_pl.index('  const TL = '):_pl.index('  const TAM = ')]
+_tj=open(W+'/tutor.js').read().replace('/*STORY*/',open(W+'/story.js').read().replace('/*STORIES*/',open(W+'/stories.json').read().replace('</','<\\/'))).replace('/*LIVE*/',open(W+'/live.js').read().replace('/*MEND*/',_pl)).replace('/*PACKV*/',PACKV); _tj=re.sub(r"semora-avatar\.js\?v=\w+",'semora-avatar.js?v='+AVV,_tj)
+_vj=open(W+'/video.js').read().replace('/*VIDEOS*/',open(W+'/videos.json').read())
+page = page.replace('/*TUTOR*/', _vj+_tj, 1).replace('</body></html>', '<style>'+open(W+'/tutor.css').read()+open(W+'/video.css').read()+open(W+'/story.css').read()+'</style></body></html>', 1)
 OUTFILE=W + '/site/index.html'
 open(OUTFILE, 'w').write(page)
 print(len(page))

@@ -1,0 +1,207 @@
+= nplab:0:0
+story 📞 A phone call | 📞 | Dial, answer, talk, hang up | o
+C TCP is a phone call
+E You dial, the other person answers, you talk, and then hang up. A TCP socket program does exactly this.
+T Dial பண்றீங்க, அந்த பக்கம் எடுக்கறாங்க, பேசறீங்க, வச்சுடறீங்க. TCP socket program-உம் இதே தான்.
+word 🔌 TCP socket | 🔌 Socket = IP address + port | 🤝 Connect first, then talk | ✅ Nothing is lost, order is kept
+C Connect first, then talk
+E A socket is the end point of the talk, an IP address and a port. TCP connects first and delivers everything in order.
+T Socket-னா பேசற முனை: IP address + port. TCP முதல்ல connect பண்ணி, எல்லாத்தையும் வரிசையா குடுக்கும்.
+stack Server program | socket() ; get a phone | bind() ; fix the number | listen() ; wait for a ring | accept() ; pick it up | recv(), send() ; talk | close() ; hang up
+C The six steps of the server
+E Socket, bind, listen, accept, receive and send, and close.
+T Server-ல ஆறு step: socket, bind, listen, accept, recv-send, close.
+talk 💻 Client | 🖥️ Server | > connect() | < accept() | > send: hello | < send: HELLO | > close()
+C The client side is shorter
+E The client only needs socket, connect, send, receive and close. The server must be started first.
+T Client-க்கு socket, connect, send, recv, close போதும். Server-ஐ முதல்ல run பண்ணனும்.
+cards Common mistakes | ▶️ Connection refused ; server not started | 🔢 Address in use ; port is busy, change it | 🧵 Only one client ; use a thread for each
+C Three errors in the lab
+E If the connection is refused, the server is not running. If the address is in use, change the port.
+T Connection refused-னா server ஓடல. Address in use-னா port மாத்து.
+last 📞 bind, listen, accept | 📱 connect, send, close
+C Server waits, client dials
+E Server waits with bind, listen, accept. Client dials with connect.
+T Server காத்திருக்கும்: bind, listen, accept. Client dial பண்ணும்: connect.
+
+= nplab:0:1
+story 📮 Dropping a postcard | 📮 | No answer needed | o
+C UDP is a postcard
+E You write the address on a postcard and drop it in the box. You do not call before, and you do not know if it reached.
+T Postcard-ல address எழுதி box-ல போடறீங்க. முன்னாடி phone இல்ல, போய் சேர்ந்துச்சானும் தெரியாது.
+word 📮 UDP socket | 🚫 No connection | ⚡ Fast and light | 🎲 May be lost or out of order
+C No connection, no promise
+E UDP sends each message alone, with the address on it. It is quick, but nothing is promised.
+T UDP ஒவ்வொரு message-ஐயும் address போட்டு தனியா அனுப்பும். வேகம், ஆனா உறுதி இல்ல.
+talk 💻 Client | 🖥️ Server | > sendto(message, address) | < sendto(reply, client address)
+C Only sendto and recvfrom
+E There is no listen, no accept, no connect. Only send to and receive from.
+T listen, accept, connect எதுவும் இல்ல. sendto, recvfrom மட்டும்.
+cmp TCP ; Phone call ; Reliable, in order ; Web, mail, files | UDP ; Postcard ; Fast, may be lost ; DNS, video, games
+C TCP or UDP?
+E Use TCP when nothing may be lost. Use UDP when speed matters more, like DNS, live video and games.
+T எதுவும் தொலையக்கூடாதுனா TCP. வேகம் முக்கியம்னா UDP: DNS, live video, games.
+cards In the program | 🔢 bind() ; only the server needs it | ⏱️ Set a timeout ; or recvfrom waits forever | 📏 One sendto ; is one recvfrom
+C Three tips for the lab
+E Set a timeout, because a lost packet will make you wait forever. One send matches one receive.
+T Timeout வைங்க, packet தொலைஞ்சா எப்பவும் காத்திருக்கும். ஒரு send-க்கு ஒரு receive.
+last 📮 Write the address on each one | ⏱️ Always keep a timeout
+C Address on each, keep a timeout
+E Write the address on each message, and always keep a timeout.
+T ஒவ்வொரு message-லயும் address, எப்பவும் timeout.
+
+= nplab:0:2
+story 💬 Class group chat | 💬 | One sends, all receive | o
+C One message reaches everyone
+E In the class group, Meera types one message. The server gives it to everyone else. How do we write such a program?
+T Class group-ல Meera ஒரு message போடறா. Server எல்லாருக்கும் குடுக்குது. இப்படி program எப்படி எழுதறது?
+word 🛠️ Applications using sockets | 🔁 Echo: say it back | 💬 Chat: pass it to others | 📁 File transfer: send in pieces
+C Echo, chat, file transfer
+E Echo sends back what it gets. Chat passes it to others. File transfer sends a file piece by piece.
+T Echo திரும்ப சொல்லும். Chat மத்தவங்களுக்கு அனுப்பும். File transfer துண்டு துண்டா அனுப்பும்.
+graph Arun@0,0 Meera@0,2 Server@2,1 Kavin@4,0 Priya@4,2 | Meera>Server Server>Arun Server>Kavin Server>Priya | Meera>Server Server>Arun Server>Kavin Server>Priya | The server keeps a list of clients
+C The server passes it to all
+E The server keeps a list of all clients. When one message comes, it sends it to every other client.
+T Server கிட்ட எல்லா client-ஓட list. ஒரு message வந்தா மத்த எல்லாருக்கும் அனுப்பும்.
+flow 🧵 | 🤝 accept() a new client | 📋 Add to the list | 🧵 Start a thread for it | 🔁 Thread: read, send to all
+C One thread for each client
+E Without threads, the server waits for one person and ignores the others. So give each client its own thread.
+T Thread இல்லனா server ஒருத்தருக்காக காத்திருந்து மத்தவங்கள விட்டுடும். ஒவ்வொரு client-க்கும் ஒரு thread.
+cards File transfer steps | 🏷️ Name and size first ; so the receiver knows | ✂️ Send pieces ; 1024 bytes each | ✅ Count the bytes ; stop at the full size
+C Sending a file
+E First send the name and size, then the pieces, and count the bytes until the full size has come.
+T முதல்ல பேர், size. அப்புறம் துண்டுகள். முழு size வர்ற வரைக்கும் எண்ணு.
+last 📋 Keep a list | 🧵 A thread for each | 🔁 Pass it on
+C List, thread, pass it on
+E Keep a list, give each a thread, and pass the message on.
+T List வை, ஒவ்வொருத்தருக்கும் thread, message-ஐ அனுப்பு.
+
+= nplab:0:3
+story 🧱 Passing bricks | 🧱 | Do not wait after each brick | o
+C Do not wait after every brick
+E If you pass one brick and wait for thank you each time, it is slow. Pass four, and then wait for thank you.
+T ஒவ்வொரு செங்கலுக்கும் thank you-க்கு காத்திருந்தா மெதுவு. நாலு குடுத்துட்டு அப்புறம் காத்திரு.
+word 🪟 Sliding window | 🪟 Window = how many without an ACK | ➡️ ACK comes, the window slides
+C Send many, slide on ACK
+E The window says how many frames you may send without an ACK. When an ACK comes, the window slides forward.
+T ACK இல்லாம எத்தனை frame அனுப்பலாம்னு window சொல்லும். ACK வந்ததும் window முன்னாடி நகரும்.
+cells 0 1 2 3 4 5 6 7 | 0,1,2,3 Window 4: send 0 to 3 | 1,2,3,4 ACK for 0: slide, send 4 | 2,3,4,5 ACK for 1: slide, send 5
+C Watch the window move
+E Window four. Send zero to three. ACK for zero comes, so the window slides and four can go.
+T Window 4. 0 to 3 அனுப்பு. 0-க்கு ACK வந்ததும் window நகரும், 4 போகலாம்.
+talk 💻 Sender | 🖥️ Receiver | > 0, 1 arrive | > 2 is lost | > 3 arrives: thrown away | < still waiting for 2 | > timeout: send 2, 3 again
+C Go-Back-N: go back to the lost one
+E In Go Back N, if two is lost, the receiver throws away three also. The sender goes back and sends from two again.
+T Go-Back-N-ல 2 தொலைஞ்சா 3-ஐயும் தூக்கி போடும். Sender 2-ல இருந்து திரும்ப அனுப்பும்.
+cmp Go-Back-N ; Resend from the lost one ; Receiver window 1 ; Window ≤ 2ᵐ − 1 | Selective Repeat ; Resend only the lost one ; Receiver keeps others ; Window ≤ 2ᵐ⁻¹
+C Go-Back-N or Selective Repeat
+E Selective repeat resends only the lost frame and keeps the others. It saves work but needs more buffer.
+T Selective Repeat தொலைஞ்சத மட்டும் அனுப்பும், மத்தத வச்சுக்கும். வேலை மிச்சம், buffer அதிகம் வேணும்.
+last 🪟 Window = trust | ➡️ Each ACK moves it
+C The window moves with each ACK
+E The window is trust. Each ACK moves it one step ahead.
+T Window-னா நம்பிக்கை. ஒவ்வொரு ACK-உம் ஒரு step நகர்த்தும்.
+
+= nplab:0:4
+story 🗣️ Asking the way | 🚶 | Ask neighbours, or see the full map | o
+C Ask neighbours or see the map
+E To reach a village you can ask each neighbour how far it is. Or you can get the full map and find it yourself.
+T ஒரு ஊருக்கு போக பக்கத்துல இருக்கறவங்க கிட்ட எவ்வளவு தூரம்னு கேக்கலாம். இல்ல முழு map வாங்கி நீங்களே பார்க்கலாம்.
+word 🧭 Two routing methods | 🗣️ Distance vector: ask the neighbours | 🗺️ Link state: draw the full map
+C Distance vector and link state
+E Distance vector asks the neighbours, by Bellman Ford. Link state makes the full map and runs Dijkstra.
+T Distance vector neighbours கிட்ட கேக்கும், Bellman-Ford. Link state முழு map, Dijkstra.
+graph A@0,1 B@2,0 C@2,2 D@4,1 | A-B:1 A-C:5 B-C:2 B-D:6 C-D:1 | A-B B-C C-D | A to D through B and C costs 4
+C A small network
+E From A to D, going by B and C costs one plus two plus one, four. By B directly it is seven.
+T A-ல இருந்து D-க்கு B, C வழியா 1 + 2 + 1 = 4. B-ல இருந்து நேரா போனா 7.
+table Round ; A to C ; A to D / start ; 5 ; ∞ / 1 ; 3 ; 6 / 2 ; 3 ; 4 | 1,1 1,2 2,2 | A learns a little more in each round
+C Distance vector: better in each round
+E At first A knows only its neighbours. After each exchange it learns a better way. In two rounds it is done.
+T முதல்ல A-க்கு neighbours மட்டும் தெரியும். ஒவ்வொரு round-லயும் நல்ல வழி கத்துக்கும். ரெண்டே round.
+cmp Distance vector ; Tells neighbours only ; Simple, RIP ; Bad news travels slowly | Link state ; Tells everyone about its links ; More work, OSPF ; Settles quickly
+C Which one is better?
+E Distance vector is simple, but bad news travels slowly, the count to infinity problem. Link state settles quickly.
+T Distance vector simple, ஆனா கெட்ட செய்தி மெதுவா போகும் (count to infinity). Link state சீக்கிரம் சரியாகும்.
+last 🗣️ Neighbours: RIP | 🗺️ Full map: OSPF
+C Neighbours or the full map
+E Neighbours means RIP. The full map means OSPF.
+T Neighbours-னா RIP. முழு map-னா OSPF.
+
+= nplab:0:5
+story 📒 Phone book and letter | 📒 | Name first, then talk | o
+C First find the number, then talk
+E To call a friend, first you find the number by the name. Then you talk. Browsers do the same.
+T Friend-ஐ கூப்பிட முதல்ல பேர வச்சு number தேடுவோம். அப்புறம் பேசுவோம். Browser-உம் அப்படி தான்.
+word 🧰 Four small applications | 📒 DNS: name to address | 🌐 HTTP: get a page | ✉️ SMTP: send mail | 💬 Chat: many users
+C DNS, HTTP, mail and chat
+E DNS finds the address. HTTP gets the page. SMTP sends the mail. Chat joins many users.
+T DNS address கண்டுபிடிக்கும். HTTP page வாங்கும். SMTP mail அனுப்பும். Chat பல பேர சேர்க்கும்.
+talk 💻 Browser | 📒 DNS | > Where is www.vmkvec.ac.in? | < Here is its IP address | > Thanks, now I will connect
+C DNS: from name to address
+E The name is easy for people, the number is needed by machines. DNS runs on UDP port fifty three.
+T பேர் நமக்கு சுலபம், number machine-க்கு. DNS UDP port 53-ல ஓடும்.
+talk 💻 Browser | 🌐 Web server | > GET /index.html HTTP/1.1 | > Host: www.example.com | < HTTP/1.1 200 OK | < the page
+C HTTP: ask and get
+E The request is just text. A GET line, a host line and an empty line. The answer starts with two hundred OK.
+T Request வெறும் text. GET line, Host line, ஒரு காலி line. பதில் 200 OK-ல ஆரம்பிக்கும்.
+talk ✉️ Mail client | 📬 Mail server | > HELO | > MAIL FROM: me | > RCPT TO: friend | > DATA ... . | < 250 OK, QUIT
+C SMTP: a polite conversation
+E Say hello, tell from whom, tell to whom, give the message, and end with a single dot.
+T Hello சொல்லு, யார்கிட்ட இருந்து, யாருக்கு, message, கடைசியா ஒரு dot.
+last 📒 53 DNS | 🌐 80 HTTP | ✉️ 25 SMTP
+C Three ports to remember
+E Remember the ports. Fifty three for DNS, eighty for HTTP, twenty five for SMTP.
+T Port ஞாபகம் வைங்க. DNS 53, HTTP 80, SMTP 25.
+
+= nplab:0:6
+story 👩‍⚕️ Nurse on rounds | 🩺 | How are you? Any problem? | o
+C Asking every patient
+E A nurse goes to every bed and asks, how are you? If someone has an emergency, he presses the bell himself.
+T Nurse ஒவ்வொரு bed-க்கும் போய் எப்படி இருக்கீங்கனு கேக்கறாங்க. Emergency-னா patient-ஏ bell அடிப்பார்.
+word 📡 SNMP | 👩‍⚕️ Manager: asks | 📟 Agent: inside each device, answers | 📋 MIB: the list of what can be asked
+C Manager, agent and MIB
+E The manager is the nurse. An agent sits inside each router. The MIB is the list of values it can tell.
+T Manager தான் nurse. ஒவ்வொரு router-லயும் ஒரு agent. MIB, கேக்கக்கூடிய values-ஓட list.
+talk 👩‍⚕️ Manager | 📟 Agent | > GET 1.3.6.1.2.1.1.1.0 | < Response: Linux router | > SET name = R1 | < Response: done | < TRAP: link is down!
+C GET, SET and TRAP
+E GET asks a value. SET changes it. TRAP is the bell, the agent calls without being asked.
+T GET value கேக்கும். SET மாத்தும். TRAP தான் bell, கேக்காமலே agent சொல்லும்.
+tree iso~1 / org~3 _ / dod~6 _ _ _ | iso~1 org~3 dod~6 | The number is a path in a tree: 1.3.6.1.2.1...
+C OID: a path in a tree
+E Each value has a number called OID. It is a path from the top of a tree, one, three, six, one and so on.
+T ஒவ்வொரு value-க்கும் OID-னு ஒரு number. அது tree-ல மேல இருந்து வர்ற path: 1, 3, 6, 1...
+cards In the simulation | 📖 Agent ; keeps a dictionary of OIDs | 📤 Manager ; sends GET, prints the answer | 🔔 Trap ; agent sends to port 162 | 🔢 Requests ; go to port 161
+C How to write the program
+E The agent keeps a dictionary of numbers and values. Requests go to port one sixty one, and traps to one sixty two.
+T Agent-ல ஒரு dictionary: OID, value. Request port 161, trap port 162.
+last 👩‍⚕️ GET: the nurse asks | 🔔 TRAP: the patient rings
+C Nurse asks, patient rings
+E GET is the nurse asking. TRAP is the patient ringing the bell.
+T GET-னா nurse கேக்கறது. TRAP-னா patient bell அடிக்கறது.
+
+= nplab:0:7
+story ✈️ Flight simulator | 🛩️ | Practise without a real plane | o
+C Practise without the real thing
+E A pilot first practises on a simulator. A mistake costs nothing. We also test a network on the computer before buying routers.
+T Pilot முதல்ல simulator-ல பழகுவார். தப்பானா நஷ்டம் இல்ல. நாமும் router வாங்கறதுக்கு முன்னாடி computer-ல test பண்றோம்.
+word 🖥️ Network simulator | 🧪 Try ideas without hardware | 📊 Measure throughput, delay, drops
+C Test a network on a computer
+E A network simulator lets us build a network in software, run it, and measure throughput, delay and drops.
+T Software-லயே network கட்டி, run பண்ணி, throughput, delay, drop எல்லாம் அளக்கலாம்.
+cards The packages | 🐍 NS-2 ; free, Tcl scripts, NAM | 🆕 NS-3 ; free, C++ or Python | 💼 OPNET, Riverbed ; paid, with GUI | 🧩 OMNeT++ ; component based, C++
+C NS-2, NS-3, OPNET, OMNeT++
+E NS two uses Tcl scripts and is free. NS three is newer. OPNET is paid with a GUI. OMNeT plus plus is component based.
+T NS-2 free, Tcl script. NS-3 புதுசு. OPNET காசு, GUI. OMNeT++ component based.
+flow 📝 | 📝 Write the Tcl script: nodes, links, traffic | ▶️ Run: ns lab.tcl | 🎬 See it in NAM | 📈 Read the trace file
+C Four steps in NS-2
+E Write the script with nodes, links and traffic. Run it, watch it in NAM, and read the trace file.
+T Nodes, links, traffic வச்சு script. Run பண்ணு, NAM-ல பாரு, trace file படி.
+flow ⏱️ | 📋 List of future events | ⏭️ Take the earliest one | 🕒 Jump the clock to it | ➕ It adds new events
+C How it works: discrete events
+E The simulator does not wait in real time. It takes the next event and jumps the clock to that moment.
+T Simulator நிஜ நேரம் காத்திருக்காது. அடுத்த event-ஐ எடுத்து clock-ஐ அங்க தாண்ட வைக்கும்.
+last 🛩️ Crash here, not in real life | 📈 The trace file is your result
+C Make mistakes here
+E Make your mistakes here, not in the real network. And the trace file is your result.
+T தப்ப இங்க பண்ணுங்க, நிஜ network-ல இல்ல. Trace file தான் உங்க result.

@@ -1,0 +1,467 @@
+= dsa:2:0
+story 📖 Dictionary | 🔤 | Open the middle, go left or right | o
+C Left or right, never both
+E To find a word in a dictionary, you open the middle. If your word comes earlier, you go left. You never read all pages.
+T Dictionary-ல ஒரு word தேட நடுவுல திறப்பீங்க. முன்னாடி வரணும்னா left. எல்லா page-ஐயும் படிக்க மாட்டீங்க.
+word 🌳 Binary search tree | ⬅️ Smaller keys go left | ➡️ Bigger keys go right
+C Smaller left, bigger right
+E A binary search tree does the same. Everything smaller is on the left, everything bigger is on the right.
+T BST-உம் அதே மாதிரி. சின்னது எல்லாம் left, பெருசு எல்லாம் right.
+tree 50 / 30 70 / 20 40 60 80 | 50 30 40 | 40 < 50 go left, 40 > 30 go right
+C Searching for 40
+E Search forty. Smaller than fifty, go left. Bigger than thirty, go right. Found in three steps.
+T 40 தேடுறோம். 50-ஐ விட சின்னது, left. 30-ஐ விட பெருசு, right. மூணே step-ல கிடைச்சுது.
+cards Deleting a node | 🍃 Leaf ; just remove it | 1️⃣ One child ; child takes the place | 2️⃣ Two children ; use the next bigger key
+C Three cases of deletion
+E A leaf is just removed. With one child, the child takes its place. With two, copy the next bigger key there.
+T Leaf-னா எடுத்துடு. ஒரு child-னா அது இடத்துக்கு வரும். ரெண்டு child-னா அடுத்த பெரிய key-ஐ அங்க வை.
+tree 10 / _ 20 / _ _ _ 30 / _ _ _ _ _ _ _ 40 | 10 20 30 40 | Sorted input gives a line
+C The bad case: a straight line
+E If you insert ten, twenty, thirty, forty in order, the tree becomes a line. Then search takes n steps.
+T 10, 20, 30, 40-னு வரிசையா போட்டா tree ஒரு கோடு ஆயிடும். அப்போ search-க்கு n steps.
+last 📖 Left if smaller, right if bigger | 📏 Time depends on the height
+C Time depends on the height
+E Left if smaller, right if bigger. The time depends on the height, so keep the tree short.
+T சின்னதுனா left, பெருசுனா right. நேரம் height-ஐ பொறுத்தது, அதனால tree-ஐ குட்டையா வச்சுக்கோங்க.
+
+= dsa:2:1
+story ⚖️ Weighing scale | 📦 | One side too heavy | x
+C One side is too heavy
+E Arun keeps putting boxes on one side of the scale, and it tilts badly. A small shift makes it straight again.
+T Arun ஒரே பக்கம் box வச்சுட்டே இருக்கான், தராசு சாயுது. கொஞ்சம் நகர்த்தினா நேரா ஆயிடும்.
+word ⚖️ AVL tree | 📏 Balance = left height − right height | ✅ Allowed: −1, 0 or +1
+C A search tree that balances itself
+E An AVL tree is a search tree where the two sides differ in height by at most one. If it is more, we rotate.
+T AVL tree-ல ரெண்டு பக்க height வித்தியாசம் 1-க்கு மேல போகக்கூடாது. போனா rotate பண்ணனும்.
+tree 30 / 20 _ / 10 _ _ _ | 30 20 10 | Balance of 30 is +2: too heavy on the left
+C Insert 30, 20, 10: it tilts
+E Insert thirty, twenty, ten. Now thirty has two on the left and nothing on the right. Balance is two, not allowed.
+T 30, 20, 10 போடுங்க. 30-க்கு இடது பக்கம் ரெண்டு, வலது பக்கம் எதுவும் இல்ல. Balance 2, தப்பு.
+tree 20 / 10 30 | 20 10 30 | One right rotation: balanced again
+C One right rotation fixes it
+E Rotate to the right. Twenty goes up, thirty comes down. Now both sides are equal.
+T வலது பக்கம் rotate. 20 மேல போகும், 30 கீழ வரும். இப்போ ரெண்டு பக்கமும் சமம்.
+cards Four cases | ↘️ LL ; one right rotation | ↙️ RR ; one left rotation | 🔀 LR ; left, then right | 🔀 RL ; right, then left
+C LL, RR, LR and RL
+E Straight cases need one rotation. Zig-zag cases, LR and RL, need two.
+T நேரா இருந்தா (LL, RR) ஒரு rotation. வளைஞ்சு இருந்தா (LR, RL) ரெண்டு rotation.
+last ⚖️ Tilted? Rotate | 📏 Height stays O(log n)
+C Tilted? Rotate
+E When it tilts, rotate. So search, insert and delete always stay log n.
+T சாஞ்சா rotate. அதனால search, insert, delete எல்லாமே எப்பவும் log n.
+
+= dsa:2:2
+story 🚕 Share auto | 🧍 | Full auto splits into two | o
+C When it is full, split
+E A share auto takes only three people. When a fourth comes, they split into two autos, and one person goes ahead to guide.
+T Share auto-ல மூணு பேர் தான். நாலாவது ஆள் வந்தா ரெண்டு auto-வா பிரிஞ்சிடுவாங்க, ஒருத்தர் முன்னாடி வழி காட்ட போவார்.
+word 🌳 2-3 tree | 👥 A node holds 1 or 2 keys | 🌿 So it has 2 or 3 children
+C One or two keys in a node
+E In a two three tree, a node holds one or two keys and has two or three children. All leaves are on the same level.
+T 2-3 tree-ல ஒரு node-ல 1 இல்ல 2 key, 2 இல்ல 3 child. எல்லா leaf-உம் ஒரே level-ல இருக்கும்.
+cells 10 20 30 | 2 Insert 30: three keys, too many | 1 The middle key 20 goes up | 0,2 10 and 30 become two nodes
+C Too many keys? The middle goes up
+E Ten and twenty are in a node and thirty comes. Three is too many. So twenty goes up, and ten and thirty split.
+T Node-ல 10, 20 இருக்கு, 30 வருது. மூணு அதிகம். நடுவுல இருக்க 20 மேல போகும், 10-உம் 30-உம் பிரியும்.
+tree 20 / 10 30 | 20 10 30 | The tree grows from the top
+C The tree grows upward
+E See, the tree grew from the top, not from the bottom. That is why all leaves stay on one level.
+T பாருங்க, tree கீழ வளரல, மேல வளருது. அதனால தான் எல்லா leaf-உம் ஒரே level-ல இருக்கு.
+cmp 2-3 tree ; Up to 2 keys ; Split on the way up | 2-3-4 tree ; Up to 3 keys ; Split full nodes on the way down
+C 2-3 and 2-3-4 trees
+E A two three four tree allows three keys. It splits full nodes on the way down, so one pass is enough.
+T 2-3-4 tree-ல 3 key வரைக்கும். கீழ இறங்கும்போதே full node-ஐ split பண்ணிடும், ஒரே pass போதும்.
+last 🚕 Full? Split, send the middle up | 📏 All leaves on one level
+C Full? Send the middle up
+E When it is full, split and send the middle one up. The tree is always perfectly balanced.
+T நிறைஞ்சா split, நடுவுல இருக்கறத மேல அனுப்பு. Tree எப்பவும் balance-ஆ இருக்கும்.
+
+= dsa:2:3
+story 🔴 Traffic of colours | 🚗 | No two reds in a row | o
+C A simple colour rule
+E On stage, red shirts and black shirts stand in lines. The rule is easy. Two red shirts can never stand one behind another.
+T Stage-ல red shirt, black shirt போட்டவங்க வரிசையா நிக்கறாங்க. Rule: ரெண்டு red அடுத்தடுத்து நிக்கக்கூடாது.
+word 🔴 Red-black tree | ⚫ The root is black | 🚫 A red node never has a red child | ⚖️ Every path has the same number of blacks
+C Colours keep it balanced
+E In a red black tree every node has a colour. No two reds in a row, and every path has the same number of blacks.
+T ஒவ்வொரு node-க்கும் ஒரு colour. ரெண்டு red அடுத்தடுத்து வராது. எல்லா path-லயும் black எண்ணிக்கை ஒண்ணு தான்.
+tree 20B / 10R 30R / 5B _ _ _ | 20B 10R 5B | B = black, R = red
+C B is black, R is red
+E See the rule working. So the longest path is at most double the shortest, and the height stays around log n.
+T Rule-ஐ பாருங்க. அதனால நீளமான path குட்டையானத விட ரெண்டு மடங்கு தான் அதிகபட்சம். Height log n பக்கத்துலயே இருக்கும்.
+flow 🔴 | ➕ Insert the new node as red | 👀 Parent is black? Done | 🎨 Uncle is red? Recolour | 🔄 Uncle is black? Rotate and recolour
+C Insert: look at the uncle
+E Insert as red. If the parent is also red, look at the uncle. Red uncle, recolour. Black uncle, rotate.
+T புதுசு red-ஆ போடு. Parent-உம் red-ஆ இருந்தா uncle-ஐ பாரு. Uncle red-னா colour மாத்து. Black-னா rotate.
+cmp AVL tree ; Strict balance ; Faster search | Red-black tree ; Loose balance ; Fewer rotations on insert
+C AVL or red-black?
+E AVL is stricter, so searching is faster. Red black needs fewer rotations, so inserting is faster. Java's TreeMap uses it.
+T AVL கண்டிப்பு, search வேகம். Red-black-ல rotation கம்மி, insert வேகம். Java TreeMap இதை தான் use பண்ணுது.
+last 🚫 No two reds together | 👴 Red uncle recolours, black uncle rotates
+C No two reds, watch the uncle
+E No two reds together. Red uncle, recolour. Black uncle, rotate.
+T ரெண்டு red சேரக்கூடாது. Uncle red-னா colour, black-னா rotate.
+
+= dsa:2:4
+story 📚 Big library | 📕 | Fewer trips to the store room | o
+C Make fewer trips
+E The books are in a far store room. If each trip brings only one book, you walk all day. So bring a full rack each time.
+T Books தூரத்துல ஒரு store room-ல இருக்கு. ஒவ்வொரு தடவயும் ஒரு book-னா நாள் முழுசா நடக்கணும். ஒரு rack முழுசா கொண்டு வாங்க.
+word 🗃️ B-tree | 💽 One node = one disk block | 🔑 Many keys in each node, so few levels
+C Made for the disk
+E The disk is that far store room. A B-tree keeps many keys in each node, so only a few disk reads are needed.
+T Disk தான் அந்த தூரமான room. B-tree ஒவ்வொரு node-லயும் நிறைய key வைக்கும், அதனால disk-க்கு கொஞ்சம் தடவ போனா போதும்.
+cards Rules for order m | 👶 At most m children ; and m − 1 keys | 🧍 At least half full ; except the root | 📏 All leaves ; on the same level
+C Three rules of a B-tree
+E A node has at most m children, must be at least half full, and all leaves are on one level.
+T அதிகபட்சம் m child, குறைஞ்சது பாதி நிறைஞ்சிருக்கணும், எல்லா leaf-உம் ஒரே level.
+graph 20~40@1,0 5~10@0,1 25~30@1,1 50~60@2,1 | 20~40>5~10 20~40>25~30 20~40>50~60 | 20~40>25~30 | Search 30: between 20 and 40, take the middle
+C Searching for 30
+E Search thirty. It lies between twenty and forty, so take the middle child. Found in two reads.
+T 30 தேடுறோம். 20-க்கும் 40-க்கும் நடுவுல, அதனால நடு child. ரெண்டே read-ல கிடைச்சுது.
+cells 25 30 35 | 2 Insert 35: too many keys for order 3 | 1 The middle key 30 goes to the parent | 0,2 25 and 35 become two nodes
+C Overflow: split and push up
+E When a node has too many keys, the middle one goes up to the parent and the node splits into two.
+T Node-ல key அதிகமானா, நடு key parent-க்கு போகும், node ரெண்டா பிரியும்.
+last 📚 Bring a full rack each trip | 💽 Fewer levels = fewer disk reads
+C Fat nodes, few disk reads
+E Fat nodes and few levels. That is why databases love the B-tree.
+T குண்டு node, கம்மி level. அதனால தான் database-க்கு B-tree ரொம்ப புடிக்கும்.
+
+= dsa:2:5
+story 📱 Phone contacts | 👤 | The recent one comes on top | o
+C The one you just used is on top
+E On your phone, the person you called just now is on top of the list. You will probably call again soon.
+T Phone-ல இப்போ பேசினவங்க list-ல மேல இருப்பாங்க. திரும்ப கூப்பிட வாய்ப்பு அதிகம்ல?
+word 🔝 Splay tree | 🔝 The key you used moves to the root | 📉 No balance information at all
+C Splay: bring it to the root
+E A splay tree does this. Each time you use a key, it is rotated up to the root.
+T Splay tree-ல நீங்க use பண்ண key ஒவ்வொரு தடவயும் root-க்கு வந்துடும்.
+cards Three moves | ☝️ Zig ; parent is the root, one rotation | ✌️ Zig-zig ; same side, two rotations | 🔀 Zig-zag ; opposite sides, two rotations
+C Zig, zig-zig and zig-zag
+E If the parent is the root, it is zig. Same direction twice is zig-zig. Opposite directions is zig-zag.
+T Parent root-ஆ இருந்தா zig. ஒரே பக்கம் ரெண்டு தடவ zig-zig. மாறி மாறினா zig-zag.
+word 🔤 Trie | 🔤 One letter on each edge | 🏁 A mark where a word ends
+C Trie: a tree of letters
+E Now the trie. It stores words letter by letter. Words with the same beginning share the same path.
+T இப்போ trie. Words-ஐ letter letter-ஆ வைக்கும். ஒரே மாதிரி ஆரம்பிக்கற words ஒரே path-ஐ share பண்ணும்.
+graph ·@1,0 c@0,1 d@2,1 a@0,2 o@2,2 t@0,3 g@2,3 | ·>c ·>d c>a a>t d>o o>g | ·>c c>a a>t | cat and dog in one trie
+C Finding "cat" letter by letter
+E To find cat, follow c, then a, then t. The time depends on the word length, not on how many words are stored.
+T cat தேட c, a, t-னு போங்க. நேரம் word நீளத்த பொறுத்தது, எத்தனை word இருக்குங்கறத இல்ல.
+last 🔝 Splay: recent one on top | 🔤 Trie: walk letter by letter
+C Recent on top, letters on edges
+E Splay keeps the recent one on top. Trie walks letter by letter, like search suggestions on your phone.
+T Splay-ல சமீபத்துல use பண்ணது மேல. Trie letter letter-ஆ போகும், phone-ல suggestion வர்ற மாதிரி.
+
+= dsa:3:0
+story 📏 Height order line | 🧍 | Shorter left, taller right | o
+C Shorter left, taller right
+E The PT master picks one student. Shorter ones go left, taller ones go right. Then he does the same on each side.
+T PT master ஒரு student-ஐ நிக்க வைக்கறார். அவர விட குட்டையானவங்க left, உயரமானவங்க right. அப்புறம் ரெண்டு பக்கமும் அதே மாதிரி.
+word 🎯 Quicksort | 📍 Pick a pivot | ↔️ Smaller left, bigger right | 🔁 Repeat on both sides
+C Pivot, partition, repeat
+E That student is the pivot. Quicksort puts smaller items on the left, bigger on the right, and repeats.
+T அந்த student தான் pivot. Quicksort சின்னத left, பெருச right-ல போட்டு, திரும்ப திரும்ப செய்யும்.
+cells 4 7 2 9 5 | 4 Pivot is 5 | 0 4 is smaller, stays left | 1,2 7 is bigger, 2 is smaller: swap | 2,4 Put the pivot 5 after the small ones | = 4 2 5 9 7
+C Partition around 5
+E Pivot is five. Four and two come to the left, nine and seven to the right. Now five is in its final place.
+T Pivot 5. 4-உம் 2-உம் left-க்கு, 9-உம் 7-உம் right-க்கு. இப்போ 5 அதோட சரியான இடத்துல.
+tree n / n/2 n/2 / n/4 n/4 n/4 n/4 | n n/2 n/2 | Good pivot: O(n log n)
+C Good pivot: two equal halves
+E If the pivot falls in the middle each time, we get two halves and the time is n log n.
+T Pivot ஒவ்வொரு தடவயும் நடுவுல விழுந்தா ரெண்டு பாதி, நேரம் n log n.
+bars Items left each time with a bad pivot | 1:5 | 2:4 | 3:3 | 4:2 | 5:1! only one removed each time
+C Bad pivot: O(n²)
+E If the pivot is always the smallest, only one item is removed each time. That is n square. A random pivot avoids it.
+T Pivot எப்பவும் சின்னதா இருந்தா ஒவ்வொரு தடவயும் ஒண்ணு தான் குறையும், n². Random pivot எடுத்தா தப்பிக்கலாம்.
+last 📍 Pivot finds its place first | 🎲 Random pivot keeps you safe
+C Pivot takes its place, then repeat
+E Pivot takes its place, then repeat. Average n log n, worst n square, and no extra array.
+T Pivot இடத்துல உட்காரும், அப்புறம் repeat. Average n log n, worst n², extra array வேண்டாம்.
+
+= dsa:3:1
+story 🧮 Costly multiply | ✖️ | Adding is cheap | o
+C Multiply less, add a little more
+E In a shop, each multiplication costs ten rupees, but adding costs only one. A clever boy finds a way to do one multiplication less.
+T ஒரு கடையில ஒவ்வொரு பெருக்கலுக்கும் 10 ரூபாய், கூட்டலுக்கு 1 ரூபாய் தான். ஒரு புத்திசாலி ஒரு பெருக்கல குறைக்க வழி கண்டுபிடிக்கறான்.
+word ✖️ Strassen's method | 8️⃣ Usual way: 8 multiplications | 7️⃣ Strassen: only 7
+C Seven in place of eight
+E To multiply two matrices cut into four blocks, the usual way needs eight multiplications. Strassen needs only seven.
+T Matrix-ஐ நாலு block-ஆ வெட்டி பெருக்க வழக்கமா 8 பெருக்கல். Strassen-க்கு 7 போதும்.
+table A ; ; B ; / 1 ; 3 ; 6 ; 8 / 7 ; 5 ; 4 ; 2 | 0,0 1,1 0,2 1,3 | P = (1 + 5) × (6 + 2) = 48
+C First product: P = 48
+E Take these two matrices. The first product P is one plus five, times six plus two. That is six into eight, forty eight.
+T இந்த ரெண்டு matrix எடுங்க. முதல் product P = (1 + 5) × (6 + 2). 6 × 8 = 48.
+cells P=48 Q=72 R=6 S=-10 T=8 U=84 V=-12 | 0,3,4,6 C11 = P + S − T + V = 18 | 2,4 C12 = R + T = 14 | 1,3 C21 = Q + S = 62 | 0,2,1,5 C22 = P + R − Q + U = 66
+C Seven products give all four answers
+E From only seven products we get all four answers. Eighteen, fourteen, sixty two and sixty six.
+T ஏழே product-ல நாலு answer-உம் வந்துடும். 18, 14, 62, 66.
+formula T(n) = 7T(n/2) + n² → O(n^2.81) | 7 ; multiplications of half size | n² ; additions | 2.81 ; log₂ 7
+C From n³ down to n^2.81
+E Seven smaller problems and some additions. By the master theorem the time is n power two point eight one, not n cube.
+T ஏழு சின்ன problem, கொஞ்சம் கூட்டல். Master theorem படி n^2.81, n³ இல்ல.
+last 7️⃣ Save one multiplication | 📉 n³ becomes n^2.81
+C One less, again and again
+E One multiplication saved at every level becomes a big saving. But for small matrices the usual way is better.
+T ஒவ்வொரு level-லயும் ஒரு பெருக்கல் மிச்சம், மொத்தமா பெரிய மிச்சம். சின்ன matrix-க்கு வழக்கமான முறையே போதும்.
+
+= dsa:3:2
+story 🪢 Rope around pegs | 📍 | The rope touches only the outer pegs | o
+C A rope around the outer pegs
+E Some pegs stand on the ground. Pull a rope tightly around all of them. It touches only the outer pegs.
+T தரையில சில முளை அடிச்சிருக்கு. எல்லாத்தையும் சுத்தி கயிறை இழுத்து கட்டினா, வெளிய இருக்கற முளை மட்டும் தொடும்.
+word 🪢 Convex hull | 🔷 The smallest fence around all points | 📍 Inside points do not matter
+C The smallest fence
+E The convex hull is that rope. It is the smallest polygon that holds all the points.
+T அந்த கயிறு தான் convex hull. எல்லா point-ஐயும் உள்ள வச்சுக்கற சின்ன polygon.
+plot x | y | D 1,1 | D 5,1 | D 6,4 | D 3,6 | D 1,4 | D 3,3 inside | D 4,2 | H 1,1 5,1 6,4 3,6 1,4
+C Outer points make the hull
+E See, five points are on the fence. Two points are inside and are left out.
+T பாருங்க, 5 point வேலியில இருக்கு. ரெண்டு point உள்ள இருக்கு, அது கணக்குல இல்ல.
+flow 📍 | ⬇️ Start from the lowest point | 📐 Sort others by angle | ↩️ Left turn? Keep it | ↪️ Right turn? Remove the middle one
+C Graham scan: always turn left
+E Graham scan starts at the lowest point and walks by angle. Left turn, keep it. Right turn, remove the last point.
+T Graham scan கீழ இருக்க point-ல ஆரம்பிச்சு angle படி போகும். Left turn-னா வச்சுக்கோ. Right turn-னா கடைசி point-ஐ எடுத்துடு.
+table Method ; Time / Graham scan ; n log n / Jarvis march ; n × h / QuickHull ; n log n average | 0,1 1,1 2,1 | h = points on the hull
+C Which method is quicker?
+E Graham scan takes n log n. Jarvis march takes n times h, so it is good when very few points are on the hull.
+T Graham scan n log n. Jarvis march n × h, அதனால hull-ல கம்மி point இருந்தா அது நல்லது.
+last 🪢 Tight rope around all pegs | ↩️ Keep turning left
+C Tight rope, always left
+E Think of the tight rope, and keep turning left.
+T இறுக்கமான கயிறு, எப்பவும் left turn. அவ்வளவு தான்.
+
+= dsa:3:3
+story 💡 Street lights far away | 🔌 | The last house is too dim | x
+C Power becomes weak on the way
+E Current goes from the main box to many houses. With each long wire some power is lost. The last house gets a dim light.
+T Main box-ல இருந்து வீடுகளுக்கு current போகுது. நீளமான wire-ல கொஞ்சம் loss. கடைசி வீட்ல light மங்கலா எரியுது.
+word 🔋 Tree vertex splitting | 📉 Loss adds up along the edges | 🔋 Put boosters where loss is too much
+C Where should the boosters go?
+E We place boosters at some nodes so that the loss never crosses a limit. The aim is to use the fewest boosters.
+T Loss ஒரு limit-ஐ தாண்டாம சில node-ல booster வைக்கணும். எவ்வளவு கம்மியா வைக்கலாம்ங்கறது தான் கேள்வி.
+flow 🍃 | 🍃 Start from the leaves | ➕ d = biggest (child's d + edge) | ❓ d + edge above > limit? | 🔋 Yes: booster here, d = 0
+C Greedy, from the leaves to the root
+E Start from the leaves and go up. If the loss including the next edge crosses the limit, put a booster here.
+T Leaf-ல இருந்து மேல போங்க. மேல இருக்க edge-ஐ சேர்த்தா limit தாண்டுதுனா இங்கயே booster.
+graph p@1,0 u@1,1 a@0,2 b@2,2 | p>u:2 u>a:3 u>b:4 | u>b u>a p>u | d(u) = 4, and 4 + 2 = 6 > 5
+C Limit is 5: u gets a booster
+E The limit is five. At u the loss is four. Adding two for the edge above gives six, more than five. So u gets a booster.
+T Limit 5. u-ல loss 4. மேல edge 2 சேர்த்தா 6, limit தாண்டுது. அதனால u-ல booster.
+vs Good ; One pass, O(n) ; Greedy gives the best answer | Remember ; Works bottom up ; Only for trees
+C One pass is enough
+E One walk from bottom to top is enough, so the time is order n, and the answer is the best.
+T கீழ இருந்து மேல ஒரே தடவ போனா போதும், O(n). Answer-உம் best தான்.
+last 🔋 Boost only when you must | ⬆️ Go from leaves to the root
+C Boost only when you must
+E Wait as long as you can, and boost only when you must. That is the greedy idea.
+T முடிஞ்ச வரைக்கும் காத்திரு, வேற வழி இல்லனா மட்டும் booster. அது தான் greedy.
+
+= dsa:3:4
+story 📝 Many assignments | 📄 | Only one a day | x
+C One job a day, many deadlines
+E Meera has five assignments, but she can finish only one each day. Each has marks and a last date. Which ones should she do?
+T Meera-க்கு 5 assignment, ஒரு நாளைக்கு ஒண்ணு தான் முடியும். ஒவ்வொண்ணுக்கும் mark, கடைசி தேதி இருக்கு. எத செய்யணும்?
+word ⏳ Job sequencing with deadlines | 💰 Each job has a profit | 📅 And a last date
+C Choose the jobs that pay most
+E Each job takes one day and pays only if it is done before its deadline. We want the biggest total profit.
+T ஒவ்வொரு job-க்கும் ஒரு நாள். Deadline-க்குள்ள முடிச்சா தான் காசு. மொத்த profit அதிகமா வரணும்.
+flow 💰 | 🔽 Sort by profit, biggest first | 📅 Take the latest free day before the deadline | ✅ Free day? Do it | ❌ No free day? Leave it
+C Biggest profit first, latest free day
+E Sort by profit. For each job, use the latest free day before its deadline. If there is none, leave the job.
+T Profit படி sort. ஒவ்வொரு job-க்கும் deadline-க்கு முன்னாடி கடைசியா காலியா இருக்க நாள குடு. இல்லனா விட்டுடு.
+table Job ; Profit ; Deadline ; Day / J1 ; 20 ; 2 ; 2 / J2 ; 15 ; 2 ; 1 / J3 ; 10 ; 1 ; no / J4 ; 5 ; 3 ; 3 / J5 ; 1 ; 3 ; no | 0,3 1,3 2,3 3,3 4,3 | Profit = 20 + 15 + 5 = 40
+C Worked example: profit 40
+E J one takes day two. J two takes day one. J three finds no free day. J four takes day three. Total profit is forty.
+T J1 day 2, J2 day 1, J3-க்கு இடம் இல்ல, J4 day 3. மொத்த profit 40.
+cards Why the latest day? | 📅 Keeps early days free ; for urgent jobs | ⏱️ Time ; O(n²), simple way | ⚡ With union-find ; almost O(n) after sorting
+C Keep the early days free
+E Why the latest day? It keeps early days free for urgent jobs that come later.
+T ஏன் கடைசி நாள்? முன்னாடி நாள் காலியா இருந்தா அவசரமான job-க்கு உதவும்.
+last 💰 Rich job first | 📅 As late as possible
+C Rich job first, as late as possible
+E Take the rich job first, and do it as late as you can.
+T அதிக காசு job முதல்ல, முடிஞ்ச அளவு கடைசியா செய்.
+
+= dsa:3:5
+story 🎵 Songs on a cassette | 🎶 | Wait for the ones before | x
+C You wait for everything before it
+E On an old cassette, to hear the third song, the tape must run past the first two. Long songs in front make everyone wait.
+T பழைய cassette-ல மூணாவது பாட்டு கேக்க முதல் ரெண்டையும் தாண்டணும். நீளமான பாட்டு முன்னாடி இருந்தா எல்லாரும் காத்திருக்கணும்.
+word 📼 Optimal storage on tapes | ⏪ The tape starts from the beginning each time | 🎯 Make the average wait smallest
+C In which order should we store?
+E Programs are stored one after another on a tape. We want the order that gives the smallest average retrieval time.
+T Tape-ல program-கள் ஒண்ணு பின்னாடி ஒண்ணு. Average நேரம் கம்மியா வர்ற order வேணும்.
+table Order ; Times ; Total / 5, 10, 3 ; 5, 15, 18 ; 38 / 10, 5, 3 ; 10, 15, 18 ; 43 / 3, 5, 10 ; 3, 8, 18 ; 29 | 0,2 1,2 2,2 | Shortest first gives 29, the best
+C Try three orders
+E Three programs of length five, ten and three. The order three, five, ten gives total twenty nine. That is the smallest.
+T 5, 10, 3 நீளத்துல மூணு program. 3, 5, 10-னு வச்சா மொத்தம் 29. அது தான் சின்னது.
+formula MRT = 29 / 3 = 9.67 | 29 ; total of all times | 3 ; number of programs
+C Mean retrieval time
+E Divide by three, and the mean retrieval time is about nine point six seven.
+T 3-ஆல வகுத்தா mean retrieval time 9.67.
+cards The rule | 🔼 Sort ; shortest first | ⏱️ Time ; O(n log n) | 📼📼 Many tapes ; give them out in turns
+C Shortest first, always
+E Just sort, shortest first. With many tapes, give out the sorted programs one by one to each tape.
+T Sort பண்ணி சின்னது முதல்ல. நிறைய tape இருந்தா, sort ஆனத ஒவ்வொரு tape-க்கும் மாறி மாறி குடு.
+last 🎶 Short song first | 😊 Everyone waits less
+C Short song first
+E Keep the short one first and everyone waits less.
+T சின்ன பாட்டு முதல்ல, எல்லாருக்கும் காத்திருப்பு கம்மி.
+
+= dsa:4:0
+story 🚌 Trip with changes | 🎒 | Which bus at each stop? | o
+C Choose a bus at each stop
+E Arun goes from home to college in three buses. At each stop he can choose. The cheapest first bus may not give the cheapest trip.
+T Arun மூணு bus மாறி college போறான். ஒவ்வொரு stop-லயும் choice இருக்கு. முதல் bus கம்மி விலைனா மொத்தமும் கம்மினு சொல்ல முடியாது.
+word 🪜 Multistage graph | 🪜 Nodes stand in stages | ➡️ Edges go only to the next stage
+C Stage by stage to the end
+E The nodes are placed in stages, and edges go only to the next stage. We want the cheapest path from start to end.
+T Nodes stage stage-ஆ இருக்கும். Edge அடுத்த stage-க்கு மட்டும் தான். Start-ல இருந்து end-க்கு cheapest path வேணும்.
+graph 1@0,1 2@1,0 3@1,2 4@2,0 5@2,2 6@3,1 | 1>2:2 1>3:1 2>4:2 2>5:3 3>4:6 3>5:7 4>6:4 5>6:2 | 1>2 2>5 5>6 | Best path 1, 2, 5, 6 costs 7
+C Best path costs 7
+E See, one to three is cheaper at first, but the best path is one, two, five, six. It costs only seven.
+T 1-ல இருந்து 3 முதல்ல cheap-ஆ தெரியும். ஆனா best path 1, 2, 5, 6. செலவு 7 தான்.
+table Node ; Best cost to the end / 4 ; 4 / 5 ; 2 / 2 ; min(2+4, 3+2) = 5 / 3 ; min(6+4, 7+2) = 9 / 1 ; min(2+5, 1+9) = 7 | 0,1 1,1 2,1 3,1 4,1 | Work back from the end
+C Forward approach: from the end
+E Start from the end. Node two needs five, node three needs nine. So from node one, the best is two plus five, seven.
+T முடிவுல இருந்து ஆரம்பிங்க. Node 2-க்கு 5, node 3-க்கு 9. அதனால node 1-ல 2 + 5 = 7.
+cmp Greedy ; Takes the cheapest now ; Can go wrong | Dynamic programming ; Remembers each answer ; Always the best
+C Why greedy fails here
+E Greedy takes the cheap edge now and loses later. Dynamic programming keeps every small answer and is always right.
+T Greedy இப்போ cheap-ஆ இருக்கறத எடுத்து அப்புறம் ஏமாறும். DP ஒவ்வொரு சின்ன answer-ஐயும் வச்சுக்கும், எப்பவும் சரி.
+last 🏁 Start thinking from the end | 📝 Write down every small answer
+C Think from the end
+E Think from the end, and write down every small answer.
+T முடிவுல இருந்து யோசி, ஒவ்வொரு சின்ன answer-ஐயும் எழுதி வை.
+
+= dsa:4:1
+story 🎒 Trek bag | 🧃 | Only 5 kilos allowed | x
+C The bag holds only 5 kg
+E For the trek the bag can hold only five kilos. Each thing has a weight and a value. You take it fully, or leave it.
+T Trek-க்கு bag-ல 5 கிலோ தான். ஒவ்வொரு பொருளுக்கும் எடை, மதிப்பு. முழுசா எடு, இல்ல விடு.
+word 🎒 0/1 knapsack | 1️⃣ Take it: x = 1 | 0️⃣ Leave it: x = 0
+C Take it or leave it
+E That is zero one knapsack. For each item, take or leave, so that the profit is highest within the limit.
+T அது தான் 0/1 knapsack. ஒவ்வொரு item-உம் எடு இல்ல விடு, limit-க்குள்ள profit அதிகமா வரணும்.
+formula V = max(leave, p + V[w − wᵢ]) | leave ; the answer above in the table | p + ... ; take it and use the room left
+C Each cell asks one question
+E Each table cell asks one question. Is it better to leave this item, or take it and use the room that is left?
+T ஒவ்வொரு cell-உம் ஒரே கேள்வி கேக்கும். இந்த item-ஐ விடறதா, இல்ல எடுத்துட்டு மிச்ச இடத்த use பண்றதா?
+table Item (w, p) ; 2 ; 3 ; 4 ; 5 / (2, 3) ; 3 ; 3 ; 3 ; 3 / (3, 4) ; 3 ; 4 ; 4 ; 7 / (4, 5) ; 3 ; 4 ; 5 ; 7 / (5, 6) ; 3 ; 4 ; 5 ; 7 | 0,1 1,4 2,4 3,4 | Best profit for 5 kg is 7
+C Fill the table row by row
+E Columns are the weight. At five kilos, items one and two together give three plus four, seven. Nothing beats that.
+T Column தான் எடை. 5 கிலோல item 1-உம் 2-உம் சேர்ந்து 3 + 4 = 7. இதுக்கு மேல இல்ல.
+flow 🔍 | 7️⃣ Start at the last cell: 7 | ⬆️ Same as above? Not taken | ✅ Different? Taken, reduce weight | 🎒 Items 1 and 2
+C Trace back to find the items
+E To know which items, walk back. If the value is same as above, not taken. If different, it was taken.
+T எந்த item-னு தெரிய பின்னாடி போங்க. மேல இருக்கற value-வே இருந்தா எடுக்கல. மாறி இருந்தா எடுத்தாச்சு.
+last 🤔 Take or leave, for each item | ⏱️ Time O(n × m)
+C Take or leave, then remember
+E Take or leave, and remember every answer. Time is n multiplied by m.
+T எடு இல்ல விடு, ஒவ்வொரு answer-ஐயும் ஞாபகம் வை. நேரம் n × m.
+
+= dsa:4:2
+story 🧺 Wash, then iron | 👕 | One washing machine, one iron | x
+C Wash first, then iron
+E Clothes must first be washed and then ironed. One washing machine, one iron box. In which order should we send them?
+T துணிய முதல்ல துவைக்கணும், அப்புறம் iron. ஒரே washing machine, ஒரே iron box. எந்த order-ல போடறது?
+word 🏭 Flow shop scheduling | ➡️ Every job visits M1, then M2 | ⏱️ Finish the last job early
+C Same machines, same order
+E Every job goes through machine one and then machine two. We want the last job to finish as early as possible.
+T ஒவ்வொரு job-உம் M1, அப்புறம் M2. கடைசி job சீக்கிரம் முடியணும்.
+flow 🔍 | 🔍 Find the smallest time of all | 1️⃣ On M1? Put it first | 2️⃣ On M2? Put it last | 🔁 Repeat with the others
+C Johnson's rule
+E Johnson's rule. Find the smallest time. If it is on machine one, put that job first. If on machine two, put it last.
+T Johnson rule: இருக்கறதுலயே சின்ன நேரத்த கண்டுபிடி. M1-ல இருந்தா முதல்ல, M2-ல இருந்தா கடைசியில.
+table Job ; M1 ; M2 / J1 ; 3 ; 6 / J2 ; 7 ; 2 / J3 ; 4 ; 4 / J4 ; 5 ; 8 | 1,2 0,1 2,1 3,1 | Order: J1, J3, J4, J2
+C Worked example
+E Smallest is two, on machine two, so J two is last. Then three on machine one, so J one is first. Order is one, three, four, two.
+T சின்னது 2, M2-ல இருக்கு, அதனால J2 கடைசி. அப்புறம் 3, M1-ல, J1 முதல்ல. Order: 1, 3, 4, 2.
+table Job ; M1 ends ; M2 ends / J1 ; 3 ; 9 / J3 ; 7 ; 13 / J4 ; 12 ; 21 / J2 ; 19 ; 23 | 0,2 1,2 2,2 3,2 | Total time is 23
+C Everything ends at 23
+E Follow the times. Machine two always starts after machine one is done. The last job ends at twenty three.
+T நேரத்த பாருங்க. M1 முடிஞ்ச அப்புறம் தான் M2. கடைசி job 23-ல முடியுது.
+last ⏩ Quick on M1? Go first | ⏪ Quick on M2? Go last
+C Quick starters first
+E Quick on machine one, go first. Quick on machine two, go last.
+T M1-ல சீக்கிரம் முடியுதா, முதல்ல போ. M2-ல சீக்கிரமா, கடைசியில போ.
+
+= dsa:4:3
+story 👑 Eight queens | ♛ | Nobody should fight | x
+C Keep the queens apart
+E Eight queens must live in one palace. A queen can attack along her row, her column and both diagonals. Nobody should meet.
+T 8 ராணி ஒரே அரண்மனைல இருக்கணும். ஒரு ராணி row, column, diagonal எல்லா பக்கமும் தாக்குவா. யாரும் யாரையும் பார்க்கக்கூடாது.
+word ♛ 8-queens problem | 🔢 One queen in each row | ↩️ Wrong place? Go back and change
+C Backtracking: try, check, go back
+E We put one queen in each row. If a place is not safe, we go back and move the earlier queen. This is backtracking.
+T ஒவ்வொரு row-லயும் ஒரு queen. Safe இல்லனா பின்னாடி போய் முந்தினத மாத்து. இது தான் backtracking.
+table 4×4 ; 1 ; 2 ; 3 ; 4 / 1 ;  ; ♛ ;  ;  / 2 ;  ;  ;  ; ♛ / 3 ; ♛ ;  ;  ;  / 4 ;  ;  ; ♛ ;  | 0,2 1,4 2,1 3,3 | Answer for 4 queens: 2, 4, 1, 3
+C A small board: 4 queens
+E Take a small board of four. Columns two, four, one, three. No two queens share a row, a column or a diagonal.
+T சின்ன 4 × 4 board எடுங்க. Column 2, 4, 1, 3. எந்த ரெண்டு queen-உம் ஒரே row, column, diagonal-ல இல்ல.
+formula |x[i] − x[k]| = |i − k| → same diagonal | i, k ; the two rows | x[i] ; column of the queen in row i
+C How to check a diagonal
+E Same column is easy to see. For a diagonal, if the column gap equals the row gap, they attack each other.
+T Column easy. Diagonal-க்கு, column வித்தியாசமும் row வித்தியாசமும் சமமா இருந்தா தாக்கும்.
+loop ♛ | 👉 Try the next column | 🔍 Is it safe? | ⬇️ Safe: go to the next row | ↩️ No column left: go back a row
+C Try, check, go back
+E Try the next column. Safe, go down. No column left, go back up one row and try again.
+T அடுத்த column try பண்ணு. Safe-னா கீழ போ. எதுவும் இல்லனா ஒரு row மேல போய் திரும்ப try.
+last 🔍 Check before you place | 🎯 8 queens have 92 answers
+C Check, place, or go back
+E Check before you place, and go back when stuck. Eight queens have ninety two answers in all.
+T வைக்கறதுக்கு முன்னாடி check, மாட்டிக்கிட்டா பின்னாடி போ. 8 queens-க்கு மொத்தம் 92 answers.
+
+= dsa:4:4
+story 🗺️ Colouring the map | 🖍️ | Neighbours need different colours | x
+C Neighbours must look different
+E Meera colours a map of districts. Two districts that touch must have different colours, and she has only three crayons.
+T Meera மாவட்ட map-க்கு colour அடிக்கிறா. பக்கத்து பக்கத்து மாவட்டத்துக்கு வேற வேற colour. மூணே crayon தான் இருக்கு.
+word 🎨 Graph colouring | 🔵 Node = district | 🔗 Edge = they touch | 🖍️ m = number of colours
+C Touching nodes get different colours
+E Each district is a node, and an edge means they touch. Can we colour the graph with only m colours?
+T ஒவ்வொரு மாவட்டமும் node, தொட்டா edge. m colours-ல முடியுமா?
+graph A@0,0 B@2,0 C@0,2 D@2,2 | A-B A-C B-C B-D C-D | A-B A-C B-C B-D C-D | A = 1, B = 2, C = 3, D = 1
+C Three colours are enough here
+E A gets colour one, B gets two, C touches both, so three. D touches B and C, so it can use one again.
+T A-க்கு 1, B-க்கு 2, C ரெண்டையும் தொடுது, 3. D, B-ஐயும் C-ஐயும் தொடுது, அதனால திரும்ப 1.
+loop 🖍️ | 1️⃣ Give the next colour | 👀 Same as a neighbour? | ⬇️ No: go to the next node | ↩️ Colours over: go back
+C Try a colour, or go back
+E Try a colour. If a neighbour has it, try the next. If all colours fail, go back to the earlier node.
+T ஒரு colour try பண்ணு. பக்கத்துல அதே இருந்தா அடுத்தது. எதுவும் சரி வரலனா முந்தின node-க்கு போ.
+cards Where it is used | 📅 Exam timetable ; no clash for a student | 📻 Radio channels ; no noise nearby | 💾 Registers ; in a compiler
+C Used in real life
+E The same idea makes exam timetables, radio channels and register allocation in compilers.
+T இதே ஐடியா தான் exam timetable, radio channel, compiler-ல register allocation எல்லாத்துக்கும்.
+last 🖍️ Neighbours never match | ⏱️ Worst case O(n × mⁿ)
+C Neighbours never match
+E Neighbours never match. The worst case time is n into m power n.
+T பக்கத்துல இருக்கறவங்க ஒரே colour இருக்கக்கூடாது. Worst case O(n × mⁿ).
+
+= dsa:4:5
+story 🧳 Flight bag, 10 kg | 🎁 | Take, or leave? | x
+C Stop when it cannot win
+E Arun packs a ten kilo bag. He tries one way, notes the value, then tries another. If a try cannot beat the best, he stops at once.
+T Arun 10 கிலோ bag pack பண்றான். ஒரு விதமா try பண்ணி மதிப்ப குறிச்சுக்கறான். அடுத்தது அத ஜெயிக்காதுனு தெரிஞ்சா அங்கயே நிறுத்திடறான்.
+word ↩️ Knapsack by backtracking | 🌳 Each level: take or leave an item | ✂️ A bound cuts useless branches
+C A tree of take and leave
+E Every level of the tree decides one item, take or leave. A bound tells if a branch can still win.
+T Tree-ல ஒவ்வொரு level-உம் ஒரு item: எடு இல்ல விடு. அந்த branch இன்னும் ஜெயிக்குமானு bound சொல்லும்.
+table Item ; Weight ; Profit ; p/w / 1 ; 4 ; 40 ; 10 / 2 ; 7 ; 42 ; 6 / 3 ; 5 ; 25 ; 5 / 4 ; 3 ; 12 ; 4 | 0,3 1,3 2,3 3,3 | Capacity 10, sorted by profit per kilo
+C Sort by profit per kilo
+E First sort the items by profit per kilo. This makes the bound sharp and the search short.
+T முதல்ல ஒரு கிலோவுக்கு எவ்வளவு profit-னு sort பண்ணுங்க. அப்போ தேடல் குறையும்.
+tree start / take~1 skip~1 / _ skip~2 57 _ / _ _ 65 52 _ _ _ _ | start take~1 skip~2 65 | 57 and 52 cannot beat 65: cut
+C Best is 65, other branches are cut
+E Take item one and item three, profit is sixty five. The other branches can reach only fifty seven or fifty two, so cut them.
+T Item 1-உம் 3-உம் எடுத்தா 65. மத்த branch 57 இல்ல 52 வரைக்கும் தான் வரும், அதனால வெட்டிடலாம்.
+formula Bound = profit so far + greedy fill | profit so far ; items already taken | greedy fill ; fill the rest, even with a part
+C The bound is a hopeful guess
+E The bound is a hopeful guess. Fill the room left greedily, even using a part of an item. If that is not better, stop.
+T Bound ஒரு நம்பிக்கையான கணக்கு. மிச்ச இடத்த greedy-யா நிரப்பு, item-ஐ வெட்டியும் கூட. அதுவும் பத்தலனா நிறுத்து.
+last ✂️ Cannot win? Cut it | 🥇 Best answer: items 1 and 3 = 65
+C Cannot win? Cut it
+E If a branch cannot win, cut it. Here items one and three win with sixty five.
+T ஜெயிக்க முடியாதுனா வெட்டு. இங்க item 1, 3 ஜெயிக்குது, 65.

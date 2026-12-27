@@ -1,0 +1,425 @@
+= cnm:2:0
+story 🚿 Filling a bucket | 💧 | Bucket overflows | x
+C Pouring too fast
+E Kavin opens the tap fully, but Meera's bucket is small and she empties it slowly. Water spills everywhere.
+T Kavin tap-ஐ முழுசா திறந்து விடுறான். Meera கிட்ட சின்ன bucket தான், மெதுவா தான் காலி பண்றா. தண்ணி வழியுது!
+word 🪣 TCP flow control | 📥 The receiver says how much room is left | 🪟 That room is called the window
+C The receiver controls the speed
+E Flow control protects a slow receiver. In every ACK, the receiver tells how much free room it has. That is the window.
+T Slow-ஆ இருக்க receiver-ஐ காப்பாத்தறது தான் flow control. ஒவ்வொரு ACK-லயும் எவ்வளவு இடம் இருக்குனு சொல்லும், அது தான் window.
+talk 💻 Sender | 🖥️ Receiver | > bytes 1001 to 1400 | < ACK 1401, window 600 | > bytes 1401 to 2000 | < ACK 2001, window 0: stop! | < window 1000: go on
+C ACK and window go together
+E ACK says what has arrived. Window says how much more you may send. Window zero means stop and wait.
+T ACK எது வந்துச்சுனு சொல்லும். Window இன்னும் எவ்வளவு அனுப்பலாம்னு சொல்லும். Window 0 னா நிறுத்து, காத்திரு.
+formula Throughput ≤ window / RTT | 64 KB ; the window | 100 ms ; one round trip | 5.2 Mbps ; the best you can get
+C A small window wastes a fast link
+E With a sixty four kilobyte window and a hundred millisecond round trip, you cannot cross about five megabits per second.
+T Window 64 KB, round trip 100 ms னா, link எவ்வளவு வேகமா இருந்தாலும் 5.2 Mbps தான் கிடைக்கும்.
+cmp Silly window ; Receiver frees 1 byte ; Sender sends 1 byte ; Mostly headers! | The cure ; Clark: wait for big room ; Nagle: collect small data
+C Silly window syndrome
+E Sending one byte at a time is silly. So the receiver waits for more room, and the sender collects small pieces.
+T ஒவ்வொரு byte-ஆ அனுப்பறது வேஸ்ட். அதனால receiver நிறைய இடம் வர்ற வரைக்கும் காத்திருக்கும், sender சேர்த்து வச்சு அனுப்பும்.
+last 🪣 Look at the bucket, then pour | 🪟 Window = free room in the bucket
+C Look at the bucket, then pour
+E Always look at the bucket before you pour. The window is the free room in that bucket.
+T ஊத்தறதுக்கு முன்னாடி bucket-ஐ பாருங்க. Window-னா அந்த bucket-ல மிச்சம் இருக்கற இடம்.
+
+= cnm:2:1
+story 🛵 New road at night | 🏎️ | Slow first, then faster | o
+C Test the road before you speed
+E Arun rides on a new road at night. He starts slow, then goes faster. When he hits a pothole, he slows down at once.
+T Arun ராத்திரில புது ரோடுல போறான். முதல்ல மெதுவா, அப்புறம் வேகமா. ஒரு பள்ளம் வந்ததும் உடனே வேகத்த குறைக்கிறான்.
+word 🚦 TCP congestion control | 🪟 cwnd: what the network can carry | 💥 A lost packet means congestion
+C TCP guesses the road condition
+E The network never tells TCP that it is full. TCP guesses. A lost segment means congestion, so it reduces its congestion window.
+T Network நிறைஞ்சிருக்குனு யாரும் TCP கிட்ட சொல்ல மாட்டாங்க. Packet தொலைஞ்சா, அது தான் congestion-னு புரிஞ்சுக்கும்.
+bars cwnd in each round trip | 1:1 | 2:2 | 3:4 | 4:8! reached ssthresh | 5:9 | 6:10 | 7:11
+C Slow start, then one by one
+E Slow start is not slow. One, two, four, eight, it doubles. After the threshold it grows only by one. That is congestion avoidance.
+T Slow start-னு பேர், ஆனா மெதுவா இல்ல. 1, 2, 4, 8, double ஆகும். Threshold தாண்டினா ஒண்ணு ஒண்ணா தான் ஏறும்.
+bars After a timeout at cwnd 16 | before:16 | restart:1! back to one | next:2 | next:4 | ssthresh:8 | next:9
+C On a timeout, start from one
+E On a timeout, the threshold becomes half, and the window goes back to one. Then slow start again.
+T Timeout ஆனா threshold பாதியாகும், window மறுபடியும் 1. திரும்ப slow start.
+talk 💻 Sender | 🖥️ Receiver | > segment 5 is lost | < duplicate ACK | < duplicate ACK | < duplicate ACK | > resend 5 at once
+C Three duplicate ACKs: fast retransmit
+E Three duplicate ACKs mean one segment is lost but others are arriving. So resend it at once and only cut the window to half.
+T ஒரே ACK மூணு தடவ திரும்ப வந்தா, ஒண்ணு தான் போச்சு, மத்தது வருதுனு அர்த்தம். உடனே அனுப்பு, window பாதி மட்டும் குறை.
+cards Write these four | 🚀 Slow start ; doubles each RTT | 🚶 Avoidance ; adds one each RTT | ⚡ Fast retransmit ; after 3 duplicate ACKs | 🩹 Fast recovery ; half, not one
+C Four parts for the exam
+E In the exam write these four parts and draw the saw tooth graph of the window.
+T Exam-ல இந்த நாலும் எழுதுங்க. Window-ஓட ரம்பம் மாதிரி இருக்கற graph-ஐ வரைங்க.
+last 🚀 Climb: double, then plus one | 💥 Loss: cut and climb again
+C Climb carefully, cut quickly
+E Climb carefully, cut quickly. That is how everyone shares the road.
+T பார்த்து ஏறு, சட்டுனு குறை. இப்படி தான் எல்லாரும் ஒரே ரோடை share பண்றாங்க.
+
+= cnm:2:2
+story 📱 Waiting for a reply | 💬 | Call again, but when? | x
+C When should you call again?
+E Meera sends a message and waits. If she calls again too soon, it is irritating. If she waits too long, time is lost.
+T Meera message அனுப்பிட்டு காத்திருக்கா. சீக்கிரமே திரும்ப கூப்பிட்டா தொல்லை. ரொம்ப நேரம் காத்திருந்தா time waste.
+word ⏰ Retransmission timer | 📤 RTO: how long to wait for an ACK | 🔁 No ACK by then, send again
+C RTO is the waiting time
+E TCP has the same question. RTO, the retransmission timeout, is how long it waits for an ACK before sending again.
+T TCP-க்கும் இதே கேள்வி தான். ACK-க்காக எவ்வளவு நேரம் காத்திருக்கணும்? அந்த நேரத்துக்கு பேர் RTO.
+formula RTO = SRTT + 4 × SDEV | SRTT ; smoothed round trip time | SDEV ; how much it changes
+C Average plus a safety margin
+E Jacobson's idea is simple. Take the usual round trip time, then add four times how much it usually changes.
+T Jacobson ஐடியா simple. வழக்கமா ஆகுற round trip time, அதோட எவ்வளவு மாறுதோ அதுல நாலு மடங்கு கூட்டிக்கோங்க.
+bars Waiting time after each timeout (seconds) | 1st:1 | 2nd:2 | 3rd:4 | 4th:8! doubles every time
+C Exponential back-off
+E If it times out again, double the waiting. One, two, four, eight. This gives the crowded network time to breathe.
+T திரும்ப timeout ஆனா காத்திருக்கற நேரத்த double பண்ணு. 1, 2, 4, 8. நெரிசல்ல இருக்க network-க்கு மூச்சு விட நேரம் கிடைக்கும்.
+talk 💻 Sender | 🖥️ Receiver | > segment 7 (first time) | > segment 7 (sent again) | < ACK for 7 | > Which one was it for?
+C Karn's problem
+E Now a puzzle. You sent it twice, and one ACK came. Is it for the first or the second? You cannot know.
+T இப்போ ஒரு குழப்பம். ரெண்டு தடவ அனுப்பினீங்க, ஒரே ACK வந்துச்சு. அது முதல் copy-க்கா, ரெண்டாவதுக்கா? தெரியாது!
+cards Karn's algorithm | 🙈 Do not measure ; skip RTT of resent segments | ✖️ Back off ; double the RTO on resend | ✅ Reset ; after a clean, first time ACK
+C Karn's three rules
+E So Karn says, do not measure a segment that was sent again. Keep the doubled RTO until a clean ACK comes.
+T அதனால Karn சொல்றார்: திரும்ப அனுப்பினத measure பண்ணாத. சுத்தமான ACK வர்ற வரைக்கும் double ஆன RTO-வயே வச்சுக்கோ.
+last ⏰ Usual time + safety = RTO | 🙈 Resent? Do not measure it
+C Wait wisely
+E Wait the usual time plus a margin, double it when it fails, and never measure a repeat.
+T வழக்கமான நேரம் + கொஞ்சம் margin. Fail ஆனா double. திரும்ப அனுப்பினத measure பண்ணாதீங்க.
+
+= cnm:2:3
+story 🧩 Jigsaw by courier | 🧩 | One piece missing | x
+C One lost piece spoils the picture
+E You send a jigsaw picture piece by piece. One piece is lost on the way, but the courier still carries all the others.
+T ஒரு jigsaw-ஐ ஒவ்வொரு piece-ஆ courier-ல அனுப்பறீங்க. ஒண்ணு தொலைஞ்சு போச்சு. ஆனா மீதி எல்லாத்தையும் சும்மா தூக்கிட்டு போறாங்க.
+word 🔗 TCP over ATM | ✂️ One TCP segment becomes many cells | 💔 Lose one cell, lose the whole segment
+C Many cells, one segment
+E ATM cuts one TCP segment into many cells. If one cell is dropped, the whole segment is useless.
+T ஒரு TCP segment-ஐ ATM நிறைய cell-ஆ வெட்டும். அதுல ஒரே ஒரு cell போனாலும் முழு segment-உம் வேஸ்ட்.
+queue Switch buffer | 🔲 8 | 5 Cells of many segments | 8! Full: one cell is dropped | 8 The dead cells still use the line
+C Dead cells waste the line
+E The switch does not know this. It keeps carrying the remaining dead cells, and that wastes the line.
+T Switch-க்கு இது தெரியாது. உபயோகமே இல்லாத மீதி cells-ஐ அனுப்பிட்டே இருக்கும், line வேஸ்ட்.
+cmp PPD ; Partial packet discard ; One cell lost? Drop the rest of that frame | EPD ; Early packet discard ; Buffer nearly full? Refuse whole new frames
+C PPD and EPD
+E Two cures. PPD drops the rest of a damaged frame. EPD refuses whole new frames before the buffer is full.
+T ரெண்டு வழி. PPD: ஒரு cell போச்சுனா அந்த frame-ல மீதியையும் drop பண்ணு. EPD: buffer நிறைய போகும்போதே புது frame-ஐ முழுசா வேண்டாம்னு சொல்லு.
+flow 📈 | 🔻 Plain UBR: lowest useful throughput | 🔼 PPD: better | 🏆 EPD: best
+C Dropping whole frames works best
+E Remember the order. Plain UBR gives the lowest useful throughput, PPD is better, and EPD is best.
+T Order ஞாபகம் வச்சுக்கோங்க. Plain UBR மோசம், PPD பரவால்ல, EPD தான் best.
+last 🧩 Piece lost? Stop sending the rest | 🚪 Nearly full? Refuse whole frames
+C Drop whole frames, not pieces
+E If one piece is lost, do not carry the rest. Drop whole frames, never random cells.
+T ஒரு piece போச்சுனா மீதிய தூக்காத. Drop பண்ணா முழு frame-ஐ பண்ணு, ஏதோ ஒரு cell-ஐ இல்ல.
+
+= cnm:2:4
+story 🚄 Bullet train | 📣 | Too late to shout stop | x
+C Shouting stop is too late
+E A bullet train is running very fast. By the time someone shouts stop, it has already gone far. You must plan before it starts.
+T Bullet train படு வேகமா போகுது. யாராவது நிறுத்துனு கத்தறதுக்குள்ள எங்கயோ போயிடும். கிளம்பறதுக்கு முன்னாடியே plan பண்ணனும்.
+word ⚡ ATM traffic control | 🏃 Thousands of cells are already on the way | 🛡️ So prevent, do not wait for feedback
+C Prevent first, react later
+E In ATM, thousands of cells are already flying before a warning reaches the source. So ATM mostly prevents congestion.
+T ATM-ல எச்சரிக்கை source-க்கு போறதுக்குள்ள ஆயிரக்கணக்குல cells கிளம்பிடும். அதனால முன்னாடியே தடுக்கறது தான் முக்கியம்.
+cards Traffic contract: what I will send | 🔝 PCR ; peak cell rate | 📊 SCR ; sustainable cell rate | 💥 MBS ; maximum burst size | 🧷 MCR ; minimum cell rate
+C The source describes its traffic
+E The source first says what it will send. Peak rate, average rate, burst size and minimum rate.
+T Source முதல்ல நான் எப்படி அனுப்புவேன்னு சொல்லும். Peak rate, average rate, burst size, minimum rate.
+cards QoS: what the network promises | 🗑️ CLR ; cell loss ratio | ⏱️ CTD ; cell transfer delay | 〰️ CDV ; cell delay variation
+C The network promises a quality
+E The network then promises a quality. How many cells may be lost, how much delay, and how much the delay may change.
+T Network பதிலுக்கு promise பண்ணும். எவ்வளவு cell தொலையலாம், எவ்வளவு delay, delay எவ்வளவு மாறலாம்.
+flow 🔲 | 🚪 CAC: is there room for this call? | 👮 UPC: is it keeping its word? | 🏷️ Extra cells get CLP = 1 | 🗑️ Crowded? Drop CLP = 1 first
+C Check at the door, then watch
+E CAC checks for room before accepting. UPC watches the traffic. Cells beyond the contract are tagged, and dropped first.
+T CAC உள்ள விடறதுக்கு முன்னாடி இடம் இருக்கானு பார்க்கும். UPC சொன்ன மாதிரி அனுப்புதானு கவனிக்கும். மீறினா tag, அப்புறம் drop.
+last 🚪 Agree before you enter | 👮 Watch after you enter
+C Contract first, police later
+E Agree before entering, then watch the traffic. That is the framework of ATM.
+T உள்ள வர்றதுக்கு முன்னாடி ஒப்பந்தம், வந்த அப்புறம் கண்காணிப்பு. இது தான் ATM framework.
+
+= cnm:2:5
+story 🚰 Shared water tank | 🪣 | Take what is free now | o
+C Take more when others take less
+E The street shares one water tank. The watchman looks at the level and tells each house how much it may take now.
+T Street-க்கே ஒரு water tank. Watchman தண்ணி level பார்த்து, இப்போ ஒவ்வொரு வீடும் எவ்வளவு எடுக்கலாம்னு சொல்றார்.
+word 📶 ABR: Available Bit Rate | 🧷 A minimum rate is always yours | 📢 The network tells you the rest
+C ABR uses what is free
+E ABR gives you a small guaranteed rate. Beyond that you take what is free, and the network keeps telling you how much.
+T ABR-ல ஒரு minimum rate உறுதி. அதுக்கு மேல காலியா இருக்கறத எடுத்துக்கலாம், எவ்வளவுனு network சொல்லிட்டே இருக்கும்.
+loop 🔲 | 💻 Source sends an RM cell | 🔀 Switches write their limit | 🖥️ Destination turns it back | 💻 Source changes its rate
+C RM cells carry the news
+E After every thirty two cells the source sends an RM cell, a resource management cell. It goes around and brings back the news.
+T ஒவ்வொரு 32 cell-க்கும் ஒரு RM cell போகும். அது சுத்தி வந்து network நிலைமைய source கிட்ட சொல்லும்.
+cards Inside the RM cell | 🔴 CI = 1 ; congestion, reduce | 🟡 NI = 1 ; do not increase | 🔢 ER ; the highest rate allowed
+C CI, NI and ER
+E CI says reduce. NI says do not increase. ER, the explicit rate, says the exact limit.
+T CI-னா குறை. NI-னா ஏத்தாத. ER-னா சரியா இவ்வளவு தான்னு limit.
+bars Allowed cell rate (ACR) | start:4 | +:5 | +:6 | +:7 | CI = 1:5! cut by a fraction | +:6
+C Add slowly, cut quickly
+E When the news is good, add a little. When congestion is seen, cut by a fraction. Never go below MCR or above PCR.
+T நல்ல செய்தினா கொஞ்சம் ஏத்து. Congestion-னா சட்டுனு குறை. MCR-க்கு கீழயும் PCR-க்கு மேலயும் போகாத.
+last 🧷 MCR is always yours | 📢 The RM cell tells the rest
+C A promise plus a share
+E The minimum is your promise. The RM cell tells you how much more you can take.
+T Minimum உங்களுக்கு உறுதி. மீதி எவ்வளவுனு RM cell சொல்லும்.
+
+= cnm:2:6
+story 🍱 Meals for 50 guests | 🍛 | Full plates only | o
+C Serve full plates, not half plates
+E The hall promises fifty full meals. More guests are served if there is extra food. But nobody gets half a plate.
+T Hall 50 முழு சாப்பாடு உறுதி குடுக்குது. மிச்சம் இருந்தா மத்தவங்களுக்கும் உண்டு. ஆனா யாருக்கும் பாதி plate கிடையாது.
+word 🍽️ GFR: Guaranteed Frame Rate | 📦 It thinks in whole frames | 🧷 A minimum rate is guaranteed
+C GFR works with whole frames
+E GFR is made for IP traffic. It is simple like UBR, but it promises a minimum, counted in whole frames.
+T GFR, IP traffic-க்காகவே செஞ்சது. UBR மாதிரி simple, ஆனா ஒரு minimum உறுதி, அதுவும் முழு frame கணக்குல.
+cmp UBR ; No promise at all ; May drop any cell | GFR ; Minimum is guaranteed ; Drops only whole frames
+C Better than UBR
+E UBR promises nothing and may drop any cell. GFR guarantees a minimum and drops only complete frames.
+T UBR-ல எந்த promise-உம் இல்ல, எந்த cell வேணும்னாலும் போகலாம். GFR minimum உறுதி, drop பண்ணா முழு frame தான்.
+flow 📦 | 👮 F-GCRA checks each frame | 🏷️ Beyond MCR: tag CLP = 1 | 🗃️ Buffer: drop tagged frames first | ⚖️ Scheduler gives each VC its minimum
+C Tag, buffer, schedule
+E Three jobs. Tag the frames beyond the minimum, drop the tagged ones first, and give each connection its minimum share.
+T மூணு வேலை. Minimum தாண்டினா tag. நெரிசல் வந்தா tag ஆனத முதல்ல drop. Scheduler ஒவ்வொரு connection-க்கும் அதோட minimum-ஐ குடுக்கும்.
+queue Buffer with a limit | 📦 10 | 4 All frames are welcome | 7! Tagged frames are refused | 10! Every new frame is refused
+C Tagged frames go first
+E As the buffer fills, tagged frames are refused first. Untagged frames still get in.
+T Buffer நிறைய நிறைய, tag ஆன frame-ஐ முதல்ல வேண்டாம்னு சொல்லும். Tag இல்லாதது இன்னும் உள்ள போகும்.
+last 🍽️ Full plates only | 🧷 The first 50 are guaranteed
+C Whole frames, minimum guaranteed
+E Whole plates only, and the first fifty are guaranteed. That is GFR.
+T முழு plate மட்டும், முதல் 50 உறுதி. அது தான் GFR.
+
+= cnm:3:0
+story 🏥 Hospital | 🚑 | Emergency waits in the line | x
+C An emergency cannot wait
+E In the hospital, everyone takes a token and waits. Then an emergency comes. The token system has no answer for this.
+T Hospital-ல எல்லாரும் token எடுத்து காத்திருக்காங்க. திடீர்னு ஒரு emergency வருது. Token முறைல இதுக்கு வழியே இல்ல.
+word 🏥 Integrated Services | 📞 Voice and video need a promise | 📝 So reserve for each flow
+C ISA reserves for each flow
+E The Internet treats all packets the same, which is called best effort. ISA, Integrated Services Architecture, reserves resources for each flow.
+T Internet எல்லா packet-ஐயும் ஒரே மாதிரி நடத்தும், அது best effort. ISA ஒவ்வொரு flow-க்கும் தனியா இடம் reserve பண்ணும்.
+cmp Elastic traffic ; Mail, web, files ; Can wait a little | Inelastic traffic ; Voice, video ; Cannot wait
+C Elastic and inelastic traffic
+E Mail can stretch like elastic and wait. Voice cannot. If it comes late, it is useless.
+T Mail elastic மாதிரி, காத்திருக்கும். Voice காத்திருக்காது. லேட்டா வந்தா உபயோகமே இல்ல.
+stack Inside an ISA router | Reservation protocol ; RSVP asks for resources | Admission control ; is there enough room? | Classifier ; which flow is this packet? | Packet scheduler ; who goes next?
+C Four parts of the router
+E RSVP asks for resources. Admission control checks for room. The classifier finds the flow, and the scheduler decides who goes next.
+T RSVP கேட்கும். Admission control இடம் இருக்கானு பார்க்கும். Classifier எந்த flow-னு கண்டுபிடிக்கும். Scheduler அடுத்து யாருனு முடிவு பண்ணும்.
+cards Three services | 💎 Guaranteed ; firm limit on delay | 🙂 Controlled load ; like a lightly loaded net | 🎲 Best effort ; no promise
+C Three classes of service
+E Guaranteed service gives a firm delay limit. Controlled load feels like an empty network. Best effort promises nothing.
+T Guaranteed-ல delay-க்கு கண்டிப்பான limit. Controlled load-ல network காலியா இருக்கற மாதிரி. Best effort-ல எந்த உறுதியும் இல்ல.
+vs Good ; Exact quality for each flow ; Great for voice and video | Limits ; Routers remember every flow ; Hard for a big Internet
+C It does not scale
+E The quality is exact, but every router must remember every flow. On the big Internet that is too heavy.
+T Quality துல்லியமா கிடைக்கும். ஆனா ஒவ்வொரு router-உம் ஒவ்வொரு flow-ஐயும் ஞாபகம் வச்சுக்கணும். பெரிய Internet-க்கு இது பாரம்.
+last 🛏️ ISA books a bed for each patient | 🧠 So the hospital remembers everyone
+C A bed booked for each patient
+E ISA books a separate bed for each patient. Good care, but a lot to remember.
+T ISA ஒவ்வொரு patient-க்கும் தனி bed book பண்ணும். நல்ல கவனிப்பு, ஆனா ஞாபகம் வச்சுக்க நிறைய.
+
+= cnm:3:1
+story 🧾 Billing counter | 🛒 | One full trolley blocks all | x
+C One big trolley blocks everyone
+E At the shop, Arun has a full trolley and Meera has one soap. With one simple line, Meera waits very long.
+T கடையில Arun கிட்ட முழு trolley, Meera கிட்ட ஒரே ஒரு soap. ஒரே வரிசைனா Meera ரொம்ப நேரம் காத்திருக்கணும்.
+word ⚖️ Queuing discipline | ➡️ FIFO: first come, first served | 🙁 Greedy flows win, small ones suffer
+C Who goes next?
+E A queuing discipline decides which packet goes next. FIFO is simple, but one greedy flow can hurt everyone.
+T அடுத்து எந்த packet போகணும்னு முடிவு பண்றது தான் queuing discipline. FIFO simple, ஆனா ஒரு பேராசைக்காரன் எல்லாரையும் கெடுத்துடுவான்.
+cmp Fair queuing (FQ) ; One line for each flow ; Take one packet from each | The problem ; Long packets still get more ; Short packets lose
+C FQ takes turns, packet by packet
+E Fair queuing gives each flow its own line and takes one packet in turn. But flows with long packets still get more.
+T FQ-ல ஒவ்வொரு flow-க்கும் தனி வரிசை, மாறி மாறி ஒரு packet. ஆனா பெரிய packet அனுப்பறவனுக்கு இன்னும் அதிகம் கிடைக்கும்.
+flow 📦 | 🎯 PS: imagine one bit from each line | 🧮 Find when each packet would finish | 🏁 BRFQ: send the earliest finish first
+C PS is the ideal, BRFQ copies it
+E Processor sharing imagines sending one bit from each flow. Nobody can really do that, so BRFQ sends the packet that would finish first.
+T PS-ல ஒவ்வொரு flow-ல இருந்தும் ஒரு bit அனுப்பற மாதிரி கற்பனை. நிஜத்துல முடியாது, அதனால BRFQ எது முதல்ல முடியுமோ அத முதல்ல அனுப்பும்.
+bars WFQ share with weights 1, 1, 2 | Mail:25 | Web:25 | Video:50! weight 2 gets double
+C WFQ adds weights
+E Weighted fair queuing gives a weight to each flow. With weights one, one and two, video gets half the line.
+T WFQ-ல ஒவ்வொரு flow-க்கும் ஒரு weight. 1, 1, 2 னு குடுத்தா video-க்கு பாதி line.
+cards Ideal and real | 💡 PS ; bit by bit, ideal | 📦 BRFQ ; real copy of PS | 💡 GPS ; PS with weights | 📦 WFQ ; real copy of GPS
+C Two ideals, two real methods
+E Remember the pairs. PS and BRFQ treat all equally. GPS and WFQ use weights.
+T ஜோடியா ஞாபகம் வச்சுக்கோங்க. PS-BRFQ எல்லாரும் சமம். GPS-WFQ weight உண்டு.
+last 🧾 A counter for each customer | ⚖️ VIP gets a bigger share
+C Fair lines with weights
+E Give each customer a counter, and give the important one a bigger share.
+T ஒவ்வொரு customer-க்கும் ஒரு counter, முக்கியமானவருக்கு கொஞ்சம் அதிக share.
+
+= cnm:3:2
+story 🎪 Festival gate | 🧍 | Closed only when jammed | x
+C Closing the gate too late
+E At the temple festival, the gate is closed only when the place is fully jammed. Then everyone is sent back together.
+T திருவிழால கூட்டம் முழுசா நெருக்கியடிச்ச அப்புறம் தான் gate-ஐ மூடுறாங்க. அப்போ எல்லாரையும் ஒண்ணா திருப்பி அனுப்புறாங்க.
+word 🎲 RED: Random Early Detection | 🌅 Drop a few packets early | 🙂 So the queue never gets full
+C Drop a few before it is full
+E RED drops a few random packets early, before the queue is full. Some senders slow down in time.
+T RED queue நிறையறதுக்கு முன்னாடியே random-ஆ சில packets-ஐ drop பண்ணும். சில senders முன்னாடியே slow ஆயிடுவாங்க.
+cmp Tail drop ; Wait until full ; All TCP flows slow down together | RED ; Start early, pick at random ; Flows slow down one by one
+C No global synchronisation
+E With tail drop, all TCP flows slow down together and then rush together. That is global synchronisation. RED avoids it.
+T Tail drop-ல எல்லா TCP-யும் ஒண்ணா slow ஆகும், ஒண்ணா வேகமாகும். அது தான் global synchronisation. RED-ல அது வராது.
+queue Average queue length | 📦 10 | 2 Below THmin: drop nothing | 6! Between: drop a few at random | 9! Above THmax: drop every packet
+C Two limits, three zones
+E Below the minimum threshold nothing is dropped. In between, a few are dropped. Above the maximum, everything is dropped.
+T THmin-க்கு கீழ எதுவும் drop இல்ல. நடுவுல random-ஆ சிலது. THmax-க்கு மேல எல்லாமே drop.
+plot Average queue length | Drop probability | L 0,0 3,0 8,0.2 8,1 10,1 RED | D 3,0 THmin | D 8,0.2 THmax
+C Draw this graph in the exam
+E The chance of a drop is zero, then it rises slowly, then jumps to one. Draw this graph in the exam.
+T Drop ஆகுற வாய்ப்பு முதல்ல 0, அப்புறம் மெதுவா ஏறும், அப்புறம் ஒரே தாவல்ல 1. இந்த graph-ஐ exam-ல வரைங்க.
+formula avg = (1 − w)·avg + w·q | avg ; the smoothed queue length | q ; the queue right now | w ; small weight, like 0.002
+C It watches the average, not one burst
+E RED uses the average queue, not the queue of this second. So a short burst is forgiven.
+T RED இந்த second-ல இருக்கற queue-ஐ பார்க்காது, average-ஐ தான் பார்க்கும். அதனால சின்ன burst-ஐ மன்னிச்சு விட்டுடும்.
+last 🌅 Close the gate a little early | 🎲 Send back a few, not everyone
+C A few early, not everyone late
+E Send back a few people early, and you never have to send back everyone.
+T முன்னாடியே சில பேர திருப்பி அனுப்பினா, எல்லாரையும் திருப்பி அனுப்ப வேண்டியதே வராது.
+
+= cnm:3:3
+story ✈️ Airport | 🧳 | A tag on each bag | o
+C A tag decides the treatment
+E At the airport, each bag gets a tag at the entrance. Inside, workers just read the tag. Nobody asks for your story.
+T Airport-ல வாசல்லயே bag-க்கு ஒரு tag. உள்ள இருக்கறவங்க tag-ஐ மட்டும் பார்ப்பாங்க, உங்க கதைய யாரும் கேக்க மாட்டாங்க.
+word 🏷️ Differentiated Services | 🎨 Mark each packet with a class | 🏃 Routers treat classes, not flows
+C DiffServ marks the packet
+E DiffServ puts a small mark in each packet. Routers inside look only at the mark and do not remember any flow.
+T DiffServ ஒவ்வொரு packet-லயும் ஒரு சின்ன mark போடும். உள்ள இருக்கற router அந்த mark-ஐ மட்டும் பார்க்கும், எந்த flow-ஐயும் ஞாபகம் வச்சுக்காது.
+flow 📦 | 🔍 Classifier: what is this? | 📏 Meter: is it within the limit? | 🏷️ Marker: set the DSCP | 🪣 Shaper or dropper
+C Hard work only at the edge
+E The edge router does the hard work. It classifies, measures, marks, and then shapes or drops. The inside stays fast.
+T Edge router தான் கஷ்டப்பட்டு வேலை செய்யும். Classify, measure, mark, அப்புறம் shape இல்ல drop. உள்ள எல்லாம் வேகமா போகும்.
+cards Per-hop behaviour | 🚑 EF ; expedited, for voice | 🎖️ AF ; assured, 4 classes, 3 drop levels | 🚶 Default ; best effort
+C EF, AF and default
+E EF is the ambulance lane for voice. AF has four classes with three drop levels. The rest is best effort.
+T EF தான் voice-க்கு ambulance lane. AF-ல 4 class, ஒவ்வொண்ணுலயும் 3 drop level. மீதி எல்லாம் best effort.
+lanes 🚑 EF: voice packets | 🚗 Default: file download
+C EF never waits behind a download
+E See the two lanes. A voice packet in EF simply passes the big download.
+T ரெண்டு lane-ஐயும் பாருங்க. EF-ல இருக்கற voice packet பெரிய download-ஐ தாண்டி போயிடும்.
+cmp IntServ ; Remembers every flow ; Exact promise ; Small networks | DiffServ ; Only a few classes ; Better chance, not exact ; Big networks
+C IntServ against DiffServ
+E IntServ remembers each flow and gives an exact promise. DiffServ keeps only classes, so it works on a big network.
+T IntServ ஒவ்வொரு flow-ஐயும் ஞாபகம் வச்சு துல்லியமா உறுதி குடுக்கும். DiffServ-ல class மட்டும், அதனால பெரிய network-க்கும் சரி.
+last 🏷️ Tag at the door, run inside | 📏 6 bits in the DS field = DSCP
+C Tag at the door, run inside
+E Tag at the door, run inside. The tag is the DSCP, six bits of the DS field.
+T வாசல்ல tag, உள்ள ஓட்டம். அந்த tag தான் DSCP, DS field-ல 6 bits.
+
+= cnm:4:0
+story 🎭 Marriage hall | 🪑 | Guests book their own seats | o
+C The guest says how many seats
+E For a function, the host announces it, and each guest replies how many seats he needs. The hall keeps those seats.
+T ஒரு function-க்கு host அழைப்பு குடுக்கறார். ஒவ்வொரு guest-உம் எனக்கு இத்தனை seat வேணும்னு சொல்றாங்க. Hall அத எடுத்து வைக்குது.
+word 📝 RSVP: Resource Reservation Protocol | 🙋 The receiver asks for the resources | 🛣️ Routers on the way keep the room
+C The receiver makes the booking
+E RSVP books bandwidth on the way. The special thing is that the receiver asks, because he knows what he can use.
+T RSVP வழியில bandwidth-ஐ book பண்ணும். Special என்னனா, receiver தான் கேட்பார். அவருக்கு என்ன வேணும்னு அவருக்கு தான தெரியும்!
+talk 🎥 Sender | 🖥️ Receiver | > PATH: this is my traffic | < RESV: keep 2 Mbps for me | > data on the reserved path
+C PATH goes down, RESV comes back
+E The sender sends PATH along the route. The receiver answers with RESV on the same route, and each router keeps the room.
+T Sender PATH அனுப்பும். Receiver அதே வழியில RESV அனுப்பும். நடுவுல ஒவ்வொரு router-உம் இடம் எடுத்து வைக்கும்.
+cards Goals | 👥 Multicast ; many different receivers | 🔄 Changes ; people join and leave | 🧭 Routing ; uses the existing routes | 🤝 Sharing ; merge similar requests
+C What RSVP was designed for
+E It must work for multicast, handle people joining and leaving, use existing routing, and share reservations.
+T Multicast-க்கு வேலை செய்யணும், யாராவது சேர்ந்தா விலகினா சமாளிக்கணும், இருக்கற routing-ஐயே use பண்ணனும், reservation-ஐ share பண்ணனும்.
+cards A data flow has | 🆔 Session ; destination, protocol, port | 📏 Flowspec ; how much quality | 🔍 Filterspec ; which packets get it
+C Session, flowspec, filterspec
+E Three words to write. Session is where it goes. Flowspec is how much quality. Filterspec is which packets get it.
+T மூணு வார்த்தை. Session: எங்க போகுது. Flowspec: எவ்வளவு quality. Filterspec: எந்த packets-க்கு.
+last 🙋 Receiver asks, routers keep | ↔️ One direction only (simplex)
+C Receiver asks, routers keep
+E The guest asks and the hall keeps the seat. In RSVP the receiver asks and the routers keep the room.
+T Guest கேட்பார், hall எடுத்து வைக்கும். RSVP-ல receiver கேட்பார், router எடுத்து வைக்கும்.
+
+= cnm:4:1
+story 📚 Library seat | 📖 | Renew it or lose it | o
+C Renew it or lose it
+E In the library you keep your seat only if you sign every hour. If you leave without telling, the seat becomes free by itself.
+T Library-ல ஒவ்வொரு மணி நேரமும் sign பண்ணா தான் seat உங்களோடது. சொல்லாம போனா, seat தானா free ஆயிடும்.
+word 🍃 Soft state | ⏰ The booking expires by itself | 🔁 PATH and RESV are sent again and again
+C Bookings that expire
+E RSVP does the same. A reservation dies after some time unless PATH and RESV messages refresh it. This is called soft state.
+T RSVP-உம் அப்படி தான். PATH, RESV messages திரும்ப திரும்ப வரலனா reservation காலாவதி ஆயிடும். இது தான் soft state.
+graph S@0,1 R1@1,1 R2@2,1 A@3,0 B@3,2 | S>R1 R1>R2 R2>A:2Mb R2>B:1Mb | R2>A R2>B R1>R2 S>R1 | R2 merges: it asks for only 2 Mb
+C Requests are merged on the way up
+E Two receivers want two megabits and one megabit. Where they meet, only the bigger request goes up.
+T ஒருத்தர் 2 Mb, இன்னொருத்தர் 1 Mb கேக்கறாங்க. சேர்ற இடத்துல பெரியது மட்டும் மேல போகும்.
+cards Reservation styles | 🃏 Wildcard filter ; all senders share one | 🎯 Fixed filter ; one for each sender | 📋 Shared explicit ; chosen senders share
+C WF, FF and SE
+E In a meeting only one person talks, so all can share one booking, that is wildcard. Fixed filter books for each sender.
+T Meeting-ல ஒரு நேரத்துல ஒருத்தர் தான் பேசுவார், எல்லாரும் ஒரே booking share பண்ணலாம், அது wildcard. Fixed filter-னா ஒவ்வொருத்தருக்கும் தனி.
+flow 📝 | 📤 PATH reaches the receiver | 🙋 RESV starts from the receiver | 🔐 Policy and admission check | ✅ Set classifier and scheduler
+C What each router does
+E At each router the request must pass two checks, policy and admission. If both are fine, the resources are set.
+T ஒவ்வொரு router-லயும் ரெண்டு check. உரிமை இருக்கா, இடம் இருக்கா? ரெண்டும் சரினா resource fix.
+cards Message types | 📤 Path, Resv ; make the booking | ❌ PathErr, ResvErr ; something failed | 🧹 PathTear, ResvTear ; cancel now | ✅ ResvConf ; booking confirmed
+C Seven messages
+E Path and Resv make the booking, Err reports failure, Tear cancels it, and Conf confirms it.
+T Path, Resv booking போடும். Err தப்புனு சொல்லும். Tear cancel பண்ணும். Conf உறுதி பண்ணும்.
+last 🍃 Not renewed? It is gone | 🔀 Merge: only the biggest goes up
+C Renew, merge, relax
+E Keep renewing, or it goes away. And on the way up, only the biggest request travels.
+T Renew பண்ணலனா போயிடும். மேல போகும்போது பெரிய request மட்டும் தான் போகும்.
+
+= cnm:4:2
+story 🛣️ Toll with FASTag | 🚗 | One quick look and go | o
+C One quick look and go
+E Earlier, each toll asked where you are going and searched a big book. With a FASTag, one quick look and you go.
+T முன்னாடி ஒவ்வொரு toll-லயும் எங்க போறீங்கனு கேட்டு பெரிய book-ல தேடுவாங்க. FASTag வந்ததும் ஒரே பார்வை, போயிட்டே இருக்கலாம்.
+word 🏷️ MPLS: Multiprotocol Label Switching | 📖 IP: search a long table every hop | ⚡ MPLS: read a short label
+C A short label in place of a long search
+E In IP, every router searches a long table. In MPLS, the first router adds a short label, and others just read it.
+T IP-ல ஒவ்வொரு router-உம் பெரிய table-ல தேடணும். MPLS-ல முதல் router ஒரு சின்ன label ஒட்டும், மத்தவங்க அத மட்டும் பார்ப்பாங்க.
+graph In@0,1 A@1,0 B@2,0 Out@3,1 C@1.5,2 | In>A:17 A>B:21 B>Out:30 In>C C>Out | In>A A>B B>Out | The label changes at every hop
+C The label is swapped at each hop
+E Seventeen becomes twenty one, then thirty. Each router reads the label, swaps it, and forwards. This path is the LSP.
+T 17, அப்புறம் 21, அப்புறம் 30. ஒவ்வொரு router-உம் label-ஐ பார்த்து, மாத்தி, அனுப்பும். இந்த path-க்கு பேர் LSP.
+cards New words | 🚪 LER ; edge router, adds or removes labels | 🔀 LSR ; inside router, swaps labels | 👥 FEC ; packets treated the same way | 🛣️ LSP ; the path of labels
+C LER, LSR, FEC and LSP
+E The edge router adds the label. Inside routers swap it. Packets treated in the same way are one FEC.
+T Edge router label ஒட்டும். உள்ள இருக்கற router மாத்தும். ஒரே மாதிரி நடத்தற packets எல்லாம் ஒரே FEC.
+stack Label stacking: last in, first out | Label 2 (outer) ; used inside the tunnel | Label 1 (inner) ; used after the tunnel | IP packet ; not touched
+C Labels can be stacked
+E A packet can carry many labels, one on top of another. The top label is used first, like a tunnel inside a road.
+T ஒரு packet-ல நிறைய label ஒண்ணு மேல ஒண்ணா இருக்கலாம். மேல இருக்கறத தான் முதல்ல பார்ப்பாங்க, tunnel மாதிரி.
+bars The 32-bit label entry | Label:20! the short number | TC:3 | S:1 | TTL:8
+C 20 + 3 + 1 + 8 = 32 bits
+E The label entry is thirty two bits. Twenty for the label, three for class, one bottom of stack bit, and eight for time to live.
+T Label entry மொத்தம் 32 bits. Label 20, class 3, stack-ஓட கடைசினு சொல்ல 1, TTL 8.
+last 🏷️ Label once, look quickly | 🛣️ Same label, same path
+C Label once, then only look
+E Do the hard work once at the entrance. After that, just look at the label and go.
+T வாசல்ல ஒரு தடவ கஷ்டப்படு. அப்புறம் label-ஐ பாரு, போயிட்டே இரு.
+
+= cnm:4:3
+story 📞 Live cricket call | 🏏 | Late words are useless | x
+C A late word is useless
+E Arun tells the live score on the phone. If a word is lost, just go on. Nobody wants the old ball repeated.
+T Arun phone-ல live score சொல்றான். ஒரு வார்த்தை கேக்கலனா பரவால்ல, அடுத்தது சொல்லு. போன ball-ஐ திரும்ப சொன்னா யாருக்கு வேணும்?
+word 🎙️ RTP: Real-time Transport Protocol | 🏃 Runs on top of UDP | 🙅 No resending, just keep going
+C RTP is for live voice and video
+E TCP resends lost data, and that is too late for live talk. So RTP runs over UDP and never waits.
+T TCP தொலைஞ்சத திரும்ப அனுப்பும், live-க்கு அது லேட். அதனால RTP, UDP மேல ஓடும், காத்திருக்காது.
+cards What the RTP header adds | 🔢 Sequence number ; find lost packets | ⏱️ Timestamp ; play at the right time | 🎵 Payload type ; which codec | 🆔 SSRC ; who is speaking
+C Four useful fields
+E The sequence number shows what is lost. The timestamp says when to play. Payload type tells the codec, and SSRC the speaker.
+T Sequence number எது போச்சுனு சொல்லும். Timestamp எப்போ play பண்ணனும்னு. Payload type codec, SSRC யார் பேசுறாங்கனு.
+queue Playback buffer | 🎵 8 | 3 Packets come unevenly | 6 Collected for a moment | 5 Played at a steady speed
+C A small buffer hides the jitter
+E Packets come unevenly, which is called jitter. A small buffer collects them and plays them at a steady speed.
+T Packets ஒரே சீரா வராது, அது தான் jitter. ஒரு சின்ன buffer சேர்த்து வச்சு ஒரே வேகத்துல play பண்ணும்.
+cmp Mixer ; Joins many voices into one ; Saves bandwidth | Translator ; Changes the format ; Keeps each source separate
+C Mixer and translator
+E A mixer joins many voices into one stream. A translator changes the format but keeps every source separate.
+T Mixer பல voice-ஐ ஒண்ணா கலக்கும். Translator format-ஐ மாத்தும், ஆனா ஒவ்வொருத்தரும் தனியா இருப்பாங்க.
+talk 🎥 Sender | 🎧 Receiver | > RTP: voice, voice, voice | > RTCP SR: what I have sent | < RTCP RR: loss 2%, jitter 5 ms
+C RTCP brings the report
+E RTCP travels beside RTP. The sender report says what was sent. The receiver report tells the loss and jitter.
+T RTCP கூடவே போகும். Sender report என்ன அனுப்பினேன்னு. Receiver report எவ்வளவு loss, எவ்வளவு jitter-னு.
+last 🎙️ RTP carries the voice | 📋 RTCP carries the report
+C RTP carries, RTCP reports
+E RTP carries the voice. RTCP carries the report. RTCP is kept to about five percent of the bandwidth.
+T RTP voice-ஐ தூக்கும், RTCP report-ஐ தூக்கும். RTCP மொத்த bandwidth-ல 5% தான்.

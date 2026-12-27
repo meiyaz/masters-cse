@@ -1,0 +1,649 @@
+= oose:0:0
+story 🏠 Plan before the house | 🧱 | No plan, wrong house | x
+C First understand, then draw, then build
+E If the mason starts without a plan, the kitchen comes in the wrong place. First ask what the family needs, then draw, then build.
+T Plan இல்லாம கட்ட ஆரம்பிச்சா kitchen தப்பான இடத்துல வரும். முதல்ல குடும்பத்துக்கு என்ன வேணும், அப்புறம் drawing, அப்புறம் கட்டணும்.
+word 🧩 OOAD | 🔍 Analysis: find the objects in the problem | ✏️ Design: decide how they work together
+C Object-oriented analysis and design
+E Analysis finds the objects in the problem. Design decides how software objects work together to solve it.
+T Analysis-ல problem-ல என்ன objects இருக்குனு கண்டுபிடி. Design-ல அவை எப்படி சேர்ந்து வேலை செய்யும்னு முடிவு பண்ணு.
+flow 📖 | 📖 Write the use cases | 🗺️ Draw the domain model | 🔄 Draw interaction diagrams | 🏗️ Draw the class diagram
+C Four activities, one after another
+E First use cases, then the domain model, then interaction diagrams, and then the class diagram.
+T முதல்ல use case, அப்புறம் domain model, interaction diagram, கடைசியா class diagram.
+cards Workflows (disciplines) | 📋 Requirements ; what is needed | 🔍 Analysis and design ; how it will work | 💻 Implementation ; write the code | ✅ Test ; is it right?
+C Disciplines are kinds of work
+E A discipline is a kind of work, like requirements, design, coding and testing. We do a little of each again and again.
+T Discipline-னா ஒரு வகை வேலை. Requirements, design, coding, testing. ஒவ்வொண்ணையும் கொஞ்சம் கொஞ்சமா திரும்ப திரும்ப செய்வோம்.
+cmp Structured way ; Think in functions ; Data is separate | Object way ; Think in objects ; Data and work together
+C Functions or objects
+E The old way thinks in functions. The object way keeps data and its work together, close to the real world.
+T பழைய முறை function-ல யோசிக்கும். Object முறை data-வையும் வேலையையும் ஒண்ணா வைக்கும், நிஜ உலகம் மாதிரி.
+last 🔍 Analysis: do the right thing | ✏️ Design: do the thing right
+C Right thing, then thing right
+E Analysis is doing the right thing. Design is doing the thing right.
+T Analysis-னா சரியானத செய்றது. Design-னா அத சரியா செய்றது.
+
+= oose:0:1
+story 🍲 Taste while cooking | 🥄 | Taste, correct, taste again | o
+C Taste again and again
+E A good cook does not wait till the end. She tastes, adds some salt, and tastes again. So the final dish is right.
+T நல்ல cook கடைசி வரைக்கும் காத்திருக்க மாட்டாங்க. ருசி பார்த்து, உப்பு சேர்த்து, திரும்ப ருசி பார்ப்பாங்க.
+word 🔁 Iterative development | ⏱️ Short rounds of 2 to 6 weeks | ✅ Each round gives a working part
+C Small rounds, working software
+E Software is built in short rounds. Each round gives a small working part, and we learn from the feedback.
+T Software-ஐ சின்ன சின்ன round-ஆ கட்டுவோம். ஒவ்வொரு round-லயும் ஒரு வேலை செய்ற பகுதி, feedback-ல இருந்து கத்துக்குவோம்.
+cards Four phases of the Unified Process | 💡 Inception ; is it worth doing? | 🏗️ Elaboration ; risky core first | 🔨 Construction ; build the rest | 🚚 Transition ; give it to users
+C Inception, elaboration, construction, transition
+E Is it worth doing? Then build the risky core. Then build the rest. Then hand it over.
+T செய்யலாமா வேண்டாமா? அப்புறம் கஷ்டமான core. அப்புறம் மீதி. கடைசியா user-க்கு குடு.
+cmp Waterfall ; Finish each step fully ; Test only at the end ; Late surprises | Unified Process ; All steps in each round ; Test from the start ; Early feedback
+C Why not waterfall?
+E In waterfall we test only at the end, so surprises come late. Here we test in every round.
+T Waterfall-ல கடைசியில தான் test, அதிர்ச்சியும் கடைசியில தான். இங்க ஒவ்வொரு round-லயும் test.
+cards Best practices | ⚠️ Risk first ; hard things early | 👥 User feedback ; every round | 🏗️ Strong architecture ; in the early rounds | ✅ Test always ; not at the end
+C Write these practices
+E Do the risky part first, take user feedback, build a strong architecture early, and test always.
+T கஷ்டமானத முதல்ல, user feedback, சீக்கிரமே நல்ல architecture, எப்பவும் test.
+last 🥄 Taste early | 🔁 Correct every round
+C Taste early, correct often
+E Taste early and correct often. That is iterative development.
+T சீக்கிரம் ருசி பாரு, அடிக்கடி சரி பண்ணு. அது தான் iterative.
+
+= oose:0:2
+story 🗺️ One building, many drawings | 📐 | Each drawing shows one side | o
+C One building, many drawings
+E For one building there is a floor plan, an electrical plan and a plumbing plan. Each drawing shows one side of the same building.
+T ஒரே building-க்கு floor plan, electrical plan, plumbing plan. ஒவ்வொரு drawing-உம் ஒரு பக்கத்த காட்டும்.
+word 📐 UML: Unified Modeling Language | ✏️ A common way to draw software | 🌍 Everyone reads it in the same way
+C A common drawing language
+E UML is a standard way to draw software, so that everyone in the team understands the same thing.
+T Software-ஐ வரைய ஒரு பொதுவான மொழி தான் UML. Team-ல எல்லாருக்கும் ஒரே மாதிரி புரியும்.
+cmp Structure (what it is) ; Class, object ; Component, deployment | Behaviour (what it does) ; Use case, activity ; Sequence, state
+C Two groups of diagrams
+E Structure diagrams show what the system is made of. Behaviour diagrams show what it does.
+T Structure diagram, system எதனால ஆனதுனு காட்டும். Behaviour diagram என்ன செய்யும்னு காட்டும்.
+table Discipline ; UML diagram / Requirements ; use case, SSD / Business model ; domain model / Design ; interaction, class / Implementation ; component / Deployment ; deployment | 0,1 1,1 2,1 3,1 4,1 | Each work has its drawing
+C Which diagram for which work?
+E Requirements use the use case diagram. Design uses interaction and class diagrams. Deployment uses the deployment diagram.
+T Requirements-க்கு use case. Design-க்கு interaction, class. Deployment-க்கு deployment diagram.
+cards Three ways to use UML | ✍️ Sketch ; quick, on a board | 📘 Blueprint ; full detail | 💻 Language ; run it as code
+C Sketch, blueprint, language
+E Most teams use UML as a quick sketch on the board. You need not draw everything.
+T பெரும்பாலும் board-ல ஒரு quick sketch தான். எல்லாத்தையும் வரைய வேண்டாம்.
+last 📐 Draw to understand | 🗺️ One diagram, one view
+C Draw to understand, not to show off
+E Draw to understand, not to show off. One diagram shows one view.
+T புரிஞ்சுக்க வரைங்க. ஒரு diagram ஒரு பார்வை.
+
+= oose:0:3
+story 🔌 Same plug everywhere | 🔌 | Somebody solved it before | o
+C An old problem with a known answer
+E Every phone maker once had a different charger. Then a common plug came. A known problem got one known answer.
+T முன்னாடி ஒவ்வொரு phone-க்கும் ஒவ்வொரு charger. அப்புறம் பொதுவான plug. தெரிஞ்ச பிரச்சனைக்கு தெரிஞ்ச தீர்வு.
+word 🧩 Design pattern | 🏷️ Name | ❓ Problem | 💡 Solution | ⚖️ Consequences
+C A named, tested solution
+E A design pattern is a named, tested solution to a problem that comes again and again.
+T திரும்ப திரும்ப வர்ற problem-க்கு, பேர் வச்ச, சோதிச்சு பார்த்த தீர்வு தான் design pattern.
+cards Goals of a good design | 🔗 Low coupling ; depend on few | 🎯 High cohesion ; one clear job | ♻️ Reuse ; use it again | 🔧 Easy change ; change one place
+C Low coupling, high cohesion
+E A good design has low coupling, high cohesion, is easy to reuse and easy to change.
+T நல்ல design-ல coupling கம்மி, cohesion அதிகம், reuse சுலபம், மாத்தறது சுலபம்.
+cmp Bad ; One class does everything ; A change breaks many | Good ; Each class has one job ; A change stays in one place
+C See the difference
+E If one class does everything, one change breaks many things. If each class has one job, the change stays there.
+T ஒரே class எல்லாத்தையும் செஞ்சா ஒரு மாற்றம் பலத உடைக்கும். ஒரு class ஒரு வேலைனா மாற்றம் அங்கயே நிக்கும்.
+cards Three GoF groups | 🏭 Creational ; how objects are made | 🧱 Structural ; how they are joined | 💬 Behavioural ; how they talk
+C Creational, structural, behavioural
+E The twenty three Gang of Four patterns are in three groups. Making objects, joining them, and how they talk.
+T GoF-ஓட 23 pattern மூணு group. Object உருவாக்கறது, சேர்க்கறது, பேசிக்கறது.
+last 🧩 Do not invent the plug again | 🔗 Low coupling, high cohesion
+C Do not invent the plug again
+E Do not invent the plug again. Use a known pattern, and keep coupling low.
+T Plug-ஐ திரும்ப கண்டுபிடிக்காதீங்க. தெரிஞ்ச pattern use பண்ணுங்க.
+
+= oose:0:4
+story 🍽️ Hotel | 🍛 | Cook, waiter, plate | o
+C Cook, waiter and plate
+E In a hotel the cook makes the food, the plate shows it, and the waiter carries messages between you and the kitchen.
+T Hotel-ல cook சாப்பாடு செய்வார், plate அழகா காட்டும், waiter உங்களுக்கும் kitchen-க்கும் நடுவுல பேசுவார்.
+word 🧱 MVC | 🗄️ Model: data and rules | 🖼️ View: what you see | 🎛️ Controller: takes your input
+C Model, View, Controller
+E MVC separates three jobs. The model keeps data and rules. The view shows it. The controller takes your input.
+T MVC மூணு வேலைய பிரிக்கும். Model: data, rules. View: காட்டறது. Controller: உங்க input வாங்கறது.
+loop 🖱️ | 🖱️ You press a button in the View | 🎛️ Controller understands it | 🗄️ Model changes the data | 🖼️ View shows the new data
+C One click through MVC
+E You press a button. The controller tells the model. The model changes. The view shows the new data.
+T Button அழுத்தறீங்க. Controller model-க்கு சொல்லும். Model மாறும். View புதுசா காட்டும்.
+cards A case study helps | 🏪 NextGen POS ; a shop billing system | 🎲 Monopoly ; a board game | 🎯 Why ; learn on one running example
+C The case study: a shop billing system
+E Larman's book uses a shop billing system, NextGen POS. We apply each idea on this one example.
+T Larman book-ல shop billing system, NextGen POS. ஒவ்வொரு ஐடியாவையும் இதே example-ல பார்க்கிறோம்.
+vs Good ; Change the screen, not the rules ; Many views of the same data ; Easy to test | Limits ; More classes ; Too much for a tiny app
+C Why we use MVC
+E You can change the screen without touching the rules, and test the rules without the screen.
+T Rules-ஐ தொடாம screen மாத்தலாம். Screen இல்லாம rules-ஐ test பண்ணலாம்.
+last 👨‍🍳 Cook = Model | 🍽️ Plate = View | 🧑‍💼 Waiter = Controller
+C Cook, plate, waiter
+E Cook is the model, plate is the view, waiter is the controller.
+T Cook தான் model, plate view, waiter controller.
+
+= oose:1:0
+story ☕ Start a tea shop? | ☕ | Think for a week, not a year | o
+C Should we even start?
+E Kavin wants to start a tea shop. First he asks, will people come, how much money, what can go wrong? One week of thinking.
+T Kavin tea கடை வைக்கணும்னு ஆசை. முதல்ல: ஆள் வருவாங்களா, எவ்வளவு காசு, என்ன தப்பாகலாம்? ஒரு வாரம் யோசிக்கறான்.
+word 💡 Inception | ❓ Is this project worth doing? | ⏱️ Short: about a week or two | 📄 Only light documents
+C A short, first look
+E Inception is that week. We decide if the project is worth doing. We do not write everything.
+T அந்த ஒரு வாரம் தான் inception. Project செய்யலாமானு முடிவு. எல்லாத்தையும் எழுத மாட்டோம்.
+cards Artifacts 1 | 🔭 Vision ; goals and business case | 📖 Use case model ; names of most, 10% in detail | 📋 Supplementary specification ; other needs | 📚 Glossary ; common words
+C Vision, use cases, supplementary, glossary
+E Vision tells the goal. Use cases are mostly only named. Supplementary has the other needs, and the glossary has the words.
+T Vision நோக்கம். Use case பேர் மட்டும், 10% விவரமா. Supplementary மத்த தேவை. Glossary வார்த்தைகள்.
+cards Artifacts 2 | ⚠️ Risk list ; what can go wrong | 🧪 Prototype ; try a doubtful idea | 🗓️ Iteration plan ; what to do first | 🛠️ Development case ; which steps we follow
+C Risks, prototype, plan
+E A risk list, a small prototype to clear doubts, and a plan for the first round.
+T Risk list, சந்தேகத்த தீர்க்க ஒரு prototype, முதல் round-க்கு plan.
+vs Do ; Keep it short ; Name most actors and use cases | Do not ; Fix all requirements ; Take months ; Draw full diagrams
+C Common mistakes
+E If inception takes months, or you try to fix all requirements, you did not understand it.
+T Inception மாசக்கணக்குல ஆனா, இல்ல எல்லா requirement-ஐயும் முடிவு பண்ண பார்த்தா, தப்பு.
+last ❓ Decide if, not how | 📄 Light documents only
+C Decide if, not how
+E In inception decide if, not how.
+T செய்யலாமா-னு மட்டும் முடிவு பண்ணு, எப்படினு இல்ல.
+
+= oose:1:1
+story 📱 Buying a phone | 📱 | Calls are not enough | o
+C It is not only about features
+E When you buy a phone you do not ask only, can it call? You ask, is it easy, does it hang, is it fast, can it be repaired?
+T Phone வாங்கும்போது call வருமானு மட்டும் கேக்க மாட்டீங்க. சுலபமா, hang ஆகுமா, வேகமா, repair பண்ண முடியுமானும் கேப்பீங்க.
+word 📋 FURPS+ | 🧾 A checklist of requirements | 🙈 So that nothing is forgotten
+C A checklist for requirements
+E FURPS plus is that checklist for software. Each letter is one kind of requirement.
+T Software-க்கு அந்த checklist தான் FURPS+. ஒவ்வொரு letter-உம் ஒரு வகை requirement.
+stack F U R P S | Functionality ; what it does, security | Usability ; easy to use, help | Reliability ; does not fail, recovers | Performance ; speed, load | Supportability ; easy to change, test
+C Five letters, five questions
+E Functionality, usability, reliability, performance and supportability.
+T அஞ்சு கேள்வி: என்ன செய்யும், சுலபமா, நம்பலாமா, வேகமா, அப்புறம் மாத்த முடியுமா?
+cards The plus sign | 💻 Implementation ; language, tools | 🔌 Interface ; other systems | 🏭 Operations ; who runs it | ⚖️ Legal ; licence, rules
+C What the plus adds
+E The plus adds limits, like the language to use, other systems, who runs it, packaging and legal rules.
+T Plus-ல மத்த limit: எந்த language, வேற system, யார் நடத்துவாங்க, packaging, சட்டம்.
+cmp Functional ; What the system does ; Written in use cases | Non-functional ; How well it does it ; Supplementary specification
+C Where to write them
+E Functional needs go into use cases. The others go into the supplementary specification.
+T Functional எல்லாம் use case-ல. மத்தது supplementary specification-ல.
+last 📋 F is what it does | ⭐ URPS is how well it does it
+C What it does, how well it does
+E F is what it does. U, R, P, S tell how well it does it.
+T F என்ன செய்யும். URPS எவ்வளவு நல்லா செய்யும்.
+
+= oose:1:2
+story 🏧 At the ATM | 💳 | A story with a goal | o
+C A story with a goal
+E Meera goes to the ATM. She puts the card, types the PIN, takes the money. It is a small story, and it has a goal.
+T Meera ATM போறா. Card போட்டு, PIN அடிச்சு, காசு எடுக்கறா. இது ஒரு சின்ன கதை, ஒரு நோக்கம் இருக்கு.
+word 📖 Use case | 🧍 Actor: somebody outside | 🎯 Goal: what the actor wants | 📖 A set of related scenarios
+C A story of using the system
+E A use case is a written story of how an actor uses the system to reach a goal. It is text, not a picture.
+T ஒரு actor தன்னோட goal-க்கு system-ஐ எப்படி use பண்றார்ங்கற கதை தான் use case. அது text, படம் இல்ல.
+cards Three kinds of actors | 🧍 Primary ; has the goal, cashier | 🏦 Supporting ; gives a service, bank | 👀 Offstage ; only interested, tax office
+C Primary, supporting, offstage
+E The primary actor has the goal. A supporting actor helps, like the bank. An offstage actor is only interested.
+T Primary-க்கு தான் goal. Supporting உதவும், bank மாதிரி. Offstage-க்கு ஆர்வம் மட்டும், tax office மாதிரி.
+cards Three formats | 📝 Brief ; one paragraph | 📄 Casual ; a few paragraphs | 📚 Fully dressed ; all steps and sections
+C Brief, casual, fully dressed
+E Brief is one paragraph. Casual is a few. Fully dressed has all steps, conditions and extensions.
+T Brief ஒரு paragraph. Casual சில. Fully dressed-ல எல்லா step, condition, extension.
+cmp Main success ; Card, PIN, amount, cash | Extensions ; Wrong PIN ; Not enough balance ; Machine is empty
+C Happy path and other paths
+E The main success scenario is the happy path. Extensions tell what happens when something goes wrong.
+T Main success தான் எல்லாம் நல்லா நடந்தா. Extensions, ஏதாவது தப்பானா என்ன ஆகும்.
+last 📖 A use case is a story | 🎯 With an actor and a goal
+C Story, actor, goal
+E A use case is a story with an actor and a goal.
+T Use case-னா actor, goal இருக்கற கதை.
+
+= oose:1:3
+story 🚕 Telling an auto driver | 📍 | Not too big, not too small | o
+C Say it at the right level
+E You tell the auto driver, take me to the bus stand. Not, take me to happiness. And not, turn the steering now.
+T Auto driver கிட்ட bus stand போங்கனு சொல்வோம். சந்தோஷத்துக்கு கூட்டிட்டு போங்கனும் இல்ல, steering திருப்புங்கனும் இல்ல.
+word 🎯 Goal level | ☁️ Too high: earn money | 🌊 Right: process a sale | 🐚 Too low: type a digit
+C User goal is the right level
+E The right level is the user goal, one job by one person at one time, like process a sale.
+T சரியான level user goal. ஒருத்தர், ஒரு நேரம், ஒரு வேலை. Process sale மாதிரி.
+cards Three tests | 👔 Boss test ; will the boss be happy? | ⏱️ EBP test ; one person, one sitting | 📏 Size test ; more than one step
+C Boss, EBP and size tests
+E If you say I logged in all day, the boss is not happy. So login alone is not a good use case.
+T நாள் முழுசா login பண்ணேன்னு சொன்னா boss-க்கு பிடிக்குமா? அதனால login மட்டும் நல்ல use case இல்ல.
+stack Fully dressed sections | Scope, level, primary actor ; who and what | Preconditions ; true before we start | Main success scenario ; numbered steps | Extensions ; 3a, 3b ... | Postconditions ; true at the end
+C Sections of a use case
+E Write scope and actor, preconditions, numbered main steps, extensions like three a, and the final conditions.
+T Scope, actor, precondition, number போட்ட steps, 3a மாதிரி extension, கடைசியா postcondition.
+cmp Good style ; Cashier enters the item ID ; System shows the price | Bad style ; Click the blue OK button ; Update the SQL table
+C Write the intention, not the screen
+E Write what the actor wants, not the button. And write what the system does, not how.
+T Actor-ஓட எண்ணத்த எழுது, button-ஐ இல்ல. System என்ன செய்யும்னு எழுது, எப்படினு இல்ல.
+last 👔 Will the boss be happy? | ✍️ Write the intention, not the button
+C Boss test, no buttons
+E Ask, will the boss be happy? And write the intention, not the button.
+T Boss சந்தோஷப்படுவாரா? எண்ணத்த எழுது, button-ஐ இல்ல.
+
+= oose:1:4
+story 🎭 Drama notice | 🎭 | Who plays, and in what | o
+C Only the names, not the story
+E A drama notice shows the actors and the names of the scenes. It does not tell the story.
+T Drama notice-ல நடிகர்கள், scene பேர் மட்டும். கதை இருக்காது.
+word 🖼️ Use case diagram | 🧍 Actors outside the box | ⚪ Use cases inside the box | 📦 The box is the system
+C Actors outside, use cases inside
+E The diagram is that notice. Stick men outside, ovals inside the box, and lines between them. The story is in the text.
+T Diagram தான் அந்த notice. வெளிய குச்சி மனுஷன், box உள்ள oval, நடுவுல கோடு. கதை text-ல இருக்கும்.
+graph Cashier@0,1 Sale@2,0 Return@2,1 Report@2,2 Bank@4,0 Manager@4,2 | Cashier-Sale Cashier-Return Sale-Bank Manager-Report | Cashier-Sale Sale-Bank Cashier-Return Manager-Report | The bank is a supporting actor, on the right
+C A shop billing example
+E The cashier makes a sale and takes returns. The bank helps in the sale. The manager sees reports.
+T Cashier sale, return செய்வார். Sale-க்கு bank உதவும். Manager report பார்ப்பார்.
+cards Drawing tips | ⬅️ Primary actors ; on the left | ➡️ Supporting actors ; on the right | 🖥️ Computer actor ; as a box with «actor»
+C Three drawing tips
+E Primary on the left, supporting on the right, and a computer actor as a box.
+T Primary இடது, supporting வலது, computer actor box-ஆ.
+flow 🔁 | 💡 Inception: name most, 10% in detail | 🏗️ Elaboration: 80 to 90% in detail | 🔨 Construction: small changes
+C Use cases in the Unified Process
+E In inception only ten percent are detailed. By the end of elaboration, eighty to ninety percent.
+T Inception-ல 10% தான் விவரம். Elaboration முடியும்போது 80 - 90%.
+last 🖼️ The diagram is only a menu | 📖 The food is in the text
+C Diagram is the menu, text is the food
+E The diagram is only the menu. The food is in the text.
+T Diagram வெறும் menu. சாப்பாடு text-ல இருக்கு.
+
+= oose:1:5
+story 🎂 Ordering a cake | 🎂 | They forgot no egg | x
+C Small needs, big trouble
+E You order a chocolate cake for the party, and forget to say no egg. The cake is right, but nobody can eat it.
+T Party-க்கு cake order. Egg வேண்டாம்னு சொல்ல மறந்துட்டோம். Cake சரி, ஆனா யாரும் சாப்பிட முடியல.
+word 📋 Supplementary specification | 🧾 Needs that do not fit in a use case | ⚙️ Speed, safety, language, laws
+C Where the other needs live
+E Some needs do not belong to one story, like speed or language. We write them in the supplementary specification.
+T சில தேவை ஒரு கதைக்குள்ள அடங்காது: speed, language. அத supplementary specification-ல எழுதுவோம்.
+cards Four documents | 🔭 Vision ; the big picture | 📋 Supplementary ; other needs | 📚 Glossary ; words and data rules | ⚖️ Business rules ; tax, policy
+C Vision, supplementary, glossary, rules
+E Vision for the big picture. Glossary for the words. Business rules for things like tax, which stay true for any software.
+T Vision பெரிய படம். Glossary வார்த்தைகள். Business rules: tax மாதிரி, எந்த software ஆனாலும் மாறாதது.
+cards For the billing system | ⏱️ Performance ; payment answer in 30 seconds | 🔁 Reliability ; work even if the network fails | 🔐 Security ; login for every user | 👁️ Usability ; readable from 1 metre
+C An example for the shop
+E Bank approval within thirty seconds most of the time, work when the network fails, login for all, and text you can read from one metre.
+T 30 second-ல bank approval, network போனாலும் ஓடணும், எல்லாருக்கும் login, 1 metre தூரத்துல இருந்து படிக்க முடியணும்.
+cmp Weak ; The system must be fast ; Easy to use | Strong ; 90% of payments within 30 s ; New cashier learns in one day
+C Make it measurable
+E Do not write fast. Write a number that can be tested.
+T வேகமா இருக்கணும்னு எழுதாதீங்க. Test பண்ற மாதிரி number குடுங்க.
+last 🥚 Write the small needs too | 📏 With numbers
+C Write the small needs, with numbers
+E Write the small needs too, and always with numbers.
+T சின்ன தேவையையும் எழுதுங்க, number கூட.
+
+= oose:2:0
+story 📞 Ordering by phone | 🍕 | You hear only the shop's voice | o
+C You see only the outside
+E You call a shop and order. You hear their answers, but you do not see what happens in the kitchen.
+T கடைக்கு phone பண்ணி order. அவங்க பதில் கேக்கும், kitchen-ல என்ன நடக்குதுனு தெரியாது.
+word ⬛ System sequence diagram | ⬛ The system is one black box | ➡️ Only events going in and out
+C The system as one black box
+E An SSD shows the actor and the system as one box. Only the messages between them, in order of time.
+T SSD-ல actor, system ஒரே box. நடுவுல போற messages மட்டும், நேர வரிசையில.
+talk 🧍 Cashier | ⬛ :System | > makeNewSale() | > enterItem(id, qty) | < description, total | > endSale() | > makePayment(amount) | < change, receipt
+C SSD for Process Sale
+E Make a new sale, enter the item, end the sale, make the payment. The system answers with dashed lines.
+T makeNewSale, enterItem, endSale, makePayment. System பதில் dashed line-ல.
+cards Rules to draw | 1️⃣ One SSD ; for one scenario | 🔁 Loop box ; for more items | 🏷️ Name events ; by intention, enterItem not scan
+C Name the event by intention
+E Draw one for each main scenario. Use a loop box for many items. Say enter item, not scan.
+T ஒரு scenario-க்கு ஒண்ணு. நிறைய item-க்கு loop box. scan-னு இல்ல, enterItem-னு எழுது.
+flow 📖 | 📖 Use case text | ⬛ SSD: find the system events | 📜 Operation contracts | 🔄 Interaction diagrams
+C Where it fits
+E From the use case text we get the SSD. Each event then becomes an operation to design.
+T Use case text-ல இருந்து SSD. ஒவ்வொரு event-உம் அப்புறம் design பண்ண வேண்டிய operation.
+last 📞 Hear the voice, not the kitchen | ➡️ Events in, answers out
+C Events in, answers out
+E Hear the voice, not the kitchen. Events go in, and answers come out.
+T குரல் மட்டும், kitchen இல்ல. Event உள்ள, பதில் வெளிய.
+
+= oose:2:1
+story 🏪 Explain the shop | 🗣️ | Sale, item, customer | o
+C Words the shopkeeper uses
+E Ask a shopkeeper to explain his shop. He says customer, sale, item, payment. He never says database.
+T கடைக்காரர் கிட்ட கடைய பத்தி கேளுங்க. Customer, sale, item, payment-னு சொல்வார். Database-னு சொல்லவே மாட்டார்.
+word 🗺️ Domain model | 💭 A picture of real-world ideas | 🚫 Not software classes | 🚫 No methods
+C Real-world ideas, not software
+E The domain model shows the ideas of the real world, their links and attributes. No methods, no software classes.
+T Domain model நிஜ உலக ideas-ஐ காட்டும். Method இல்ல, software class இல்ல.
+cards Three ways to find them | ♻️ Reuse ; old models | 📋 Category list ; people, places, things | 🔤 Nouns ; from the use case text
+C How to find conceptual classes
+E Reuse old models, use a category list, or underline the nouns in the use case text.
+T பழைய model, category list, இல்ல use case text-ல nouns-ஐ underline பண்ணு.
+graph Customer@0,0 Sale@2,0 Payment@4,0 Item@2,2 Store@0,2 | Customer-Sale:1 Sale-Payment:1 Sale-Item:1..* Store-Sale:* | Sale-Item Sale-Payment Customer-Sale Store-Sale | One sale has one or more items
+C Associations with numbers
+E A sale has one or more items, one payment and one customer. These numbers are called multiplicity.
+T ஒரு sale-ல ஒண்ணு இல்ல பல item, ஒரு payment, ஒரு customer. இந்த number தான் multiplicity.
+cmp Attribute ; Simple value ; date, total, price | Class ; A thing by itself ; Store, Airport
+C Attribute or class?
+E If it is a simple number or text, it is an attribute. If it is a thing by itself, make it a class.
+T Simple number, text-னா attribute. தனியா ஒரு பொருள்னா class.
+last 🗣️ Use the shopkeeper's words | 🗺️ Map the real world
+C Use the words of the real world
+E Use the shopkeeper's words and draw the map of his world.
+T கடைக்காரர் வார்த்தைய use பண்ணி அவர் உலகத்தோட map வரைங்க.
+
+= oose:2:2
+story 🎬 A scene in a drama | 💬 | Who speaks to whom, and when | o
+C Who tells whom, and when
+E In a drama script you see who speaks to whom and in what order. Software objects also talk like that.
+T Drama script-ல யார் யார்கிட்ட எப்போ பேசறாங்கனு இருக்கும். Software objects-உம் அப்படி தான் பேசும்.
+word 💬 Interaction diagrams | ⬇️ Sequence: time goes down | 🔢 Communication: numbers show the order
+C Two ways to draw the talk
+E A sequence diagram shows time going down. A communication diagram shows the links, with numbers for the order.
+T Sequence diagram-ல நேரம் கீழ போகும். Communication-ல link, order-க்கு number.
+talk 🧾 :Register | 🛒 :Sale | > 1: create | > 2: makeLineItem(desc, qty) | < line item | > 3: getTotal() | < total
+C A sequence diagram
+E Register creates the sale, asks it to make a line item, and asks for the total.
+T Register, sale-ஐ உருவாக்கும், line item செய்ய சொல்லும், total கேக்கும்.
+cards Signs in a sequence diagram | 📏 Lifeline ; the dotted line down | ▮ Bar ; the object is working | 🔁 loop, alt, opt ; frames for repeat and choice | ❌ X ; the object is destroyed
+C Read the signs
+E The dotted line is the life of the object. The thin bar shows it is working. Frames show loops and choices.
+T Dotted line object-ஓட வாழ்க்கை. Bar-னா வேலை செய்யுது. Frame-னா loop, choice.
+cmp Sequence ; Easy to see the order ; Grows wide | Communication ; Fits on a small board ; Order is harder to see
+C Which one to use?
+E Sequence is better for order. Communication saves space on the board.
+T Order-க்கு sequence. இடம் கம்மினா communication.
+last ⬇️ Sequence: read downwards | 🔢 Communication: read the numbers
+C Read down or read numbers
+E In a sequence read downwards. In a communication diagram read the numbers.
+T Sequence-ல கீழ படி. Communication-ல number படி.
+
+= oose:2:3
+story 🎉 College fest | 📋 | Give the job to who has the list | o
+C Give the job to the right person
+E Who should count the guests? The one who has the guest list. Who should buy the cake? The one who has the money.
+T Guests-ஐ யார் எண்ணனும்? List யார் கிட்ட இருக்கோ அவங்க. Cake யார் வாங்கணும்? காசு யார் கிட்ட இருக்கோ அவங்க.
+word 🎯 GRASP | 🎯 General rules to give responsibility | ❓ Which class should do this work?
+C Who should do this job?
+E GRASP patterns help us decide which class should do which job.
+T எந்த வேலைய எந்த class செய்யணும்னு முடிவு பண்ண உதவறது தான் GRASP.
+cards First five | 📋 Information Expert ; who has the data | 🏭 Creator ; who contains or uses it | 🎛️ Controller ; first object after the screen | 🔗 Low Coupling, 🎯 High Cohesion ; keep both
+C Expert, Creator, Controller
+E Expert has the data. Creator contains the object. Controller is the first to receive the event from the screen.
+T Expert கிட்ட data இருக்கும். Creator அத வச்சிருக்கும். Controller screen-ல இருந்து வர்ற event-ஐ முதல்ல வாங்கும்.
+flow 🧮 | 🛒 Sale: total = sum of line items | 📄 Line item: price × quantity | 🏷️ Product: knows the price
+C Expert in action: finding the total
+E Who gives the total? Sale has the line items. Each line item has the quantity. The product has the price. Each does its part.
+T Total யார் சொல்லணும்? Sale கிட்ட line items, line item கிட்ட quantity, product கிட்ட price. ஒவ்வொருத்தரும் அவங்க பங்கு.
+cmp Four more ; Polymorphism ; Pure Fabrication | and ; Indirection ; Protected Variations
+C Nine patterns in all
+E There are four more. Polymorphism, pure fabrication, indirection and protected variations. Nine in all.
+T இன்னும் நாலு: polymorphism, pure fabrication, indirection, protected variations. மொத்தம் ஒன்பது.
+last 📋 Ask the one who knows | 🔗 Keep friends few
+C Ask the one who knows
+E Give the job to the one who knows, and keep each class with few friends.
+T தெரிஞ்சவங்க கிட்ட வேலைய குடு. ஒவ்வொரு class-க்கும் நண்பர்கள் கம்மியா வை.
+
+= oose:2:4
+story 🏢 Office with floors | 📨 | Each floor has its job | o
+C Each floor has its own work
+E In an office, reception is on the ground floor, managers above, records on top. Papers go from floor to floor.
+T Office-ல கீழ reception, மேல manager, அதுக்கு மேல records. Paper floor floor-ஆ போகும்.
+word 🏗️ Design class diagram | 🧱 Software classes now | 🔧 With methods and types | ➡️ Arrows show who knows whom
+C From ideas to software classes
+E Now we draw software classes with methods, types and arrows. This is ready to be coded.
+T இப்போ software class: method, type, arrow எல்லாம் இருக்கும். Code பண்ண தயார்.
+stack Layers | View ; screens, no rules | Controller ; receives events | Domain (Model) ; Sale, Register, rules | Technical services ; database, log
+C Classes placed in layers
+E Screens are on top, the controller next, the domain with the rules, and the database below. Upper layers call lower ones.
+T மேல screen, அப்புறம் controller, rules இருக்க domain, கீழ database. மேல இருக்கறது கீழ இருக்கறத கூப்பிடும்.
+table Domain model ; Design class / Sale ; Sale / date, time ; date : Date / (no methods) ; + getTotal() : Money / 1 to many items ; items : List | 2,1 1,1 3,1 | Methods and types are added
+C What changes from the domain model
+E The name stays the same, but we add types and methods. One to many becomes a list.
+T பேர் அதே தான், type-உம் method-உம் சேரும். One to many ஒரு list ஆகும்.
+flow 💻 | 🏷️ Class → class | 📄 Attribute → field | ➡️ Association → reference field | 💬 Message → method call
+C Mapping design to code
+E Class becomes a class, attribute a field, association a reference, and each message becomes a method call.
+T Class class ஆகும், attribute field, association reference, ஒவ்வொரு message-உம் method call.
+last ✏️ Diagram to code, line by line | ⬇️ Upper layer calls the lower
+C Line by line into code
+E Turn the diagram into code line by line, and keep the rules out of the screen.
+T Diagram-ஐ line line-ஆ code ஆக்கு. Rules-ஐ screen-ல வைக்காத.
+
+= oose:3:0
+story 🤝 The broker | 🏠 | Someone in the middle | o
+C Someone in the middle helps
+E Buyer and seller do not talk directly. A broker stands in between. If the buyer changes, the seller is not disturbed.
+T வாங்கறவரும் விற்கறவரும் நேரா பேசல. நடுவுல broker. வாங்கறவர் மாறினாலும் விற்கறவருக்கு தொல்லை இல்ல.
+word 🧩 Two GRASP patterns | 🤖 Pure Fabrication: an invented class | 🤝 Indirection: a middle object
+C Invented class and middle object
+E Sometimes no real world class fits a job. Then we invent one. And sometimes we put an object in the middle.
+T சில நேரம் எந்த நிஜ class-உம் பொருந்தாது. அப்போ ஒண்ணு உருவாக்குவோம். சில நேரம் நடுவுல ஒரு object வைப்போம்.
+cmp Expert says ; Sale has the data ; So Sale should save itself | But then ; Sale knows SQL ; Low cohesion, high coupling
+C When Expert gives a bad answer
+E Expert says, sale should save itself. But then sale must know SQL. That is not its job.
+T Expert படி Sale தன்னையே save பண்ணனும். ஆனா அப்போ Sale-க்கு SQL தெரியணும், அது அதோட வேலை இல்ல.
+flow 💾 | 🛒 Sale: only selling work | 🤖 PersistentStorage: invented class | 🗄️ Database
+C Pure Fabrication saves the design
+E So we invent a class, persistent storage. It does not exist in the shop, but it keeps the sale clean.
+T அதனால PersistentStorage-னு ஒரு class உருவாக்கறோம். கடையில அப்படி ஒண்ணும் இல்ல, ஆனா Sale சுத்தமா இருக்கும்.
+flow 🧾 | 🛒 Sale asks for the tax | 🤝 TaxAdapter in the middle | 🏢 Tax company 1 or 2
+C Indirection: the adapter in the middle
+E The tax software may change next year. An adapter in the middle protects the sale from that change.
+T Tax software அடுத்த வருஷம் மாறலாம். நடுவுல இருக்க adapter Sale-ஐ காப்பாத்தும்.
+last 🤖 Nobody fits? Invent one | 🤝 May change? Put one in the middle
+C Invent one, or put one in the middle
+E If nobody fits, invent one. If it may change, put one in the middle.
+T யாரும் பொருந்தலனா உருவாக்கு. மாறும்னு தோணினா நடுவுல ஒண்ணு வை.
+
+= oose:3:1
+story 👑 One principal | 🏫 | Only one for the college | o
+C Only one for everybody
+E A college has only one principal. Everyone goes to the same person. If there were two, there would be confusion.
+T College-க்கு ஒரே principal. எல்லாரும் அவர்கிட்ட தான் போவாங்க. ரெண்டு பேர் இருந்தா குழப்பம்.
+word 1️⃣ Singleton | 1️⃣ Only one object of the class | 🌍 Everyone can reach it
+C One object, reachable by all
+E Singleton makes sure that a class has only one object, and gives one common way to reach it.
+T ஒரு class-க்கு ஒரே ஒரு object, எல்லாரும் அங்க போக ஒரே வழி. அது தான் Singleton.
+stack How to write it | private static instance ; the only object | private constructor ; nobody else can create | public static getInstance() ; creates once, then returns the same
+C Three things in the code
+E A private static object, a private constructor, and a public get instance method.
+T மூணு விஷயம்: private static object, private constructor, அப்புறம் public getInstance method.
+talk 🧑 Class A, B | 1️⃣ Singleton | > getInstance() | < created now: object #1 | > getInstance() again | < the same object #1
+C Created once, then the same one
+E The first call creates it. Every later call gets the same object.
+T முதல் தடவ கூப்பிட்டா உருவாகும். அப்புறம் எப்போ கூப்பிட்டாலும் அதே object.
+vs Good ; One shared copy: log, settings ; Created only when needed | Careful ; Two threads may create two ; Hard to test ; Hidden global variable
+C Watch out for threads
+E Good for a log or settings. But two threads may create two objects, so make it synchronized or create it early.
+T Log, settings-க்கு நல்லது. ஆனா ரெண்டு thread ரெண்டு object உருவாக்கலாம். Synchronized இல்ல முன்னாடியே create பண்ணு.
+last 👑 One principal for all | 🔒 Private constructor
+C One principal, private constructor
+E One principal for all, and the constructor is private.
+T எல்லாருக்கும் ஒரே principal. Constructor private.
+
+= oose:3:2
+story 🍦 Ice cream counter | 🍦 | You ask, he makes | o
+C You ask, somebody else makes
+E You say, one vanilla. You do not go inside and make it. The counter knows which machine to use.
+T ஒரு vanilla-னு கேக்கறீங்க. உள்ள போய் நீங்க செய்யல. எந்த machine-னு counter-க்கு தெரியும்.
+word 🏭 Factory | 🏭 A class whose job is making objects | 🙈 The user does not know the exact class
+C A class that makes objects
+E A factory is a class that creates objects for others. The user asks, and need not know the exact class.
+T மத்தவங்களுக்கு object உருவாக்கி குடுக்கற class தான் factory. கேக்கறவருக்கு எந்த class-னு தெரிய வேண்டாம்.
+cmp Without factory ; new SAPAdapter() everywhere ; Change in many places | With factory ; factory.getAdapter() ; Change in one place
+C Why not simply use new?
+E If you write new everywhere, a change touches many files. With a factory it touches only one.
+T எல்லா இடத்துலயும் new போட்டா மாத்தும்போது பல file. Factory-னா ஒரே இடம்.
+flow 🧾 | 🛒 Register needs a tax adapter | 🏭 ServicesFactory reads the setting | 🔌 Creates the right adapter | 📦 Gives it back as an interface
+C The factory reads a setting
+E The factory reads the class name from a settings file, creates it, and gives it back as an interface.
+T Factory settings file-ல இருந்து class பேர் படிச்சு, உருவாக்கி, interface-ஆ குடுக்கும்.
+cards Family of factories | 🏭 Simple factory ; one class with a create method | 🧬 Factory method ; subclass decides | 🏢 Abstract factory ; makes a matching set
+C Simple, method, abstract
+E Simple factory is one class. In factory method the subclass decides. Abstract factory makes a matching set.
+T Simple ஒரே class. Factory method-ல subclass முடிவு பண்ணும். Abstract factory பொருந்தற ஒரு set-ஐ செய்யும்.
+last 🍦 Ask the counter | 🏭 new only inside the factory
+C Ask the counter, do not make it
+E Ask the counter. Keep new only inside the factory.
+T Counter-ல கேளு. new factory-க்குள்ள மட்டும்.
+
+= oose:3:3
+story 🎟️ Travel agent | ✈️ | One call for everything | o
+C One call does everything
+E For a tour you need train, hotel and taxi. Instead of calling three people, you call one travel agent.
+T Tour-க்கு train, hotel, taxi வேணும். மூணு பேர கூப்பிடாம ஒரே travel agent-ஐ கூப்பிடறோம்.
+word 🚪 Facade | 🚪 One simple door | 🏗️ Hides a complex system behind it
+C One simple door
+E A facade is a simple front door to a complex system. You talk to one object, and it talks to the rest.
+T கஷ்டமான system-க்கு ஒரு simple முன்வாசல் தான் facade. நீங்க ஒண்ணு கிட்ட பேசினா அது மத்தவங்க கிட்ட பேசும்.
+flow 📞 | 🧍 Client: bookTour() | 🚪 Facade | 🚆 Train, hotel, taxi classes
+C The client knows only the facade
+E The client calls one method. The facade calls many classes in the right order.
+T Client ஒரே method கூப்பிடும். Facade சரியான order-ல பல class-ஐ கூப்பிடும்.
+cmp Facade ; Makes it simple ; New, easier interface | Adapter ; Makes it fit ; Changes one interface to another
+C Facade is not an adapter
+E A facade makes things simple. An adapter makes two things fit.
+T Facade சுலபமாக்கும். Adapter ரெண்ட பொருத்தும்.
+vs Good ; Low coupling ; Inside can change freely | Careful ; Facade may become too big ; It should not hold the rules
+C Good and careful
+E The inside can change without disturbing the client. But do not put all the rules in the facade.
+T உள்ள மாறினாலும் client-க்கு தெரியாது. ஆனா எல்லா rules-ஐயும் facade-ல போடாத.
+last 🎟️ One agent, many bookings | 🚪 One door, many rooms
+C One door, many rooms
+E One agent, many bookings. One door, many rooms.
+T ஒரே agent, பல booking. ஒரே கதவு, பல room.
+
+= oose:3:4
+story 📺 Channel subscription | 🔔 | New video, everyone knows | o
+C One upload, everyone is told
+E You subscribe to a channel. When a new video comes, everyone who subscribed gets a bell. The channel does not know you personally.
+T ஒரு channel subscribe பண்றீங்க. புது video வந்தா எல்லாருக்கும் bell. Channel-க்கு உங்கள தனியா தெரியாது.
+word 🔔 Publish-Subscribe (Observer) | 📢 Publisher: something changes here | 👂 Subscribers: want to know
+C Observer: tell me when it changes
+E One object changes and others want to know. The publisher tells all its subscribers, without knowing who they are.
+T ஒரு object மாறுது, மத்தவங்களுக்கு தெரியணும். Publisher எல்லா subscriber-க்கும் சொல்லும், யாருனு தெரியாமலே.
+talk 🛒 Sale (publisher) | 🖼️ SaleFrame (subscriber) | < addPropertyListener(me) | > total is now 500 | > onPropertyEvent(sale, total, 500) | < I update my screen
+C Register, change, notify
+E The window registers itself. When the total changes, the sale calls everyone on its list.
+T Window தன்னை register பண்ணிக்கும். Total மாறினா Sale list-ல இருக்க எல்லாரையும் கூப்பிடும்.
+stack Four parts | Interface PropertyListener ; onPropertyEvent() | Subscriber ; implements the interface | Publisher ; keeps a list of listeners | Notify loop ; calls each listener
+C What to write in the code
+E Define an interface, let the window implement it, keep a list in the sale, and loop over the list.
+T Interface, அத implement பண்ற window, Sale-ல ஒரு list, அந்த list-ல ஒரு loop.
+vs Good ; Sale does not know the screen ; Add new subscribers any time | Careful ; Too many updates ; Forgetting to unsubscribe
+C The sale stays free
+E The best part is, the sale does not know about any screen. That is low coupling.
+T Best என்னனா Sale-க்கு எந்த screen-உம் தெரியாது. அது தான் low coupling.
+last 🔔 Subscribe once, know always | 📋 Publisher keeps only a list
+C Subscribe once, know always
+E Subscribe once and you will always know. The publisher keeps only a list.
+T ஒரு தடவ subscribe, எப்பவும் தெரியும். Publisher கிட்ட ஒரு list மட்டும்.
+
+= oose:4:0
+story 🚦 Traffic signal | 🚦 | Red, green, yellow | o
+C One thing, many states
+E A signal is red, then green, then yellow. It is the same signal, but in different states. A timer changes it.
+T Signal red, green, yellow. அதே signal தான், state மாறுது. Timer மாத்தும்.
+word 🔵 State chart | 🔵 State: a condition for some time | ⚡ Event: makes it change | ➡️ Transition: event [guard] / action
+C States and the events that change them
+E A state chart shows the states of one object, and which event moves it from one to another.
+T ஒரே object-ஓட states, எந்த event-ல எங்க மாறும்னு state chart காட்டும்.
+graph Idle@0,1 Active@2,1 Dial@4,0 Talk@4,2 | Idle>Active:lift Active>Dial:digit Dial>Talk:connect Talk>Idle:cut | Idle>Active Active>Dial Dial>Talk Talk>Idle | A telephone
+C States of a telephone
+E Lift the phone, it becomes active. Press digits, it is dialing. Connected, it is talking. Cut, it is idle again.
+T Phone எடுத்தா active. Number அடிச்சா dialing. Connect ஆனா talking. Cut பண்ணா idle.
+word 🏃 Activity diagram | 🏃 Shows the flow of work | 🔀 Fork: work in parallel | ◇ Diamond: a decision
+C Activity diagram: steps of the work
+E An activity diagram shows the steps of a work, with decisions and with work that goes in parallel.
+T Activity diagram வேலையோட steps-ஐ காட்டும். முடிவு எடுக்கற இடம், ஒண்ணா நடக்கற வேலை எல்லாம் இருக்கும்.
+cmp State chart ; One object ; Waits for events | Activity diagram ; Whole process ; Goes on step by step ; Swimlanes show who
+C State chart or activity diagram?
+E State chart is about one object waiting for events. Activity is about the whole work, going step by step.
+T State chart ஒரே object, event-க்கு காத்திருக்கும். Activity முழு வேலை, step step-ஆ போகும்.
+last 🚦 State: what am I now? | 🏃 Activity: what do I do next?
+C What am I, what do I do next
+E State asks, what am I now? Activity asks, what do I do next?
+T State: நான் இப்போ என்ன? Activity: அடுத்து என்ன செய்யணும்?
+
+= oose:4:1
+story 📦 Moving house | 🚚 | Which box in which room? | o
+C Which box goes to which room?
+E When you shift house, you pack things in boxes, and then decide which box goes to which room.
+T வீடு மாறும்போது பொருள box-ல pack பண்ணி, எந்த box எந்த room-க்குனு முடிவு பண்ணுவோம்.
+word 🧱 Three diagrams | 🧱 Component: the boxes | 🖥️ Deployment: the rooms (machines) | 📸 Object: a photo at one moment
+C Component, deployment, object
+E Component shows the parts of the software. Deployment shows on which machine they run. Object is a photo of one moment.
+T Component software-ஓட பகுதிகள். Deployment எந்த machine-ல ஓடும். Object ஒரு கணத்தோட photo.
+flow 🔌 | 🖼️ Web page component | 🔌 Uses the interface IPayment | 💳 Payment component gives it
+C Component: lollipop and socket
+E A component gives an interface, drawn like a lollipop. Another needs it, drawn like a socket. They fit together.
+T ஒரு component interface குடுக்கும், lollipop மாதிரி. இன்னொண்ணுக்கு வேணும், socket மாதிரி. ரெண்டும் பொருந்தும்.
+graph Phone@0,1 Web~server@2,1 Database@4,1 | Phone-Web~server:HTTPS Web~server-Database:SQL | Phone-Web~server Web~server-Database | Boxes are nodes, lines are connections
+C Deployment: nodes and connections
+E Each box is a real machine or a running environment. The line tells how they talk, like HTTPS.
+T ஒவ்வொரு box-உம் ஒரு machine. கோடு எப்படி பேசுதுனு சொல்லும், HTTPS மாதிரி.
+cmp Class diagram ; Student ; name, mark | Object diagram ; meera : Student ; name = Meera, mark = 91
+C Object diagram: real values
+E A class says a student has a name. An object diagram shows Meera with her real mark, at this moment.
+T Class-ல student-க்கு name இருக்கும்னு. Object diagram-ல Meera, அவளோட நிஜ mark, இந்த கணத்துல.
+last 📦 Component: what box | 🏠 Deployment: which room | 📸 Object: a photo
+C Box, room, photo
+E Component is the box, deployment is the room, object is a photo.
+T Component-னா box, deployment-னா room, object-னா அந்த நேரத்து photo.
+
+= oose:4:2
+story 🍕 Pizza order | 🍕 | Base always, extra cheese maybe | o
+C Always, sometimes, special kind
+E Every pizza needs a base. Extra cheese is only if you ask. A veg pizza is a special kind of pizza.
+T எல்லா pizza-க்கும் base வேணும். Extra cheese கேட்டா மட்டும். Veg pizza ஒரு வகை pizza.
+word 🔗 Three relationships | ✅ include: always | ❓ extend: sometimes | 👶 generalization: a kind of
+C include, extend, generalization
+E Include means always. Extend means sometimes. Generalization means a kind of.
+T Include எப்பவும். Extend சில நேரம். Generalization ஒரு வகை.
+graph Withdraw@0,0 Transfer@0,2 Login@3,1 | Withdraw>Login:include Transfer>Login:include | Withdraw>Login Transfer>Login | The arrow points to the included one
+C include: take out the common part
+E Withdraw and transfer both need the PIN check. So we keep it once, and both include it.
+T Withdraw, transfer ரெண்டுக்கும் PIN check. அதனால ஒரே இடத்துல வச்சு ரெண்டும் include பண்ணும்.
+graph Gift~wrap@0,1 Checkout@3,1 | Gift~wrap>Checkout:extend | Gift~wrap>Checkout | The arrow points to the base use case
+C extend: only sometimes
+E Gift wrap happens only when the customer asks. It extends checkout. The arrow goes from the extra to the base.
+T Gift wrap customer கேட்டா மட்டும். அது checkout-ஐ extend பண்ணும். Arrow extra-ல இருந்து base-க்கு.
+cmp Generalization of actors ; Manager is a Cashier ; can also give refunds | Generalization of use cases ; Pay by card, pay by cash ; are kinds of Pay
+C Generalization: a kind of
+E A manager can do all that a cashier does and more. Pay by card is a kind of pay.
+T Manager cashier செய்ற எல்லாம் செய்வார், இன்னும் அதிகமும். Pay by card, pay-ஓட ஒரு வகை.
+last ✅ include: base of the pizza | 🧀 extend: extra cheese | 🥦 generalization: veg pizza
+C Base, extra cheese, veg pizza
+E Base is include, extra cheese is extend, veg pizza is generalization.
+T Base-னா include, extra cheese-னா extend, veg pizza-னா generalization.
+
+= oose:4:3
+story 🗄️ Cleaning the cupboard | 👕 | Now it needs shelves | o
+C Now sort it into shelves
+E At first a few clothes on one shelf were fine. Now there are too many. So make shelves, shirts here, books there.
+T முதல்ல கொஞ்சம் துணி, ஒரே shelf போதும். இப்போ நிறைய. Shirt இங்க, book அங்கனு பிரிக்கணும்.
+word 🔍 Refining the domain model | 👨‍👩‍👧 Generalization: common parent | 🧩 Composition: whole and part | 📦 Packages: group them
+C Make the model richer
+E In later rounds the domain model grows. We add parent classes, whole and part, and then group them in packages.
+T அடுத்த round-கள்ல domain model வளரும். Parent class, whole-part, package எல்லாம் சேரும்.
+tree Payment / Cash Card | Payment Cash Card | 100% rule and the is-a rule
+C Generalization: is it a kind of?
+E Cash and card are kinds of payment. Test it with two rules. Everything true of payment must be true of card, and card is a payment.
+T Cash, card ரெண்டும் payment வகை. Test: payment-க்கு உண்மையானது எல்லாம் card-க்கும் உண்மையா? Card ஒரு payment தானா?
+cards More refinements | 🔗 Association class ; a class on the link, like Job | ◆ Composition ; part dies with the whole | 📐 Derived ; age from date of birth
+C Association class, composition, derived
+E An association class sits on the link. In composition the part cannot live without the whole.
+T Association class link மேல உட்காரும். Composition-ல whole போனா part-உம் போயிடும்.
+cmp Package by ; Same subject ; Work closely together | Avoid ; Packages that depend on each other ; Too many links between them
+C How to make packages
+E Put together the things that belong to one subject and change together. Avoid two packages depending on each other.
+T ஒரே subject, ஒண்ணா மாறறது எல்லாம் ஒரு package. ரெண்டு package ஒண்ணை ஒண்ணு நம்பக்கூடாது.
+last 👨‍👩‍👧 Common things go up | 📦 Close things go together
+C Common up, close together
+E Common things go up to the parent, close things go together in a package.
+T பொதுவானது parent-க்கு மேல, நெருக்கமானது ஒரே package-ல.

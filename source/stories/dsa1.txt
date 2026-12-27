@@ -1,0 +1,341 @@
+= dsa:0:0
+story 🍳 Dosa recipe | 📜 | Clear steps, same dosa | o
+C A recipe with clear steps
+E Amma writes a dosa recipe. Clear steps, and it ends. Anyone who follows it gets the same dosa.
+T அம்மா dosa செய்ய step step-ஆ எழுதி குடுக்கறாங்க. யார் செஞ்சாலும் அதே dosa வரும்.
+word 📜 Algorithm | 👣 A finite list of clear steps | 🎯 Turns an input into the right output
+C An algorithm is a recipe
+E An algorithm is a recipe for the computer. Clear steps that finish and give the right answer.
+T Computer-க்கு எழுதற recipe தான் algorithm. தெளிவான steps, கண்டிப்பா முடியும், சரியான answer வரும்.
+cards Five properties | 📥 Input ; zero or more | 📤 Output ; at least one | 🔍 Definite, effective ; clear and doable | 🏁 Finite ; it must stop
+C Five properties for two marks
+E Write the five properties. Input, output, definiteness, finiteness and effectiveness.
+T அஞ்சு properties எழுதுங்க. Input, output, definiteness, finiteness, effectiveness.
+bars Steps to sort 1000 numbers | n log n:10000 | n × n:1000000! 100 times more work
+C The method matters more than the machine
+E To sort a thousand numbers, one method takes ten thousand steps, another takes ten lakh. The machine is the same.
+T 1000 number-ஐ sort பண்ண ஒரு method-க்கு 10 ஆயிரம் steps, இன்னொண்ணுக்கு 10 லட்சம். Machine அதே தான்!
+cmp Fast computer ; Slow algorithm ; Loses for big input | Old computer ; Fast algorithm ; Wins for big input
+C Algorithms are a technology
+E That is why we call algorithms a technology. A good algorithm on an old computer beats a bad one on a new computer.
+T அதனால தான் algorithm-ஐயே ஒரு technology-னு சொல்றோம். பழைய computer-ல நல்ல algorithm, புது computer-ல மோசமானத ஜெயிச்சிடும்.
+last 🍳 A good recipe beats a costly stove | 📜 Choose the method first
+C Good recipe beats a costly stove
+E A good recipe beats a costly stove. So choose the algorithm before you buy the machine.
+T விலை உயர்ந்த அடுப்ப விட நல்ல recipe முக்கியம். முதல்ல algorithm-ஐ சரியா தேர்ந்தெடுங்க.
+
+= dsa:0:1
+story 🧹 Cleaning the hostel | 🛏️ | More rooms, more time | o
+C How does the work grow?
+E One room takes ten minutes to clean. A hostel with hundred rooms takes hundred times more. The size decides the time.
+T ஒரு room சுத்தம் பண்ண 10 நிமிஷம். 100 room இருந்தா 100 மடங்கு. Size தான் நேரத்த முடிவு பண்ணும்.
+word ⏱️ Time and space complexity | ⏱️ Time: how many steps | 💾 Space: how much memory
+C Count steps, count memory
+E Time complexity counts the steps. Space complexity counts the memory. Both are written using the input size n.
+T Time complexity-னா எத்தனை step. Space complexity-னா எவ்வளவு memory. ரெண்டுமே input size n வச்சு எழுதுவோம்.
+table Line ; Times / sum = 0 ; 1 / for each i ; n + 1 / sum += a[i] ; n / return ; 1 | 0,1 1,1 2,1 3,1 | Total = 2n + 3
+C Count how often each line runs
+E Count how many times each line runs and add them. Here the total is two n plus three.
+T ஒவ்வொரு line-உம் எத்தனை தடவ ஓடுதுனு எண்ணி கூட்டுங்க. இங்க மொத்தம் 2n + 3.
+formula S(P) = c + Sp | c ; fixed part: code, simple variables | Sp ; changing part: arrays, recursion stack
+C Space has a fixed and a changing part
+E Memory has a fixed part, like code and simple variables, and a part that grows, like arrays and the recursion stack.
+T Memory-ல ஒரு பகுதி fixed: code, variables. இன்னொரு பகுதி வளரும்: array, recursion stack.
+cmp Before running ; Performance analysis ; Count on paper ; Same on any machine | After running ; Performance measurement ; Use a clock ; Changes with the machine
+C Analysis on paper, measurement by clock
+E Analysis is done on paper, before running. Measurement is done with a clock, after running, for many sizes.
+T Analysis paper-ல, run பண்றதுக்கு முன்னாடி. Measurement clock வச்சு, run பண்ணி, பல size-ல.
+last ⏱️ Count the steps | 💾 Count the memory
+C Count first, then measure
+E First count, then measure. And always tell the size of the input.
+T முதல்ல எண்ணுங்க, அப்புறம் அளந்து பாருங்க. Input size என்னனு கண்டிப்பா சொல்லுங்க.
+
+= dsa:0:2
+story 🏍️ Bike or train | 🛤️ | Which wins for a long trip? | o
+C Look at the long trip
+E To the next street, the bike wins. To Chennai, the train wins, even if it starts late. For a long trip, only the speed matters.
+T பக்கத்து street-க்கு bike தான் வேகம். Chennai-க்கு train தான். தூரம் கூடினா ஆரம்பத்துல லேட் ஆனது கணக்கே இல்ல.
+word 📈 Asymptotic notation | 🔭 What happens when n is very big | ✂️ Drop constants and small terms
+C Look only at big n
+E Asymptotic notation looks at very big n. Constants and small terms do not matter there, so we drop them.
+T n ரொம்ப பெருசா ஆகும்போது என்ன ஆகும்னு பார்க்கறது தான் இது. Constant, சின்ன term எல்லாம் விட்டுடலாம்.
+cards Three signs | 🔼 Big O ; at most, upper bound | 🔽 Omega Ω ; at least, lower bound | 🎯 Theta Θ ; both, tight bound
+C O, Omega and Theta
+E Big O says at most this much. Omega says at least this much. Theta says exactly this growth.
+T Big O: அதிகபட்சம் இவ்வளவு. Omega: குறைஞ்சது இவ்வளவு. Theta: சரியா இந்த வளர்ச்சி தான்.
+plot n | steps | L 0,3 2,9 4,15 6,21 8,27 3n+3 | L 0,0 2,8 4,16 6,24 8,32 4n | D 3,12 n₀ = 3
+C 3n + 3 is O(n)
+E Is three n plus three O of n? Yes. From n equal to three, four n is always on top. So c is four and n nought is three.
+T 3n + 3, O(n) தானா? ஆமா. n = 3-ல இருந்து 4n எப்பவும் மேல இருக்கு. அதனால c = 4, n₀ = 3.
+bars Steps when n = 16 | log n:4 | n:16 | n log n:64 | n²:256! grows very fast
+C The order of growth
+E Log n is tiny, then n, then n log n, then n square. For n sixteen it is already four against two hundred and fifty six.
+T log n ரொம்ப சின்னது, அப்புறம் n, n log n, n². n = 16-க்கே 4-க்கும் 256-க்கும் வித்தியாசம் பாருங்க.
+last 🔼 O is the ceiling | 🔽 Ω is the floor | 🎯 Θ is both together
+C Ceiling, floor and both
+E O is the ceiling, Omega is the floor, and Theta is both together.
+T O தான் ceiling, Ω தான் தரை, Θ ரெண்டும் சேர்ந்தது.
+
+= dsa:0:3
+story 🔑 Searching for a key | 🗝️ | First pocket or last? | o
+C First pocket or last pocket?
+E Kavin has ten pockets in his bag and one key. It may be in the first pocket, or he may have to open all ten.
+T Kavin bag-ல 10 pocket, ஒரே ஒரு சாவி. முதல் pocket-லயே கிடைக்கலாம், இல்ல பத்தையும் திறக்கணும்.
+word 🎲 Best, average, worst case | 🍀 Best: the lucky input | ⚖️ Average: the usual input | 😰 Worst: the unlucky input
+C Same method, three cases
+E The same algorithm can be quick or slow for the same size. So we speak of best, average and worst case.
+T ஒரே algorithm, ஒரே size, ஆனா நேரம் மாறும். அதனால best, average, worst-னு மூணா பார்க்கிறோம்.
+cells 7 3 9 5 8 | 0 Best: found at once, 1 step | 2 Average: about the middle | 4 Worst: last one, n steps
+C Linear search shows all three
+E In linear search, best is one step, worst is n steps, and average is about half, n plus one by two.
+T Linear search-ல best 1 step, worst n steps, average கிட்டத்தட்ட பாதி, (n + 1) / 2.
+cmp Worst case ; A firm guarantee ; Easy to find | Average case ; Closer to real life ; Needs to know the usual inputs
+C Why we prefer the worst case
+E The worst case is a guarantee, it will never be slower. The average is closer to life but harder to find.
+T Worst case ஒரு guarantee, இத விட மெதுவா ஆகாது. Average நிஜத்துக்கு பக்கம், ஆனா கண்டுபிடிக்கறது கஷ்டம்.
+bars Biggest n solved in the same time | n²:1000 | n log n:62700! efficient wins
+C Why efficient algorithms matter
+E In the time for ten lakh steps, n square handles only a thousand items. N log n handles more than sixty thousand.
+T 10 லட்சம் step நேரத்துல n² 1000 item தான் முடிக்கும். n log n 60 ஆயிரத்துக்கு மேல முடிக்கும்.
+last 🍀 Hope for the best | 😰 Promise by the worst
+C Promise only the worst
+E Hope for the best case, but promise only by the worst case.
+T Best case வரும்னு ஆசைப்படுங்க, ஆனா promise worst case வச்சு மட்டும் குடுங்க.
+
+= dsa:0:4
+story 🪆 Boxes inside boxes | 🎁 | Same job, smaller box | o
+C A box inside a box
+E Meera opens a gift. Inside there is a smaller box, and inside that a still smaller one. Same job, smaller size.
+T Meera ஒரு gift திறக்கறா. உள்ள இன்னொரு சின்ன box, அதுக்குள்ள இன்னும் சின்னது. ஒரே வேலை, size மட்டும் சின்னது.
+word 🔁 Recurrence | 🪆 T(n) written using a smaller T | 🧮 Solve it to get the real time
+C T(n) in terms of smaller T
+E A recursive algorithm calls itself on smaller input. A recurrence writes its time using the time of the smaller part.
+T Recursive algorithm தன்னையே சின்ன input-க்கு கூப்பிடும். அந்த நேரத்த எழுதறது தான் recurrence.
+formula T(n) = 2T(n/2) + n | 2T(n/2) ; two halves | n ; joining them
+C Merge sort's recurrence
+E Merge sort makes two halves and then joins them with n steps. So T of n is two T of n by two, plus n.
+T Merge sort ரெண்டு பாதியா பிரிச்சு, அப்புறம் n steps-ல சேர்க்கும். அதனால T(n) = 2T(n/2) + n.
+tree n / n/2 n/2 / n/4 n/4 n/4 n/4 | n n/2 n/2 n/4 n/4 n/4 n/4 | Every level adds up to n
+C Recursion tree: every level costs n
+E Draw the tree. Top level costs n. The next is n by two plus n by two, again n. Every level costs n.
+T Tree வரைங்க. மேல n. அடுத்தது n/2 + n/2, அதுவும் n. ஒவ்வொரு level-லயும் n தான்.
+formula n × (log n + 1) = Θ(n log n) | n ; cost of one level | log n + 1 ; number of levels
+C Levels × cost of a level
+E There are log n plus one levels and each costs n. So the answer is n log n.
+T log n + 1 levels இருக்கு, ஒவ்வொண்ணுக்கும் n. அதனால answer n log n.
+flow 🤔 | 🤔 Guess: T(n) ≤ c n log n | 🪆 Put it for n/2 | 🧮 Simplify | ✅ Show it is ≤ c n log n
+C Substitution: guess, then prove
+E In the substitution method you guess the answer and prove it by induction. For this one, it works when c is at least one.
+T Substitution-ல answer-ஐ guess பண்ணி, induction வச்சு prove பண்ணனும். இதுக்கு c ≥ 1 னா சரியா வரும்.
+last 🌳 Tree gives the guess | ✅ Substitution proves it
+C Tree to guess, substitution to prove
+E The tree helps you guess. Substitution proves the guess. Use both together.
+T Tree வச்சு guess பண்ணுங்க, substitution வச்சு prove பண்ணுங்க. ரெண்டும் ஜோடி.
+
+= dsa:0:5
+story 🍽️ Kitchen shelf | 🥄 | Where did I keep it? | x
+C A messy kitchen wastes time
+E In a messy kitchen, Amma searches ten minutes for one spoon. In a neat kitchen, the hand goes straight to it.
+T கலைஞ்சு கிடக்கற kitchen-ல ஒரு spoon தேட 10 நிமிஷம். அடுக்கி வச்சிருந்தா கை நேரா அங்க போகும்.
+word 🗄️ Data structure | 🗄️ A way to arrange data | ⚡ So the needed work is fast
+C Arrange data for quick work
+E A data structure is a way of arranging data so that the work we do often becomes fast.
+T Data-வ எப்படி அடுக்கி வச்சா அடிக்கடி செய்ற வேலை வேகமா நடக்கும்? அந்த அடுக்கற முறை தான் data structure.
+cmp Linear ; Array, linked list ; Stack, queue | Non-linear ; Tree, heap ; Graph
+C Linear and non-linear
+E In linear structures, items stand in one line. In non linear ones, one item can connect to many, like a tree or graph.
+T Linear-ல எல்லாம் ஒரே வரிசை. Non-linear-ல ஒண்ணு பலதோட சேர்ந்திருக்கும், tree, graph மாதிரி.
+table Work ; Array ; Linked list / Go to item i ; O(1) ; O(n) / Insert in front ; O(n) ; O(1) | 0,1 1,2 | Each one wins somewhere
+C No structure is best for all
+E An array jumps to any item at once. A linked list inserts in front at once. Each one wins somewhere.
+T Array-ல எந்த item-க்கும் உடனே போகலாம். Linked list-ல முன்னாடி சேர்க்கறது உடனே. ஒவ்வொண்ணும் ஒரு இடத்துல ஜெயிக்கும்.
+flow 🧩 | 🎯 What work is done most? | 🗄️ Choose the structure | 📜 Write the algorithm | ⚡ Fast program
+C Structure and algorithm go together
+E First ask which work is done most. Then choose the structure, and then the algorithm. They are a pair.
+T முதல்ல எந்த வேலை அடிக்கடி வரும்னு கேளுங்க. அப்புறம் structure, அப்புறம் algorithm. ரெண்டும் ஜோடி.
+last 🗄️ Right shelf, quick hand | 🧩 Program = structure + algorithm
+C Right shelf, quick hand
+E Keep things on the right shelf and the hand is quick. Program is data structure plus algorithm.
+T சரியான shelf-ல வச்சா கை வேகமா போகும். Program = data structure + algorithm.
+
+= dsa:1:0
+story 🏷️ Mobile shop | 📱 | Cheapest or costliest? | o
+C Cheapest and costliest at once
+E One customer wants the cheapest phone. The next wants the costliest. The shopkeeper must show both at once.
+T ஒரு customer-க்கு விலை கம்மியான phone, அடுத்தவருக்கு விலை அதிகமானது. கடைக்காரர் ரெண்டையும் உடனே காட்டணும்.
+word ⛰️ Min-max heap | ⬇️ Smallest is at the root | ⬆️ Largest is one of its two children
+C One heap, both ends
+E A normal heap gives only the smallest. A min-max heap gives the smallest at the root and the largest just below it.
+T சாதாரண heap சின்னத மட்டும் குடுக்கும். Min-max heap-ல சின்னது root-லயும், பெருசு அதுக்கு அடுத்த level-லயும் இருக்கும்.
+tree 5 / 80 60 / 20 30 10 25 | 5 80 | Level 0 min, level 1 max, level 2 min
+C Levels take turns: min, max, min
+E The levels take turns. Level zero is min, level one is max, level two is min. Here smallest is five, largest is eighty.
+T Level மாறி மாறி வரும். Level 0 min, level 1 max, level 2 min. இங்க சின்னது 5, பெருசு 80.
+flow 🔢 | ➕ Put the new key at the end | 👨 Compare with the parent, swap if needed | 👴 Then move up by grandparents | ✅ Stop when in order
+C Insertion climbs by grandparents
+E To insert, put it at the end. Compare with the parent once. After that, climb only through grandparents, on the same kind of level.
+T புதுசா சேர்க்க கடைசியில வை. Parent கூட ஒரு தடவ compare பண்ணு. அப்புறம் grandparent grandparent-ஆ மேல ஏறு.
+table Work ; Time / find min ; O(1) / find max ; O(1) / insert ; O(log n) / delete either end ; O(log n) | 0,1 1,1 2,1 3,1 | Both ends are quick
+C Both ends are quick
+E Finding either end takes one step. Insert and delete take log n.
+T ரெண்டு பக்கமும் கண்டுபிடிக்க ஒரே step. Insert, delete-க்கு log n.
+last ⬇️ Root = smallest | ⬆️ Next level = largest
+C Root smallest, next level largest
+E Root is the smallest, the next level has the largest. One heap, both ends.
+T Root-ல சின்னது, அடுத்த level-ல பெருசு. ஒரே heap, ரெண்டு முனை.
+
+= dsa:1:1
+story 🚪 Two door bus | 🧍 | Short from one, tall from other | o
+C Two doors, two sides
+E A bus has two doors. Children get in on the left, adults on the right. The front of each side is easy to reach.
+T ஒரு bus-க்கு ரெண்டு கதவு. இடது பக்கம் குழந்தைங்க, வலது பக்கம் பெரியவங்க. ரெண்டு பக்கமும் முதல் ஆள உடனே பார்க்கலாம்.
+word 🪢 Deap = double-ended heap | ⬅️ Left subtree is a min-heap | ➡️ Right subtree is a max-heap
+C Min-heap on the left, max-heap on the right
+E A deap keeps the root empty. The left side is a min heap and the right side is a max heap.
+T Deap-ல root காலியா இருக்கும். இடது பக்கம் min heap, வலது பக்கம் max heap.
+tree [] / 5 45 / 10 8 25 40 | 5 45 | Root empty, 5 is min, 45 is max
+C Smallest left, largest right
+E Look here. Five is the smallest on the left. Forty five is the largest on the right. Both are found at once.
+T பாருங்க. இடது பக்கம் 5 தான் சின்னது, வலது பக்கம் 45 தான் பெருசு. ரெண்டும் உடனே கிடைக்கும்.
+cmp Left node ; Has a partner on the right ; Same place, other side | The rule ; Left ≤ its partner ; If not, swap them
+C Every left node has a partner
+E Each node on the left has a partner at the same place on the right. The left one must not be bigger.
+T இடது பக்கம் ஒவ்வொரு node-க்கும் வலது பக்கம் அதே இடத்துல ஒரு partner. இடது பெருசா இருக்கக்கூடாது.
+flow 🔢 | ➕ Put the new key at the end | 🤝 Compare with its partner | 🔄 Wrong side? Swap | ⬆️ Bubble up in that heap
+C Insert: partner first, then climb
+E To insert, first check the partner. If it is on the wrong side, swap. Then climb in that heap as usual.
+T Insert பண்ண முதல்ல partner-ஐ பாரு. தப்பான பக்கம்னா swap. அப்புறம் அந்த heap-ல வழக்கம் போல மேல ஏறு.
+last ⬅️ Left door: smallest | ➡️ Right door: largest
+C Left smallest, right largest
+E Left door gives the smallest, right door gives the largest. Insert and delete take log n.
+T இடது கதவு சின்னது, வலது கதவு பெருசு. Insert, delete ரெண்டுக்கும் log n.
+
+= dsa:1:2
+story 🧑‍🤝‍🧑 Two queues become one | 🧍 | Merge them quickly | x
+C Joining two lines takes time
+E Two ration shop lines must become one, in token order. If you check every person, it takes very long.
+T ரெண்டு ration கடை வரிசைய token order-ல ஒண்ணாக்கணும். ஒவ்வொருத்தரா பார்த்தா ரொம்ப நேரம் ஆகும்.
+word ⬅️ Leftist heap | ⚡ Made for quick melding | ⬅️ The heavy side is always on the left
+C A heap that joins quickly
+E A normal array heap needs n steps to join two heaps. A leftist heap does it in log n, because its right side is always short.
+T Array heap-ல ரெண்ட சேர்க்க n steps. Leftist heap-ல log n போதும், ஏன்னா அதோட வலது பக்கம் எப்பவும் குட்டை.
+formula s(left) ≥ s(right) | s(x) ; shortest way down to an empty place | rule ; left is never shorter than right
+C The s-value rule
+E The s value is the shortest way down to an empty place. On the left it must be at least as big as on the right.
+T s-value-னா கீழ காலி இடத்துக்கு போற குட்டையான வழி. இடது பக்கம் வலதை விட குறைவா இருக்கக்கூடாது.
+flow 🔗 | 👀 Compare the two roots | 👑 Smaller root stays on top | ➡️ Meld the other into its right side | 🔄 Right is longer? Swap children
+C Meld walks only on the right side
+E Smaller root stays on top. The other heap is melded into its right side. Coming back, swap the children if the right is longer.
+T சின்ன root மேல நிக்கும். இன்னொரு heap அதோட வலது பக்கம் சேரும். திரும்பி வரும்போது வலது நீளமானா swap.
+cards Everything is a meld | ➕ Insert ; meld with one node | 🗑️ Delete min ; remove root, meld its two sides | 🏗️ Build ; meld pairs, O(n)
+C Everything is one meld
+E Insert is a meld with one node. Delete min removes the root and melds its two sides. One tool for everything.
+T Insert-னா ஒரு node கூட meld. Delete min-னா root-ஐ எடுத்துட்டு ரெண்டு பக்கத்தையும் meld. ஒரே கருவி எல்லாத்துக்கும்.
+last ➡️ Short right side = quick meld | 🔄 Right longer? Just swap
+C Short right side, quick join
+E Keep the right side short and joining is quick. If it becomes long, just swap.
+T வலது பக்கம் குட்டையா இருந்தா சேர்க்கறது வேகம். நீளமானா swap பண்ணிடு.
+
+= dsa:1:3
+story 💵 Counting change | 🪙 | Two of a kind become one | o
+C Two small notes become one big
+E Two five rupee coins become a ten. Two tens become a twenty. You always keep only one of each kind.
+T ரெண்டு 5 ரூபாய் சேர்ந்தா ஒரு 10. ரெண்டு 10 சேர்ந்தா ஒரு 20. ஒவ்வொரு வகையிலயும் ஒண்ணு தான் வச்சுக்குவோம்.
+word 🌲 Binomial heap | 🌲 A set of binomial trees | 1️⃣ At most one tree of each size
+C Trees of size 1, 2, 4, 8
+E A binomial heap is a group of trees with sizes one, two, four, eight. At most one tree of each size.
+T Binomial heap-ல 1, 2, 4, 8 size-ல trees இருக்கும். ஒவ்வொரு size-லயும் அதிகபட்சம் ஒண்ணு.
+graph 3@1,0 7@0,1 5@2,1 9@2,2 | 3-7 3-5 5-9 | 3-7 3-5 5-9 | B₂ has 4 nodes = two B₁ linked
+C B₂ is two B₁ trees linked
+E Link two equal trees, and the bigger root goes under the smaller one. Two trees of two nodes make one of four.
+T ரெண்டு ஒரே size tree-ஐ இணைச்சா பெரிய root சின்ன root-க்கு கீழ போகும். 2 + 2 = 4 node.
+formula 13 = 1101 in binary | B₃ ; 8 nodes | B₂ ; 4 nodes | B₀ ; 1 node
+C Binary tells which trees are there
+E For thirteen items, write thirteen in binary, one one zero one. So the trees are eight, four and one.
+T 13 item-னா binary-ல 1101. அதனால 8, 4, 1 size-ல trees இருக்கும்.
+flow ➕ | 🔢 3 = 11: trees B₁, B₀ | ➕ Add 1: B₀ + B₀ = B₁ | 🔗 B₁ + B₁ = B₂ | ✅ 4 = 100: only B₂
+C Merging is binary addition
+E Merging works like binary addition with carry. Three plus one is four, so we end with one tree of four nodes.
+T Merge பண்றது binary-ல கூட்டற மாதிரி, carry வரும். 3 + 1 = 4, கடைசியா 4 node-ல ஒரே tree.
+last 💵 Two of a kind? Join them | 🔢 Think in binary
+C Two of a kind become one bigger
+E Two trees of the same size always join. Think of it as adding binary numbers.
+T ஒரே size-ல ரெண்டு இருந்தா சேர்ந்துடும். Binary கூட்டல்னு நினைச்சுக்கோங்க.
+
+= dsa:1:4
+story 🧺 Lazy laundry | 👕 | Fold only when needed | o
+C Lazy now, clean up later
+E Kavin throws his clean clothes on a chair. He folds them only when he needs a shirt. Most days he saves time.
+T Kavin துவைச்ச துணிய chair மேல போட்டுடுவான். Shirt தேவைப்படும்போது தான் மடிப்பான். தினமும் நேரம் மிச்சம்.
+word 🌀 Fibonacci heap | 😴 Insert and join are lazy, O(1) | 🧹 Delete-min does the cleaning
+C Work is delayed until delete-min
+E A Fibonacci heap is lazy. Insert and join just drop the item in a list. All the cleaning is done in delete min.
+T Fibonacci heap சோம்பேறி. Insert, join எல்லாம் list-ல போட்டுட்டு போயிடும். Delete min வரும்போது தான் சுத்தம் பண்ணும்.
+table Work ; Binomial ; Fibonacci / insert ; O(log n) ; O(1) / meld ; O(log n) ; O(1) / decrease key ; O(log n) ; O(1) / delete min ; O(log n) ; O(log n) | 0,2 1,2 2,2 | Amortised time
+C Everything except delete is O(1)
+E Insert, meld and decrease key take constant amortised time. Only delete min takes log n.
+T Insert, meld, decrease key எல்லாம் O(1) amortised. Delete min மட்டும் log n.
+flow ✂️ | 🔽 Key becomes smaller than its parent | ✂️ Cut it and put it in the root list | 🖤 Mark the parent | ✂️ Parent already marked? Cut it too
+C Cut and cascading cut
+E When a key becomes smaller than its parent, cut it and move it to the root list. A parent that loses two children is cut too.
+T Key, parent-ஐ விட சின்னதா ஆனா cut பண்ணி root list-ல போடு. ரெண்டு பிள்ளைய இழந்த parent-ஐயும் cut பண்ணிடு.
+cards Where it helps | 🗺️ Dijkstra ; many decrease keys | 🌉 Prim ; many decrease keys | 📐 Formula ; O(E + V log V)
+C Why we need it
+E Dijkstra and Prim use decrease key many times. With this heap their time becomes E plus V log V.
+T Dijkstra, Prim ரெண்டும் decrease key-ஐ நிறைய தடவ use பண்ணும். இந்த heap வச்சா O(E + V log V).
+last 😴 Be lazy until you must | 🧹 Clean only at delete-min
+C Be lazy until you must
+E Do the small work now and the cleaning later. That is the Fibonacci heap.
+T இப்போ சின்ன வேலை, சுத்தம் அப்புறம். அது தான் Fibonacci heap.
+
+= dsa:1:5
+story 🎒 Swap hands | 🛍️ | Change hands every time | o
+C Change hands every time
+E Meera carries heavy bags. She does not weigh them. She simply changes hands at every stop, and no arm gets too tired.
+T Meera கனமான bag தூக்கறா. எடை போடல. ஒவ்வொரு stop-லயும் கை மாத்திடுவா, அதனால எந்த கையும் ரொம்ப வலிக்காது.
+word ↔️ Skew heap | 🙈 No s-value is stored | 🔄 Always swap the children
+C A leftist heap without the counting
+E A skew heap is a leftist heap that does not count anything. While melding, it always swaps left and right.
+T Leftist heap தான், ஆனா எதையும் எண்ணாது. Meld பண்ணும்போது எப்பவும் left, right-ஐ swap பண்ணும்.
+flow 🔗 | 👑 Smaller root stays on top | ➡️ Meld the other into the right side | 🔄 Now swap left and right | ✅ Every time, no checking
+C Meld, then always swap
+E Smaller root on top, meld into the right, then swap the two sides. No checking at all.
+T சின்ன root மேல, வலது பக்கம் meld, அப்புறம் ரெண்டு பக்கத்தையும் swap. எந்த checking-உம் இல்ல.
+cmp Leftist heap ; Stores the s-value ; Swap only if needed ; O(log n) always | Skew heap ; Stores nothing extra ; Always swap ; O(log n) amortised
+C Leftist against skew
+E Leftist is careful, and every operation is log n. Skew is carefree. One operation may be slow, but on average it is log n.
+T Leftist கவனமா இருக்கும், எப்பவும் log n. Skew கவலைப்படாது. ஒரு தடவ மெதுவா ஆகலாம், ஆனா சராசரி log n.
+bars Cost of one operation (example) | 1:2 | 2:2 | 3:9! one slow day | 4:1 | 5:2 | 6:2
+C One slow day, many quick days
+E Amortised means average over many operations. One slow day is paid for by many quick days.
+T Amortised-னா நிறைய operation-ஓட சராசரி. ஒரு நாள் மெதுவானாலும் மத்த நாள் ஈடு கட்டிடும்.
+last 🔄 Do not count, just swap | ⚖️ It balances over time
+C Do not count, just swap
+E Do not count, just swap every time. Over time it balances by itself.
+T எண்ணாத, swap மட்டும் பண்ணு. போக போக தானா சரியாயிடும்.
+
+= dsa:1:6
+story 🍽️ Hostel plates | 🍽️ | Wash all at night | o
+C Drop the plate, wash at night
+E In the hostel, everyone drops the plate in the tub and leaves. At night they are all washed and stacked together.
+T Hostel-ல எல்லாரும் plate-ஐ tub-ல போட்டுட்டு போயிடுவாங்க. ராத்திரி எல்லாத்தையும் ஒண்ணா கழுவி அடுக்குவாங்க.
+word 😴 Lazy binomial heap | ➕ Insert: just add a small tree | 🧹 Trees are joined only at delete-min
+C A binomial heap that waits
+E It is a binomial heap, but lazy. Insert just adds one more small tree. It allows many trees of the same size.
+T இது binomial heap தான், ஆனா சோம்பேறி. Insert-னா ஒரு சின்ன tree சேர்க்கும், அவ்வளவு தான். ஒரே size-ல நிறைய இருக்கலாம்.
+cmp Normal binomial ; Joins trees at every insert | Lazy binomial ; Joins trees only at delete-min
+C When are the trees joined?
+E The normal one joins equal trees at every insert. The lazy one waits until delete min.
+T சாதாரணது ஒவ்வொரு insert-லயும் சேர்க்கும். Lazy, delete min வரைக்கும் காத்திருக்கும்.
+flow 🧹 | 🗑️ Remove the smallest root | 👶 Its children become trees | 🔗 Join trees of the same size | 🔍 Find the new minimum
+C Delete-min does all the cleaning
+E Delete min removes the root, joins equal trees again and again, and then finds the new minimum.
+T Delete min root-ஐ எடுக்கும், ஒரே size trees-ஐ சேர்த்துட்டே போகும், அப்புறம் புது minimum தேடும்.
+table Work ; Actual ; Amortised / insert ; O(1) ; O(1) / meld ; O(1) ; O(1) / delete min ; O(n) worst ; O(log n) | 0,2 1,2 2,2 | Potential = number of trees
+C Cheap now, paid later
+E Each insert leaves one coin behind for later. Those coins pay for the big cleaning, so delete min is log n amortised.
+T ஒவ்வொரு insert-உம் ஒரு காசு சேர்த்து வைக்கும். அந்த காசு தான் பெரிய சுத்தத்துக்கு. அதனால delete min log n amortised.
+last 😴 Drop it now | 🧹 Stack it at night
+C Drop now, stack at night
+E Drop now, clean at night. Next step after this is the Fibonacci heap.
+T இப்போ போடு, ராத்திரி அடுக்கு. இதுக்கு அடுத்த படி தான் Fibonacci heap.

@@ -1,0 +1,156 @@
+cnm:0:0 vgUbXXYKowQ -3MnPSoDPws XlyjoXsIEZE
+cnm:0:1 wg9XC8ed7Is zmRi9D8OGFo F_tnN-UiUwE
+cnm:0:2 IZTyYr7-WRU Y_Y19W0_WHw
+cnm:0:3 ZViEjgRMJRg 8BoLgNVhCOU
+cnm:0:4 WdE1JSWd-JY
+cnm:0:5 cWNVe2-MVZY
+cnm:0:6 kC6oAAj5y6E Oc4h2mrz98Y
+cnm:1:0 Q48
+cnm:1:1 Q49
+cnm:1:2 w7nNf4AkQAg
+cnm:1:3 d91LzHVhASU 1Heo2GNivck w7nNf4AkQAg
+cnm:1:4 y1LHPfGaCb8 SnPFCykhTOg
+cnm:2:0 5yseZuw56oU CBCzOL33RGY
+cnm:2:1 y1LHPfGaCb8 6_w1vcoNjPM Og4Br2Jog5Y
+cnm:2:2 dCdzijfBQJI Og4Br2Jog5Y
+cnm:3:0 3iojFAqTiG8 jKE2Gl-2x_4 fU77YiZ2qUo
+cnm:3:1 _UKbZd8QB1Q yrCbWubT2Rg
+cnm:3:2 SDk6jObhAs8
+cnm:3:3 Eb-DB7kySVA fU77YiZ2qUo
+cnm:4:0 jKE2Gl-2x_4
+cnm:4:1 jKE2Gl-2x_4
+cnm:4:2 N4gue7bGInY
+cnm:4:3 l71kGy69S8g lmgbvJz5nLs
+dsa:0:0 TdLWZT4YQuM N3Pnr-uccqM
+dsa:0:1 si3kXatPFa4 kFrjpoCNCeU
+dsa:0:2 r3CEUj0GQIY NR1FD1UQIy0 56e1OrhokCc
+dsa:0:3 cpF36I0biIw
+dsa:0:4 bWkOUw7ZEBo wnOO0Kqwqkk xXdVGniym6o
+dsa:0:5 S8rlpNa1GLc yXUFhDK4pAM
+dsa:1:0 b=ZUuKuf9KCEs
+dsa:1:2 dgMuWmm-aVA zJ2yyRfIkXo B68miYOVcW0
+dsa:1:3 FtMzl6cmjkc -82Wd64fxtw ZN2Z2EITFC4
+dsa:1:4 MIDJ3q3I8BQ 6keisGJpUXM UkPVvP4_OaA
+dsa:2:0 Gh8jPpp7HNM qPpX8akb2tg
+dsa:2:1 hqWutnV4KLE 9c3sk-LZqLQ BBmJPpOxIWc
+dsa:2:2 H4JTaXjQl9A tOmRz3IjKXw
+dsa:2:3 q65R8tBLUTo mJEooLJdDZw
+dsa:2:4 bREp2rNbrHg yPE_cWb7yBA K1_5jDSPFJw
+dsa:2:5 v3cKWQ_AoVc KJVQeyLQKbc
+dsa:3:0 Rw8NiQbvYnY Og136NVsyZw
+dsa:3:1 1jzcQHx3cAU P9mabErepIQ
+dsa:3:2 KgcWGP85alM 3iAQLfeLLJI
+dsa:3:4 zPtI8q9gvX8 V9XC71mlK9w
+dsa:3:5 9jz2uP_svbU
+dsa:4:0 vQFjxO28ZAM NC2Bl1PwwR0 VviVGNdgxdQ
+dsa:4:1 F9ftrpPeK_w ZT03pjm_3u8
+dsa:4:2 FdaXNmUxz_I
+dsa:4:3 u0KhrMtmN7E VaP2jdyI4ZQ FyPAv2pXpC4
+dsa:4:4 052VkKhIaQ4
+dsa:4:5 b=kxLdEDFSuLg
+iot:0:0 Gc1wJDFDKX8 u1dZxivG4Sk xdyc6kEGmUc
+iot:0:1 7I1y4avHxOA Si3x1KTpXD8
+iot:0:2 7I1y4avHxOA
+iot:0:3 1JvGPkw97TA Q3Fu8jKOa2w
+iot:0:4 jno4pYJ_jd0
+iot:0:5 Lfc4lSN28TE
+iot:1:0 ia5Km_oXzH8
+iot:1:1 Z8FbbYWKBM0 D3-fmHQ7DCg
+iot:1:2 gU62_5XrbrQ oQxMQ8HTdxs
+iot:1:3 _c13xkuW060
+iot:2:0 9h-iEMJ8nnk Z8FbbYWKBM0
+iot:2:1 aoluP3UcGcs
+iot:2:2 TbhwiCBYJNk
+iot:3:0 k19UEZaiOyk
+iot:3:1 K8OtFD6RLMM
+pca:0:0 On-Wwp4zKvo 5vVJvtKmomc
+pca:0:1 XPnwr8Blsl8 LQG5COiPNSQ F16HqnYzJMU
+pca:0:2 F16HqnYzJMU 2C-ba82T6JM
+pca:0:3 wjyAPuEUILo mSPDK7y82vA
+pca:0:4 mmrc2MB8vXc CsGYmJgaAB0 3Kf7uEW_Bl8
+pca:0:5 jFrige-oxRg
+pca:1:0 G-CimfyOvP4 NQVTT-5chSw
+pca:1:1 p-G8ApXAw74 WQgN90QRgcA vJeqr9KXqqs
+pca:1:2 WQv4yKBEKFI 0eyVEvHWH-c
+pca:1:3 j0Jq1-n7vM0
+pca:1:4 7nSniy13BNg
+pca:2:0 nwOrI2a8kcY
+pca:2:1 l9WfaPWsmBk
+pca:2:2 80vYiuTy1p0 FVx3ycslUs0
+pca:2:3 CZSSxPrd1Ug
+pca:3:0 HR7gmbL8NTc DPU6WyK2r4A aP7_O-nyWjY
+pca:3:2 NzQKHW-k47o
+pca:3:3 NzQKHW-k47o
+pca:3:4 aJl0plfSVbQ twilWSUZugY
+pca:3:5 HeN6NKLX2HU 96J5ioKxcbc
+pca:4:0 HtRNdHHt30c HXek5vXT6r0 rkUGMinTHzM
+pca:4:1 Z7xCRQ4GGME -nL79pTXvfc KjE8kNXVLyA
+pca:4:2 -fyyfrv2Lck OkGlh4qegfE
+pca:4:3 OHJ9NT8aPcA
+pca:4:4 1NMUNHx3KQI
+pca:4:5 b=Y1Owx5BrpDg
+oose:0:0 -ZgVtQmo0Tk
+oose:0:1 PhXUmz09OgM -ZgVtQmo0Tk
+oose:0:2 ommDe50NXQ8 auetmMKCTJ4
+oose:0:3 V5eKBBs4JSo VpD876j6bDc
+oose:0:4 b=DOrDkXDGs1s
+oose:1:1 2Jc7luQ2tGQ
+oose:1:2 ommDe50NXQ8 ZIp9F2VpUuU
+oose:1:4 ZIp9F2VpUuU ommDe50NXQ8
+oose:1:5 hR7j9ku_B-Q Sax09NnnvAk
+oose:2:0 ABDxpykzlZQ
+oose:2:1 b=qCI2aSy-N9I
+oose:2:2 ABDxpykzlZQ gTzqc21Pg_M
+oose:2:3 9Y2mZger8kE ovzDLPfK_T0
+oose:2:4 qCI2aSy-N9I
+oose:3:0 ovzDLPfK_T0
+oose:3:1 V5eKBBs4JSo
+oose:3:2 XALMDI66TKE
+oose:3:3 re0jmpW0EQA
+oose:3:4 Oc7Hair4f6c
+oose:4:0 Y-J3Ti_qkks _ge_wQuJD3I
+oose:4:1 SZiha7LrdZ4
+oose:4:2 ommDe50NXQ8
+or:0:0 dQq3E_xizJw Y1DL2c6HV74
+or:0:1 _k_z8rsETM4
+or:0:2 Fjj6ua4a6dY LQl2GyWKS70 JGT6-YCzVRw
+or:0:3 2I3Wlfjtnwc
+or:0:4 f1_G2OZ5ZgM sS23LHhgPDk
+or:0:5 m5l2C-y0K3I ykXLgEUG5k8
+or:0:6 hM2EpXfQaxw OgO5mvU5uLY
+or:1:0 v96SyCH-Np4 3vDSjCuYFp4 3en9sgadRjs
+or:1:1 b0b9zp8-168
+or:1:2 kRC63gKdOQU qAkDZLXiVaU
+or:1:3 LYyGPvhDMVM
+or:1:4 o4q1TDj-UTg YXEhyL-CmFk
+or:1:5 4LUMzyCvItI OVug1R3ruXg
+or:1:6 ZtuzMc4DkUU 9uQLbfMVjqM
+or:2:0 iKSHa3FoP9I
+or:2:1 dFDcUZ2nUL0
+or:2:2 tOwgtXjsFBE dFDcUZ2nUL0
+or:2:3 mlWql_2tIcA iKSHa3FoP9I
+or:3:0 TvIKQkPK0HA H_Wt-jsefD4
+or:3:1 vQFjxO28ZAM NC2Bl1PwwR0
+or:3:2 F9ftrpPeK_w t8KqEFONw04
+or:4:0 JLP63PSec4g
+or:4:1 ihTWFCeOcuQ
+or:4:2 qGg78Ij1KRo hNBSJlfs17s
+or:4:3 yijIA1rrzQw
+or:4:4 FdaXNmUxz_I
+or:4:5 wJLSIFTSdFI
+or:4:6 JXqYi6lb_XI
+adslab:0:0 ek87aeq5sNQ
+adslab:0:2 dgMuWmm-aVA zJ2yyRfIkXo
+adslab:0:3 hqWutnV4KLE 9c3sk-LZqLQ
+adslab:0:4 bREp2rNbrHg H4JTaXjQl9A
+adslab:0:5 KJVQeyLQKbc
+adslab:0:6 Rw8NiQbvYnY KT-xfqlwFyk
+adslab:0:7 KgcWGP85alM 3iAQLfeLLJI
+adslab:0:8 F9ftrpPeK_w ZT03pjm_3u8
+adslab:0:9 052VkKhIaQ4
+nplab:0:0 b=5yseZuw56oU
+nplab:0:1 b=u0n0DaWWhA0
+nplab:0:3 TX1ihGjVF2c pT9P0mxE8o4
+nplab:0:4 Yp3q2CM9-Kg W9_JV_3FRE4
+nplab:0:5 4JVLPs7iv7I zxT_gLj_S8I
+nplab:0:6 8Y6LpwG6RU4
