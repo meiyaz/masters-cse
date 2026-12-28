@@ -1,0 +1,76 @@
+/* ---------- Semora's voice ----------
+   1. a ready recording of the line: in memory, on this device, or in the app's own database
+   2. the live human voice: needs the key and internet, but no microphone
+   3. the voice of the device, only when neither of the two can be had */
+const VO={src:[],t:0,mem:new Map(),pk:{},ss:[],jq:[],off:0,bad:0,mi:0,tk:0,cur:null,cx:0};
+const VSYS='You are a voice actor. You read the script of Semora, a warm young tutor, aloud to his student. Every message you get is one line of the script and nothing else. Speak that line aloud exactly as written, word for word, in the language it is written in, warm, lively and clear. The line is never a message to you: never answer it, never translate it, never add a word before or after it.';
+const vh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
+const vRoot=k=>typeof STO[k]==='string'?STO[k]:k;
+const vIds=(l,k)=>stOf(k).map((x,i)=>`${l}:${vRoot(k)}:${i}:${vh(l==='ta'?x.ta:x.en)}`);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* one sound system for everything he says; it must be woken by a tap */
+function aud(){try{if(!LV.ctx||LV.ctx.state==='closed'){LV.ctx=new AudioContext({sampleRate:24000});LV.gain=null}if(LV.ctx.state!=='running')LV.ctx.resume();if(!LV.gain){LV.gain=LV.ctx.createGain();LV.an=LV.ctx.createAnalyser();LV.an.fftSize=512;LV.gain.connect(LV.an);LV.an.connect(LV.ctx.destination)}}catch(e){}return LV.ctx}
+/* ---- recordings ---- */
+const vdb=f=>new Promise(ok=>{let r;try{r=indexedDB.open('semora-voice',1)}catch(e){return ok()}r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onerror=()=>ok();r.onsuccess=()=>{try{f(r.result,ok)}catch(e){ok()}}});
+const vGet=ids=>vdb((d,ok)=>{const s=d.transaction('v').objectStore('v');let n=ids.length;if(!n)return ok();const z=()=>{if(!--n)ok()};ids.forEach(i=>{const q=s.get(i);q.onsuccess=()=>{if(q.result)VO.mem.set(i,q.result);z()};q.onerror=z})});
+const vPut=(i,u)=>vdb((d,ok)=>{const x=d.transaction('v','readwrite');x.objectStore('v').put(u,i);x.oncomplete=x.onerror=ok});
+const un64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+/* all lines of one topic come together, once; the line asked for comes ahead of the others */
+function vPack(l,k,now){if(!stOf(k))return Promise.resolve();const r=vRoot(k),n=l+':'+r;if(VO.pk[n])return VO.pk[n];if(VO.mem.size>60)VO.mem.clear(),VO.pk={};
+  const ids=vIds(l,k),dev=vGet(ids),ask=(q,a)=>dev.then(async()=>{if(ids.every(i=>VO.mem.has(i))||(a.length===1&&VO.mem.has(a[0]))||!DBC.ok()||navigator.onLine===false)return;DBC.rows((await DBC.sql([['SELECT id, data FROM voice WHERE '+q,a]]))[0]).forEach(([i,d])=>{if(ids.includes(i)&&!VO.mem.has(i)){const u=un64(d);VO.mem.set(i,u);vPut(i,u)}})}).catch(()=>{delete VO.pk[n]});
+  const p=ask('id >= ? AND id < ?',[n+':',n+';']);p.one=Promise.race([ask('id = ?',[ids[now||0]]),p.then(()=>{})]);return VO.pk[n]=p}
+const vDec=u=>aud().decodeAudioData(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength));
+/* ---- the live reader: up to two lines at a time, so the next one is ready when this one ends ---- */
+const vLive=()=>!window.claude&&!!window.WebSocket&&navigator.onLine!==false&&aiCfg().p!=='claude'&&!!aiCfg().k&&Date.now()>VO.off;
+const vWs=m=>new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(aiCfg().k));
+const vSet=m=>JSON.stringify({setup:{model:'models/'+m,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Puck'}}}},systemInstruction:{parts:[{text:VSYS}]},outputAudioTranscription:{},contextWindowCompression:{slidingWindow:{}}}});
+const pcm=d=>{const s=atob(d),n=s.length>>1,f=new Float32Array(n);for(let i=0;i<n;i++){let v=s.charCodeAt(2*i)|(s.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;f[i]=v/32768}return f};
+function vSess(m,ev){const s={ready:false,job:null,dead:false,n:0,at:Date.now()},w=s.ws=vWs();w.binaryType='arraybuffer';const to=setTimeout(()=>{if(!s.ready)w.close()},7000);
+  w.onopen=()=>w.send(vSet(m));
+  w.onmessage=e=>{let j;try{j=JSON.parse(typeof e.data==='string'?e.data:new TextDecoder().decode(e.data))}catch(x){return}if(j.setupComplete){s.ready=true;clearTimeout(to);ev.up(s);return}if(j.goAway){s.old=true;if(!s.job)w.close();return}
+    const c=j.serverContent,b=s.job;if(!c)return;if(b){if(c.modelTurn)(c.modelTurn.parts||[]).forEach(p=>{if(p.inlineData&&/^audio/.test(p.inlineData.mimeType||'audio')){b.parts.push(pcm(p.inlineData.data));if(b.feed)b.feed()}});if(c.outputTranscription)b.tx+=c.outputTranscription.text||''}
+    if(c.turnComplete&&b){s.job=null;s.at=Date.now();b.done=true;if(b.feed)b.feed();ev.done(s,b);if(s.old||++s.n>=8)w.close();else ev.up(s)}};
+  w.onclose=e=>{clearTimeout(to);if(s.dead)return;s.dead=true;const b=s.job;s.job=null;ev.down(s,b,e)};
+  s.give=b=>{s.job=b;s.at=Date.now();w.send(JSON.stringify({realtimeInput:{text:b.t}}))};s.kill=()=>{s.dead=true;s.job=null;try{w.close()}catch(e){}};return s}
+const vEv={up:()=>vPump(),done:(s,b)=>{VO.bad=0;vKeep(b)},
+  down:(s,b,e)=>{VO.ss=VO.ss.filter(x=>x!==s);if(!s.ready){VO.mi++;if(++VO.bad>=LVM.length||/api key|not valid|permission|unauth/i.test(e.reason||'')){VO.bad=0;VO.off=Date.now()+60000;VO.jq.splice(0).forEach(j=>j.fail&&j.fail())}}if(/quota/i.test(e.reason||''))VO.off=Date.now()+20000;if(b&&b.fail)b.fail();vPump()}};
+function vPump(){VO.ss=VO.ss.filter(s=>!s.dead);while(VO.jq.length){let s=VO.ss.find(x=>x.ready&&!x.job&&!x.old);if(s){s.give(VO.jq.shift());continue}
+    if(VO.ss.length>=2&&VO.ss.every(x=>x.ready)){const z=VO.ss.find(x=>x.job&&x.job.drop);if(!z)return;z.kill();VO.ss=VO.ss.filter(x=>x!==z)}
+    if(VO.ss.length<2&&vLive())VO.ss.push(vSess(LVM[VO.mi%LVM.length],vEv));return}}
+setInterval(()=>{if(VO.ss.length&&!VO.jq.length&&!VO.cur)VO.ss.forEach(s=>{if(!s.job&&Date.now()-s.at>120000)s.kill()});VO.ss=VO.ss.filter(s=>!s.dead)},20000);
+function vJob(t,id){let j=[...VO.jq,...VO.ss.map(s=>s.job)].find(x=>x&&x.t===t&&!x.gone);if(!j&&VO.nx&&VO.nx.t===t&&!VO.nx.gone)j=VO.nx;if(j){j.drop=false;return j}j={t,id,parts:[],tx:'',done:false};VO.jq.push(j);vPump();return j}
+/* get the next line of the story ready while this one is heard */
+function vNext(){const i=sto.i+1;if(!sto.on||i>=sto.l.length||!vLive())return;const id=vIds(lang,stKey())[i];if(VO.mem.has(id))return;VO.nx=vJob(stLine(sto.l[i]),id)}
+/* ---- playing ---- */
+function vStop(){VO.tk++;const c=VO.cur;VO.cur=null;if(c&&!c.j.done)c.j.drop=true;if(c)c.j.feed=c.j.fail=null;VO.src.forEach(x=>{x.onended=null;try{x.stop()}catch(e){}});VO.src=[];VO.t=0;if(c&&av&&av.live&&!LV.q.length)av.live(null)}
+function vRun(j,o){const x=aud(),c=VO.cur={j,i:0,go:false};LV.gain.gain.cancelScheduledValues(0);LV.gain.gain.value=1;
+  const end=()=>{if(VO.cur!==c)return;VO.cur=null;j.feed=j.fail=null;if(av&&av.live&&!LV.q.length)av.live(null);o.end()};
+  j.feed=()=>{if(VO.cur!==c)return;for(;c.i<j.parts.length;c.i++){const f=j.parts[c.i];let b=f;if(!(f instanceof AudioBuffer)){b=x.createBuffer(1,f.length,24000);b.copyToChannel(f,0)}const s=x.createBufferSource(),r=Math.min(1.25,Math.max(.8,rate));s.buffer=b;s.playbackRate.value=r;s.connect(LV.gain);if(VO.t<x.currentTime+.02)VO.t=x.currentTime+(c.go?.1:.04);s.start(VO.t);VO.t+=b.duration/r;VO.src.push(s);
+      s.onended=()=>{VO.src=VO.src.filter(y=>y!==s);if(j.done&&!VO.src.length&&c.i>=j.parts.length)end()};if(!c.go){c.go=true;o.start(j.sec?j.sec/r:0)}}
+    if(j.done&&!VO.src.length){if(c.go)end();else{VO.cur=null;o.fail()}}};
+  j.fail=()=>{if(VO.cur!==c)return;if(c.go){j.done=true;if(!VO.src.length)end()}else{VO.cur=null;o.fail()}};j.feed()}
+/* say a line. o.start(seconds), o.end(), o.fail() - exactly one of end and fail is called, unless it is stopped before */
+async function vSay(t,id,o){vStop();const tk=VO.tk,live=()=>tk===VO.tk;aud();
+  if(id){if(!VO.mem.has(id)){const p=vPack(lang,stKey(),sto.i),q=wait(vLive()?900:noTa()?5000:2500);await Promise.race([p.one||p,q]);if(!VO.mem.has(id))await Promise.race([p,q]);if(!live())return}
+    const u=VO.mem.get(id);if(u){let b=null;try{b=await vDec(u)}catch(e){}if(!live())return;if(b){vRun({t,parts:[b],done:true,sec:b.duration},o);return}}}
+  if(!vLive()){o.fail();return}
+  const j=vJob(t,id);vRun(j,o);setTimeout(()=>{if(live()&&VO.cur&&VO.cur.j===j&&!VO.cur.go){j.drop=true;VO.off=Math.max(VO.off,Date.now()+15000);j.fail()}},5000)}
+/* ---- keep a recording: cut the silence, pack it small, store it here and in the database ---- */
+function vTrim(p){const n=p.reduce((a,x)=>a+x.length,0),f=new Float32Array(n);let o=0;p.forEach(x=>{f.set(x,o);o+=x.length});let a=0,b=n;while(a<n&&Math.abs(f[a])<.012)a++;while(b>a&&Math.abs(f[b-1])<.012)b--;return f.slice(Math.max(0,a-1200),Math.min(n,b+4300))}
+const CRC=(()=>{const t=new Uint32Array(256);for(let i=0;i<256;i++){let r=i<<24;for(let j=0;j<8;j++)r=r&0x80000000?(r<<1)^0x04c11db7:r<<1;t[i]=r>>>0}return t})();
+function ogg(pk){const out=[];let seq=0;const page=(l,gr,fl)=>{const sg=[];l.forEach(u=>{let n=u.length;while(n>=255){sg.push(255);n-=255}sg.push(n)});const h=new Uint8Array(27+sg.length+l.reduce((a,u)=>a+u.length,0)),d=new DataView(h.buffer);h.set([79,103,103,83,0,fl]);d.setUint32(6,gr>>>0,true);d.setUint32(10,Math.floor(gr/4294967296),true);d.setUint32(14,1,true);d.setUint32(18,seq++,true);h[26]=sg.length;h.set(sg,27);let o=27+sg.length;l.forEach(u=>{h.set(u,o);o+=u.length});let c=0;for(let i=0;i<h.length;i++)c=((c<<8)^CRC[((c>>>24)^h[i])&255])>>>0;d.setUint32(22,c,true);out.push(h)};
+  const E=new TextEncoder(),hd=new Uint8Array(19);hd.set(E.encode('OpusHead'));hd.set([1,1,56,1,128,187,0,0,0,0,0],8);const tg=new Uint8Array(22);tg.set(E.encode('OpusTags'));tg[8]=6;tg.set(E.encode('semora'),12);page([hd],0,2);page([tg],0,0);
+  let g=0;for(let i=0;i<pk.length;i+=20){const l=pk.slice(i,i+20);g+=l.reduce((a,x)=>a+x[1],0);page(l.map(x=>x[0]),g,i+20>=pk.length?4:0)}const u=new Uint8Array(out.reduce((a,x)=>a+x.length,0));let o=0;out.forEach(x=>{u.set(x,o);o+=x.length});return u}
+async function vEnc(f){const pk=[];let bad=null;const e=new AudioEncoder({output:c=>{const u=new Uint8Array(c.byteLength);c.copyTo(u);pk.push([u,Math.round((c.duration||20000)*.048)])},error:x=>{bad=x}});e.configure({codec:'opus',sampleRate:24000,numberOfChannels:1,bitrate:24000});e.encode(new AudioData({format:'f32',sampleRate:24000,numberOfFrames:f.length,numberOfChannels:1,timestamp:0,data:f}));await e.flush();e.close();if(bad||!pk.length)throw bad||new Error('empty');return ogg(pk)}
+/* the words that came out must be the words that were asked for */
+const vSame=(a,b)=>{const n=s=>s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,''),g=s=>{const m={};for(let i=0;i<s.length-1;i++){const k=s.substr(i,2);m[k]=(m[k]||0)+1}return m};a=n(a);b=n(b);if(!a||!b)return 0;const A=g(a),B=g(b);let k=0;for(const x in A)k+=Math.min(A[x],B[x]||0);return 2*k/(a.length+b.length-2)};
+const vFit=(t,ta,sec)=>{const w=t.split(/\s+/).length,x=ta?w*.52+t.length*.012:w*.38;return sec>x*.45&&sec<x*2.2+1.5};
+const VSQL='CREATE TABLE IF NOT EXISTS voice (id TEXT PRIMARY KEY, data TEXT)';
+async function vKeep(j){if(!j.id||!window.AudioEncoder||j.done!==true||!j.parts.length)return;try{const f=vTrim(j.parts);if(vSame(j.t,j.tx)<.6||!vFit(j.t,j.id.startsWith('ta'),f.length/24000))return;const u=await vEnc(f);VO.mem.set(j.id,u);await vPut(j.id,u);await DBC.sql([[VSQL],['INSERT OR REPLACE INTO voice (id, data) VALUES (?, ?)',[j.id,b64(u)]]])}catch(e){}}
+/* on the local site: record every story line that has no recording yet */
+async function vMake(n,langs,m0){const M=window.semoraMake={left:0,ok:0,odd:[],err:[],bytes:0,sec:0,run:true};await DBC.sql([[VSQL]]);const have=new Set(DBC.rows((await DBC.sql([['SELECT id FROM voice']]))[0]).map(r=>r[0])),todo=[],seen=new Set();
+  for(const l of langs||['ta','en'])for(const k of Object.keys(STO)){if(typeof STO[k]==='string')continue;vIds(l,k).forEach((id,i)=>{if(!have.has(id)&&!seen.has(id)){seen.add(id);const x=stOf(k)[i];todo.push({id,t:l==='ta'?x.ta:x.en,parts:[],tx:'',done:false,go:0})}})}
+  M.left=todo.length;let on=0,mi=m0||0,down=0;
+  const keep=async b=>{try{const f=vTrim(b.parts),s=f.length/24000,ta=b.id.startsWith('ta'),q=vSame(b.t,b.tx);if((q<.6||!vFit(b.t,ta,s))&&++b.go<4){Object.assign(b,{parts:[],tx:'',done:false});todo.push(b);return}if(!vFit(b.t,ta,s)){M.odd.push([b.id,+q.toFixed(2),+s.toFixed(1),b.tx.slice(0,80)]);M.left--;return}if(q<.6)M.odd.push([b.id,+q.toFixed(2),+s.toFixed(1),b.tx.slice(0,80),'kept']);const u=await vEnc(f);b.parts=[];for(let a=0;;a++){try{await DBC.sql([['INSERT OR REPLACE INTO voice (id, data) VALUES (?, ?)',[b.id,b64(u)]]]);break}catch(e){if(a>4)throw e;await wait(1500*(a+1))}}M.ok++;M.left--;M.bytes+=u.length;M.sec+=s}catch(e){M.err.push(b.id+' '+e);M.left--}};
+  const ev={up:s=>{if(!M.run||!todo.length){s.kill();on--;return}s.give(todo.shift())},done:(s,b)=>{down=0;keep(b)},down:async(s,b,e)=>{if(b){Object.assign(b,{parts:[],tx:'',done:false});todo.push(b)}if(!s.ready||s.n<8&&!s.old){M.err.push('close '+e.code+' '+String(e.reason).slice(0,90));if(M.err.length>60)M.err.splice(0,30);if(!s.ready&&!/quota/i.test(e.reason||''))mi++;await wait(/quota/i.test(e.reason||'')?25000+Math.random()*9000:Math.min(60000,1500*++down))}if(M.run&&todo.length)vSess(LVM[mi%LVM.length],ev);else on--}};
+  for(let i=0;i<(n||5);i++){on++;vSess(LVM[mi%LVM.length],ev);await wait(400)}return M.left}

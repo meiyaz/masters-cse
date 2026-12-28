@@ -658,7 +658,7 @@ async function save(a,name,e){if(!downloads)return;e.preventDefault();msg.textCo
 dl.addEventListener('click',e=>save(dl,dl.dataset.f,e));
 view.addEventListener('click',e=>{const a=e.target.closest('a.dlx[data-f]');if(a)save(a,a.dataset.f,e)});
 
-window.addEventListener('hashchange',()=>route());route();
+route();/* back.js listens for page changes */
 
 /* ---------- PWA: install, offline, updates (works when served from GitHub Pages) ---------- */
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude|claudeusercontent/.test(location.hostname)){
@@ -981,9 +981,9 @@ def _v(f): return _h.md5(open(f,'rb').read()).hexdigest()[:8] if _o.path.exists(
 PACKV=_h.md5((_v(W+'/site/lessons-en.json')+_v(W+'/site/lessons-ta.json')).encode()).hexdigest()[:8]
 AVV=_v(W+'/vendor_x/semora-avatar.js')
 _pl=open(W+'/prepare_lessons.js').read(); _pl=_pl[_pl.index('  const TL = '):_pl.index('  const TAM = ')]
-_tj=open(W+'/tutor.js').read().replace('/*STORY*/',open(W+'/story.js').read().replace('/*STORIES*/',open(W+'/stories.json').read().replace('</','<\\/'))).replace('/*LIVE*/',open(W+'/live.js').read().replace('/*MEND*/',_pl)).replace('/*PACKV*/',PACKV); _tj=re.sub(r"semora-avatar\.js\?v=\w+",'semora-avatar.js?v='+AVV,_tj)
+_tj=open(W+'/tutor.js').read().replace('/*STORY*/',open(W+'/story.js').read().replace('/*STORIES*/',open(W+'/stories.json').read().replace('</','<\\/'))).replace('/*LIVE*/',open(W+'/live.js').read().replace('/*MEND*/',_pl)).replace('/*VOICE*/',open(W+'/voice.js').read()).replace('/*PACKV*/',PACKV); _tj=re.sub(r"semora-avatar\.js\?v=\w+",'semora-avatar.js?v='+AVV,_tj)
 _vj=open(W+'/video.js').read().replace('/*VIDEOS*/',open(W+'/videos.json').read())
-page = page.replace('/*TUTOR*/', _vj+_tj, 1).replace('</body></html>', '<style>'+open(W+'/tutor.css').read()+open(W+'/video.css').read()+open(W+'/story.css').read()+'</style></body></html>', 1)
+page = page.replace('/*TUTOR*/', _vj+_tj+open(W+'/back.js').read(), 1).replace('</body></html>', '<style>'+open(W+'/tutor.css').read()+open(W+'/video.css').read()+open(W+'/story.css').read()+'</style></body></html>', 1)
 OUTFILE=W + '/site/index.html'
 open(OUTFILE, 'w').write(page)
 print(len(page))

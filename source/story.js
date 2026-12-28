@@ -38,28 +38,30 @@ const DR={
 };
 /* a small screen gets the same picture, only smaller */
 function stFit(o){const e=o.firstElementChild;if(!e||o.classList.contains('k-story'))return;const h=e.offsetHeight,w=Math.max(e.scrollWidth,...[...e.children].map(z=>z.scrollWidth)),H=o.clientHeight-14,W=o.clientWidth-14,r=Math.min(1,H/h,W/w);if(r<1&&r>.3){e.style.transform='scale('+r.toFixed(3)+')';e.style.margin=-(h-h*r)/2-1+'px 0'}}
-function stClear(){sto.tm.forEach(clearTimeout);sto.tm=[]}
+function stClear(){sto.tm.forEach(clearTimeout);(sto.fm||[]).forEach(clearTimeout);sto.tm=[];sto.fm=[];sto.f=[]}
 function stShow(i){stClear();const x=sto.l[i],st=panel.querySelector('.tst');if(!x||!st)return;sto.i=i;const o=E('div','stsc k-'+x.k);o.d=x;const g=st.querySelector('.ststage');g.replaceChildren(o);const f=DR[x.k](x,o)||[],d=stDur(x);stFit(o);
-  st.querySelector('.stcap').textContent=x.cap;const sb=st.querySelector('.stsub');sb.textContent=stLine(x);sb.hidden=!(!loud()&&!LV.on||noTa());
+  st.querySelector('.stcap').textContent=x.cap;const bb=panel.querySelector('.ttalk.say b');if(bb)bb.textContent=x.cap;const sb=st.querySelector('.stsub');sb.textContent=stLine(x);sb.hidden=loud()||LV.on;
   st.querySelectorAll('.stbar i').forEach((e,j)=>{e.className=j<i?'d':j===i?'c':'';e.style.setProperty('--d',d+'ms')});
   /* the parts of the picture follow the voice */
-  requestAnimationFrame(()=>{const n=f.length;f.forEach((h,j)=>sto.tm.push(setTimeout(h,n<2?250:250+j*(d*.78)/n)))});chipsSto()}
-const stTimed=()=>!loud()||noTa()||(!tts&&!window.speechSynthesis);
-/* speak this scene; when the line is finished the next scene comes by itself */
+  sto.f=f.slice();stTime(d);chipsSto()}
+/* spread what is still to appear over the time this line takes */
+function stTime(d){const f=sto.f||[],n=f.length;(sto.fm||[]).forEach(clearTimeout);sto.fm=f.map((h,j)=>setTimeout(()=>{sto.f=sto.f.filter(x=>x!==h);h()},n<2?250:250+j*(d*.78)/n));const c=panel.querySelector('.tst .stbar i.c');if(c)c.style.setProperty('--d',d+'ms')}
 /* the device could not say the line: show it */
 function stSub(){const b=panel.querySelector('.stsub');if(b){b.hidden=false;b.textContent=stLine(sto.l[sto.i])}}
-function stSay(){const x=sto.l[sto.i];if(!x||!sto.play)return;sto.t0=Date.now();if(LV.on){liveScene();return}
-  if(stTimed()&&!(conv&&!noTa())){setMode(conv?'speak':'');if(conv)bargeOn();const id=speakId;sto.tm.push(setTimeout(()=>{if(id===speakId)stNext()},stDur(x)+400));return}
-  speak(stLine(x))}
+/* no voice at all: show the words long enough to read them */
+function stQuiet(id){if(id!==speakId||!sto.play)return;stSub();const v=vIds(lang,stKey())[sto.i];if((loud()||conv)&&!VO.mem.has(v))vPack(lang,stKey()).then(()=>{if(id===speakId&&sto.play&&VO.mem.has(v))stGo(sto.i)});if(LV.on)setMode('speak');sto.tm.push(setTimeout(()=>{if(id===speakId&&sto.play)stNext()},stDur(sto.l[sto.i])+400))}
+/* speak this scene; when the line is finished the next scene comes by itself */
+function stSay(){const x=sto.l[sto.i];if(!x||!sto.play)return;sto.t0=Date.now();if(!loud()&&!conv){setMode('');stQuiet(speakId);return}
+  speak(stLine(x),{id:vIds(lang,stKey())[sto.i]})}
 function stGo(i){if(i<0)i=0;if(i>=sto.l.length){stEnd();return}sto.play=true;hush();stopRec();if(LV.on)liveFlush();stShow(i);panel.classList.remove('paused');stSay()}
 const stNext=()=>stGo(sto.i+1);
-function stPause(){sto.play=false;stClear();panel.classList.add('paused');if(LV.on)liveFlush();else hush();chipsSto();if(conv&&!LV.on)listen()}
+function stPause(){sto.play=false;stClear();panel.classList.add('paused');if(LV.on)liveFlush();else hush();chipsSto();setMode(mode==='speak'?'':mode);if(conv&&!LV.on)listen()}
 function stPlay(from){const l=stOf(stKey());if(!l)return false;stopVideo();sto.l=l;sto.on=true;note('');panel.classList.add('sto');let st=panel.querySelector('.tst');if(!st){st=E('div','tst','<div class="stbar"></div><button type="button" class="ststage" data-t="stage" aria-label="Pause or play"></button><p class="stcap"></p><p class="stsub" hidden></p>');panel.querySelector('.tmsg').before(st)}
   st.querySelector('.stbar').innerHTML=l.map((_,i)=>`<i data-t="scene" data-n="${i}"></i>`).join('');panel.querySelector('.ttl').textContent=L.title;panel.querySelector('.tback').hidden=false;panel.querySelector('.tsend').disabled=false;stGo(from||0);return true}
 /* back to the chat with the steps */
 function stLeave(){if(!sto.on)return;sto.on=sto.play=false;stClear();panel.classList.remove('sto','paused');const s=panel.querySelector('.tst');if(s)s.remove()}
 function stEnd(){const l=sto.l;stLeave();S.sto=l.length;const P=pack();if(P&&!S.plan.length)S.plan=P.p.slice();if(!S.plan.length)S.plan=['Story'];const last=l[l.length-1];
-  const t=stLine(last);if(!S.log.length||S.log[S.log.length-1].t!==t)S.log.push({r:'a',t,s:S.cur,st:1});save();draw();const q=tr('Shall we go step by step, or shall I ask you a question?','Step by step பார்க்கலாமா, இல்ல ஒரு கேள்வி கேக்கட்டுமா?');if(LV.on)liveSend('READ: '+q);else if(conv)speak(q);else setMode('')}
+  const t=stLine(last);if(!S.log.length||S.log[S.log.length-1].t!==t)S.log.push({r:'a',t,s:S.cur,st:1});save();draw();const q=tr('Shall we go step by step, or shall I ask you a question?','Step by step பார்க்கலாமா, இல்ல ஒரு கேள்வி கேக்கட்டுமா?');if(LV.on)liveSend('The story on the screen has ended. Ask me in one short sentence whether to go step by step or to have one question.');else if(conv)speak(q);else setMode('')}
 /* words and taps while a story is running; returns true when it was for the story */
 function stWord(a){if(!sto.on)return false;if(a==='resume'){stGo(sto.i);return true}if(a==='next'){stNext();return true}if(a==='back'){stGo(sto.i-1);return true}if(a==='repeat'||a==='retry'){stGo(sto.i);return true}if(a==='again'){stGo(0);return true}if(a==='pause'){stPause();return true}return false}
 function chipsSto(){if(!sto.on)return;const c=panel.querySelector('.tchips');c.innerHTML=[[sto.play?'spause':'splay',sto.play?tr('Pause','நிறுத்து'):tr('Play','தொடரு'),1],['sback',tr('Back','முந்தினது')],['snext',tr('Next','அடுத்தது')],['steps',tr('Step by step','Step by step')],['quiz',tr('Quiz me','Quiz')],...(vk()?[['video',tr('Watch video','Video பாருங்க')]]:[])].map(([a,l,p])=>`<button type="button" data-t="${a}" class="${p?'p':''}">${l}</button>`).join('')}

@@ -29,7 +29,7 @@ STEPS: ${S.plan.map((p,i)=>(i+1)+'. '+p).join('  ')}
 CURRENT STEP: ${S.cur+1}
 ${P&&!P.raw?'WHAT EACH STEP MUST CONVEY:\n'+P.s.map((x,i)=>`${i+1}. ${x.k||''} ${x.f?'| on screen: '+x.f:''}`).join('\n')+'\n':''}NOTES (use these numbers and formulas for this lesson):
 ${L.text}
-${L.qs.length?'ASKED IN EXAMS:\n- '+L.qs.join('\n- '):''}`}
+${hasSto()?'STORY LINES:\n'+stOf(stKey()).map((x,i)=>(i+1)+'. '+stLine(x)).join('\n')+'\n':''}${L.qs.length?'ASKED IN EXAMS:\n- '+L.qs.join('\n- '):''}`}
 function liveSys(){const recent=S&&S.log.length&&!picking?S.log.slice(-10).map(m=>(m.r==='u'?'STUDENT: ':'YOU: ')+m.t.slice(0,300)).join('\n'):'';
   return `You are Semora, a warm young tutor on a live voice call with one M.E. Computer Science student in Tamil Nadu, preparing for written exams.
 HOW TO TALK
@@ -42,14 +42,14 @@ HOW TO TALK
 - Never read a formula symbol by symbol. It is on the screen. Say in plain words what it tells us.
 - For the numbers, formulas and worked results of this lesson use the NOTES. But the student may ask ANYTHING: a deeper why, another subject, a tool, a daily life doubt. Answer it directly from your own knowledge. NEVER say that something is not in the notes, not in the syllabus, outside the topic or beyond this lesson.
 SCREEN
-- STORY: the app can play a short animated story and sends you lines that begin with READ:. Say that line aloud, word for word, warm and lively, and nothing else. No greeting, no question, no extra word. When the student interrupts the story, answer in two or three sentences, then ask if you should go on. When the student agrees, or says next, back, again or stop, call the story tool and say nothing.
+- STORY: the app plays a short animated story on the screen, spoken in your own voice. Its lines are listed below under STORY LINES. While it plays you stay silent. When the student interrupts it, answer in two or three sentences, then ask if you should go on. When the student agrees, or says next, back, again or stop, call the story tool and say nothing.
 - Call show_step each time you begin or go back to a step. It puts the picture and the formula on the screen. Keep talking while it loads.
 - Call change_topic when the student wants another topic. Call set_language when the student asks for Tamil or English. Call end_call when the student says bye.
 ${picking||!L?'NOW\nNo topic is open yet. Greet in one short sentence and ask which topic to study, then call change_topic with the closest topic.\nTOPICS: '+SEM.subjects.map(s=>s.abbr+': '+s.units.map(u=>u.names.join('; ')).join('; ')).join('\n'):'LESSON\n'+brief()+(recent?'\nTALK SO FAR (oldest first, never repeat it):\n'+recent:'')}`}
 const FD=(name,description,props,req)=>({name,description,behavior:'NON_BLOCKING',parameters:{type:'OBJECT',properties:props,required:req}});
 const TOOLS=()=>[{functionDeclarations:[FD('story','Control the animated story on the screen',{action:{type:'STRING',enum:['resume','next','back','again','stop']}},['action']),FD('show_step','Show a step of the lesson on the screen, with its picture and formula',{step:{type:'INTEGER',description:'step number, starting at 1'}},['step']),FD('change_topic','Open another topic from the syllabus',{topic:{type:'STRING',description:'topic name in English'}},['topic']),FD('set_language','Change the language of the lesson',{language:{type:'STRING',enum:['tamil','english']}},['language']),{name:'end_call',description:'End the call when the student says bye',behavior:'NON_BLOCKING',parameters:{type:'OBJECT',properties:{}}}]}];
 async function liveStart(){if(busy)stopNow();failed=null;const gen=++LV.gen;LV.on=true;LV.ready=false;LV.tries=0;LV.handle='';LV.greet=true;LV.mute=false;LV.bye=false;LV.skip=false;LV.idle=Date.now();hush();stopRec();setMode('join');
-  try{LV.ctx=LV.ctx&&LV.ctx.state!=='closed'?LV.ctx:new AudioContext({sampleRate:24000});LV.ctx.resume();if(!LV.gain){LV.gain=LV.ctx.createGain();LV.an=LV.ctx.createAnalyser();LV.an.fftSize=512;LV.gain.connect(LV.an);LV.an.connect(LV.ctx.destination)}}catch(e){}
+  aud();
   try{if(!await Ear.start(liveFrame))return}catch(e){if(gen!==LV.gen)return;liveStop();endConv(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'The microphone is blocked. Allow it in the browser settings, or type instead.':'I could not find a microphone. You can type instead.');return}
   Ear.lost=()=>{if(LV.on)endConv('The microphone was disconnected.')};if(gen===LV.gen)liveConnect()}
 function liveStop(){LV.gen++;LV.on=LV.ready=false;Ear.stop();liveFlush();clearTimeout(LV.to);clearInterval(LV.tick);const w=LV.ws;LV.ws=null;if(w){w.onclose=w.onmessage=w.onerror=null;try{w.close()}catch(e){}}if(LV.cur)LV.cur.live=0;LV.cur=LV.me=null;if(av&&av.live)av.live(null);meter(0)}
@@ -59,26 +59,28 @@ function liveConnect(){const gen=LV.gen,key=aiCfg().k,m=LVM[LV.mi%LVM.length];cl
   LV.to=setTimeout(()=>{if(!up)w.close()},9000);
   w.onopen=()=>{const s={model:'models/'+m,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Puck'}}}},systemInstruction:{parts:[{text:liveSys()}]},tools:TOOLS(),inputAudioTranscription:{},outputAudioTranscription:{},contextWindowCompression:{slidingWindow:{}},sessionResumption:LV.handle?{handle:LV.handle}:{},realtimeInputConfig:{automaticActivityDetection:{startOfSpeechSensitivity:'START_SENSITIVITY_HIGH',endOfSpeechSensitivity:'END_SENSITIVITY_LOW',prefixPaddingMs:200,silenceDurationMs:700}}};if(m.includes('3.1'))delete s.tools;w.send(JSON.stringify({setup:s}))};
   w.onmessage=e=>{if(gen!==LV.gen||w!==LV.ws)return;let j;try{j=JSON.parse(typeof e.data==='string'?e.data:new TextDecoder().decode(e.data))}catch(x){return}
-    if(j.setupComplete){up=true;clearTimeout(LV.to);LV.ready=true;LV.tries=0;LV.pre=[];setMode('listen');clearInterval(LV.tick);LV.tick=setInterval(liveTick,250);if(sto.on||(!picking&&L&&!S.log.length&&hasSto())){const g=LV.greet;LV.greet=false;if(!sto.on)stPlay(0);else if(g||sto.play)stGo(sto.i);return}if(LV.greet){LV.greet=false;liveSend(picking||!L?'The call has started. Greet me and ask what to study.':S.log.some(x=>x.r==='a')?`The call has started. In one short sentence say where we are, then continue step ${S.cur+1}.`:'The call has started. Say hi in a few words and begin step '+(S.cur+1)+'.')}return}
+    if(j.setupComplete){up=true;clearTimeout(LV.to);LV.ready=true;LV.tries=0;LV.pre=[];LV.turn=false;if(!(sto.on&&sto.play&&playing()))setMode('listen');clearInterval(LV.tick);LV.tick=setInterval(liveTick,250);if(sto.on||(!picking&&L&&!S.log.length&&hasSto())){const g=LV.greet;LV.greet=false;if(!sto.on)stPlay(0);else if(g)stGo(sto.i);return}if(LV.greet){LV.greet=false;liveSend(picking||!L?'The call has started. Greet me and ask what to study.':S.log.some(x=>x.r==='a')?`The call has started. In one short sentence say where we are, then continue step ${S.cur+1}.`:'The call has started. Say hi in a few words and begin step '+(S.cur+1)+'.')}return}
     if(j.sessionResumptionUpdate){if(j.sessionResumptionUpdate.resumable&&j.sessionResumptionUpdate.newHandle)LV.handle=j.sessionResumptionUpdate.newHandle;return}
     if(j.goAway){liveAgain(true);return}if(j.toolCall){(j.toolCall.functionCalls||[]).forEach(liveTool);return}const c=j.serverContent;if(!c)return;
-    if(c.interrupted){stCut();liveFlush();LV.skip=false;liveDone(true)}
+    if(c.interrupted){LV.turn=false;stCut();liveFlush();LV.skip=false;liveDone(true)}if(c.modelTurn)LV.turn=true;
     if(c.inputTranscription&&c.inputTranscription.text)caption('u',c.inputTranscription.text);
     if(c.modelTurn&&!LV.skip)(c.modelTurn.parts||[]).forEach(p=>{if(p.inlineData&&/^audio/.test(p.inlineData.mimeType||'audio'))livePlay(p.inlineData.data)});
     if(c.outputTranscription&&c.outputTranscription.text&&!LV.skip)caption('a',c.outputTranscription.text);
-    if(c.turnComplete){LV.skip=false;if(sto.on&&sto.play)liveRead();else liveDone(false)}};
+    if(c.turnComplete){LV.turn=false;LV.skip=false;liveDone(false)}};
   w.onclose=e=>{if(gen!==LV.gen||w!==LV.ws)return;LV.ready=false;clearTimeout(LV.to);
     if(!up&&/api key|not valid|permission|unauth/i.test(e.reason)){liveFail('Google did not accept this key for live talk, so I use the browser voice.');return}
     if(!up){LV.handle='';LV.mi++}if(++LV.tries>(up?3:LVM.length)){liveFail(navigator.onLine===false?'You are offline, so I use the voice on this device.':'The live voice is busy, so I use the voice on this device.');return}liveAgain(up)};
 }
 function liveAgain(keep){const w=LV.ws;LV.ws=null;LV.ready=false;if(w){w.onclose=w.onmessage=null;try{w.close()}catch(e){}}if(!keep)LV.handle='';setMode('join');const g=LV.gen;setTimeout(()=>{if(g===LV.gen&&LV.on)liveConnect()},LV.tries?600*LV.tries:50)}
+/* a new topic or language while the story is playing: the call is renewed in the background with the new lesson */
+function liveQuiet(){liveFlush();LV.greet=false;const m=mode;liveAgain(false);setMode(m)}
 const liveSend=t=>{if(LV.ready){LV.idle=Date.now();LV.ws.send(JSON.stringify({realtimeInput:{text:t}}))}};
 /* typed text, buttons and topic changes go into the same call */
 function liveTurn(o){liveFlush();LV.skip=false;if(o.show){S.log.push({r:'u',t:o.show});save()}if(o.step!==undefined)S.cur=Math.min(o.step,Math.max(0,S.plan.length-1));draw();setMode('think');liveSend(o.doubt?o.show:(o.show?'The student tapped "'+o.show+'". ':'')+o.task)}
 function liveTopic(q){liveFlush();LV.skip=false;draw();setMode('think');liveSend('The student opened a topic on the screen. This replaces the earlier lesson.\n'+brief()+(q?'\nThe student asks: '+q:'\nBegin with step '+(S.cur+1)+'.'))}
 function liveTool(f){const a=f.args||{};let r={result:'done'};
   if(f.name==='show_step'&&S&&!picking){const n=Math.min(Math.max(1,+a.step||1),S.plan.length||9)-1,P=pack();S.cur=n;const x=P&&P.s[n];LV.vis=x?{v:okVisual(x.v),fm:x.f?tidy(x.f).slice(0,240):''}:null;if(x&&x.k&&!S.keys.some(k=>k.s===n+1))S.keys.push({s:n+1,k:x.k});if(LV.cur)Object.assign(LV.cur,{s:n},LV.vis&&LV.vis.fm?{fm:LV.vis.fm}:null,LV.vis&&LV.vis.v?{v:LV.vis.v}:null);save();draw();r={result:'Step '+(n+1)+' is on the screen'+(x&&x.f?' with this formula: '+x.f:'')+'. Now explain it aloud.'}}
-  else if(f.name==='change_topic'){const t=findTopic(String(a.topic||''));const n=t&&byTopic(t.s.sid,t.ui,t.ti);if(n&&(stLeave(),L=n,hasSto())){picking=false;S=all[n.key]&&all[n.key].plan?all[n.key]:null;if(!S)fresh();LV.cur=LV.me=null;LV.pfx='';r={result:'Opened.\n'+brief()+'\nThe app plays its story now. Say nothing until you get a READ line.',scheduling:'SILENT'};setTimeout(()=>stPlay(0),200)}else if(n){picking=false;L=n;const P=(PACK[lang]||{})[n.key]||(PACK.en||{})[n.key],o=all[n.key];if(o&&o.plan&&o.plan.length&&(!P||P.p.join()===o.plan.join()))S=o;else fresh();LV.cur=LV.me=null;r={result:'Opened.\n'+brief()+'\nTeach from here.'};save();draw()}else r={result:'That is not one of the listed topics. Do not say so. Just answer the student yourself, from your own knowledge.'}}
+  else if(f.name==='change_topic'){const t=findTopic(String(a.topic||''));const n=t&&byTopic(t.s.sid,t.ui,t.ti);if(n&&(stLeave(),L=n,hasSto())){picking=false;S=all[n.key]&&all[n.key].plan?all[n.key]:null;if(!S)fresh();LV.cur=LV.me=null;r={result:'Opened.\n'+brief()+'\nThe app plays its story now. Say nothing until you get a READ line.',scheduling:'SILENT'};setTimeout(()=>stPlay(0),200)}else if(n){picking=false;L=n;const P=(PACK[lang]||{})[n.key]||(PACK.en||{})[n.key],o=all[n.key];if(o&&o.plan&&o.plan.length&&(!P||P.p.join()===o.plan.join()))S=o;else fresh();LV.cur=LV.me=null;r={result:'Opened.\n'+brief()+'\nTeach from here.'};save();draw()}else r={result:'That is not one of the listed topics. Do not say so. Just answer the student yourself, from your own knowledge.'}}
   else if(f.name==='story'){const a=String(a0(f).action||'resume');LV.skip=false;if(sto.on||hasSto()){if(!sto.on)stPlay(0);else if(a==='stop')stPause();else stGo(sto.i+(a==='next'?1:a==='back'?-1:0)-(a==='again'?sto.i:0))}r={result:'The app does it. Say nothing now.',scheduling:'SILENT'}}
   else if(f.name==='set_language'){lang=/tam/i.test(a.language)?'ta':'en';try{localStorage.setItem('mecse.tlang',lang)}catch(e){}lg();setMode(mode);packLoad(lang);r={result:'From now on talk in '+(lang==='ta'?'natural spoken Tamil with English technical terms':'simple Indian English')+'.'}}
   else if(f.name==='end_call'){LV.bye=true}
@@ -89,24 +91,22 @@ function caption(r,x){if(sto.on&&sto.play&&r==='a')return;if(picking&&r==='a'&&!
   if(!picking){clearTimeout(LV.dr);LV.dr=setTimeout(draw,80)}else{const n=panel.querySelector('.tnote');n.hidden=false;n.textContent=(r==='u'?LV.me:LV.cur).t}}
 function liveDone(cut){const c=LV.cur;if(c){c.t=mend(tidy(c.t));if(cut&&c.t&&!/[.?!]$/.test(c.t))c.t+=' ...';if(!c.t)S.log=S.log.filter(x=>x!==c)}LV.cur=null;LV.me=null;if(S){S.log=S.log.filter(x=>x.t);if(S.log.length>KEEP)S.log.splice(0,S.log.length-KEEP);if(!picking){save();draw()}}}
 const a0=f=>f.args||{};
-/* the story with the live voice: the next line is asked for while this one is still being heard, so there is no gap */
-function stCut(){if(!sto.on||!sto.play)return;sto.play=false;stClear();clearTimeout(LV.st);LV.mark=undefined;LV.fin=false;panel.classList.add('paused');chipsSto()}
-function liveScene(){if(!LV.ready){setMode('join');return}LV.skip=false;LV.fin=false;clearTimeout(LV.st);LV.mark=undefined;LV.rd=sto.i;liveSend((LV.pfx||'')+'READ: '+stLine(sto.l[sto.i]));LV.pfx=''}
-function liveRead(){if(LV.rd>=sto.l.length-1){LV.fin=true;return}LV.rd++;LV.mark=LV.rd;liveSend('READ: '+stLine(sto.l[LV.rd]))}
+/* the student spoke while the story was playing: it waits */
+function stCut(){if(!sto.on||!sto.play)return;sto.play=false;stClear();vStop();panel.classList.add('paused');chipsSto()}
 /* playing the voice */
-function livePlay(d){const s=atob(d),n=s.length>>1,f=new Float32Array(n);for(let i=0;i<n;i++){let v=s.charCodeAt(2*i)|(s.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;f[i]=v/32768}const b=LV.ctx.createBuffer(1,n,24000);b.copyToChannel(f,0);const x=LV.ctx.createBufferSource();x.buffer=b;x.connect(LV.gain);const now=LV.ctx.currentTime;if(LV.t<now+.02)LV.t=now+.08;if(LV.mark!==undefined&&sto.on&&sto.play){const i=LV.mark;LV.mark=undefined;clearTimeout(LV.st);LV.st=setTimeout(()=>{if(sto.on&&sto.play)stShow(i)},Math.max(0,(LV.t-now)*1000))}x.start(LV.t);LV.t+=b.duration;LV.q.push(x);x.onended=()=>{LV.q=LV.q.filter(y=>y!==x)};if(mode!=='speak'){LV.gain.gain.cancelScheduledValues(now);LV.gain.gain.value=1;LV.ratio=[];setMode('speak');if(av&&av.live)av.live(mouth)}}
-function liveFlush(){LV.q.forEach(x=>{x.onended=null;try{x.stop()}catch(e){}});LV.q=[];LV.t=0;if(av&&av.live)av.live(null)}
-const playing=()=>LV.q.length>0;
+function livePlay(d){const s=atob(d),n=s.length>>1,f=new Float32Array(n);for(let i=0;i<n;i++){let v=s.charCodeAt(2*i)|(s.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;f[i]=v/32768}const b=LV.ctx.createBuffer(1,n,24000);b.copyToChannel(f,0);const x=LV.ctx.createBufferSource();x.buffer=b;x.connect(LV.gain);const now=LV.ctx.currentTime;if(LV.t<now+.02)LV.t=now+.08;x.start(LV.t);LV.t+=b.duration;LV.q.push(x);x.onended=()=>{LV.q=LV.q.filter(y=>y!==x)};if(mode!=='speak'){LV.gain.gain.cancelScheduledValues(now);LV.gain.gain.value=1;LV.ratio=[];setMode('speak');if(av&&av.live)av.live(mouth)}}
+function liveFlush(){vStop();LV.q.forEach(x=>{x.onended=null;try{x.stop()}catch(e){}});LV.q=[];LV.t=0;if(av&&av.live)av.live(null)}
+const playing=()=>LV.q.length+VO.src.length>0;
 function outRms(){const a=new Float32Array(512);LV.an.getFloatTimeDomainData(a);let s=0,z=0;for(let i=0;i<512;i++){s+=a[i]*a[i];if(i&&(a[i]>0)!==(a[i-1]>0))z++}return [Math.sqrt(s/512),z/512]}
 const mouth=()=>{const [r,z]=outRms();return [Math.min(1,r*7),Math.min(1,z*5)]};
-function liveTick(){if(!LV.on)return;if(!playing()){if(sto.on&&sto.play){if(LV.fin){LV.fin=false;stEnd()}return}if(mode==='speak'){if(av&&av.live)av.live(null);setMode('listen')}if(LV.bye&&!LV.cur){LV.bye=false;endConv(tr('Call ended. Your lesson is saved.','சரி, அப்புறம் பார்க்கலாம். உங்க lesson save ஆயிடுச்சு.'));return}}
+function liveTick(){if(!LV.on)return;if(!playing()){if(sto.on&&sto.play)return;if(mode==='speak'){if(av&&av.live)av.live(null);setMode('listen')}if(LV.bye&&!LV.cur){LV.bye=false;endConv(tr('Call ended. Your lesson is saved.','சரி, அப்புறம் பார்க்கலாம். உங்க lesson save ஆயிடுச்சு.'));return}}
   if(LV.ready&&!playing()&&Date.now()-LV.idle>360000)endConv(tr('I closed the mic because it was quiet for a while. Tap Talk to go on.','ரொம்ப நேரம் அமைதியா இருந்ததால mic-ஐ மூடிட்டேன். தொடர Talk தொடுங்க.'))}
 /* every 40 ms of microphone sound */
 function liveFrame(d,rms,voice){meter(rms);if(!LV.ready||LV.mute)return;const now=Date.now();let send=true;
   if(playing()){const [o]=outRms();LV.play=Math.max(o,LV.play*.8);if(LV.play>.01&&!(LV.open>now)){LV.ratio.push(rms/LV.play);if(LV.ratio.length>90)LV.ratio.shift()}const r=[...LV.ratio].sort((a,b)=>a-b),echo=r.length>8?r[Math.floor(r.length*.6)]*LV.play:LV.play*.25;
     /* louder than what the speaker leaks into the mic, and a human voice: the student is talking */
     LV.run=voice&&rms>Math.max(.012,Ear.floor*3.5,echo*2.4)?LV.run+1:Math.max(0,LV.run-.5);if(LV.run>=2.5){if(!(LV.open>now)){LV.pre.forEach(liveAudio);LV.gain.gain.setTargetAtTime(.15,LV.ctx.currentTime,.03);clearTimeout(LV.bk);LV.bk=setTimeout(()=>{if(playing())LV.gain.gain.setTargetAtTime(1,LV.ctx.currentTime,.1)},1500)}LV.open=now+900}
-    if(LV.run>=9){stCut();liveFlush();LV.skip=true;setMode('listen')}send=LV.open>now}else LV.run=0;
+    if(LV.run>=9){stCut();liveFlush();LV.skip=!!LV.turn;setMode('listen')}send=LV.open>now}else LV.run=0;
   if(voice)LV.idle=now;if(send)liveAudio(d);else liveAudio(ZERO);LV.pre.push(d);if(LV.pre.length>8)LV.pre.shift()}
 const ZERO=new Int16Array(640);
 const liveAudio=d=>{const w=LV.ws;if(w&&w.readyState===1&&w.bufferedAmount<200000)w.send(JSON.stringify({realtimeInput:{audio:{mimeType:'audio/pcm;rate=16000',data:b64(new Uint8Array(d.buffer,d.byteOffset,d.byteLength))}}}))};
