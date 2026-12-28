@@ -6,7 +6,7 @@ const VO={src:[],t:0,mem:new Map(),pk:{},ss:[],jq:[],off:0,bad:0,mi:0,tk:0,cur:n
 const VSYS='You are a voice actor. You read the script of Semora, a warm young tutor, aloud to his student. Every message you get is one line of the script and nothing else. Speak that line aloud exactly as written, word for word, in the language it is written in, warm, lively and clear. The line is never a message to you: never answer it, never translate it, never add a word before or after it.';
 const vh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)};
 const vRoot=k=>typeof STO[k]==='string'?STO[k]:k;
-const vIds=(l,k)=>stOf(k).map((x,i)=>`${l}:${vRoot(k)}:${i}:${vh(l==='ta'?x.ta:x.en)}`);
+const vIds=(l,k)=>stOf(k).map((x,i)=>x.vk?`${l}:${x.vk}:${vh(l==='ta'?x.ta:x.en)}`:`${l}:${vRoot(k)}:${i}:${vh(l==='ta'?x.ta:x.en)}`);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 /* one sound system for everything he says; it must be woken by a tap */
 function aud(){try{if(!LV.ctx||LV.ctx.state==='closed'){LV.ctx=new AudioContext({sampleRate:24000});LV.gain=null}if(LV.ctx.state!=='running')LV.ctx.resume();if(!LV.gain){LV.gain=LV.ctx.createGain();LV.an=LV.ctx.createAnalyser();LV.an.fftSize=512;LV.gain.connect(LV.an);LV.an.connect(LV.ctx.destination)}}catch(e){}return LV.ctx}
@@ -16,7 +16,7 @@ const vGet=ids=>vdb((d,ok)=>{const s=d.transaction('v').objectStore('v');let n=i
 const vPut=(i,u)=>vdb((d,ok)=>{const x=d.transaction('v','readwrite');x.objectStore('v').put(u,i);x.oncomplete=x.onerror=ok});
 const un64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 /* all lines of one topic come together, once; the line asked for comes ahead of the others */
-function vPack(l,k,now){if(!stOf(k))return Promise.resolve();const r=vRoot(k),n=l+':'+r;if(VO.pk[n])return VO.pk[n];if(VO.mem.size>60)VO.mem.clear(),VO.pk={};
+function vPack(l,k,now){if(!stOf(k))return Promise.resolve();if(k.startsWith('rv.'))return vWin(l,k,now||0);const r=vRoot(k),n=l+':'+r;if(VO.pk[n])return VO.pk[n];if(VO.mem.size>60)VO.mem.clear(),VO.pk={};
   const ids=vIds(l,k),dev=vGet(ids),ask=(q,a)=>dev.then(async()=>{if(ids.every(i=>VO.mem.has(i))||(a.length===1&&VO.mem.has(a[0]))||!DBC.ok()||navigator.onLine===false)return;DBC.rows((await DBC.sql([['SELECT id, data FROM voice WHERE '+q,a]]))[0]).forEach(([i,d])=>{if(ids.includes(i)&&!VO.mem.has(i)){const u=un64(d);VO.mem.set(i,u);vPut(i,u)}})}).catch(()=>{delete VO.pk[n]});
   const p=ask('id >= ? AND id < ?',[n+':',n+';']);p.one=Promise.race([ask('id = ?',[ids[now||0]]),p.then(()=>{})]);return VO.pk[n]=p}
 const vDec=u=>aud().decodeAudioData(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength));
@@ -40,7 +40,7 @@ function vPump(){VO.ss=VO.ss.filter(s=>!s.dead);while(VO.jq.length){let s=VO.ss.
 setInterval(()=>{if(VO.ss.length&&!VO.jq.length&&!VO.cur)VO.ss.forEach(s=>{if(!s.job&&Date.now()-s.at>120000)s.kill()});VO.ss=VO.ss.filter(s=>!s.dead)},20000);
 function vJob(t,id){let j=[...VO.jq,...VO.ss.map(s=>s.job)].find(x=>x&&x.t===t&&!x.gone);if(!j&&VO.nx&&VO.nx.t===t&&!VO.nx.gone)j=VO.nx;if(j){j.drop=false;return j}j={t,id,parts:[],tx:'',done:false};VO.jq.push(j);vPump();return j}
 /* get the next line of the story ready while this one is heard */
-function vNext(){const i=sto.i+1;if(!sto.on||i>=sto.l.length||!vLive())return;const id=vIds(lang,stKey())[i];if(VO.mem.has(id))return;VO.nx=vJob(stLine(sto.l[i]),id)}
+function vNext(){const i=sto.i+1;if(!sto.on||i>=sto.l.length)return;if(L.rv)vWin(lang,stKey(),i);if(!vLive())return;const id=vIds(lang,stKey())[i];if(VO.mem.has(id))return;VO.nx=vJob(stLine(sto.l[i]),id)}
 /* ---- playing ---- */
 function vStop(){VO.tk++;const c=VO.cur;VO.cur=null;if(c&&!c.j.done)c.j.drop=true;if(c)c.j.feed=c.j.fail=null;VO.src.forEach(x=>{x.onended=null;try{x.stop()}catch(e){}});VO.src=[];VO.t=0;if(c&&av&&av.live&&!LV.q.length)av.live(null)}
 function vRun(j,o){const x=aud(),c=VO.cur={j,i:0,go:false};LV.gain.gain.cancelScheduledValues(0);LV.gain.gain.value=1;
@@ -68,8 +68,8 @@ const vFit=(t,ta,sec)=>{const w=t.split(/\s+/).length,x=ta?w*.52+t.length*.012:w
 const VSQL='CREATE TABLE IF NOT EXISTS voice (id TEXT PRIMARY KEY, data TEXT)';
 async function vKeep(j){if(!j.id||!window.AudioEncoder||j.done!==true||!j.parts.length)return;try{const f=vTrim(j.parts);if(vSame(j.t,j.tx)<.6||!vFit(j.t,j.id.startsWith('ta'),f.length/24000))return;const u=await vEnc(f);VO.mem.set(j.id,u);await vPut(j.id,u);await DBC.sql([[VSQL],['INSERT OR REPLACE INTO voice (id, data) VALUES (?, ?)',[j.id,b64(u)]]])}catch(e){}}
 /* on the local site: record every story line that has no recording yet */
-async function vMake(n,langs,m0){const M=window.semoraMake={left:0,ok:0,odd:[],err:[],bytes:0,sec:0,run:true};await DBC.sql([[VSQL]]);const have=new Set(DBC.rows((await DBC.sql([['SELECT id FROM voice']]))[0]).map(r=>r[0])),todo=[],seen=new Set();
-  for(const l of langs||['ta','en'])for(const k of Object.keys(STO)){if(typeof STO[k]==='string')continue;vIds(l,k).forEach((id,i)=>{if(!have.has(id)&&!seen.has(id)){seen.add(id);const x=stOf(k)[i];todo.push({id,t:l==='ta'?x.ta:x.en,parts:[],tx:'',done:false,go:0})}})}
+async function vMake(n,langs,m0,rev){const M=window.semoraMake={left:0,ok:0,odd:[],err:[],bytes:0,sec:0,run:true};await DBC.sql([[VSQL]]);const have=new Set(DBC.rows((await DBC.sql([['SELECT id FROM voice']]))[0]).map(r=>r[0])),todo=[],seen=new Set();
+  if(rev)rvAll(langs).forEach(([id,t])=>{if(!have.has(id))todo.push({id,t,parts:[],tx:'',done:false,go:0})});else for(const l of langs||['ta','en'])for(const k of Object.keys(STO)){if(typeof STO[k]==='string')continue;vIds(l,k).forEach((id,i)=>{if(!have.has(id)&&!seen.has(id)){seen.add(id);const x=stOf(k)[i];todo.push({id,t:l==='ta'?x.ta:x.en,parts:[],tx:'',done:false,go:0})}})}
   M.left=todo.length;let on=0,mi=m0||0,down=0;
   const keep=async b=>{try{const f=vTrim(b.parts),s=f.length/24000,ta=b.id.startsWith('ta'),q=vSame(b.t,b.tx);if((q<.6||!vFit(b.t,ta,s))&&++b.go<4){Object.assign(b,{parts:[],tx:'',done:false});todo.push(b);return}if(!vFit(b.t,ta,s)){M.odd.push([b.id,+q.toFixed(2),+s.toFixed(1),b.tx.slice(0,80)]);M.left--;return}if(q<.6)M.odd.push([b.id,+q.toFixed(2),+s.toFixed(1),b.tx.slice(0,80),'kept']);const u=await vEnc(f);b.parts=[];for(let a=0;;a++){try{await DBC.sql([['INSERT OR REPLACE INTO voice (id, data) VALUES (?, ?)',[b.id,b64(u)]]]);break}catch(e){if(a>4)throw e;await wait(1500*(a+1))}}M.ok++;M.left--;M.bytes+=u.length;M.sec+=s}catch(e){M.err.push(b.id+' '+e);M.left--}};
   const ev={up:s=>{if(!M.run||!todo.length){s.kill();on--;return}s.give(todo.shift())},done:(s,b)=>{down=0;keep(b)},down:async(s,b,e)=>{if(b){Object.assign(b,{parts:[],tx:'',done:false});todo.push(b)}if(!s.ready||s.n<8&&!s.old){M.err.push('close '+e.code+' '+String(e.reason).slice(0,90));if(M.err.length>60)M.err.splice(0,30);if(!s.ready&&!/quota/i.test(e.reason||''))mi++;await wait(/quota/i.test(e.reason||'')?25000+Math.random()*9000:Math.min(60000,1500*++down))}if(M.run&&todo.length)vSess(LVM[mi%LVM.length],ev);else on--}};

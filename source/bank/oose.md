@@ -164,7 +164,7 @@ rankdir=LR; node[shape=tab,fillcolor="#e8f4fd"]; u[label="UI"];d[label="Domain\n
 
 **2. Component diagram:**
 
-- A **component** is a replaceable, modular part with **provided interfaces** (lollipop ○—) and **required interfaces** (socket —( ).
+- A **component** is a replaceable, modular part with **provided interfaces** (lollipop ○-) and **required interfaces** (socket -( ).
 - Shows how components are wired.
 
 ```dot

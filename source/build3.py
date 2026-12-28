@@ -29,6 +29,8 @@ SUBJ = [
  dict(sid='nplab', abbr='NP Lab', name='Network Protocols Lab', code='45125C82', cat='CC-C', ltpc='0 0 4 2', kind='lab',
       outcomes=['Develop programs using UDP and TCP.', 'Simulate the sliding window protocol.', 'Implement routing protocols.', 'Implement network management protocols.', 'Use network simulator packages.'], books=[]),
 ]
+from official2 import OFFICIAL2, SUBJ2
+OFFICIAL.update(OFFICIAL2); SUBJ += SUBJ2
 PREF = {'c1': 'cat-i', 'c2': 'cat-ii', 'a1': 'a-i', 'a2': 'a-ii', 'a3': 'a-iii', 'e': 'ese'}
 PLAB = {'cat-i': 'CAT-I', 'cat-ii': 'CAT-II', 'a-i': 'Asg I', 'a-ii': 'Asg II', 'a-iii': 'Asg III', 'ese': 'Jan 2026 exam'}
 
@@ -68,7 +70,7 @@ for s in SUBJ:
                 links.append(dict(lab=lab, pid=pid, id=qslug(lab), t=f"{PLAB[PREF[k]]} {lab.replace('A-I ','').replace('A-II ','').replace('A-III ','').replace('A1 ','').replace('A2 ','').replace('A3 ','')}"))
             import abbr
             topics.append(dict(name=name.strip(), html=abbr.expand(s['sid'], re.sub(r'<p><strong>Exam tip',"<p class='tip'><strong>Exam tip",md2html(body.strip()))), links=links))
-        units.append(dict(title=title.strip().title().replace('Iot', 'IoT').replace('Ilp', 'ILP').replace('Pert', 'PERT').replace('Cpm', 'CPM').replace('Qos', 'QoS').replace('Tcp', 'TCP').replace('Atm', 'ATM').replace('M2M To', 'M2M to').replace('And', 'and').replace('Of', 'of').replace('By', 'by').replace('In ', 'in ').replace('With', 'with').replace('For', 'for').replace('I/O', 'I/O').replace('Uml', 'UML'), topics=topics))
+        units.append(dict(title=title.strip().title().replace('Iot', 'IoT').replace('Ilp', 'ILP').replace('Pert', 'PERT').replace('Cpm', 'CPM').replace('Qos', 'QoS').replace('Tcp', 'TCP').replace('Atm', 'ATM').replace('M2M To', 'M2M to').replace('And', 'and').replace('Of', 'of').replace('By', 'by').replace('In ', 'in ').replace('With', 'with').replace('For', 'for').replace('I/O', 'I/O').replace('Uml', 'UML').replace('Nosql', 'NoSQL').replace('Mapreduce', 'MapReduce'), topics=topics))
     s['units'] = units
     s['papers'] = [dict(pid=pid, label=papers[pid]['label'], pdf=papers[pid]['pdf'], qs=papers[pid]['qs']) for pid in papers if pid.startswith(s['sid'] + '-')]
 print('missing refs:', missing)
@@ -78,10 +80,12 @@ def unit_label(s, ui):
     return f"Unit {ui+1}: " if s['kind'] == 'theory' else ''
 
 def syl_html(s, for_pdf=False):
+    # experiments carry their own numbers
+    TL, TS = ('ul', ' style="list-style:none;padding-left:0"') if s['kind'] == 'lab' else ('ol', '')
     O = OFFICIAL[s['sid']]
     e = H.escape
     o = [f"<h2>{e(s['name'])} ({s['code']}) - Syllabus</h2>",
-         f"<div class='paper'>Category {s['cat']} · L T P C: {s['ltpc']} · {'Laboratory course' if s['kind']=='lab' else 'Theory course'} · Semester I, 2026–27 · Prerequisite: {e(O['prereq'])}</div>"]
+         f"<div class='paper'>Category {s['cat']} · L T P C: {s['ltpc']} · {'Laboratory course' if s['kind']=='lab' else 'Practice course' if s['ltpc'].startswith('0') else 'Theory course'} · {'After Semester I' if s.get('nx') else 'Semester I, 2026–27'} · Prerequisite: {e(O['prereq'])}</div>"]
     info = [f"<h4>Preamble</h4><p>{e(O['preamble'])}</p>",
             '<h4>Course objectives</h4><ol>' + ''.join(f'<li>{e(x)}</li>' for x in O['objectives']) + '</ol>',
             "<h4>Course outcomes</h4><p class='small'>On successful completion of the course, students will be able to:</p>"
@@ -101,15 +105,15 @@ def syl_html(s, for_pdf=False):
         if s['kind'] == 'theory' and ui < len(O['units']):
             o.append("<p class='syl'>" + e(O['units'][ui][1]) + '</p>')
         if for_pdf:
-            o.append('<ol class="tlist">' + ''.join(f"<li>{e(t['name'])}</li>" for t in u['topics']) + '</ol>')
+            o.append(f'<{TL} class="tlist"{TS}>' + ''.join(f"<li>{e(t['name'])}</li>" for t in u['topics']) + f'</{TL}>')
         else:
-            o.append('<p class="small tl-h">Topics in the notes:</p><ol class="tlist">' + ''.join(
-                f"<li><a href='#{s['sid']}-notes' data-go='n-{ui}-{ti}'>{e(t['name'])}</a></li>" for ti, t in enumerate(u['topics'])) + '</ol>')
+            o.append('<p class="small tl-h">Topics in the notes:</p>' + f'<{TL} class="tlist"{TS}>' + ''.join(
+                f"<li><a href='#{s['sid']}-notes' data-go='n-{ui}-{ti}'>{e(t['name'])}</a></li>" for ti, t in enumerate(u['topics'])) + f'</{TL}>')
     if O['text'] or O['refs']:
         o.append('<h3 class="unit">Books</h3>')
         if O['text']: o.append('<h4>Text books</h4><ol>' + ''.join(f'<li>{e(b)}</li>' for b in O['text']) + '</ol>')
         if O['refs']: o.append('<h4>Reference books</h4><ol>' + ''.join(f'<li>{e(b)}</li>' for b in O['refs']) + '</ol>')
-    o.append("<h4>Course designers</h4><table class='syltab'><thead><tr><th>#</th><th>Name</th><th>Designation &amp; department</th><th>College</th></tr></thead><tbody>" +
+    if O['designers']: o.append("<h4>Course designers</h4><table class='syltab'><thead><tr><th>#</th><th>Name</th><th>Designation &amp; department</th><th>College</th></tr></thead><tbody>" +
              ''.join(f'<tr><td>{i+1}</td><td>{e(n)}</td><td>{e(d)}</td><td>{c}</td></tr>' for i, (n, d, c) in enumerate(O['designers'])) + '</tbody></table>')
     return '\n'.join(o)
 
@@ -156,6 +160,7 @@ for s in SUBJ:
 # combined PDF
 order = []
 for s in SUBJ:
+    if s.get('nx'): continue
     order.append(f"{W}/site/pdf/{s['sylpdf']}"); order.append(f"{W}/site/pdf/{s['notespdf']}")
     order += [f"{W}/site/pdf/{p['pdf']}" for p in s['papers']]
 subprocess.run(['pdfunite'] + order + [f'{W}/site/pdf/All_Papers.pdf'], check=True)
@@ -164,7 +169,9 @@ for s in SUBJ:
     n = f"{W}/site/pdf/{s['notespdf']}"
     subprocess.run(['pdfunite', f"{W}/site/pdf/{s['sylpdf']}", n, n + '.tmp'], check=True); os.replace(n + '.tmp', n)
 
-data = dict(sems=[dict(id='s1', name='Semester I (2026–27)', subjects=[{k: s[k] for k in ('sid', 'abbr', 'name', 'code', 'kind', 'sylpdf', 'notespdf', 'papers')} | dict(units=[dict(title=u['title'], n=len(u['topics']), names=[t['name'] for t in u['topics']], links=[[[l['pid'], l['lab']] for l in t['links']] for t in u['topics']]) for u in s['units']]) for s in SUBJ])],
+def pack(s):
+    return {k: s[k] for k in ('sid', 'abbr', 'name', 'code', 'kind', 'sylpdf', 'notespdf', 'papers')} | (dict(nx=1) if s.get('nx') else {}) | dict(units=[dict(title=u['title'], n=len(u['topics']), names=[t['name'] for t in u['topics']], links=[[[l['pid'], l['lab']] for l in t['links']] for t in u['topics']]) for u in s['units']])
+data = dict(sems=[dict(id='s1', name='Semester I (2026–27)', subjects=[pack(s) for s in SUBJ if not s.get('nx')]), dict(id='s2', name='Later semesters', subjects=[pack(s) for s in SUBJ if s.get('nx')])],
             syl={s['sid']: s['syl'] for s in SUBJ}, notes={s['sid']: s['notes'] for s in SUBJ}, papers={pid: p['html'] for pid, p in papers.items()})
 json.dump(data, open(W + '/data3.json', 'w'))
 print('ok', os.path.getsize(W + '/data3.json'))

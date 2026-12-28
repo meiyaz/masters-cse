@@ -5,10 +5,11 @@ D = json.load(open(W + '/data3.json'))
 css = open(W + '/site_style.css').read()
 css = re.sub(r'@page[^}]*}', '', css)
 css = re.sub(r'@media print[^}]*}\s*}', '', css)
-blob = json.dumps(D).replace('<', '\\u003c')
+js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/').replace('<!--', '<\\u0021--')
+blob = js(D)
 import sys; sys.path.insert(0, W)
 from r2025_parse import parse
-r25blob = json.dumps(parse(W + '/r2025_courses.txt')).replace('<', '\\u003c')
+r25blob = js(parse(W + '/r2025_courses.txt'))
 
 page = '''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -161,7 +162,10 @@ h3.sub{margin:8px 0 8px;font-size:18px}.key{color:var(--mut);margin-top:14px}a.c
 const D=JSON.parse(document.getElementById('data').textContent);const R25=JSON.parse(document.getElementById('r25').textContent);const RC=Object.fromEntries(R25.map(c=>[c.code,c]));
 const $=id=>document.getElementById(id);
 const nav=$('nav'),view=$('view'),dl=$('dl'),pgp=$('pgp'),msg=$('msg'),bar=$('bar'),crumb=$('crumb'),side=$('side'),menu=$('menu');
-const SEM=D.sems[0];
+/* Semester I, and the subjects that come after it. All parts of the site see them as one list. */
+const NOW=D.sems[0],NXT=D.sems[1]||{name:'Later semesters',subjects:[]};
+const SEM={id:NOW.id,name:NOW.name,subjects:[...NOW.subjects,...NXT.subjects]};
+const semOf=s=>s.nx?NXT.name:NOW.name;
 
 /* ---------- progress store: local cache + Turso cloud sync ---------- */
 const CK='mecse.state.v2';
@@ -174,7 +178,7 @@ ST.uts=ST.uts||{};ST.act=ST.act||{};if(!ST.v3){const n=Date.now();for(const k of
 const DEV=(()=>{try{let d=localStorage.getItem('mecse.dev');if(!d){d='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);localStorage.setItem('mecse.dev',d)}return d}catch(e){return 'dx'}})();
 const dayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const store={get(k){const e=ST.t[k];return !!(e&&e.v)},set(k,v){const now=Date.now();ST.t[k]={v:v?1:0,ts:now};if(v){const a=ST.act[dayKey()]||{n:0};a.n++;a.ts=now;ST.act[dayKey()]=a}saveLocal();cloud.push()}};
-const LOCAL_KEYS=new Set(['open','mode','tvoice']);
+const LOCAL_KEYS=new Set(['open','mode','tvoice','more']);
 const LS={get(k,d){return k in ST.ui?ST.ui[k]:d},set(k,v){ST.ui[k]=v;if(!LOCAL_KEYS.has(k))ST.uts[k]=Date.now();saveLocal();if(!LOCAL_KEYS.has(k))cloud.push(true)}};
 const TK='mecse.turso',TURL='https://masters-meiyaz.aws-ap-south-1.turso.io',ROW='me';
 const TDEF='eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTc0NDUwMTYsImlkIjoiMDFhMjdmYjUtZjAwMS03Y2E5LTg0MGQtMDNjYjIyOTVmN2NkIiwia2lkIjoiUm1CTl9Hb2JFbDNuWlRRWUp5MUdOVGp5U0Z2R28xU21zN1ZQN0lyU1ZkYyIsInJpZCI6ImFiOWI4MTJkLTFhYjMtNDQ5MS1hYjljLWU2M2Y1MDY1NTAwMiJ9.CNEuK8sqvh3xSaRR9DnzN4vfVutY2z4ZUsjL03uUJHOt8WAFfzypfwU1KA7An6YXnsJSjmXauL4hYFdP3eBdAQ'; // built-in database token (public site: anyone can read it)
@@ -261,30 +265,35 @@ const wpapers=s=>s.papers.filter(p=>!p.pid.endsWith('-ese'));
 const done=it=>it.ks.some(k=>store.get(k));
 const bpct=items=>{const n=items.length,d=items.filter(done).length;return [d,n,n?Math.round(100*d/n):0]};
 const pctAny=ks=>ks&&ks.items?bpct(ks.items):pct(ks);
+/* the group to study now: Semester I, or the later subjects once the profile says Semester II or more */
+const mainNx=()=>semInfo().n>1;const curS=()=>SEM.subjects.filter(s=>!!s.nx===mainNx());const restS=()=>SEM.subjects.filter(s=>!!s.nx!==mainNx());
+const restName=()=>mainNx()?'Semester I':NXT.name;
+/* a subject without question papers has nothing for Write work yet */
+const hasQ=s=>s.papers.length>0||BK(s).length>0;const inMode=s=>MODE==='prep'||s.kind==='lab'||hasQ(s);
 const seq=s=>{if(s.kind==='lab')return MODE==='prep'?[[s.sid+'-syllabus','Syllabus'],[s.sid+'-notes','Lab manual']]:[[s.sid+'-notes','Record']];
- if(MODE==='prep'){const e=ese(s);return [[s.sid+'-syllabus','Syllabus'],...s.units.map((u,i)=>[s.sid+'-u'+(i+1),'Unit '+(i+1)+': '+u.title.replace(/&/g,'&amp;')]),...(e?[[e.pid,'Jan 2026 exam paper']]:[]),[s.sid+'-checklist','Checklist']]}
+ if(MODE==='prep'||!hasQ(s)){const e=ese(s);return [[s.sid+'-syllabus','Syllabus'],...s.units.map((u,i)=>[s.sid+'-u'+(i+1),'Unit '+(i+1)+': '+u.title.replace(/&/g,'&amp;')]),...(e?[[e.pid,'Jan 2026 exam paper']]:[]),[s.sid+'-checklist','Checklist']]}
  return [...wpapers(s).map(p=>[p.pid,p.label]),[s.sid+'-checklist','Checklist']]};
-const subjProg=s=>{if(s.kind==='lab')return pct(tkeys(s));if(MODE==='prep'){const it=BK(s),tk=tkeys(s);const d=it.filter(done).length+tk.filter(k=>store.get(k)).length,n=it.length+tk.length;return [d,n,n?Math.round(100*d/n):0]}return pct(wpapers(s).flatMap(pkeys))};
+const subjProg=s=>{if(s.kind==='lab')return pct(tkeys(s));if(MODE==='prep'||!hasQ(s)){const it=BK(s),tk=tkeys(s);const d=it.filter(done).length+tk.filter(k=>store.get(k)).length,n=it.length+tk.length;return [d,n,n?Math.round(100*d/n):0]}return pct(wpapers(s).flatMap(pkeys))};
 const utk=(s,ui)=>s.units[ui].names.map((_,ti)=>`t:${s.sid}:${ui}:${ti}`);const upct=(s,ui)=>{const it=BK(s).filter(x=>x.u===ui),tk=utk(s,ui);const d=it.filter(done).length+tk.filter(k=>store.get(k)).length,n=it.length+tk.length;return [d,n,n?Math.round(100*d/n):0]};
 const pcOf=(s,k)=>{const p=s.papers.find(x=>x.pid===k);const m=k.match(/-u(\\d)$/);if(m){const a=upct(s,+m[1]-1);return a[2]}if(k.endsWith('-notes'))return pct(tkeys(s))[2];if(p)return pct(pkeys(p))[2];return null};
-const SC={cnm:'#3b82f6',dsa:'#8b5cf6',iot:'#06b6d4',pca:'#ec4899',oose:'#f97316',or:'#10b981',adslab:'#a855f7',nplab:'#0ea5e9'};const scs=s=>`--sc:${SC[s.sid]||'#818cf8'}`;
-let FLOW=SEM.subjects.flatMap(s=>seq(s).map(([h,l])=>({h,l,s})));
+const SC={cnm:'#3b82f6',dsa:'#8b5cf6',iot:'#06b6d4',pca:'#ec4899',oose:'#f97316',or:'#10b981',adslab:'#a855f7',nplab:'#0ea5e9',dbt:'#0891b2',aos:'#7c3aed',cot:'#db2777',wpd:'#ea580c',mbd:'#059669',rmi:'#2563eb',aoslab:'#9333ea',wplab:'#0284c7',erw:'#b45309',pdl:'#be185d',rps:'#4d7c0f'};const scs=s=>`--sc:${SC[s.sid]||'#818cf8'}`;
 const ownerOf=h=>SEM.subjects.find(s=>h.startsWith(s.sid+'-'));
-const mkFlow=()=>SEM.subjects.flatMap(s=>seq(s).map(([h,l])=>({h,l,s})));
+const mkFlow=()=>[...curS(),...restS()].flatMap(s=>seq(s).map(([h,l])=>({h,l,s})));let FLOW=mkFlow();
 function setMode(m){if(m===MODE)return;MODE=m;LS.set('mode',m);FLOW=mkFlow();const s=ownerOf(cur);if(s&&!seq(s).some(([h])=>h===cur)){location.hash=seq(s)[0][0];return}route(true)}
 function modeSw(){return `<div class="modesw" role="radiogroup" aria-label="Study mode">${[['prep','Exam prep'],['write','Write work']].map(([k,l])=>`<button type="button" role="radio" data-mode="${k}" aria-checked="${MODE===k}">${l}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)setMode(b.dataset.mode)});
 function drawNav(){$('modesw').innerHTML=modeSw();
   const h=cur;const own=ownerOf(h);if(own&&!openG.has(own.sid))openG=new Set([own.sid]);if(openG.size>1)openG=new Set([...openG].slice(-1));
-  const [,,tp]=pct([...SEM.subjects.flatMap(tkeys),...SEM.subjects.flatMap(qkeys)]);
-  const pf=LS.get('profile',{})||{};const si=semInfo();$('semtag').innerHTML=`${semName(si.n)}${si.auto?' · auto':''} <a href="#profile">change</a>`;$('me').innerHTML=`<a href="#profile" class="me" ${['profile','dates','circulars'].includes(h)?'aria-current="page"':''}><span class="av">${esc(((pf.name||'Me').trim()[0]||'M').toUpperCase())}</span><span>${esc(pf.name||'Set up your profile')}<small>${esc(pf.reg?'Reg. '+pf.reg:'Profile & settings')}</small></span>${soonEvents().length?`<span class="bdg" title="Dates coming up">${soonEvents().length}</span>`:''}</a>`;const ne=(LS.get('electives',[])||[]).length;$('prog').innerHTML=`<a href="#programme" ${h==='programme'?'aria-current="page"':''}>Curriculum</a><a href="#electives" ${h==='electives'?'aria-current="page"':''}>Electives${ne?' · '+ne:''}</a>`;let o='';
-  for(const s of SEM.subjects){const isOpen=openG.has(s.sid);const [,,sp]=subjProg(s);
-    o+=`<li class="grp${isOpen?' open':''}" style="${scs(s)}"><div class="gh"><a href="#${seq(s)[0][0]}" role="button" aria-expanded="${isOpen}" ${own===s?'data-own="1"':''}><span>${s.abbr}<small>${s.name}</small></span><span class="pc">${sp}%</span></a><button data-tg="${s.sid}" aria-expanded="${isOpen}" aria-label="Show ${s.abbr} sections">›</button></div>`;
-    o+='<ul class="nav lv2">'+seq(s).map(([k,l])=>{const pc=pcOf(s,k);return `<li><a href="#${k}" ${k===h?'aria-current="page"':''}>${l}${pc!==null?` <span class="pc">${pc}%</span>`:''}</a></li>`}).join('')+'</ul></li>'}
+    const pf=LS.get('profile',{})||{};const si=semInfo();$('semtag').innerHTML=`${semName(si.n)}${si.auto?' · auto':''} <a href="#profile">change</a>`;$('me').innerHTML=`<a href="#profile" class="me" ${['profile','dates','circulars'].includes(h)?'aria-current="page"':''}><span class="av">${esc(((pf.name||'Me').trim()[0]||'M').toUpperCase())}</span><span>${esc(pf.name||'Set up your profile')}<small>${esc(pf.reg?'Reg. '+pf.reg:'Profile & settings')}</small></span>${soonEvents().length?`<span class="bdg" title="Dates coming up">${soonEvents().length}</span>`:''}</a>`;const ne=(LS.get('electives',[])||[]).length;$('prog').innerHTML=`<a href="#programme" ${h==='programme'?'aria-current="page"':''}>Curriculum</a><a href="#electives" ${h==='electives'?'aria-current="page"':''}>Electives${ne?' · '+ne:''}</a>`;let o='';
+  const grp=s=>{const isOpen=openG.has(s.sid);const [,,sp]=subjProg(s);
+    return `<li class="grp${isOpen?' open':''}" style="${scs(s)}"><div class="gh"><a href="#${seq(s)[0][0]}" role="button" aria-expanded="${isOpen}" ${own===s?'data-own="1"':''}><span>${s.abbr}<small>${s.name}</small></span><span class="pc">${sp}%</span></a><button data-tg="${s.sid}" aria-expanded="${isOpen}" aria-label="Show ${s.abbr} sections">›</button></div>`
+    +'<ul class="nav lv2">'+seq(s).map(([k,l])=>{const pc=pcOf(s,k);return `<li><a href="#${k}" ${k===h?'aria-current="page"':''}>${l}${pc!==null?` <span class="pc">${pc}%</span>`:''}</a></li>`}).join('')+'</ul></li>'};
+  const vis=s=>inMode(s)||s===own,A=curS().filter(vis),B=restS().filter(vis),mo=LS.get('more',false)||(own&&B.includes(own));
+  o+=A.map(grp).join('');if(B.length)o+=`<li class="mor${mo?' open':''}"><button type="button" data-more aria-expanded="${!!mo}"><span>${restName()}<small>${B.length} subject${B.length===1?'':'s'}</small></span><i>›</i></button></li>`+(mo?B.map(grp).join(''):'');
   const chosen=(LS.get('electives',[])||[]).filter(c=>RC[c]);if(chosen.length)o+=`<li class="sep">My electives</li>`+chosen.map(c=>`<li><a href="#c-${c}" ${h==='c-'+c?'aria-current="page"':''}><span>${RC[c].title}</span> <span class="pc">${pct(ukeys(RC[c]))[2]}%</span></a></li>`).join('');
   nav.innerHTML=o;LS.set('open',[...openG]);setTimeout(()=>{const a=nav.querySelector('[aria-current=page]');if(!a)return;const sc=$('sscroll');const r=a.getBoundingClientRect(),sr=sc.getBoundingClientRect();if(r.bottom>sr.bottom||r.top<sr.top)sc.scrollTop+=r.top-sr.top-sr.height/3},60);
 }
-nav.addEventListener('click',e=>{const ga=e.target.closest('.gh a');if(ga){e.preventDefault();ga.parentNode.querySelector('button[data-tg]').click();return}const t=e.target.closest('button[data-tg]');if(t){e.preventDefault();const id=t.dataset.tg;openG=openG.has(id)?new Set():new Set([id]);LS.set('open',[...openG]);nav.querySelectorAll('.grp').forEach(g=>{const b=g.querySelector('button[data-tg]');const on=b.dataset.tg===id&&openG.has(id);g.classList.toggle('open',on);b.setAttribute('aria-expanded',on);g.querySelector('.gh a').setAttribute('aria-expanded',on)});return}
+nav.addEventListener('click',e=>{const mb=e.target.closest('button[data-more]');if(mb){LS.set('more',mb.getAttribute('aria-expanded')!=='true');const y=$('sscroll').scrollTop;drawNav();$('sscroll').scrollTop=y;const n=nav.querySelector('button[data-more]');if(n)n.focus({preventScroll:true});return}const ga=e.target.closest('.gh a');if(ga){e.preventDefault();ga.parentNode.querySelector('button[data-tg]').click();return}const t=e.target.closest('button[data-tg]');if(t){e.preventDefault();const id=t.dataset.tg;openG=openG.has(id)?new Set():new Set([id]);LS.set('open',[...openG]);nav.querySelectorAll('.grp').forEach(g=>{const b=g.querySelector('button[data-tg]');const on=b.dataset.tg===id&&openG.has(id);g.classList.toggle('open',on);b.setAttribute('aria-expanded',on);g.querySelector('.gh a').setAttribute('aria-expanded',on)});return}
   const al=e.target.closest('button[data-all]');if(al){openG=al.dataset.all==='1'?new Set(SEM.subjects.map(s=>s.sid)):new Set();LS.set('open',[...openG]);drawNav()}});
 function prevNext(){const i=FLOW.findIndex(f=>f.h===cur);if(i<0)return '';const p=FLOW[i-1],n=FLOW[i+1];
   return `<nav class="pn" aria-label="Previous and next">${p?`<a href="#${p.h}"><small>← Previous</small>${p.s.abbr} · ${p.l}</a>`:'<span></span>'}${n?`<a class="nx" href="#${n.h}"><small>Next →</small>${n.s.abbr} · ${n.l}</a>`:''}</nav>`}
@@ -296,11 +305,11 @@ function subjCard(s){const t=tkeys(s),q=qkeys(s),[,,pp]=pct([...t,...q]),[td,tn]
     return `<div class="sc" style="${scs(s)}"><div class="sct"><a href="#${seq(s)[0][0]}"><b>${s.abbr}</b><small>${s.name}</small></a><span class="scp">${pp}%</span></div>
     <div class="track"><i style="width:${pp}%"></i></div>
     <div class="scs"><span>${s.kind==='lab'?'Experiments':'Topics'} <b>${td}/${tn}</b></span>${qn?`<span>Questions <b>${qd}/${qn}</b></span>`:''}</div>
-    <div class="scl">${seq(s).slice(0,6).map(([k,l])=>`<a href="#${k}">${l.replace(/^(Unit [0-9]).*/,'$1')}</a>`).join('')}</div></div>`}
+    <div class="scl">${seq(s).slice(0,6).map(([k,l])=>`<a href="#${k}">${l.replace(/^(Unit [0-9]).*/,'$1').replace(/^Assignment /,'Asg ')}</a>`).join('')}</div></div>`}
 function home(){setPg(null);
   crumb.textContent=SEM.name+' › Overview';setDl('pdf/All_Papers.pdf','ME_CSE_Sem1_All.pdf','Download everything (PDF)');
-  const allT=SEM.subjects.flatMap(tkeys),allQ=SEM.subjects.flatMap(qkeys);const [d,n,p]=pct([...allT,...allQ]);
-  const th=SEM.subjects.filter(s=>s.kind==='theory'),labs=SEM.subjects.filter(s=>s.kind==='lab');
+  const allT=curS().flatMap(tkeys),allQ=curS().flatMap(qkeys);const [d,n,p]=pct([...allT,...allQ]);
+  const th=curS().filter(s=>s.kind==='theory'),labs=curS().filter(s=>s.kind==='lab');
   const last=LS.get('last',null),lf=last&&FLOW.find(f=>f.h===last);let h=`<div class="hero"><div class="ring" style="--p:${p}" role="img" aria-label="${p}% done"><b>${p}%</b></div><div class="hx"><h2>${p===0?'Let’s start Semester I':p===100?'Semester I complete 🎉':'Semester I in progress'}</h2><p>${d} of ${n} checklist items ticked</p><div class="chips"><span>Topics ${pct(allT)[2]}%</span><span>Questions ${pct(allQ)[2]}%</span></div>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div></div>`;
   const sc=s=>{const t=tkeys(s),q=qkeys(s),[,,pp]=pct([...t,...q]),[td,tn]=pct(t),[qd,qn]=pct(q);
     return `<div class="sc" style="${scs(s)}"><div class="sct"><a href="#${seq(s)[0][0]}"><b>${s.abbr}</b><small>${s.name}</small></a><span class="scp">${pp}%</span></div>
@@ -310,25 +319,28 @@ function home(){setPg(null);
   h+=`<h3 class="sub">Subjects</h3><div class="sgrid">${th.map(sc).join('')}</div><h3 class="sub">Labs</h3><div class="sgrid">${labs.map(sc).join('')}</div>`;
   view.innerHTML=h;
 }
+/* tested programs of the lab manuals, ready to run */
+const PZ={aoslab:'AOS_Lab_Programs.zip',wplab:'WP_Lab_Programs.zip'};
 function syllabus(s){
-  crumb.textContent=`${SEM.name} › ${s.name} › Syllabus`;setDl(null);
+  crumb.textContent=`${semOf(s)} › ${s.name} › Syllabus`;setDl(null);
   view.innerHTML=`<article class="doc" style="${scs(s)}">${D.syl[s.sid]}</article>`+prevNext();setPg(null);
   addVerifiedRefs(s,false);wrapTables();
   const lab=s.kind==='lab',A=(f,l)=>`<a class="dlx" href="pdf/${f}" download="${f}" data-f="${f}">⬇ ${l}</a>`;
-  const box=document.createElement('div');box.className='dlbox';box.innerHTML='<b>Download (PDF)</b><div>'+A(s.sylpdf,'Syllabus only')+A(s.notespdf,lab?'Syllabus + lab manual':'Syllabus + full notes')+(lab?'':A(s.abbr+'_Question_Bank.pdf','Questions with answers'))+'</div>';
+  const box=document.createElement('div');box.className='dlbox';box.innerHTML='<b>Download (PDF)</b><div>'+A(s.sylpdf,'Syllabus only')+A(s.notespdf,lab?'Syllabus + lab manual':'Syllabus + full notes')+(PZ[s.sid]?A(PZ[s.sid],'All programs (ZIP)'):'')+(lab||!hasQ(s)?'':A(s.abbr+'_Question_Bank.pdf','Questions with answers'))+'</div>';
   view.querySelector('.doc h2').after(box);
   if(!lab)[...view.querySelectorAll('.doc h3.unit')].filter(h=>/^Unit [0-9]/.test(h.textContent.trim())).forEach((h,i)=>{const p=document.createElement('p');p.className='dlu';p.innerHTML=`<a class="dlx" href="#${s.sid}-u${i+1}">Open notes</a>`+A(s.abbr+'_Unit_'+(i+1)+'_Notes.pdf','Unit '+(i+1)+' notes');h.after(p)});
 }
 function notes(s){const lab=s.kind==='lab';
-  crumb.textContent=`${SEM.name} › ${s.name} › ${lab?'Lab manual':'Notes'}`;setDl('pdf/'+s.notespdf,s.notespdf,'Download '+s.abbr+(lab?' lab manual':' notes')+' (PDF)');
+  crumb.textContent=`${semOf(s)} › ${s.name} › ${lab?'Lab manual':'Notes'}`;setDl('pdf/'+s.notespdf,s.notespdf,'Download '+s.abbr+(lab?' manual':' notes')+' (PDF)');
   const toc=s.units.map((u,ui)=>`<li><a href="#${s.sid}-notes" data-go="n-${ui}-0">${lab?'':'Unit '+(ui+1)+': '}${esc(u.title)}</a> <small>${u.n} ${lab?'experiments':'topics'}</small></li>`).join('');
   view.innerHTML=`<article class="doc" style="${scs(s)}">${D.notes[s.sid]}</article>`+prevNext();setPg(tkeys(s),lab?'experiments':'topics');
   const doc=view.querySelector('.doc'),pp=doc.querySelector('.paper');if(pp&&!lab&&s.units.length>1){const n=document.createElement('nav');n.className='ntoc';n.innerHTML='<ol>'+toc+'</ol>';pp.after(n)}
+  if(PZ[s.sid]&&pp){const z=document.createElement('p');z.innerHTML=`<a class="dlx" href="pdf/${PZ[s.sid]}" download="${PZ[s.sid]}" data-f="${PZ[s.sid]}">⬇ All programs (ZIP)</a>`;pp.after(z)}
   addVerifiedRefs(s,true);view.querySelectorAll('input.tk').forEach(c=>{const k='t:'+c.dataset.k;c.dataset.k=k;c.checked=store.get(k);c.closest('.topic').classList.toggle('done',c.checked)});
   wrapTables();addVideos(view);
 }
-function checklist(s){if(MODE==='prep'&&s.kind==='theory')return prepList(s);setPg(null);
-  crumb.textContent=`${SEM.name} › ${s.name} › Checklist`;setDl(null);
+function checklist(s){if((MODE==='prep'||!hasQ(s))&&s.kind==='theory')return prepList(s);setPg(null);
+  crumb.textContent=`${semOf(s)} › ${s.name} › Checklist`;setDl(null);
   let h=`<article class="doc cl"><h2>${s.name} - checklist</h2>${meter(s.kind==='lab'?'Experiments done':'Topics revised',tkeys(s))}${s.papers.length?meter('Questions written',wpapers(s).flatMap(pkeys)):''}`;
   s.units.forEach((u,ui)=>{h+=`<h3>${s.kind==='lab'?'':'Unit '+(ui+1)+': '}${u.title}</h3>`+u.names.map((n,ti)=>`<label><input type="checkbox" data-k="t:${s.sid}:${ui}:${ti}">${n}</label>`).join('')});
   if(s.papers.length){h+='<h3>Papers - tick each question you have written or revised</h3>';
@@ -341,9 +353,9 @@ const PCACHE={};
 function qblock(pid,q){let doc=PCACHE[pid];if(!doc){doc=document.createElement('div');doc.innerHTML=D.papers[pid];PCACHE[pid]=doc}const h=[...doc.querySelectorAll('h3[data-q]')].find(x=>x.dataset.q===q);if(!h)return '';let o='',n=h.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)&&!n.classList.contains('part')&&!n.classList.contains('pb')){o+=n.outerHTML;n=n.nextElementSibling}return o}
 const mkT=x=>x.m?x.m+' marks':'';
 const qaRow=(it,open)=>{const other=it.x?[]:it.src.filter(x=>x.t!==it.t);return `<div class="qa${done(it)?' done':''}" data-ms="${it.x?it.m:it.ms.join(' ')}"><input type="checkbox" data-ks="${it.ks.join('|')}" ${done(it)?'checked':''} aria-label="Mark as learnt"><details ${open?'open':''}><summary><span class="qt">${esc(it.t)}</span><span class="qm">${it.x?`<i class="lk">${it.m} marks · extra practice</i>`:it.src.map(x=>`<i>${esc(x.l)}${x.m?` <b>${x.m}m</b>`:''}</i>`).join('')}</span></summary>${other.length?`<div class="oth"><b>Also asked as</b><ul>${other.map(x=>`<li>${esc(x.t)} <small>${esc(x.l)}${x.m?', '+x.m+' marks':''}</small></li>`).join('')}</ul></div>`:''}<div class="ans">${it.h||qblock(it.pid,it.q)}</div></details></div>`};
-function unitPage(s,ui,qv){const u=s.units[ui],items=BK(s).filter(x=>x.u===ui),base=s.sid+'-u'+(ui+1);
-  crumb.textContent=`${SEM.name} › ${s.name} › Unit ${ui+1}`;
-  const head=`<h2>Unit ${ui+1}: ${esc(u.title)}</h2><nav class="uv" aria-label="View"><a href="#${base}" ${qv?'':'aria-current="page"'}>Notes</a><a href="#${base}q" ${qv?'aria-current="page"':''}>Questions <small>${items.length}</small></a></nav>`;
+function unitPage(s,ui,qv){if(!hasQ(s))qv=false;const u=s.units[ui],items=BK(s).filter(x=>x.u===ui),base=s.sid+'-u'+(ui+1);
+  crumb.textContent=`${semOf(s)} › ${s.name} › Unit ${ui+1}`;
+  const head=`<h2>Unit ${ui+1}: ${esc(u.title)}</h2>${hasQ(s)?`<nav class="uv" aria-label="View"><a href="#${base}" ${qv?'':'aria-current="page"'}>Notes</a><a href="#${base}q" ${qv?'aria-current="page"':''}>Questions <small>${items.length}</small></a></nav>`:''}`;
   const asked=ti=>((u.links||[])[ti]||[]).length;
   if(!qv){const nf=s.abbr+'_Unit_'+(ui+1)+'_Notes.pdf';setDl('pdf/'+nf,nf,'Download Unit '+(ui+1)+' notes (PDF)');
     view.innerHTML=`<article class="doc w3 un" style="${scs(s)}">${D.notes[s.sid]}</article>`;addVerifiedRefs(s,true);
@@ -364,13 +376,13 @@ function unitPage(s,ui,qv){const u=s.units[ui],items=BK(s).filter(x=>x.u===ui),b
   view.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{const m=b.dataset.mf;view.querySelectorAll('[data-mf]').forEach(x=>x.setAttribute('aria-pressed',x===b));view.querySelectorAll('.mg').forEach(g=>{let k=0;g.querySelectorAll('.qa').forEach(q=>{const on=!m||q.dataset.ms.split(' ').includes(m);q.hidden=!on;k+=on});g.hidden=!!m&&!k})});
   $('selft').onchange=e=>{LS.set('selftest',e.target.checked);view.querySelectorAll('.mg .qa details').forEach(d=>d.open=!e.target.checked)};
 }
-function prepList(s){crumb.textContent=`${SEM.name} › ${s.name} › Checklist`;setDl('pdf/'+s.notespdf,s.notespdf,'Download '+s.abbr+' syllabus + notes (PDF)');const all=BK(s);setPg({items:all},'questions');
-  let h=`<article class="doc cl"><h2>${s.name} - checklist</h2>${meter('Topics revised',tkeys(s))}<div class="meter">Questions learnt: ${bpct(all)[0]}/${all.length} (${bpct(all)[2]}%)<div class="track"><i style="width:${bpct(all)[2]}%"></i></div></div>`;
-  h+='<div class="tbl"><table class="prept"><thead><tr><th>Unit</th><th>Topics</th><th>Questions</th></tr></thead><tbody>'+s.units.map((u,ui)=>{const [a,b]=pct(utk(s,ui)),[c,e]=bpct(all.filter(x=>x.u===ui));return `<tr><td><a href="#${s.sid}-u${ui+1}">Unit ${ui+1}</a><br><small>${esc(u.title)}</small></td><td>${a}/${b}</td><td>${c}/${e}</td></tr>`}).join('')+'</tbody></table></div>';
+function prepList(s){crumb.textContent=`${semOf(s)} › ${s.name} › Checklist`;setDl('pdf/'+s.notespdf,s.notespdf,'Download '+s.abbr+' syllabus + notes (PDF)');const all=BK(s),hq=all.length>0;hq?setPg({items:all},'questions'):setPg(tkeys(s),'topics');
+  let h=`<article class="doc cl"><h2>${s.name} - checklist</h2>${meter('Topics revised',tkeys(s))}${hq?`<div class="meter">Questions learnt: ${bpct(all)[0]}/${all.length} (${bpct(all)[2]}%)<div class="track"><i style="width:${bpct(all)[2]}%"></i></div></div>`:''}`;
+  h+='<div class="tbl"><table class="prept"><thead><tr><th>Unit</th><th>Topics</th>'+(hq?'<th>Questions</th>':'')+'</tr></thead><tbody>'+s.units.map((u,ui)=>{const [a,b]=pct(utk(s,ui)),[c,e]=bpct(all.filter(x=>x.u===ui));return `<tr><td><a href="#${s.sid}-u${ui+1}">Unit ${ui+1}</a><br><small>${esc(u.title)}</small></td><td>${a}/${b}</td>${hq?`<td>${c}/${e}</td>`:''}</tr>`}).join('')+'</tbody></table></div>';
   s.units.forEach((u,ui)=>{h+=`<h3>Unit ${ui+1}: ${esc(u.title)}</h3>`;u.names.forEach((n,ti)=>{h+=`<label class="tpc"><input type="checkbox" data-k="t:${s.sid}:${ui}:${ti}">${esc(n)}</label>`+all.filter(x=>x.u===ui&&x.ti===ti).map(it=>`<label class="sq"><input type="checkbox" data-ks="${it.ks.join('|')}" ${done(it)?'checked':''}><span>${esc(it.t)} <small class="small">${esc(it.src.map(x=>x.l).join(' · '))}</small></span></label>`).join('')})});
   h+='</article>'+prevNext();view.innerHTML=h;view.querySelectorAll('input[data-k]').forEach(c=>c.checked=store.get(c.dataset.k));wrapTables()}
 function paper(s,p){
-  crumb.textContent=`${SEM.name} › ${s.name} › ${p.label}`;setDl('pdf/'+p.pdf,p.pdf,'Download '+s.abbr+' '+p.label+' (PDF)');
+  crumb.textContent=`${semOf(s)} › ${s.name} › ${p.label}`;setDl('pdf/'+p.pdf,p.pdf,'Download '+s.abbr+' '+p.label+' (PDF)');
   view.innerHTML=`<article class="doc" style="${scs(s)}">${D.papers[p.pid]}</article>`+prevNext();setPg(pkeys(p),'questions');
   view.querySelectorAll('.doc h3[data-q]').forEach(h=>{const k='q:'+p.pid+':'+h.dataset.q;const c=document.createElement('input');c.type='checkbox';c.dataset.k=k;c.setAttribute('aria-label','Mark answered');c.checked=store.get(k);h.prepend(c)});
   wrapTables();
@@ -388,25 +400,26 @@ const OE=[['43425O01','Biomedical Product Design and Development','BME'],['41025
 
 /* ---------- landing + profile ---------- */
 const EXAMS=[['cat1','CAT-I'],['cat2','CAT-II'],['sem','Semester exam']];
-function upNext(n){const last=LS.get('last',null),ls=last&&ownerOf(last);const order=ls?[ls,...SEM.subjects.filter(x=>x!==ls)]:SEM.subjects;const out=[];
+function upNext(n){const last=LS.get('last',null),ls=last&&ownerOf(last);const order=ls?[ls,...curS().filter(x=>x!==ls)]:curS();const out=[];
   for(const s of order){s.units.forEach((u,ui)=>u.names.forEach((nm,ti)=>{const k=`t:${s.sid}:${ui}:${ti}`;if(!store.get(k))out.push({k,t:nm,w:`${s.abbr} · ${s.kind==='lab'?'Lab':'Unit '+(ui+1)}`,h:s.kind==='lab'?s.sid+'-notes':s.sid+'-u'+(ui+1),g:`n-${ui}-${ti}`})}));
     s.papers.forEach(p=>p.qs.forEach(q=>{const k=`q:${p.pid}:${q}`;if(!store.get(k))out.push({k,t:`${p.label} - ${q}`,w:`${s.abbr} · question`,h:p.pid})}));if(out.length>=n)break}
   return out.slice(0,n)}
 function landing(){setPg(null);setDl(null);crumb.textContent='Home';
   const pf=LS.get('profile',{})||{};const hr=new Date().getHours();const g=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
-  const allK=[...SEM.subjects.flatMap(tkeys),...SEM.subjects.flatMap(qkeys)];const [d,n,p]=pct(allK);
+  const allK=[...curS().flatMap(tkeys),...curS().flatMap(qkeys)];const [d,n,p]=pct(allK);
   const last=LS.get('last',null),lf=last&&FLOW.find(f=>f.h===last);
   const today=new Date();today.setHours(0,0,0,0);
   const cd=upcoming().slice(0,4).map(e=>({l:e.title,days:daysTo(e.date),v:e.date}));const si=semInfo();
   let h=`<div class="hero"><div class="ring" style="--p:${p}" role="img" aria-label="${p}% done"><b>${p}%</b></div><div class="hx"><h2>${g}${pf.name?', '+esc(pf.name.split(' ')[0]):''}</h2><p>M.E. CSE${pf.stream?' ('+esc(pf.stream)+')':''} · ${semName(si.n)}${pf.batch?' · Batch '+esc(pf.batch):''} · VMKVEC</p><div class="chips"><span>${d} of ${n} done</span>${cd[0]?`<span>${cd[0].l} in ${cd[0].days} day${cd[0].days===1?'':'s'}</span>`:''}</div>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div></div>`;
-  h+=alertBanner();if(si.n>1)h+=`<div class="elx" style="margin:0 0 14px"><h3>${semName(si.n)}</h3><p>Notes and papers for ${semName(si.n)} aren't added yet - showing Semester I. Tell me your ${semName(si.n)} courses to add them.</p></div>`;if(!pf.name)h+=`<a class="elx" href="#profile" style="display:block;text-decoration:none;color:inherit;margin:0 0 14px"><h3>Set up your profile</h3><p>Name, register number and batch.</p></a>`;
+  h+=alertBanner();if(!pf.name)h+=`<a class="elx" href="#profile" style="display:block;text-decoration:none;color:inherit;margin:0 0 14px"><h3>Set up your profile</h3><p>Name, register number and batch.</p></a>`;
   h+='<div class="lgrid"><section class="lbox"><h3>Up next</h3>';
   const un=upNext(6);h+=un.length?'<div class="cl">'+un.map(x=>`<label><input type="checkbox" data-k="${x.k}"><span>${esc(x.t)}<small class="small" style="display:block"><a href="#${x.h}"${x.g?` data-go="${x.g}"`:''}>${esc(x.w)}</a></small></span></label>`).join('')+'</div>':'<p>Everything is ticked - well done!</p>';
   h+='</section><section class="lbox"><h3>Coming up <a class="small" href="#dates" style="float:right;font-weight:600">All dates →</a></h3>';
   h+=cd.length?'<ul class="cdl">'+cd.map(c=>`<li><b>${c.days===0?'Today':c.days}</b><span>${c.days===0?'':'day'+(c.days===1?'':'s')+' to '}${c.l}<small>${new Date(c.v+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</small></span></li>`).join('')+'</ul>':'<p class="small">No upcoming dates. <a href="#dates">Add one</a> or <a href="#circulars">read a circular</a>.</p>';
   h+=`<div class="bar2" style="margin:12px 0 0"><a class="ghostb" href="#dates">＋ Add a date</a><a class="ghostb" href="#circulars">📄 Read a circular</a></div></section></div>`;
-  const th=SEM.subjects.filter(x=>x.kind==='theory'),labs=SEM.subjects.filter(x=>x.kind==='lab');const ch=(LS.get('electives',[])||[]).filter(c=>RC[c]);
-  h+=`<div class="hsub"><h3 class="sub">${semName(si.n)} subjects</h3><a class="ghostb" href="pdf/All_Papers.pdf" download>⬇ All papers (PDF)</a></div><div class="sgrid">${th.map(subjCard).join('')}</div><h3 class="sub">Labs</h3><div class="sgrid">${labs.map(subjCard).join('')}</div>`;
+  const cs=curS().filter(inMode),rs=restS().filter(inMode),th=cs.filter(x=>x.kind==='theory'),labs=cs.filter(x=>x.kind==='lab');const ch=(LS.get('electives',[])||[]).filter(c=>RC[c]);
+  h+=`<div class="hsub"><h3 class="sub">${si.n>1?'Subjects after Semester I':semName(si.n)+' subjects'}</h3><a class="ghostb" href="pdf/All_Papers.pdf" download>⬇ ${si.n>1?'Semester I papers':'All papers'} (PDF)</a></div>${th.length?`<div class="sgrid">${th.map(subjCard).join('')}</div>`:'<p class="small">Question papers of these subjects are not here yet. The notes are under Exam prep.</p>'}<h3 class="sub">Labs</h3><div class="sgrid">${labs.map(subjCard).join('')}</div>`;
+  if(rs.length)h+=`<h3 class="sub" id="later">${restName()}</h3>${mainNx()||MODE==='write'?'':'<p class="small" style="margin:-4px 0 8px">Notes are ready. Question papers can be added when you get them.</p>'}<div class="lrs">${rs.map(s=>`<a href="#${seq(s)[0][0]}"><span><b>${s.abbr}</b><small>${s.name}</small></span><i>${subjProg(s)[2]}%</i></a>`).join('')}</div>`;
   h+=ch.length?`<h3 class="sub">My electives</h3><div class="sgrid">${ch.map(c=>{const [d2,n2,p2]=pct(ukeys(RC[c]));return `<div class="sc"><div class="sct"><a href="#c-${c}"><b>${esc(RC[c].title)}</b><small>${c} · elective</small></a><span class="scp">${p2}%</span></div><div class="track"><i style="width:${p2}%"></i></div><div class="scs"><span>Units <b>${d2}/${n2}</b></span></div><div class="scl"><a href="#c-${c}">Syllabus</a></div></div>`}).join('')}</div>`:`<p class="small" style="margin-top:14px">Electives: <a href="#electives">choose yours</a> to see them here.</p>`;
   view.innerHTML=h;view.querySelectorAll('input[data-k]').forEach(c=>c.onchange=()=>setTimeout(landing,250))}
 /* ---------- profile ---------- */
@@ -611,7 +624,7 @@ function programme(){setPg(null);setDl(null);crumb.textContent='Programme › Cu
   const have=new Set(SEM.subjects.map(s=>s.code));
   let h=progTabs('programme')+`<article class="doc"><h2>M.E. Computer Science and Engineering - curriculum</h2><p class="small">R2025 · CBCS · 77 credits · 4 semesters</p>`;
   for(const [cat,cr,rows] of PROG){h+=`<h3 class="cat">${cat}${cr!=='-'?` <span class="badge">${cr} credits</span>`:''}</h3><div class="tbl"><table class="ptab"><thead><tr><th>Code</th><th>Course</th><th>Category</th><th>L T P C</th></tr></thead><tbody>`+
-    rows.map(([c,n,k,l])=>{const s=SEM.subjects.find(x=>x.code===c);return `<tr class="${s?'here':''}"><td class="c">${c}</td><td>${s?`<a href="#${s.sid}-syllabus">${n}</a> <span class="badge on">Sem I</span>`:cLink(c,n)}</td><td>${k}</td><td class="c">${l}</td></tr>`}).join('')+'</tbody></table></div>'}
+    rows.map(([c,n,k,l])=>{const s=SEM.subjects.find(x=>x.code===c);return `<tr class="${s?'here':''}"><td class="c">${c}</td><td>${s?`<a href="#${s.sid}-syllabus">${n}</a> <span class="badge on">${s.nx?'Notes':'Sem I'}</span>`:cLink(c,n)}</td><td>${k}</td><td class="c">${l}</td></tr>`}).join('')+'</tbody></table></div>'}
   const etab=(ttl,list)=>`<h3 class="cat">${ttl}</h3><div class="tbl"><table class="ptab"><thead><tr><th>Code</th><th>Course</th><th>Category</th><th>L T P C</th></tr></thead><tbody>`+list.map(([c,n,x])=>`<tr><td class="c">${c}</td><td>${cLink(c,n)}${x?` <span class="small">(${x})</span>`:''}</td><td>${RC[c]?RC[c].cat:''}</td><td class="c">3 0 0 3</td></tr>`).join('')+'</tbody></table></div>';
   h+=`<h3 class="cat">Electives <span class="badge">19 credits</span></h3><p>Professional electives (15 credits, 5 × 3-credit courses, EC-PS), one interdepartmental open elective (3 credits, OE-EA) and one university multidisciplinary open elective (1 credit, OE-UOE, codes 40625U01–U21, or an approved SWAYAM/NPTEL/MOOC course outside your discipline). <a href="#electives">Choose yours →</a></p>`+etab('Professional electives (15 credits)',PE)+etab('Interdepartmental open electives (3 credits)',OE)+'</article>';
   view.innerHTML=h}
@@ -764,8 +777,10 @@ aside h1{letter-spacing:-.01em}aside .tag,aside label,.nav .sep,.nav .sep button
 .sct b{font-size:18px;display:block}.sct small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}.scp{font-size:20px;font-weight:700;color:var(--brand)}
 .sc .track{height:6px;margin:0}.sc .track i{background:var(--ok)}
 .scs{display:flex;gap:16px;font-size:13px;color:var(--mut)}.scs b{color:var(--ink);font-weight:600}
-.scl{display:flex;gap:8px;align-self:end}.sc{grid-template-rows:auto auto auto 1fr}.scl a{flex:1;text-align:center;text-decoration:none;font-size:14px;font-weight:600;color:var(--brand);background:var(--soft);border-radius:10px;padding:8px 0}
+.scl{display:flex;gap:8px;align-self:end}.sc{grid-template-rows:auto auto auto 1fr}.scl a{flex:1 1 auto;text-align:center;text-decoration:none;font-size:14px;font-weight:600;color:var(--brand);background:var(--soft);border-radius:10px;padding:8px 0}
 .scl a:hover{background:light-dark(#e2e5fb,#2d3160)}
+.lrs{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.lrs a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 16px;text-decoration:none;color:var(--ink);box-shadow:0 0 0 .5px var(--line)}.lrs a:hover{background:var(--soft)}.lrs b{display:block;color:var(--brand)}.lrs small{color:var(--mut);font-size:13px}.lrs i{font-style:normal;font-weight:700;color:var(--mut);white-space:nowrap}
+@media(max-width:480px){.scl{gap:5px;flex-wrap:wrap}.scl a{font-size:13px;white-space:nowrap;padding:8px 5px}}
 
 /* landing + profile */
 .lgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-top:4px}
@@ -815,6 +830,7 @@ aside{display:flex;flex-direction:column}aside .nav{flex:1 0 auto}.side-foot{pos
 
 /* v16: clean sidebar separators */
 .ppills{padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:8px}
+.nav .mor{border-top:1px solid rgba(255,255,255,.12);margin-top:8px;padding-top:4px}.nav .mor button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;padding:6px 10px;cursor:pointer;color:#fff;font-weight:600;border-radius:8px}.nav .mor button:hover{background:rgba(255,255,255,.08)}.nav .mor button:focus-visible{outline:2px solid #fff;outline-offset:-2px}.nav .mor small{display:block;font-weight:400;font-size:12px;color:#a9c0da}.nav .mor i{font-style:normal;font-size:20px;line-height:1;transition:transform .15s;padding-right:6px}.nav .mor.open i{transform:rotate(90deg)}
 .nav .grp{border-top:0!important;border-bottom:0!important}
 .nav .grp+.grp{border-top:1px solid rgba(255,255,255,.09)!important}
 .nav .sep{margin:16px 0 6px;padding:12px 10px 0;border-top:1px solid rgba(255,255,255,.12)}
@@ -976,14 +992,14 @@ a.brand{text-decoration:none}
 </style>
 </body></html>'''
 page = page.replace('</style>\n<script type="application/json"', '</style>\n<style>' + css + '</style>\n<script type="application/json"', 1)
-import hashlib as _h, os as _o
+import hashlib as _h, os as _o, json as _j0
 def _v(f): return _h.md5(open(f,'rb').read()).hexdigest()[:8] if _o.path.exists(f) else '0'
 PACKV=_h.md5((_v(W+'/site/lessons-en.json')+_v(W+'/site/lessons-ta.json')).encode()).hexdigest()[:8]
 AVV=_v(W+'/vendor_x/semora-avatar.js')
 _pl=open(W+'/prepare_lessons.js').read(); _pl=_pl[_pl.index('  const TL = '):_pl.index('  const TAM = ')]
-_tj=open(W+'/tutor.js').read().replace('/*STORY*/',open(W+'/story.js').read().replace('/*STORIES*/',open(W+'/stories.json').read().replace('</','<\\/'))).replace('/*LIVE*/',open(W+'/live.js').read().replace('/*MEND*/',_pl)).replace('/*VOICE*/',open(W+'/voice.js').read()).replace('/*PACKV*/',PACKV); _tj=re.sub(r"semora-avatar\.js\?v=\w+",'semora-avatar.js?v='+AVV,_tj)
+_tj=open(W+'/tutor.js').read().replace('/*STORY*/',open(W+'/story.js').read().replace('/*STORIES*/',open(W+'/stories.json').read().replace('</','<\\/'))).replace('/*LIVE*/',open(W+'/live.js').read().replace('/*MEND*/',_pl)).replace('/*VOICE*/',open(W+'/voice.js').read()).replace('/*REVJS*/',open(W+'/revise.js').read().replace('/*REVISE*/',js(_j0.load(open(W+'/revise.json'))))).replace('/*PACKV*/',PACKV); _tj=re.sub(r"semora-avatar\.js\?v=\w+",'semora-avatar.js?v='+AVV,_tj)
 _vj=open(W+'/video.js').read().replace('/*VIDEOS*/',open(W+'/videos.json').read())
-page = page.replace('/*TUTOR*/', _vj+_tj+open(W+'/back.js').read(), 1).replace('</body></html>', '<style>'+open(W+'/tutor.css').read()+open(W+'/video.css').read()+open(W+'/story.css').read()+'</style></body></html>', 1)
+page = page.replace('/*TUTOR*/', _vj+_tj+open(W+'/back.js').read(), 1).replace('</body></html>', '<style>'+open(W+'/tutor.css').read()+open(W+'/video.css').read()+open(W+'/story.css').read()+open(W+'/revise.css').read()+'</style></body></html>', 1)
 OUTFILE=W + '/site/index.html'
 open(OUTFILE, 'w').write(page)
 print(len(page))

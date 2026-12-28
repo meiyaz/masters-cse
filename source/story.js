@@ -2,8 +2,8 @@
    Every topic has 6 to 8 short scenes. One spoken line, one caption, one moving picture each. */
 const STO=/*STORIES*/;
 const sto={on:false,play:false,i:0,l:[],tm:[],t0:0,done:0};
-const stKey=()=>{const m=L&&/^(\w+):n-(\d+)-(\d+)$/.exec(L.key);return m?m.slice(1).join(':'):''};
-const stOf=k=>{let v=k&&STO[k];if(typeof v==='string')v=STO[v];return v||null};
+const stKey=()=>{if(L&&L.rv)return 'rv.'+L.key;const m=L&&/^(\w+):n-(\d+)-(\d+)$/.exec(L.key);return m?m.slice(1).join(':'):''};
+const stOf=k=>{if(k&&k.startsWith('rv.'))return L&&L.rv||null;let v=k&&STO[k];if(typeof v==='string')v=STO[v];return v||null};
 const hasSto=()=>!!stOf(stKey());
 const stLine=x=>lang==='ta'?x.ta:x.en;
 const stDur=x=>{const t=stLine(x),w=t.split(/\s+/).length;return Math.max(3200,(lang==='ta'?w*560+t.length*14:w*385)+900)/rate};
@@ -43,13 +43,13 @@ function stShow(i){stClear();const x=sto.l[i],st=panel.querySelector('.tst');if(
   st.querySelector('.stcap').textContent=x.cap;const bb=panel.querySelector('.ttalk.say b');if(bb)bb.textContent=x.cap;const sb=st.querySelector('.stsub');sb.textContent=stLine(x);sb.hidden=loud()||LV.on;
   st.querySelectorAll('.stbar i').forEach((e,j)=>{e.className=j<i?'d':j===i?'c':'';e.style.setProperty('--d',d+'ms')});
   /* the parts of the picture follow the voice */
-  sto.f=f.slice();stTime(d);chipsSto()}
+  sto.f=f.slice();stTime(d);chipsSto();if(L.rv)rvScene(i)}
 /* spread what is still to appear over the time this line takes */
 function stTime(d){const f=sto.f||[],n=f.length;(sto.fm||[]).forEach(clearTimeout);sto.fm=f.map((h,j)=>setTimeout(()=>{sto.f=sto.f.filter(x=>x!==h);h()},n<2?250:250+j*(d*.78)/n));const c=panel.querySelector('.tst .stbar i.c');if(c)c.style.setProperty('--d',d+'ms')}
 /* the device could not say the line: show it */
 function stSub(){const b=panel.querySelector('.stsub');if(b){b.hidden=false;b.textContent=stLine(sto.l[sto.i])}}
 /* no voice at all: show the words long enough to read them */
-function stQuiet(id){if(id!==speakId||!sto.play)return;stSub();const v=vIds(lang,stKey())[sto.i];if((loud()||conv)&&!VO.mem.has(v))vPack(lang,stKey()).then(()=>{if(id===speakId&&sto.play&&VO.mem.has(v))stGo(sto.i)});if(LV.on)setMode('speak');sto.tm.push(setTimeout(()=>{if(id===speakId&&sto.play)stNext()},stDur(sto.l[sto.i])+400))}
+function stQuiet(id){if(id!==speakId||!sto.play)return;stSub();const v=vIds(lang,stKey())[sto.i];if((loud()||conv)&&!VO.mem.has(v))vPack(lang,stKey(),sto.i).then(()=>{if(id===speakId&&sto.play&&VO.mem.has(v))stGo(sto.i)});if(LV.on)setMode('speak');sto.tm.push(setTimeout(()=>{if(id===speakId&&sto.play)stNext()},stDur(sto.l[sto.i])+(sto.l[sto.i].hold||400)))}
 /* speak this scene; when the line is finished the next scene comes by itself */
 function stSay(){const x=sto.l[sto.i];if(!x||!sto.play)return;sto.t0=Date.now();if(!loud()&&!conv){setMode('');stQuiet(speakId);return}
   speak(stLine(x),{id:vIds(lang,stKey())[sto.i]})}
@@ -57,12 +57,12 @@ function stGo(i){if(i<0)i=0;if(i>=sto.l.length){stEnd();return}sto.play=true;hus
 const stNext=()=>stGo(sto.i+1);
 function stPause(){sto.play=false;stClear();panel.classList.add('paused');if(LV.on)liveFlush();else hush();chipsSto();setMode(mode==='speak'?'':mode);if(conv&&!LV.on)listen()}
 function stPlay(from){const l=stOf(stKey());if(!l)return false;stopVideo();sto.l=l;sto.on=true;note('');panel.classList.add('sto');let st=panel.querySelector('.tst');if(!st){st=E('div','tst','<div class="stbar"></div><button type="button" class="ststage" data-t="stage" aria-label="Pause or play"></button><p class="stcap"></p><p class="stsub" hidden></p>');panel.querySelector('.tmsg').before(st)}
-  st.querySelector('.stbar').innerHTML=l.map((_,i)=>`<i data-t="scene" data-n="${i}"></i>`).join('');panel.querySelector('.ttl').textContent=L.title;panel.querySelector('.tback').hidden=false;panel.querySelector('.tsend').disabled=false;stGo(from||0);return true}
+  st.querySelector('.stbar').innerHTML=L.rv&&L.ui===null&&l.length>=24?L.names.map((_,u)=>`<i data-t="scene" data-n="${L.at(u)}"></i>`).join(''):l.map((_,i)=>`<i data-t="scene" data-n="${i}"></i>`).join('');panel.querySelector('.ttl').textContent=L.title;panel.querySelector('.tback').hidden=false;panel.querySelector('.tsend').disabled=false;stGo(from||0);return true}
 /* back to the chat with the steps */
 function stLeave(){if(!sto.on)return;sto.on=sto.play=false;stClear();panel.classList.remove('sto','paused');const s=panel.querySelector('.tst');if(s)s.remove()}
-function stEnd(){const l=sto.l;stLeave();S.sto=l.length;const P=pack();if(P&&!S.plan.length)S.plan=P.p.slice();if(!S.plan.length)S.plan=['Story'];const last=l[l.length-1];
+function stEnd(){if(L.rv){rvEnd();return}const l=sto.l;stLeave();S.sto=l.length;const P=pack();if(P&&!S.plan.length)S.plan=P.p.slice();if(!S.plan.length)S.plan=['Story'];const last=l[l.length-1];
   const t=stLine(last);if(!S.log.length||S.log[S.log.length-1].t!==t)S.log.push({r:'a',t,s:S.cur,st:1});save();draw();const q=tr('Shall we go step by step, or shall I ask you a question?','Step by step பார்க்கலாமா, இல்ல ஒரு கேள்வி கேக்கட்டுமா?');if(LV.on)liveSend('The story on the screen has ended. Ask me in one short sentence whether to go step by step or to have one question.');else if(conv)speak(q);else setMode('')}
 /* words and taps while a story is running; returns true when it was for the story */
 function stWord(a){if(!sto.on)return false;if(a==='resume'){stGo(sto.i);return true}if(a==='next'){stNext();return true}if(a==='back'){stGo(sto.i-1);return true}if(a==='repeat'||a==='retry'){stGo(sto.i);return true}if(a==='again'){stGo(0);return true}if(a==='pause'){stPause();return true}return false}
-function chipsSto(){if(!sto.on)return;const c=panel.querySelector('.tchips');c.innerHTML=[[sto.play?'spause':'splay',sto.play?tr('Pause','நிறுத்து'):tr('Play','தொடரு'),1],['sback',tr('Back','முந்தினது')],['snext',tr('Next','அடுத்தது')],['steps',tr('Step by step','Step by step')],['quiz',tr('Quiz me','Quiz')],...(vk()?[['video',tr('Watch video','Video பாருங்க')]]:[])].map(([a,l,p])=>`<button type="button" data-t="${a}" class="${p?'p':''}">${l}</button>`).join('')}
+function chipsSto(){if(!sto.on)return;const c=panel.querySelector('.tchips');c.innerHTML=[[sto.play?'spause':'splay',sto.play?tr('Pause','நிறுத்து'):tr('Play','தொடரு'),1],['sback',tr('Back','முந்தினது')],['snext',tr('Next','அடுத்தது')],L.rv?['full',tr('Explain fully','முழுசா சொல்லுங்க')]:['steps',tr('Step by step','Step by step')],['quiz',tr('Quiz me','Quiz')],...(vk()?[['video',tr('Watch video','Video பாருங்க')]]:[])].map(([a,l,p])=>`<button type="button" data-t="${a}" class="${p?'p':''}">${l}</button>`).join('')}
 function stTap(a,b){if(a==='stage'){sto.play?stPause():stGo(sto.i);return true}if(a==='scene'){stGo(+b.dataset.n);return true}if(a==='spause'){stPause();return true}if(a==='splay'){stGo(sto.i);return true}if(a==='sback'){stGo(sto.i-1);return true}if(a==='snext'){stNext();return true}if(a==='steps'){stLeave();hush();T.start();return true}return false}

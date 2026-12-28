@@ -46,15 +46,21 @@ def plot(src):
     r=subprocess.run(['python3','-c',code],capture_output=True,text=True)
     if r.returncode: raise RuntimeError('plot: '+r.stderr)
     return _clean(r.stdout)
+def shot(src):
+    # a picture of the real output: first line = file in shots/, second line = what it shows
+    import base64
+    L=[x.strip() for x in src.strip().split('\n')];b=open(W+'/shots/'+L[0],'rb').read()
+    from PIL import Image;w=round(Image.open(W+'/shots/'+L[0]).width/1.5)
+    return f'<img style="max-width:100%;height:auto;display:block;margin:0 auto" width="{w}" alt="{html.escape(L[1])}" src="data:image/webp;base64,{base64.b64encode(b).decode()}">'
 def render(kind,src):
     h=hashlib.sha1((kind+src).encode()).hexdigest()[:10];fp=f'{C}/{h}.html'
     if os.path.exists(fp): return open(fp).read()
-    out={'dot':dot,'stack':stack,'plot':plot}.get(kind)
+    out={'dot':dot,'stack':stack,'plot':plot,'shot':shot}.get(kind)
     body=mermaid(src,h) if kind=='mermaid' else out(src)
     if kind!='stack': body=re.sub(r'\bid="([^"]+)"',lambda m:f'id="{h}{m.group(1)}"',body) if kind=='dot' else body
     if kind=='dot': body=body.replace('url(#',f'url(#{h}')
     res=f'<div class="diag d-{kind}">{body}</div>'
     open(fp,'w').write(res);return res
-FENCE=re.compile(r'^```(dot|mermaid|stack|plot)\s*\n(.*?)^```\s*$',re.S|re.M)
+FENCE=re.compile(r'^```(dot|mermaid|stack|plot|shot)\s*\n(.*?)^```\s*$',re.S|re.M)
 def preprocess(md):
     return FENCE.sub(lambda m:'\n\n'+render(m.group(1),m.group(2)).replace('\n',' ')+'\n\n',md)
