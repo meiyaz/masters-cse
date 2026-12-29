@@ -9,7 +9,7 @@ def md2html(md):
 P={'c1':'cat-i','c2':'cat-ii','a1':'a-i','a2':'a-ii','a3':'a-iii','e':'ese'}
 # questions that ask for the same thing in different papers (checked by hand)
 SAME={'cnm':'c1:Q8A a1:Q1 e:Q11A|c2:Q5B a2:Q2|c2:Q8B a2:Q4|c2:Q9B a3:Q1|c2:Q7A a2:Q5 e:Q14A|c2:Q8A a2:Q3|c2:Q9A e:Q14B|a3:Q4 e:Q15B|a3:Q5 e:Q10B|a3:Q2 e:Q10A|c1:Q7A a1:Q5',
-'dsa':'c1:Q8A a1:Q2|c2:Q8A a2:Q4',
+'dsa':'c1:Q8A a1:Q2 e:Q11B|c2:Q8A a2:Q4|c2:Q3 e:Q4|c2:Q7A e:Q14A|a3:Q1 e:Q9B',
 'iot':'c1:Q5A e:Q11A|c1:Q8B a1:Q1|c1:Q8A a1:Q2|c1:Q6B e:Q11B|c1:Q7A e:Q7A|c1:Q9A a1:Q4|c2:Q8A a2:Q3|c2:Q8B a2:Q4|c2:Q9A a3:Q2 e:Q9B|c2:Q7A a2:Q5 e:Q14A|c2:Q7B a3:Q1 e:Q14B|a3:Q4 e:Q15B e:Q10B',
 'pca':'c1:Q5A e:Q11A|c1:Q6A a1:Q2|c1:Q7B e:Q7B|a1:Q4 e:Q11B|c2:Q8A e:Q14A|c2:Q5B a2:Q5|c2:Q6A a3:Q1|c2:Q7A a3:Q3|a2:Q3 e:Q13A',
 'oose':'c1:Q8B a1:Q1|c2:Q6A a2:Q1|c2:Q9B a3:Q1',
