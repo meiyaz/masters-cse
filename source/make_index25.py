@@ -181,8 +181,8 @@ const store={get(k){const e=ST.t[k];return !!(e&&e.v)},set(k,v){const now=Date.n
 const LOCAL_KEYS=new Set(['open','mode','tvoice','more']);
 const LS={get(k,d){return k in ST.ui?ST.ui[k]:d},set(k,v){ST.ui[k]=v;if(!LOCAL_KEYS.has(k))ST.uts[k]=Date.now();saveLocal();if(!LOCAL_KEYS.has(k))cloud.push(true)}};
 const TK='mecse.turso',TURL='https://masters-meiyaz.aws-ap-south-1.turso.io',ROW='me';
-/* Semora's own data service, which stands in front of MongoDB and keeps its password. While API_URL is empty the app uses Turso as before. The local server fills it in when server/.env has a MongoDB address */
-const API_URL='',API=(()=>{try{const a=localStorage.getItem('mecse.api');return a==='turso'?'':a||API_URL}catch(e){return API_URL}})(),SKEY=API?'mecse.sync':TK;
+/* Semora's own data service, which stands in front of MongoDB and keeps its password. On Vercel it is on the same address as the site. The local server fills it in when server/.env has a MongoDB address. Anywhere else API_URL is empty and the app uses Turso */
+const API_URL=/\.vercel\.app$/.test(location.hostname)?'/api/db':'',API=(()=>{try{const a=localStorage.getItem('mecse.api');return a==='turso'?'':a||API_URL}catch(e){return API_URL}})(),SKEY=API?'mecse.sync':TK;
 const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(SKEY))}catch(e){}return c&&c.token&&!c.builtin?c:null})(),status:'off',timer:null,busy:false,
   ok(){return !/claude|claudeusercontent/.test(location.hostname)},
   get user(){return this.cfg&&this.cfg.token?this.cfg:null},
@@ -1030,7 +1030,7 @@ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
   if(u.pathname.endsWith('.pdf')){e.respondWith(caches.open('mecse-pdf').then(async c=>{try{const r=await fetch(e.request,{cache:'no-cache'});if(r.ok)c.put(e.request,r.clone());return r}catch(x){const hit=await c.match(e.request,{ignoreSearch:true});if(hit)return hit;throw x}}));return}
-  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(V).then(c=>c.put('index.html',cp));return r}).catch(()=>caches.match('index.html')));return}
+  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{if(r.ok&&/[/](index[.]html)?$/.test(u.pathname)){const cp=r.clone();caches.open(V).then(c=>c.put('index.html',cp))}return r}).catch(()=>caches.match('index.html')));return}
   if(/lessons-(en|ta)[.]json$/.test(u.pathname)&&e.request.cache!=='reload'){e.respondWith(caches.open('mecse-lessons').then(async c=>{const k=u.pathname,hit=await c.match(k);const net=fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok)c.put(k,r.clone());return r});if(hit){net.catch(()=>{});return hit}return net}));return}
   if(u.pathname.includes('/vendor/')){e.respondWith(caches.open('mecse-vendor').then(async c=>{const hit=await caches.match(e.request);if(hit)return hit;const r=await fetch(e.request);if(r.ok)c.put(e.request,r.clone());return r}));return}
   e.respondWith(caches.match(e.request).then(h=>h||fetch(e.request)));

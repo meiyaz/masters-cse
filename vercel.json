@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": [
+    "bom1"
+  ],
+  "outputDirectory": "docs",
+  "functions": {
+    "api/db.js": {
+      "maxDuration": 30
+    }
+  }
+}

@@ -49,7 +49,8 @@ The AI key for circulars stays on the device only. The database token also stays
 | `source/notes/` | Class notes (`@unit` / `@topic` blocks, with `\| c1:Q8 (A); a1:...` practice links). |
 | `source/question_papers/` | Original question papers and the syllabus PDF. |
 | `source/*.py` | Build scripts. |
-| `server/` | Semora's data service (one Vercel function in front of MongoDB). Vercel builds it with **Root Directory** = `server`. |
+| `server/` | Semora's data service in front of MongoDB, and the server for this PC. |
+| `api/`, `vercel.json`, `package.json` | For Vercel: `docs/` as the site and `api/db.js` as the data service, both on one address. |
 
 ## Rebuild
 
@@ -76,4 +77,12 @@ The browser cannot talk to MongoDB, so `server/api/db.js` does it. It runs a fix
 - `MONGODB_URI`: connection string of a MongoDB user that has only `readWrite` on the database `semora`.
 - `SEMORA_PIN`: at least 6 characters, asked once on each device.
 
-On this PC `start-local.cmd` runs the site and the service together (`server/local.mjs`). `API_URL` in `source/make_index25.py` holds the address of the live service. While it is empty, the live site uses Turso.
+On this PC `start-local.cmd` runs the site and the service together (`server/local.mjs`). `http://localhost:8766/copy` copies everything from Turso to MongoDB. It can be run again at any time: the newer entry wins and recordings that are there already are skipped.
+
+### Vercel
+
+1. In Atlas, add a database user that has only `readWrite` on `semora`, and allow `0.0.0.0/0` under Network Access.
+2. On vercel.com choose *Add New > Project* and import this repo. Leave Root Directory and the build settings as they are.
+3. Add `MONGODB_URI` and `SEMORA_PIN` under Environment Variables and deploy.
+
+An address that ends in `.vercel.app` uses MongoDB. GitHub Pages still uses Turso.
