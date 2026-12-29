@@ -35,7 +35,7 @@ const packLoad=l=>PACK[l]?Promise.resolve():fetch('lessons-'+l+'.json?v=/*PACKV*
 const idb=(f)=>new Promise(ok=>{let r;try{r=indexedDB.open('semora-lessons',1)}catch(e){return ok()}r.onupgradeneeded=()=>r.result.createObjectStore('l');r.onerror=()=>ok();r.onsuccess=()=>{try{f(r.result,ok)}catch(e){ok()}}});
 const mine=async l=>{const f=PACK[l]||{},m=await idb((d,ok)=>{const g=d.transaction('l').objectStore('l').get(l);g.onerror=()=>ok();g.onsuccess=()=>ok(g.result)})||{},nm=Object.keys(m).length;
   if(nm&&Object.keys(m).some(k=>JSON.stringify(m[k])!==JSON.stringify(f[k]))){PACK[l]=Object.assign({},f,m);if(location.hostname==='localhost')fetch('save/lessons-'+l+'.json',{method:'POST',body:JSON.stringify(PACK[l])}).catch(()=>{})}
-  if(!DBC.ok()||!DBC.user||navigator.onLine===false)return;const n=Object.keys(PACK[l]||{}).length;
+  if(!DBC.open||navigator.onLine===false)return;const n=Object.keys(PACK[l]||{}).length;
   if(location.hostname==='localhost'&&nm>100)cloudPut(l,PACK[l]);else cloudNew(l,n>99).then(j=>{if(j){PACK[l]=Object.assign(PACK[l]||{},j);idbPut(l,PACK[l])}}).catch(()=>{})};
 const idbPut=(k,v)=>idb((d,ok)=>{const x=d.transaction('l','readwrite');x.objectStore('l').put(v,k);x.oncomplete=x.onerror=ok});
 /* a newer set in the database: looked up twice a day at most, fetched only when it has changed */
@@ -370,6 +370,8 @@ function findTopic(q){const w=[...new Set(nz(q).split(' ').filter(x=>x.length>1&
 /* a free question, not tied to one topic */
 const general=()=>({key:'g:any',title:tr('Your question','உங்க கேள்வி'),subject:'M.E. Computer Science',where:'A free question from the student',text:'(No notes are needed. Answer from your own knowledge.)',figs:[],qs:[]});
 function askAny(q){if(LV.on){const f=findTopic(q),n=f&&byTopic(f.s.sid,f.ui,f.ti);if(n)open(n,q);else liveSend(q);return}const about=/\b(this|here|above)\b/i.test(q)&&hereNow;const f=about?null:findTopic(q);const n=about?hereNow:f?byTopic(f.s.sid,f.ui,f.ti):general();open(n,q)}
+/* some phones still pull the page behind along: a swipe counts only where the chat itself can scroll */
+document.addEventListener('touchmove',e=>{if(!panel||panel.hidden||innerWidth>640||e.touches.length>1||!e.cancelable)return;for(let n=e.target;n&&n.nodeType===1&&n!==document.body;n=n.parentElement){if(n.matches('input[type=range],textarea,iframe'))return;const c=getComputedStyle(n);if(/auto|scroll/.test(c.overflowY)&&n.scrollHeight>n.clientHeight+1||/auto|scroll/.test(c.overflowX)&&n.scrollWidth>n.clientWidth+1)return}e.preventDefault()},{passive:false});
 function show(){document.documentElement.classList.add('tuton');panel.hidden=false;loadAv();setMode(conv?mode:'')}
 function open(n,q){if(!n)return;if(busy){stopNow();setTimeout(()=>open(n,q),60);return}hush();aud();if(!panel)make();picking=false;L=n;failed=null;
   try{if(!tts&&window.speechSynthesis&&loud()){speechSynthesis.getVoices();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}

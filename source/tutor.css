@@ -79,3 +79,6 @@
 @media (max-height:760px){.ttalk.has .tav{width:150px;height:134px}.vis .ttalk.has .tav{width:112px;height:100px}}
 @media (max-height:640px){.ttalk.has .tav{width:118px;height:104px}.ttalk.has b{font-size:15.5px}}
 @media (min-width:700px){.sto .ttalk.has .tav{width:210px;height:188px}.sto .ttalk.has b{font-size:19px}}
+/* phone: while the chat is open only the chat moves, the page behind stays where it was */
+.tut,.tmsg,.tbrd,.tplan,.tchips,.tst .stsub{overscroll-behavior:contain}
+@media (max-width:640px){html.tuton,html.tuton body{overflow:hidden;overscroll-behavior:none}}

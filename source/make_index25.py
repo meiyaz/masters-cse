@@ -181,16 +181,22 @@ const store={get(k){const e=ST.t[k];return !!(e&&e.v)},set(k,v){const now=Date.n
 const LOCAL_KEYS=new Set(['open','mode','tvoice','more']);
 const LS={get(k,d){return k in ST.ui?ST.ui[k]:d},set(k,v){ST.ui[k]=v;if(!LOCAL_KEYS.has(k))ST.uts[k]=Date.now();saveLocal();if(!LOCAL_KEYS.has(k))cloud.push(true)}};
 const TK='mecse.turso',TURL='https://masters-meiyaz.aws-ap-south-1.turso.io',ROW='me';
-const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}catch(e){}return c&&c.token&&!c.builtin?c:null})(),status:'off',timer:null,busy:false,
+/* Semora's own data service, which stands in front of MongoDB and keeps its password. While API_URL is empty the app uses Turso as before. The local server fills it in when server/.env has a MongoDB address */
+const API_URL='',API=(()=>{try{const a=localStorage.getItem('mecse.api');return a==='turso'?'':a||API_URL}catch(e){return API_URL}})(),SKEY=API?'mecse.sync':TK;
+const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(SKEY))}catch(e){}return c&&c.token&&!c.builtin?c:null})(),status:'off',timer:null,busy:false,
   ok(){return !/claude|claudeusercontent/.test(location.hostname)},
   get user(){return this.cfg&&this.cfg.token?this.cfg:null},
-  saveCfg(){try{this.cfg?localStorage.setItem(TK,JSON.stringify(this.cfg)):localStorage.removeItem(TK)}catch(e){}},
-  async sql(stmts,token){const body={requests:stmts.map(([sql,args])=>({type:'execute',stmt:{sql,args:(args||[]).map(v=>({type:'text',value:String(v)}))}})).concat([{type:'close'}])};
+  /* notes, stories and recordings: with the data service every device may read them, signed in or not */
+  get open(){return this.ok()&&(API?true:!!this.user)},
+  saveCfg(){try{this.cfg?localStorage.setItem(SKEY,JSON.stringify(this.cfg)):localStorage.removeItem(SKEY)}catch(e){}},
+  async api(body,token){const t=token||(this.cfg&&this.cfg.token);const r=await fetch(API,{method:'POST',cache:'no-store',headers:Object.assign({'Content-Type':'application/json'},t?{Authorization:'Bearer '+t}:null),body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(x){}if(!r.ok){const e=new Error(j.error||('HTTP '+r.status));e.code=r.status;throw e}return j},
+  sql(stmts,token){return API&&token!=='turso'?this.api({ops:stmts.map(([q,a])=>[q,(a||[]).map(String)])}).then(j=>j.results):this.tsql(stmts,token==='turso'?JSON.parse(localStorage.getItem(TK)).token:token)},
+  async tsql(stmts,token){const body={requests:stmts.map(([sql,args])=>({type:'execute',stmt:{sql,args:(args||[]).map(v=>({type:'text',value:String(v)}))}})).concat([{type:'close'}])};
     const r=await fetch(TURL+'/v2/pipeline',{method:'POST',cache:'no-store',headers:{'Authorization':'Bearer '+(token||this.cfg.token),'Content-Type':'application/json'},body:JSON.stringify(body)});
     if(!r.ok){let t='';try{t=await r.text()}catch(x){}let m=t;try{m=JSON.parse(t).error||t}catch(x){}const auth=r.status===401||r.status===403||/jwt|token|auth|unauthori/i.test(t);const e=new Error(m||('HTTP '+r.status));e.code=auth?401:r.status;throw e}
     const j=await r.json();const bad=(j.results||[]).find(x=>x.type==='error');if(bad){const e=new Error(bad.error&&bad.error.message||'sql');e.code='sql';throw e}
     return j.results.filter(x=>x.type==='ok').map(x=>x.response&&x.response.result)},
-  async connect(token){await this.sql([['SELECT 1']],token);this.cfg={token};this.saveCfg();await this.pull()},
+  async connect(token){if(API){const j=await this.api({pin:token,device:DEV});this.cfg={token:j.token};ST.lp=0}else{await this.sql([['SELECT 1']],token);this.cfg={token}}this.saveCfg();await this.pull()},
   disconnect(){},
   init(){if(!this.ok()){acct();return}
     addEventListener('online',()=>this.pull());document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.pull()});
@@ -233,11 +239,14 @@ const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}cat
   fail(e){this.set(e&&e.code===401?'auth':'err')},
   set(st){this.status=st;acct()}};
 function acct(){const a=$('acct');if(!a)return;if(!cloud.ok()){a.innerHTML='';return}
-  const st=!cloud.user?['Ticks stay on this device only','Turn on sync']:{err:['Offline - changes will sync later'],auth:['Sync stopped - token not accepted','Paste a new token']}[cloud.status];
+  const st=!cloud.user?['Ticks stay on this device only','Turn on sync']:{err:['Offline - changes will sync later'],auth:API?['Sync stopped - sign in again','Enter PIN']:['Sync stopped - token not accepted','Paste a new token']}[cloud.status];
   a.innerHTML=st?`<span class="syncwarn"><span class="dot off"></span> ${st[0]}</span>${st[1]?` <button type="button" class="syncbtn" data-sync>${st[1]}</button>`:''}`:'';
   const b=a.querySelector('[data-sync]');if(b)b.onclick=authModal}
 function authModal(){const w=document.createElement('div');w.className='modal';
-  w.innerHTML=`<form><h2>Turn on cloud sync</h2>
+  w.innerHTML=API?`<form><h2>Turn on sync</h2>
+  <p>Enter your Semora PIN once on this device. Your ticks, dates and profile then stay the same on phone and laptop.</p>
+  <input type="password" name="tk" placeholder="Your PIN" required minlength="6" autocomplete="current-password" spellcheck="false">
+  <div class="err" id="ae"></div><div class="row"><button class="pri" type="submit">Sign in</button><button type="button" data-x>Cancel</button></div></form>`:`<form><h2>Turn on cloud sync</h2>
   <p>Ticks are saved to your Turso database <b>masters</b> (free tier). Paste its database token once on each device - phone and laptop then stay in step.</p>
   <ol style="margin:0;padding-left:20px;font-size:14px;color:var(--mut)"><li>Turso dashboard → database <b>masters</b> → <b>Create token</b> (read &amp; write), or run <code>turso db tokens create masters</code>.</li><li>Copy it and paste below.</li></ol>
   <input type="password" name="tk" placeholder="Paste database token (eyJ…)" required autocomplete="off" spellcheck="false">
@@ -247,7 +256,7 @@ function authModal(){const w=document.createElement('div');w.className='modal';
   w.querySelector('[data-x]').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});f.tk.focus();
   f.onsubmit=async e=>{e.preventDefault();const tk=f.tk.value.trim();er.textContent='Connecting…';
     try{await cloud.connect(tk);close()}
-    catch(x){er.textContent=x.code===401?'Turso rejected that token ('+x.message+'). Create a new database token for "masters" (read & write) and paste it here.':x.code==='sql'?'Database error: '+x.message:x.code?'Turso error '+x.code+': '+x.message:'Could not reach Turso. Check your internet connection.'}}}
+    catch(x){er.textContent=API?(x.code?x.message:'Could not reach Semora. Check your internet connection.'):x.code===401?'Turso rejected that token ('+x.message+'). Create a new database token for "masters" (read & write) and paste it here.':x.code==='sql'?'Database error: '+x.message:x.code?'Turso error '+x.code+': '+x.message:'Could not reach Turso. Check your internet connection.'}}}
 let downloads=null;try{if(window.claude&&claude.use)claude.use('downloads').then(d=>{downloads=d}).catch(()=>{})}catch(e){}
 const subj=sid=>SEM.subjects.find(s=>s.sid===sid);
 const tkeys=s=>s.units.flatMap((u,ui)=>u.names.map((_,ti)=>`t:${s.sid}:${ui}:${ti}`));
@@ -433,7 +442,7 @@ function profile(){setPg(null);setDl(null);crumb.textContent='Profile & settings
   <label>Register number<input name="reg" value="${v('reg')}"></label>
   <label>Programme stream<select name="stream">${['','Full time','Working professionals'].map(o=>`<option ${pf.stream===o?'selected':''} value="${o}">${o||'-'}</option>`).join('')}</select></label>
   <label>Batch (year of admission)<input name="batch" value="${v('batch')}" inputmode="numeric" placeholder="2026"></label>
-  <label>Current semester<select name="semsel">${[['','Auto - work out from batch'],['1','Semester I'],['2','Semester II'],['3','Semester III'],['4','Semester IV']].map(([k,l])=>`<option value="${k}" ${(pf.semsel||'')===k?'selected':''}>${l}</option>`).join('')}</select><small class="small" style="font-weight:400">${semInfo().txt}</small></label>
+  <label>Current semester<select name="semsel">${[['1','Semester I'],['2','Semester II'],['3','Semester III'],['4','Semester IV']].map(([k,l])=>`<option value="${k}" ${String(semInfo().n)===k?'selected':''}>${l}</option>`).join('')}</select><small class="small" style="font-weight:400">Semester I is the default. Your choice here stays until you change it.</small></label>
   <label>Email<input name="email" type="email" value="${v('email')}" autocomplete="email"></label>
   <label>Faculty advisor<input name="advisor" value="${v('advisor')}"></label>
   <div class="frow"><button class="cont" type="submit">Save profile</button><span id="pfm" class="small"></span></div></form>
@@ -447,7 +456,7 @@ function profile(){setPg(null);setDl(null);crumb.textContent='Profile & settings
   <label>Model<input id="aiM" value="${esc(ai.m||'')}" placeholder="${ai.p==='claude'?'claude-haiku-5-5':'Chosen automatically'}"></label>
   <div class="frow"><button type="button" class="cont" id="aiS">Save AI settings</button><span id="aim" class="small"></span></div></div>
   <p class="small"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free Gemini key</a></p></article>`;
-  $('pf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const o={};for(const [k,val] of f.entries())if(String(val).trim())o[k]=String(val).trim();for(const k of ['cat1','cat2','sem'])if(pf[k])o[k]=pf[k];LS.set('profile',o);if(o.semsel)LS.set('sem1closed',o.semsel!=='1');FLOW=mkFlow();drawNav();$('pfm').textContent='Saved.'};
+  $('pf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const o={};for(const [k,val] of f.entries())if(String(val).trim())o[k]=String(val).trim();for(const k of ['cat1','cat2','sem'])if(pf[k])o[k]=pf[k];LS.set('profile',o);if(o.semsel)LS.set('sem1done',o.semsel!=='1');FLOW=mkFlow();drawNav();$('pfm').textContent='Saved.'};
   view.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);view.querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-checked',x===b))});
   $('alDays').onchange=e=>{LS.set('alerts',Object.assign(alertCfg(),{days:e.target.value.split(',').map(Number)}))};
   $('notif').onclick=async()=>{if(!('Notification' in window))return;if(Notification.permission==='default')await Notification.requestPermission();$('notif').textContent=notifState();runAlerts(true)};
@@ -459,15 +468,13 @@ const aiCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem('mecse.ai'))||{}
 function notifState(){if(!('Notification' in window))return 'Not supported on this browser';return {granted:'Allowed ✓',denied:'Blocked in browser settings',default:'Allow notifications'}[Notification.permission]}
 
 /* ---------- current semester: from profile, or worked out from batch ---------- */
-function sem1Closed(){return LS.get('sem1closed',true)!==false}
-function closeSem1(v){LS.set('sem1closed',v);const pf=LS.get('profile',{})||{};if(v&&pf.semsel==='1'){const o=Object.assign({},pf);delete o.semsel;LS.set('profile',o)}FLOW=mkFlow();openG=new Set();LS.set('open',[]);LS.set('more',false);route(true);scrollTo(0,0)}
+function sem1Closed(){return LS.get('sem1done',false)===true}
+function closeSem1(v){LS.set('sem1done',v);const pf=LS.get('profile',{})||{};if(v?pf.semsel==='1':pf.semsel){const o=Object.assign({},pf);delete o.semsel;LS.set('profile',o)}FLOW=mkFlow();openG=new Set();LS.set('open',[]);LS.set('more',false);route(true);scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-sem1]');if(b)closeSem1(b.dataset.sem1==='close')});
 function semInfo(){const r=semNow();return sem1Closed()&&r.n<2?{n:2,auto:false,closed:1,txt:'Semester I is closed. Choose Semester I here to open it again.'}:r}
 function semNow(){const pf=LS.get('profile',{})||{};const R=['I','II','III','IV'];
   if(pf.semsel)return {n:+pf.semsel,auto:false,txt:'Set by you.'};
-  const y=parseInt(pf.batch,10);if(!y)return {n:1,auto:true,txt:'Add your batch year to work this out (odd semesters start in July).'};
-  const t=new Date();const m=(t.getFullYear()-y)*12+(t.getMonth()+1-7);const n=Math.min(4,Math.max(1,Math.floor(m/6)+1));
-  return {n,auto:true,txt:`Worked out from batch ${y}: Semester ${R[n-1]} now (semesters run July–December and January–June).`}}
+  return {n:1,auto:false,txt:'Semester I is the default.'}}
 const semName=n=>'Semester '+['I','II','III','IV'][n-1];
 /* ---------- events (dates) ---------- */
 const ETYPES=['CAT-I','CAT-II','Model exam','Semester exam','Assignment','Lab / practical','Fee / registration','Holiday','Other'];

@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Semora data</title>
+<body style="font:16px/1.5 system-ui;margin:40px auto;max-width:480px;padding:0 16px"><h1 style="font-size:22px">Semora data service</h1><p id="s">Checking the database...</p>
+<p><a href="https://meiyaz.github.io/masters-cse/">Open Semora</a></p>
+<script>fetch('api/db').then(r=>r.json()).then(j=>{s.textContent=j.ok?'The database is connected.':j.error}).catch(()=>{s.textContent='The service did not answer.'})</script>

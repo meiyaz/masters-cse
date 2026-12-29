@@ -5,3 +5,9 @@ source/pdfjobs.json
 __pycache__/
 # Private AI key for the local site. Never commit.
 local-key.json
+# MongoDB password and PIN live only in the settings of the data service. Never commit.
+.env
+.env.*
+node_modules/
+.vercel/
+!.env.example

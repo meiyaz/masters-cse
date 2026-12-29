@@ -3,7 +3,7 @@
 const STO=/*STORIES*/;
 /* stories of the later subjects live in the app's database: each device takes them once in the background and then works without internet */
 const STS=new Set(Object.keys(STO));let stGot=null;const stUse=o=>{for(const k in o)if(!STS.has(k))STO[k]=o[k]};
-const stLoad=()=>stGot||(stGot=(async()=>{const m=await idb((d,ok)=>{const g=d.transaction('l').objectStore('l').get('sts');g.onerror=()=>ok();g.onsuccess=()=>ok(g.result)}),n=m?Object.keys(m).length:0;if(n)stUse(m);if(!DBC.ok()||!DBC.user||navigator.onLine===false)return;const j=await cloudNew('sto',n>0);if(j){stUse(j);await idbPut('sts',Object.assign({},m,j))}})().catch(()=>{stGot=null}));
+const stLoad=()=>stGot||(stGot=(async()=>{const m=await idb((d,ok)=>{const g=d.transaction('l').objectStore('l').get('sts');g.onerror=()=>ok();g.onsuccess=()=>ok(g.result)}),n=m?Object.keys(m).length:0;if(n)stUse(m);if(!DBC.open||navigator.onLine===false)return;const j=await cloudNew('sto',n>0);if(j){stUse(j);await idbPut('sts',Object.assign({},m,j))}})().catch(()=>{stGot=null}));
 setTimeout(stLoad,4000);
 const sto={on:false,play:false,i:0,l:[],tm:[],t0:0,done:0};
 const stKey=()=>{if(L&&L.rv)return 'rv.'+L.key;const m=L&&/^(\w+):n-(\d+)-(\d+)$/.exec(L.key);return m?m.slice(1).join(':'):''};

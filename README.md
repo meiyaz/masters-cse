@@ -49,6 +49,7 @@ The AI key for circulars stays on the device only. The database token also stays
 | `source/notes/` | Class notes (`@unit` / `@topic` blocks, with `\| c1:Q8 (A); a1:...` practice links). |
 | `source/question_papers/` | Original question papers and the syllabus PDF. |
 | `source/*.py` | Build scripts. |
+| `server/` | Semora's data service (one Vercel function in front of MongoDB). Vercel builds it with **Root Directory** = `server`. |
 
 ## Rebuild
 
@@ -67,3 +68,12 @@ The page reads a `sems` list (built in `source/build3.py`); Semester II–IV sho
 1. Add that semester's notes and papers under `source/`.
 2. Add its subjects to `SUBJ` in `build3.py` as a second semester entry.
 3. Rebuild.
+
+## Data service (MongoDB)
+
+The browser cannot talk to MongoDB, so `server/api/db.js` does it. It runs a fixed list of requests and nothing else. Its settings are kept in `server/.env` on this PC (ignored by Git, see `server/.env.example`) and in Vercel for the live site, never in this public repo:
+
+- `MONGODB_URI`: connection string of a MongoDB user that has only `readWrite` on the database `semora`.
+- `SEMORA_PIN`: at least 6 characters, asked once on each device.
+
+On this PC `start-local.cmd` runs the site and the service together (`server/local.mjs`). `API_URL` in `source/make_index25.py` holds the address of the live service. While it is empty, the live site uses Turso.

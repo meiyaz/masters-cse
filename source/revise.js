@@ -6,7 +6,7 @@ const REV=/*REVISE*/;
 let RVB={};
 /* the lines live in the app's database: each device takes them once in the background and then works without internet */
 let rvGot=null;const rvUse=o=>{Object.assign(REV,o);RVB={};const b=panel&&panel.querySelector('.trv .trb'),q=panel&&panel.querySelector('.trv select');if(b&&q)b.innerHTML=rvBtns(subjOf(q.value))};
-const rvLoad=()=>rvGot||(rvGot=(async()=>{const m=await idb((d,ok)=>{const g=d.transaction('l').objectStore('l').get('rev');g.onerror=()=>ok();g.onsuccess=()=>ok(g.result)}),n=m?Object.keys(m).length:0;if(n)rvUse(m);if(!DBC.ok()||!DBC.user||navigator.onLine===false)return;
+const rvLoad=()=>rvGot||(rvGot=(async()=>{const m=await idb((d,ok)=>{const g=d.transaction('l').objectStore('l').get('rev');g.onerror=()=>ok();g.onsuccess=()=>ok(g.result)}),n=m?Object.keys(m).length:0;if(n)rvUse(m);if(!DBC.open||navigator.onLine===false)return;
   if(location.hostname==='localhost'&&n>99)return cloudPut('rev',m);const j=await cloudNew('rev',n>0);if(j){rvUse(j);await idbPut('rev',Object.assign({},m,j))}})().catch(()=>{rvGot=null}));
 setTimeout(rvLoad,2500);
 /* what is said and shown for one topic */
@@ -77,7 +77,7 @@ function rvBtns(s){const lab=s.kind==='lab',b=(u,t)=>`<button type="button" data
 document.addEventListener('change',e=>{const q=e.target.closest&&e.target.closest('.trv select');if(q)q.parentNode.querySelector('.trb').innerHTML=rvBtns(subjOf(q.value))});
 /* recordings of the revision lines: a few lines ahead are fetched together */
 function vWin(l,k,i){const ids=vIds(l,k).slice(i,i+6),need=ids.filter(x=>!VO.mem.has(x));if(!need.length)return Promise.resolve();const n='w'+need[0]+need.length;if(VO.pk[n])return VO.pk[n];if(VO.mem.size>90){const keep=ids.map(x=>[x,VO.mem.get(x)]).filter(x=>x[1]);VO.mem.clear();VO.pk={};keep.forEach(([a,b])=>VO.mem.set(a,b))}
-  const dev=vGet(need),ask=q=>dev.then(async()=>{const m=q.filter(x=>!VO.mem.has(x));if(!m.length||!DBC.ok()||navigator.onLine===false)return;DBC.rows((await DBC.sql([['SELECT id, data, m FROM voice WHERE id IN ('+m.map(()=>'?').join()+')',m]]))[0]).forEach(([a,d,z])=>{if(!VO.mem.has(a)){const u=un64(d);VO.mem.set(a,u);if(z===VTAG)vPut(a,u)}})}).catch(()=>{delete VO.pk[n]});
+  const dev=vGet(need),ask=q=>dev.then(async()=>{const m=q.filter(x=>!VO.mem.has(x));if(!m.length||!DBC.open||navigator.onLine===false)return;DBC.rows((await DBC.sql([['SELECT id, data, m FROM voice WHERE id IN ('+m.map(()=>'?').join()+')',m]]))[0]).forEach(([a,d,z])=>{if(!VO.mem.has(a)){const u=un64(d);VO.mem.set(a,u);if(z===VTAG)vPut(a,u)}})}).catch(()=>{delete VO.pk[n]});
   const p=need.length>1?ask(need):ask(need.slice(0,1));p.one=Promise.race([ask(need.slice(0,1)),p]);return VO.pk[n]=p}
 /* every line there is, for the recorder on the local site */
 function rvAll(langs){const o=[],seen=new Set();SEM.subjects.forEach(s=>{const l=rvList(s,null);s.units.forEach((_,u)=>{if(s.kind!=='lab')l.push(...rvList(s,u).filter(x=>x.k!=='rev'))});(langs||['ta','en']).forEach(g=>l.forEach(x=>{if(x.k!=='runit'&&!REV[x.key])return;const t=g==='ta'?x.ta:x.en,id=`${g}:${x.vk}:${vh(t)}`;if(t&&!seen.has(id)){seen.add(id);o.push([id,t])}}))});return o}

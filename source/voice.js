@@ -22,7 +22,7 @@ const vPut=(i,u)=>vdb((d,ok)=>{const x=d.transaction('v','readwrite');x.objectSt
 const un64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 /* all lines of one topic come together, once; the line asked for comes ahead of the others */
 function vPack(l,k,now){if(!stOf(k))return Promise.resolve();if(k.startsWith('rv.'))return vWin(l,k,now||0);const r=vRoot(k),n=l+':'+r;if(VO.pk[n])return VO.pk[n];if(VO.mem.size>60)VO.mem.clear(),VO.pk={};
-  const ids=vIds(l,k),dev=vGet(ids),ask=(q,a)=>dev.then(async()=>{if(ids.every(i=>VO.mem.has(i))||(a.length===1&&VO.mem.has(a[0]))||!DBC.ok()||navigator.onLine===false)return;DBC.rows((await DBC.sql([['SELECT id, data, m FROM voice WHERE '+q,a]]))[0]).forEach(([i,d,m])=>{if(ids.includes(i)&&!VO.mem.has(i)){const u=un64(d);VO.mem.set(i,u);if(m===VTAG)vPut(i,u)}})}).catch(()=>{delete VO.pk[n]});
+  const ids=vIds(l,k),dev=vGet(ids),ask=(q,a)=>dev.then(async()=>{if(ids.every(i=>VO.mem.has(i))||(a.length===1&&VO.mem.has(a[0]))||!DBC.open||navigator.onLine===false)return;DBC.rows((await DBC.sql([['SELECT id, data, m FROM voice WHERE '+q,a]]))[0]).forEach(([i,d,m])=>{if(ids.includes(i)&&!VO.mem.has(i)){const u=un64(d);VO.mem.set(i,u);if(m===VTAG)vPut(i,u)}})}).catch(()=>{delete VO.pk[n]});
   const p=ask('id >= ? AND id < ?',[n+':',n+';']);p.one=Promise.race([ask('id = ?',[ids[now||0]]),p.then(()=>{})]);return VO.pk[n]=p}
 const vDec=u=>aud().decodeAudioData(u.buffer.slice(u.byteOffset,u.byteOffset+u.byteLength));
 /* ---- the live reader: up to two lines at a time, so the next one is ready when this one ends ---- */
