@@ -25,7 +25,7 @@ The app works offline once opened. PDFs you open are kept for offline use. When 
 
 ## Cloud sync (Turso)
 
-Sync is always on. The database token is built into the app, so there is nothing to set up on a device.
+Press **Turn on sync** at the top of the page and paste the database token once on each device. Until then, ticks stay on that device and are sent up when sync is turned on.
 Tables in the `masters` database (Mumbai):
 
 | Table | Holds |
@@ -37,7 +37,7 @@ Tables in the `masters` database (Mumbai):
 | activity | items ticked per day, per device |
 | devices | each device and when it last synced |
 
-The AI key for circulars stays on the device only. To lock the database down, revoke the token in Turso and put a new one in `TDEF` in `source/make_index22.py`.
+The AI key for circulars stays on the device only. The database token also stays on each device. Never put it in `source/` or `docs/`, as this repo is public. If it leaks, invalidate all tokens for `masters` in Turso, create a new one and paste it on each device.
 
 ## Folder layout
 

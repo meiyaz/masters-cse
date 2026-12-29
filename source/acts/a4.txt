@@ -1,0 +1,33 @@
+dbt:2:3#6|k=#KDD_steps@24/18*1.2 s=#Clean;#Mine;#Check@24-24/40-76 b=🧾@76/22*1.5:Bill_table p=#Support@76/58*1.2 c=#Confidence@74/80*1.2|kdd:k! list:+s support:+p,b->p confidence:+c bill:b! exam:p=ok,c=ok
+mbd:2:3#5|a=🖥️@20/34*1.6:Active b=🖥️@80/34*1.6:Standby l=📜@50/34*1.3:Edit_logs z=🦓@50/80*1.5:ZooKeeper|active:a! standby:b! share:a->l,b->l zookeeper:z! takes:z->b,b! failure:a=no,a%,b=text_Now_active
+wpd:1:3#6|w=#onclick_in_HTML;#button.onclick;#addEventListener@28-28/16-52 b=🔘@78/58*1.3:Button d=#div@78/36 p=#body@78/14 v=📝@24/84*1.3 o=#Email_✓_Phone_✓@66/86|three:w! bubbling:b!,b->d,d->p validation:v! input:+o,o!
+wpd:2:1#6|a=#@WebServlet_/marks@34/24*1.1 s=☕@84/24*1.4:Servlet f=📝@16/72*1.4:Form n=#abc@46/72 e=🛟@82/72*1.4:try_/_catch|annotations:a! mapping:a->s exceptions:e! parsing:n! numbers:n=no,n~ forms:f!,n->e
+aos:2:4#6|m=🔲x4@12-28/20-40/2*1.2 a=🖥️@56/24*1.3 b=🖥️@90/24*1.3 p=📄@56/46 s=🔢@24/80*1.5:Sequencer w=#1;#2;#3@58-90/80|matrix:m! thrashing:p>90/46,p~ migration:p>56/46 sequencer:s! replication:+w,s->w1
+aos:1:3#6|r=#Own_+1;#Take_max@24-24/20-40*1.1 t=▦@76/28*1.8:Small_table b=#BSS@20/78*1.2 m=#2nd;#1st@52-80/78|update:r! table:t! bss:b! prevents:m1=🔒 delivery:m2=ok,m1=ok
+aos:0:4#5|o=#P_=_wait;#V_=_signal@26-74/18*1.2 a=#P(empty)@28/50 b=#P(mutex)@28/78 l=🔒@76/62*1.5:No_deadlock|semaphore:o! order:a!,a->b calls:b! prevents:l!,b->l deadlocks:l=ok
+mbd:0:5#6|c=🧩;🛠️;🖥️🖥️;📖@28;72;28;72/26;26;70;70*1.5:Move_code;Handle_failure;Scale_out;Read_in_order|moving:c1! failure:c2! scaling:c3! reading:c4! sequentially:c4=ok
+mbd:1:4#6|a=✍️;✍️@14-42/20*1.2 x=💥@28/20 c=#C;#A;#P@64;78;92/16*1.2 h=🏨@78/42*1.5:Hotel q=#R_+_W_>_N@50/82*1.3|conflicts:+x,x!,a! cap:c! hotel:h! quorum:q! calculation:q=text_2_+_2_>_3,q=ok
+mbd:2:4#6|c=💻@12/26:Client d=🖥️x3@38-88/26:Node_1;Node_2;Node_3 f=#FileCat@22/76*1.2 r=📄@78/76*1.5:hdfs_file|pipeline:c->d1,d1->d2,d2->d3 writes:d! filecat:f! reads:r->f core:d3=ok,f=ok
+cot:2:2#6|g=🔵x9@12-36/16-44/3 m=#1_0;#-1_1@72-72/18-38*1.2 f=#Fourier-Motzkin@50/64*1.1 l=#for_i_for_j@24/86 k=#for_j_for_i@76/86|space:g! matrix:m! fourier:f! loop:l! swapping:l->k,k!
+cot:3:1#6|s=🔄@16/22*1.4:SCC l=🔁@48/22*1.4:Loop a=🔁@82/12 b=🔁@82/36 p=🖥️x4@14-86/56 w=🚧@50/74*1.4:One_barrier q=🖥️x4@14-86/93|scc:s! fission:l->a,l->b barrier:w! sufficient:w=ok parallel:p!,q!
+cot:3:1#7|l=🔁x4@14-86/14 b=🚧@50/42*1.8:Barrier p=🧑;👩;🧔;👧@14-86/80*1.2|movie:p! barriers:b! parallel:l! organized:l=ok error:b=ok
+cot:3:2#6|v=#(1,_0);#(0,_1)@20-20/18-40*1.1 s=🔷@70/28*1.8:Skewed p=🚰@24/78*1.4:Pipeline b=🚧@76/78*1.4:Global_barrier|dependence:v! skewing:s!,v1->s,v2->s pipelining:p!,p=ok barriers:b!,b=no
+wpd:0:5#5|a=#static@18/22*1.2 b=#fixed@50/22*1.2 c=#sticky@82/22*1.2 x=📄@18/58*1.4:Normal_flow y=📌@50/58*1.4:On_scroll z=🔝@82/58*1.4:Header|static:a! normal:x! fixed:b! scrolling:y! sticky:c! headers:z!
+aos:4:7#6|g=📈@24/30*1.7:Grow q=📉@66/30*1.7:Shrink t=🕐@24/80*1.4:Timestamps d=🔒@78/78*1.5:Deadlock|2pl:g! graph:q! timestamp:t! stop:t->d deadlocks:d=no simple:q=ok,t=ok
+cot:0:2#6|e=📦@18/22*1.6:Environment b=#B1@54/14 c=#B2@68/32 d=#B3@82/50 v=#Value:_a_copy@26/70*1.1 r=#Reference:_the_address@58/90*1.1|environments:e! block:b!,b->c,c->d scopes:d! value:v! reference:r!
+aos:4:3#5|i=#Spinning;#Switching;#Cache@16-16/16-60 s=#Smart;#Gang;#Affinity@56-56/16-60 g=▦@86/36*1.4:Gang_table m=💯@50/88*1.4|issues:i! match:i1->s1,i2->s2,i3->s3 strategies:s! gang:g! marks:m!
+aos:1:0#6|n=🏷️;📈;🔄@17-83/32*1.6:Naming;Scaling;Sync m=🧠@50/78*1.5:Shared_memory|naming:n1! scalability:n2! synchronization:n3! without:m=no,m%
+mbd:1:1#6|k=🔑;📄;🗂️@18-18/16-80*1.3:Key-value;Document;Column_family u=🚀;🔎;✍️@76-76/16-80*1.3:Speed;Flexible_search;Massive_writes|key:k1! speed:k1->u1,u1! document:k2! search:k2->u2,u2! column:k3! write:k3->u3,u3!
+mbd:1:4#7|t=🎫@50/20*1.6 a=📱@16/66*1.5 b=📱@84/66*1.5 c=⚖️@50/58*1.5:Relaxed r=🚀@50/88|splitting:t->a,t->b relaxing:c! apps:a!,b! fast:a=ok,b=ok,r!
+aos:2:6#6|p=#97%@50/16*1.35 i=💻x6@14-86/40 k=#Transfer;#Selection;#Location;#Info@14;40;65;88/72|97:p! idle:i2..6% four:k! logic:k=ok
+aos:2:1#3|s=🖥️@84/36*1.6:Server c=💻@18/36*1.6:Client f=📄@84/70*1.2 g=📄@18/74*1.2:Copy|copies:f>50/70,+g client:c! reuse:g!,c"Use_my_copy" avoids:f>84/70 server:s%,f%
+aos:2:7#2|b=🖥️@16/46*1.7:Busy n=🖥️;🖥️;🖥️@78-78/16-82*1.3|busy:b!,b~ search:b"Anyone_free?",b->n1,b->n2 free:n2=ok,n2"Me!" great:b=ok system:n!
+aos:2:1#7|d=📚@18/26*1.5:Desk f=🗂️@54/32*1.8:File_system g=🧹;🚀;🔐@18-82/78*1.4:Clean;Fast;Secure|desk:d! mechanisms:f! clean:g1! fast:g2! secure:g3! everyone:f=ok
+aos:0:4#6|A@18/52 M@50/52 K@82/52 t=🎫@18/22 s=💻@50/86*1.3|synchronization:t! everyone:A!,M!,K! turn:t>50/22 without:t>82/22 crashing:s=ok
+wpd:4:2#1|u=🧑@10/62*1.3 w=🌐@50/26*1.8:Website s=📋@86/66*1.4:Session i=👟;🛒@34-60/74|tracks:s! activity:i!,i1->i2,i2->s arrival:u>32/40 leave:u>10/62 organized:s=ok
+mbd:0:3#1|d=📊@50/68*1.9:Big_data b=🏦@18/24*1.5:Banking r=🛒@82/24*1.5:Retail i=🧠@50/20*1.4|big:d! banking:b!,d->b retail:r!,d->r smart:i! massive:d! quickly:i=ok
+mbd:1:0#1|n=#NoSQL@50/14*1.35 m=#Not_Only_SQL@50/14*1.35 d=🌊@28/48*1.7:Massive_data c=🖥️x4@12-50/86 t=▦@82/54*1.7:Relational|nosql:n! not:-n,+m databases:c! massive:d! changing:d~ relational:t! cannot:t=no
+mbd:0:7#5|a=🏢@14/34*1.6 b=🏢@86/34*1.6 w=🧱@50/34*1.5:Firewall c=📄;📄@24-76/72:Claim;Claim f=🕵️@50/84*1.3:Fraud|companies:a!,b! share:a->w,w->b firewalls:w! bigger:a!,b! insurers:c! fraud:f! linking:c1--f,c2--f
+cot:0:1#5|m=💧@17/28*1.5:Memory_leak d=🛢️@50/28*1.5:Queries t=🧰@83/28*1.5:Tools c=⚙️@50/78*1.7:Compiler_technology|memory:m!,c->m database:d!,c->d powers:c! productivity:t!,c->t
+aos:0:1#1|h=🖥️🖥️@24/26*1.3:Special_hardware d=⏰@78/26*1.6:Deadlines o=🖥️@50/76*1.6:Traditional_OS|hardware:h! deadlines:d! traditional:o! one:o"One_CPU"
+dbt:3:6#5|k=🔑@16/18*1.3:Key t=🕐@44/18*1.3:Time a=🟦🟦@28/52 b=🟩🟩@72/52 c=#2020_-_2024;#2024_-_2026@28-72/70 j=#One_clean_row@50/90|keys:k! time:k--t,t! intervals:a!,b! overlap:a=ok,b=ok coalescing:a>40/52,b>60/52 clean:+j,j!

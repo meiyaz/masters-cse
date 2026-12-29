@@ -1,0 +1,59 @@
+or:0:0|f=🏭@14/44*1.8 d=🚪x3@40-64/24:  w=🪟x3@40-64/62:  a=₹@82/24:Door_₹3 b=₹₹@82/62:Window_₹5 t=⏳@14/82:Few_hours|factory:f! doors:+d windows:+w money:+a,+b,b! few:t! how:d2"How_many?",w2"How_many?"
+or:0:1|b=🪣@50/62*2.4 l=#5_litre_line@50/36 w=💧x5@22-78/14|five:l! three:w1..3>50/58 two:w4..5! add:w4..5>50/48 touches:l=ok
+or:0:2|m=⛰️@50/50*4 c=🧗@14/84*1.3 p=📍x3@28;40;50/66;46;22|climb:c! corners:p! each:c>28/62 up:c>40/42 top:c>50/16,c"Top!"
+or:0:3|K@16/74 b=📚@16/38*1.8:All_books t=📅@54/28*1.5:Timetable d=📗📘@84/70*1.4:Today_only|carry:b! every:K"So_heavy" timetable:t! only:b%,+d,d! today:d=ok
+or:0:4|q=🧑@50/84*1.4 r=🛣️🛣️@16/36*1.2:Two_equal_roads e=♾️@50/36*1.5:Never_ends n=🏨@84/36*1.4:No_such_hotel|ask:q"Which_way?" two:r! never:e! no:n!,n=no
+or:0:5|c=👷@14/62*1.5:Carpenter b=🧑‍💼@86/62*1.5:Buyer w=🪵@50/40*1.5:Wood_+_hours p=#Most_profit@20/22 q=#Least_money@80/22 s=🤝@50/74*1.4|carpenter:c! profit:+p buyer:b! least:+q same:+s,s!
+or:0:6|M@14/76 p=#Cheapest_plan_₹100@50/18 r=#Rule_1;#Rule_2@36-74/46 f=🔧@86/76*1.4|cheapest:p! breaks:r1=no,r2=no repairs:f>36/60,r1=ok one:f>74/60,r2=ok cheap:p"Now_₹105"
+or:1:0|f=🌳x3@12-12/20-80:Farm_1;Farm_2;Farm_3 m=🏪x4@88-88/14-86:Market;Market;Market;Market g=🥭x3@24-24/20-80 t=🚚@50/50|three:f!,g! four:m! road:f1--m1,f1--m2,f2--m2,f2--m3,f3--m3,f3--m4 different:t! who:g1>76/14,g2>76/38,g3>76/62
+or:1:1|a=🏠@12/70*1.4:Start b=🏪@88/70*1.4:End j=🚉@50/22*1.5:Junction p=📦@12/50 c=#5@50/72 d=#2@28/38 e=#1@72/38|directly:a--b,+c junction:a--j,j--b,+d,+e only:c=no,p>50/36 stop:p>88/50,j=ok
+or:1:2|d=🎤;🍽️;🎨;🔊@86-86/16-84:Stage;Food;Decoration;Sound s=🧑;👩;🧔;👧@14-14/16-84|four:d! students:s! good:s1--d3,s2--d1,s3--d4,s4--d2 who:s1->d3,s2->d1,s3->d4,s4->d2
+or:1:3|s=🏪@50/86*1.4:Shop h=🏠;🏠;🏠;🏠@14;30;72;88/50;16;16;50 b=🛵@50/74*1.2|delivery:b! every:h! once:b>h1,s->h1 come:h1->h2,b>h2 order:h2->h3,b>h3 shortest:h3->h4,h4->s,b>50/74
+or:1:4|a=📍@10/70*1.3:A b=📍@90/70*1.3:B c=📍@50/24*1.3:Turn d=#9_km@50/74 e=#3_km@26/38 f=#4_km@76/38 v=🚗@10/84|direct:a--b,+d turn:a--c,c--b,+e,+f shorter:e!,f!,d% know:v"3_+_4_=_7"
+or:1:5|t=⛲@50/16*1.5:Water h=🏠x5@14;34;66;86;50/50;80;80;50;52 x=❌@24/68|village:h! connect:t--h5,h5--h1,h5--h2,h5--h3,h3--h4 pipe:t! two:h1--h2,+x no:h2=no
+or:1:6|t=🛢️@13/40*1.7:Big_tank a=🟦x3@31-47/40 b=🔹@57/40:Thin_pipe d=🟦@68/40 c=🏘️@88/40*1.6:Town w=💧x3@24-42/74|water:t! many:a!,d! big:t! thin:b! arrives:w1>88/66,w2~,w3~
+or:2:0|f=🧱@50/84*1.5:Foundation w=🏗️@50/56*1.4:Walls r=🏠@50/24*1.4:Roof e=🔌@16/40*1.2:Wiring p=🚿@84/40*1.2:Plumbing|foundation:+f walls:+w,f->w roof:+r,w->r wiring:+e plumbing:+p,e--p
+or:2:1|v=🥕@14/26*1.4 k=🔪@36/26*1.2:Cut c=🍲@70/26*1.5:Cook r=🍚@36/70*1.5:Boil_rice|vegetables:v! cut:v->k,k! before:k->c cooking:c! rice:r! same:r->c who:k"First"
+or:2:2|a=💐@22/34*1.5:Flowers b=👨‍🍳@22/72*1.5:Cook c=⏰@50/34*1.3:+1_hour d=⏰@50/72*1.3:+1_hour w=👰🤵@84/54*1.5|late:+c hour:a!,c! nobody:c=ok cook:b! late#2:+d,d! whole:w~,w=no
+or:2:3|b=🚌@12/80*1.5 c=🏙️@88/80*1.6:Chennai h=☀️;⛅;🌧️@20-80/30*1.4:4_hours;6_hours;10_hours|chennai:c!,b>30/80 four:+h1 six:+h2 ten:+h3 nobody:b"One_number?"
+or:3:0|o=#1@14/30 p=#1@30/30 q=#1@46/30 r=#1@62/30 s=#=_4@84/30 n=#+_1@36/66*1.3 f=#=_5@64/66*1.5 A@14/82|one:o! plus:p! plus#2:q! plus#3:r! four:+s,s! add:+n five:+f,f! remembered:A"I_remembered_4"
+or:3:1|h=🏠@10/40*1.5:Home c=🏫@90/40*1.6:College s=🚏x3@30-70/40 A@10/76 M@90/76 r=#Same_best_route@50/16|home:h! ahead:A>40/76,h->s1,s1->s2 college:c! back:M>62/76,c->s3,s3->s2 same:+r,r!
+or:3:2|M@14/76 d=📅x4@34-88/22 s=📐;🧪;📖@36-86/64:Maths;Physics;English|four:d! three:s! more:s1"+5",s2"+8",s3"+3" share:d1>s2,d2>s2,d3>s1,d4>s3
+or:3:3|s=👕x10@8-92/18:  p=👖x10@8-92/38 h=👟x10@8-92/58 n=#10@50/84*1.6|ten:+s,n! ten#3:+p hundred:n=text_10_×_10_=_100 shoes:+h thousand:n=text_1000 cannot:n"Too_many"
+or:4:0|b=🏃@14/60*1.6:Bowler t=🏏@86/60*1.6:Batsman a=💭@22/28*1.4 c=💭@78/28*1.4 g=#+4@14/88 l=#-4@86/88|bowler:b!,+a batsman#2:t!,+c gains:+g loses:+l
+or:4:1|g=🥅@50/20*2.4 k=🧤@50/34 p=🏃@50/84*1.5:Player b=⚽@50/70|left:b>30/26 goalkeeper:k! wait:k>32/32,b=no mix:b>50/70 left#2:p"Left_60%" right:b>70/24,p"Right_40%"
+or:4:2|a=🅰️@14/30*1.3 m=🎯x2@32-46/30 b=🅱️@14/62*1.3 n=🎯x4@32-74/62 f=#2_×_2_formula@74/30 g=📈@84/80*1.8|two:a!,m! four:b!,n! formula:f=no picture:+g,g!
+or:4:3|p=📱@26/22*1.6:₹15,000 q=📱@74/22*1.6:₹15,000 c=📷;🔋;💾@26-26/46-86 d=📷;🔋;💾@74-74/46-86|same:p!,q! camera:c1=ok,d1=no battery:c2=ok,d2=no memory:c3=ok,d3=no remove:q%,d%,q=no
+or:4:4|c=🚗x5@8-40/76 w=🧽@56/40*1.6:Wash d=💨@86/40*1.6:Dry b=🧍@86/74|five:c! washes:w!,c5>56/60 dries:d! order:c5>56/64,w~ waits:b!,b"Waiting..."
+or:4:5|c=🎂@8/50 m=🥣;🔥;📦@26-82/40*1.6:Mix;Bake;Pack j=#Johnson:_2_machines@50/82|mixed:m1!,c>26/62 baked:m2!,c>54/62 packed:m3!,c>82/62 three:m! two:j!,j=no
+or:4:6|a=🍲@14/30*1.5:Dish_1 b=🥘@14/72*1.5:Dish_2 s=🔥@50/50*2:Stove k=🔪@86/50*1.5:Cutting|two:a!,b! different:a->s,b->k stove:b->s,a>36/42,b>36/60,s! one:b"I_wait"
+pca:0:0|A@18/76 M@50/76 K@82/76 b=🏍️;🛵;🛺@18-82/38*1.4 w=#Speed;#Mileage;#Low_price@18-82/14 |speed:A!,+w1 mileage:M!,+w2 price:K!,+w3 same:+b different:b!
+pca:0:1|a=🏃@88/28*1.6:Long_legs b=🏃@88/66*1.6:Fast_steps t=⏱️@16/48*2|long:a!,a>62/28 fast:b!,b>58/66 who:a>40/28,b>42/66 stopwatch:t!
+pca:0:2|c=🚗@14/30*1.5 a=#40_min@44/30 f=⛴️@14/66*1.5 b=#60_min@44/66 t=#Total_100@80/48|forty:a!,c! sixty:b!,f! ten:a=text_4_min,t=text_Total_64 still:b!,b^,b"Still_60"
+pca:0:3|c=👨‍🍳@14/50*1.7 l=#Make_biryani@64/20*1.3 s=#Wash_rice;#Cut_onion;#Light_stove@64-64/46-82|biryani:l!,c! wash:+s1 cut:+s2 light:+s3 long:l! small:s!
+pca:0:4|a=🧺@8/24:Load_1 b=🧺@8/76:Load_2 w=🌀@30/50*1.5:Wash d=☀️@58/50*1.5:Dry f=👕@86/50*1.4:Fold|wash:w!,a>30/34 dry:d!,a>58/34 fold:f! drying:d! free:w"Free" second:b>30/66
+pca:0:5|t=☕@34/22*1.4:1_min c=🍰@66/22*1.5:10_min p=🧍;🧍;🧍@12-34/74:Tea;Tea;Tea b=🧍@46/74*1.2:Cake s=🧑‍💼@72/60*1.4:One_counter|tea:t! cake:c! one:s! both:b>58/74 wait:p~,p2"Only_tea!"
+pca:1:0|o=🔪@20/28*1.4:Cut_onion r=🍚@20/72*1.4:Boil_rice f=🍳@74/28*1.7:Fry t=🤝@44/50|onion:o! rice:r! together:+t frying:f! wait:o->f,f"After_onion" find:o=ok,r=ok
+pca:1:1|a=🪑@20/76*1.4:Table_1 b=🪑@80/76*1.4:Table_2 s=🍲@20/36*1.4:Slow_dish t=☕@80/36*1.4 w=🤵@50/50*1.6:Waiter|slow:a!,s! two:b!,t! waiter:w! tea#2:t>78/62,w>66/50,t=ok wait:s"Cooking"
+pca:1:2|b=🚌@50/40*1.8 l=⬅️@14/40*1.4 r=➡️@86/40*1.4 A@50/80|left:l!,b>38/40 moves:A>24/80 right:r! mostly:b>24/40 correct:A=ok
+pca:1:3|p=🧍x8@8-50/40-64/4 c=🧾x4@86-86/16-88:Counter_1;Counter_2;Counter_3;Counter_4|one:c1! one#2:p4>72/16 more:+c2,+c3,+c4 open:p8>72/40,p3>72/64,p7>72/88
+pca:1:4|M@14/72 p=📝@52/46*2.4 a=✏️@74/28*1.4 b=🖊️@74/28*1.4 q=#Answer_B@52/84|sure:M"Not_sure" pencil:a!,+q,q% continues:a>66/50 confirmed:q=ok ink:-a,+b,q!
+pca:1:5|c=🚗x10@16-94/40-64/5 s=🚦@8/50*1.8 l=#10_lanes@56/14|wide:l! still:s! signal:s~ so:c~ ten#2:c5"Still_waiting"
+pca:2:0|K@50/74 b=🧱@12/44 c=🧱x4@8-22/40-54/2 h=🏠@88/40*1.8|one:b>70/52,K>66/74 walks:K>30/74 walking:K"So_much_walking" four:+c,c! carry:c>76/50,K>72/74
+pca:2:1|M@50/70*1.3 u=☂️@50/30*1.8 n=📺@14/30*1.3:News d=☀️;🌧️;☀️;🌧️;🌧️@14-86/90|umbrella:u! check:n=no days:+d good:d2=ok,d4=ok,d5=ok
+pca:2:2|b=🍱@50/56*3 i=🍚;🍲;🥬@16-84/16:Rice;Sambar;Poriyal o=👐@50/86*1.3|rice:i1>40/52 sambar:i2>54/48 poriyal:i3>60/62 place:b! lunch:+o thinking:o"Just_eat"
+pca:2:3|s=👕;👕;👕@18-82/66*1.5:Shirt_3;Shirt_2;Shirt_1 m=✂️;🧵;📦@18-82/32*1.6:Cut;Stitch;Pack t=🕐@50/10|cut:m1!,s1! stitched:m2!,s2! packed:m3!,s3! same:+t,t!
+pca:2:4|M@50/76 g=🎁@26/50*1.6:Boy h=🎁@74/50*1.6:Girl n=📞@50/20*1.4:News d=🚪@88/80*1.5|boy:g! girl:h! waiting:n% both:g=ok,h=ok door:+d right:h>84/66,g%
+pca:2:5|a=🧑@16/74*1.4 p=🗺️@16/38*1.7:Full_plan b=👩@84/74*1.4 l=📱@84/38*1.7:Live_map t=🚧@50/56|paper:p!,a! live:l!,b! changes:b"Change_way" traffic:+t,t!
+pca:3:0|A@18/76 M@50/76 K@82/76 p=#Maths_10_am@18/44 q=#Maths_10_am@50/44 r=#Maths_10_am@82/44 e=📋@50/14*1.4|copied:e->p,e->q,e->r changed:p=text_Maths_2_pm,p! old:q!,r!,q=no,r=no
+pca:3:1|A@14/74 M@86/74 n=📓@14/44*1.6 a=#Page_1:_Arun@30/18 b=#Page_2:_Meera@70/18|one:+a two:+b share:a!,b! moving:n>86/44,n>14/44,n>86/44
+pca:3:2|A@14/60 M@86/60 b=🚿@50/40*2:Free x=💥@50/74*1.5 k=🔒@50/20*1.4|arun:A"It_is_free" meera:M"It_is_free" both:A>38/60,M>62/60,+x locking:+k,k!
+pca:3:3|A@16/72 M@84/72 a=✉️@16/40 b=✉️@84/40 w=📋@50/20*1.4:Wall|arun:A!,a! posts:a>40/24 looks:A"Any_post?" meera#2:b>60/24,M"Any_post?" miss:a%,b%,A=no,M=no
+pca:3:4|c=👩‍🍳@50/70*1.7 r=🍚@16/40*1.7:Boiling v=🥕@84/40*1.5:Cutting k=🔪@84/62 d=🍲@84/84|rice:r! cuts:c>66/70,v!,k! second:d! two:r=ok,d=ok idle:c"No_idle_time"
+pca:3:5|k=🍳@34/24*1.5:Kitchen f=🧊@66/24*1.5:Fridge r=🚪x3@18-82/58:Room_1;Room_2;Room_3 p=🧑;👩;🧔@18-82/84|friends:p! kitchen:k! fridge:f! separate:r! fight:p1~,p2~,p3~
+pca:4:0|b=📚@22/60*1.6:On_the_table s=📖@22/36*1.3 l=🏛️@88/30*2:Library p=🧍@34/84*1.3|few:b! once:s!,s=ok not:s=no walk:p>80/84,p->l long:p"So_far"
+pca:4:1|b=👜@24/50*3:Big_bag p=👛@76/54*1.6:Small_purse c=🪙@24/56 d=🪙@76/56|big:b!,c~ long:b"Searching..." small:p! once:d>76/30,d=ok cache:p"Cache"
+pca:4:2|s=🏪@88/40*2:Store h=🏠@10/40*1.6 p=🧍@20/72 q=🧍x4@16-34/72 b=🧃@80/72 c=🧃x4@72-88/84|far:s! one:p>74/72 four:p"Trip_1,_2,_3,_4" people:-p,+q,q>66/72 one#3:+c,c>30/84
+pca:4:3|r=💿@50/52*4 n=📍@86/16*1.3:Needle s=🎵@34/66*1.2|needle:n!,n>62/36 wait:r"Turning..." song:s!,s>60/40 plays:s"♪_♪"
+pca:4:4|M@16/74 a=📒@16/40*1.4 w=🌊@16/54 K@84/74 b=📒@84/40*1.4 c=📒@84/18*1.3:Second_copy|meera:M!,a! water:+w,a%,a=no kavin:K! second:+c,c! sleep:K"😴",M"😟"
+pca:4:5|b=💈@86/30*1.5 c=💇@86/62*1.6:20_minutes p=🧑x6@8-66/62 t=⏳@36/26*1.5|twenty:c! busy:b"80%_busy" long:+t,t! wait:p1"How_long?" more:t"Much_more!"

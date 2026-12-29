@@ -1,0 +1,155 @@
+dbt:0:0|a=🏦@20/60*1.8:Salem b=🏦@80/60*1.8:Chennai d=💾@20/86 e=💾@80/86 s=#One_system@50/18*1.2|salem:a! chennai:b! accounts:d!,e! connected:a--b one:+s,s!
+dbt:0:1|s=🖥️@50/20*1.8:One_server b=🏪x4@14-86/80 d=🖥️x4@14-86/52|supermarket:b! one:s!,b1--s,b2--s,b3--s,b4--s crashes:s~,s=no distribute:s%,+d fast:d!
+dbt:0:2|a=🏦@16/50*1.8:Salem b=🏦@84/50*1.8:Chennai m=💵@16/26*1.3:₹500|sending:m>50/30 salem:a! chennai:b! both:a=ok,b=ok disappears:m~,m%,m"?"
+dbt:1:1|s=🧑‍🎓@16/60*1.7:Student t=👩‍🏫@84/60*1.7:Teacher c=📘@50/24*1.7:Course x=▦@50/84:Messy_tables|student:s! teacher:t! course:c! link:s--c,c--t messy:x=no
+dbt:1:5|v=📄;📄;📄@20-80/50*1.6:v1;v2;v3|drafts:+v1 back:v1! overwrite:v1=ok create:+v2,v1->v2 new:+v3,v2->v3
+dbt:1:3|A@14/72 l=🧑‍💼@50/46*1.5:OQL s=📚@88/40*1.8 o=📦@80/62|asking:A"Give_this_book" library:s! oql:l!,A->l fetch:l->s,o>28/62 objects:o!
+dbt:1:2|p=🖥️@26/36*1.8 o=📦@26/64:Transient d=🛢️@78/40*2 q=📦@78/70:Persistent|output:o! vanishes:p%,o%,o~ persistence:q! database:d! alive:q=ok
+dbt:0:4|s=🧑‍💼@14/66*1.5 m=🥛x5@36-80/36 t=🚚@84/74*1.4|shopkeeper:s! orders:s"Order_milk" milk:t! drops:m2..5%,m1! active:t>50/74,m!,m=ok
+dbt:0:5|c=💻@14/50*1.6:Your_code o=🗝️@50/50*1.8:ODBC d=🛢️;🛢️@86-86/28-74*1.6:Oracle;MySQL|oracle:d1!,c->d1 mysql:d2! rewrite:c~,c"Rewrite?" odbc:+o,o! translator:c--o,o--d1,o--d2
+dbt:1:0|c=🚗@18/50*2 t=▦@50-90/20 p=🛞;🚪;⚙️;💺@50-90/36:Table;Table;Table;Table o=📦@72/80*1.8:One_object|car:c! tables:p! joins:c--p1,c--p2,c--p3,c--p4,c~ objects:+o,c->o,o=ok
+dbt:1:4|A@16/76 M@50/76 K@84/76 f=📁@50/30*1.9 l=🔒@66/22*1.2|hostel:A!,M!,K! locks:+l,f! block:M"Waiting...",K"Waiting..." special:l%,f=ok
+dbt:0:3|b=🍲x3@14-14/20-80:Branch_1;Branch_2;Branch_3 h=🏠@86/50*1.8 t=🛵@50/50*1.3 f=⛽@50/84|biryani:b! petrol:+f,f! bring:b>70/50 distributed:b1--h,b2--h,b3--h sites:t!
+dbt:3:0|p=📐@24/40*2:Plan b=🏢@76/40*2.2:Hostel d=🛢️@76/82*1.3 e=#Student_-_Room@26/82|hostel:b% plan:p!,p->b databases:+d drawing:+e,e->d
+dbt:2:5|s=🧑‍💼@16/62*1.6 v=🏡@16/24 n=📶@44/24*1.3 p=📱@44/62*1.4 o=📝x3@36-52/84 c=🛢️@86/50*1.8:Office|salesman:s! signal:n=no orders:+o locally:p! syncs:n=ok,p->c,o>84/76
+dbt:2:1|c=🧑@12/60*1.6:You_=_client t=🧾@50/60*1.3:Counter k=👨‍🍳@88/60*1.7:Kitchen_=_server o=📝@20/36 m=🍛@80/36*1.3|order:o>70/36,c! kitchen:k! meal:-o,+m,m>24/36 client:c! server:k!
+dbt:3:2|p=👩‍🏫@16/38*1.7:Professor s=🧑‍🎓@16/78*1.5 m=📋@78/52*1.8:Marks l=🔒@52/52*1.6|professors:p!,p->l edit:l->m security:l! unauthorized:s=no,s~ protect:m=ok
+dbt:2:4|A@12/70 b=🌐@34/50*1.6:Browser w=🖥️@62/50*1.6:Web_server d=🛢️@90/50*1.6:Database r=#Result:_PASS@34/20|exam:A! loads:+r,r! web:b->w,w->d browser:b!
+dbt:2:0|s=🍛@18/40*1.7:Simple_meal c=🍱@66/40*2.2:Combo_pack i=🍗;🍚;🥗;🧃@44-90/74 t=▦@18/80*1.4:Basic_table|canteen:s! simple:s! combo:+c,+i tables:t! cannot:t=no
+dbt:3:1|r=#Ravi_·_CSE_·_Dr._Rao;#Priya_·_CSE_·_Dr._Rao;#John_·_CSE_·_Dr._Rao@50-50/26-66*1.1 h=👩‍🏫@50/88*1.3:New_HOD|hostel:r! hod:r1! changes:+h,h! every:r1~,r2~,r3~,r1=no,r2=no,r3=no
+dbt:2:3|b=🍞@30/60*2 u=🧈@70/60*2 s=🛒@50/22*1.8|bread:b! butter:u! together:b>42/60,u>58/60 mining:b--s,u--s sell:s"+20%"
+dbt:2:2|b=🏪@20/36*1.8:Bookstore n=📕@20/72:Latest l=🏛️@72/36*2:Library y=📚x4@52-92/72:2023;2024;2025;2026|bookstore:b!,n! library:l! years:+y warehousing:l"Data_warehouse"
+dbt:3:6|b=📒@22/44*2.2:Passbook r=#1_Jan_₹500;#5_Jan_-₹200;#9_Jan_₹900;#Balance_₹1200@68-68/18-84|passbook:b! current:r4! every:r1! past:r2!,r3! temporal:b"All_times"
+dbt:3:4|m=👕;📚;🍜;🎒;👟;🧦@14-46/30-70/3 r=🛏️@30/50*1.6 g=🛢️@80/34*1.8 s=🐌@80/64*1.3 f=🚀@80/64*1.4|messy:m~ slows:g!,s! organize:m1>14/82,m2>21/82,m3>28/82,m4>35/82,m5>42/82,m6>49/82 fast:-s,+f,f!
+dbt:3:7|c=⭕@46/56*3.6 p=📍@46/56*1.3:You h=🏥;🏥;🏥@32;62;90/42;74;12|hospitals:h! five:+c,c! kilometers:h1=ok,h2=ok,h3% place:p! shape:c!
+dbt:4:2|a=🧑‍💼@50/16*1.3 c=🧑‍💼x10@6-94/20: p=🧍x10@6-94/70|ten:-a,+c one:c1! customers:+p faster:p>50/44 parallel:c!,c5"Many_CPUs"
+dbt:3:5|s=👨‍🍳@14/50*1.7 o=🧾x12@36-92/24-60/6 p=📋@50/84*1.4:Smart_plan|stall:s! orders:+o randomly:o~,s"Which_first?" smart:+p,p! plan:s=ok
+dbt:4:4|b=📚x6@12-50/36-64/3 p=📄@30/50 i=📇@78/36*1.8:Index A@78/78|messy:b~ hard:A"Where?" indexing:+i,i!,i->p us:p!,p>66/60
+dbt:4:1|r=📜@14/26*1.5:Rule w=👮@42/26*1.6:Warden_acts c=🔎@14/72*1.5:Clues s=🕵️@42/72*1.6:Senior_deduces d=🛢️@84/50*2|warden:w!,r->w rules:r! senior:s! clues:c!,c->s databases:w--d,s--d,d!
+aos:0:2|s=🔥@50/64*2:One_stove a=🥘@26/34*1.5 b=🍲@74/34*1.5 A@14/80 M@86/80|one:s! two:A!,M! different:a!,b! once:a>42/44 concurrency:a>26/34,b>58/44 together:a=ok,b=ok
+dbt:4:0|g=👵@20/56*2 r=#Finish_degree@66/28 j=#Good_job@66/70 k=🧠@20/22*1.4:Knowledge_base|grandparents:g! finish:+r job:+j,r->j knowledge:+k,k!
+aos:0:5|d=🚪@50/50*1.7:Restricted_area p=🧑x4@6-34/62 b=📚@84/50*2 g=👮@50/20*1.3:Monitor|library:b! one:p4>66/62,p4! orderly:p3! monitors:+g,g! code:d=ok
+aos:0:4|A@18/72 M@50/72 K@82/72 s=🥄x3@18-82/40 f=🍛@50/14*1.6|mess:f! one:s! no:f=no wait:A"Need_one_more",K"Need_one_more" deadlocks:s1=🔒,s2=🔒,s3=🔒
+dbt:3:3|A@14/70 M@86/70 b=🛏️@50/50*2:Last_room x=💥@50/82|two:A!,M! last:b! once:A->b,M->b both:+x,x! breaking:b=no
+aos:0:3|a=🏧@26/40*1.8 b=🏧@74/40*1.8 A@26/80 M@74/80 c=#Balance_₹1000@50/12|two:A!,M! account:c! same:a->c,b->c mix:a~,b~ wrong:c=text_Balance_₹700_?,c=no
+aos:0:0|w=🧑‍💼@50/18*1.6:Warden_=_OS r=🚪;🔑;📜@18-82/50*1.4:Rooms;Keys;Rules s=🧑‍🎓x4@20-80/84|warden:w! rooms:w->r1,r1! keys:w->r2,r2! rules:w->r3,r3! studying:s!
+aos:0:1|s=🖥️@84/44*2 p=🧑x10@8-52/30-70/4 t=🎫@50/12:Tatkal|tatkal:t! same:p>62/46 slow:s~,s"Too_slow" types:s=ok
+dbt:4:3|p=🖼️x24@8-92/18-66/8 o=📸@44/50*1.2 A@50/88|one:o! million:p! hard:A"Which_one?" friend:p% crowded:o^
+aos:0:7|A@20/70 M@80/70 a=🍛@20/38:Arun's b=🍛@80/38:Meera's|friends:A!,M! holding:a>70/54,b>30/54 nobody:A"Give_mine",M"Give_mine" waits:A->M,M->A
+aos:0:6|p=⚙️@14/50*1.6:Program o=#A_B_C;#A_C_B;#B_A_C;#B_C_A;#C_A_B;#C_B_A@44-44/12-88 l=✅@82/50*1.8:Logic|testing:p! orders:+o exist:o! logic:+l,l! every:o1--l,o2--l,o3--l,o4--l,o5--l,o6--l
+aos:0:9|A@50/22 M@16/74 K@84/74 b=📕;📗;📘@66;30;70/28;60;84|three:A!,M!,K! holds:b! waits:A->M,M->K,K->A no:A"Waiting",M"Waiting",K"Waiting" deadlock:b=🔒
+aos:1:0|A@18/76 M@50/76 K@82/76 l=💻x3@18-82/46 f=📁@50/16*1.4|laptop:l! share:+f,l1--f,l2--f,l3--f no:f"No_boss" distributed:l1--l2,l2--l3
+aos:1:2|a=🏦@20/40*1.8:₹1000 b=🏦@80/40*1.8:₹500 m=💵@20/66:₹200 c=🕐@20/14 d=🕓@80/14|transferring:m>50/60 clock:c!,d! different:c--a,d--b vanish:m%,m"?"
+aos:1:3|p=📱@50/46*3.4 r=#Yes,_9_am@50/28 q=#When_is_class?@50/48 o=#1_Question;#2_Reply@50-50/70-86|reply:+r before:r! question:+q confusing:p~ causal:+o1 order:+o2,-r,-q
+aos:0:8|a=🛺@50/14 b=🛺@50/86 c=🛺@12/50 d=🛺@88/50 x=🔒@50/50*1.5|four:a!,b!,c!,d! narrow:a>50/34,b>50/66,c>34/50,d>66/50 nobody:a~,b~,c~,d~ deadlock:+x,x!
+aos:1:7|p=🧑x4@8-44/70 c=💳@44/44*1.3 d=🚪@80/54*2:Restricted|only:p4! card:c! enter:p4>68/66,c>72/40 others:p1"Wait",p3"Wait" turn:p4>54/84,c>33/44
+aos:1:5|p=🧑;👩;🧔;👧@14-86/72*1.3 m=💬@50/20*1.4:Late_message|stopped:p% yet:p1"Done?" late:+m,m! restart:m>62/54,p3! work:p1!,p2!,p4!
+aos:1:8|A@14/72 M@86/72 s=🚏@14/40 t=🚏@86/40 b=🚌@50/22*1.6:Stuck w=🌫️@50/54*2|stop:A!,s! another:M!,t! neither:w!,A"I_see_nothing",M"I_see_nothing" stuck:b!,b~
+aos:1:1|p=📱@14/50*1.7 s=🖥️@86/50*1.8:Server m=💸@20/34 r=✅@80/66|send:m>76/34,p! wait:p"Waiting..." replies:+r,r>24/66 message:p--s rpc:p=ok
+aos:1:9|r=🚪x3@16-84/40*1.5:Room_1;Room_2;Room_3 p=🧑;👩;🧔@16-84/78*1.3|stuck:p~ rooms:r! no:p1"?",p2"?",p3"?" full:r1--r2,r2--r3
+aos:1:6|A@12/72 p=🧑;👩;🧔@36-72/30*1.3 r=🚪@88/64*1.8:Reading_room|everyone:p!,A! token:A"No_token" ask:A->p1,A->p2,A->p3 permission:p1"OK",p2"OK",p3"OK" inside:A>76/72
+aos:2:3|d=☁️@50/16*1.8:Shared_folder l=💻;💻;💻@16-84/70*1.6 f=📄;📄;📄@16-84/46|drive:d! laptops:l--d,l! edit:f1=📝,l1! everywhere:f2=📝,f3=📝 memory:d"Like_one_memory"
+aos:1:10|n=🛢️x4@14-86/50*1.5 q=📝@50/14*1.3:Commit? v=👍;👍;❌;👍@14-86/76|nodes:n! commit:q!,q--n1,q--n2,q--n3,q--n4 crash:n3%,+v3 lie:+v1,+v2,+v4
+aos:2:2|f=🗂️x9@10-54/26-70/3 p=🧑;👩;🧔@70-94/76 r=📜@82/28*1.6:Rules|find:f~ everyone:p! clear:+r,r! rules:f=ok
+aos:2:6|b=🚌@22/34*1.9:Packed e=🚌@78/34*1.9:Empty p=🧍x8@6-38/60-80/4|packed:b!,p! empty:e! moves:p5..8>78/66 idle:e=ok
+aos:2:4|l=🧑‍💼@50/30*1.6:Librarian b=📕@50/56*1.2:Only_copy A@14/74 M@86/74|librarian:l! only:b! copy:A"May_I?",b>26/56 rules:M"My_turn?",b>74/56 share:l=ok
+aos:2:1|m=💻@22/50*2:Your_machine r=🖥️@80/50*2:Remote f=📁@80/76*1.3|remote:r!,f! machine:m!,r--m look:f>22/76 own:f=ok,m"Looks_like_mine"
+aos:2:5|b=📋@50/30*2.4:Noticeboard A@14/76 M@50/80 K@86/76 r=📜@86/26*1.3:Rules|noticeboard:b! everyone:A->b,M->b,K->b chaos:b~,b=no rules:+r,r! consistent:b=ok
+aos:3:0|b=💡@50/14*1.4 p=💻@34/52*2 w=📄@74/52*1.4:Unsaved x=⚡@50/84|lab:p! cuts:b%,x! shuts:p% unsaved:w!,w%,w=no system:x"System_failure"
+aos:2:7|t=🪑x6@14-86/40-70/3 p=🧑@14/90*1.2 q=🧑x5@14;50;86;14;50/34;34;34;64;64|crowded:q! free:t6!,t6"Free" table:p>86/72 distributed:t=🖥️ load:t6=ok
+aos:3:1|h=🎮@16/40*1.6 s=💾@44/40*1.5:Saved b=👹@84/40*1.8:Boss x=💥@84/70|saved:s! boss:b!,h>70/40 lose:+x,h~ reload:-x,h>44/60 backward:s"Back_to_here"
+aos:3:7|c=🖥️@50/20*1.8:Coordinator p=🖥️x3@16-84/72*1.3 w=🚪@88/22*1.3:Way_out|coordinator:c!,c--p1,c--p2,c--p3 crashes:c%,c=no stuck:p1"Waiting",p2"Waiting",p3"Waiting" way:+w,w!
+aos:3:4|A@16/76 M@50/76 K@84/76 f=💾;💾;💾@16-84/46:9:00;9:20;9:45 x=💥@50/16*1.4|own:f! whenever:f1!,f3! coordination:f2! crash:+x,x! consistent:f1"?",f2"?",f3"?"
+aos:3:3|A@16/76 M@50/76 K@84/76 f=💾;💾;💾@16-84/46 t=🕐@50/14*1.3:Same_time|same:t! save:+f1,+f2 one:K"I_forgot" broken:f1=no,f2=no
+aos:3:8|p=🧑x5@10-90/72*1.2 h=✋x5@10-90/44 r=#3_of_5@50/16|majority:+h1..3,h1..3! decision:+r,r=ok servers:p=🖥️ fail:p5%,p5=no
+aos:3:9|p=🧑x5@10-90/70*1.2 r=#Need_3_of_5@50/20|project:p! drops:p5%,p4%,p5=no changes:r=text_Need_2_of_3,r! dynamic:p1..3!
+aos:3:6|A@16/72 M@84/72 b=📤@50/40*1.6:Submit|teammate:A"OK?" submit:b! vanishes:M%,M=no stalls:b~,A"Waiting..." distributed:A--b,b--M
+aos:4:0|o=💻@14/40*1.8:Alone c=🖥️x4@46-88/26-54/2*1.3:CPU;CPU;CPU;CPU s=🧑‍🎓x4@40-90/84|one:o!,o"Slow" multiple:+c faster:c! students:+s project:s!
+aos:4:3|c=👨‍🍳x4@14-86/34*1.4 p=🥘@50/72*2.2|four:c! one:p!,c1--p,c2--p,c3--p,c4--p start:p~,c1"Go!",c2"Go!",c3"Go!",c4"Go!" wait:c4"Late"
+aos:4:2|m=👨‍🍳@50/20*1.6 p=🧑x5@10-90/74*1.2 t=🫖@50/46*1.4|stall:m! shouting:p1"Tea!",p3"Tea!",p5"Tea!" chaos:m~ cores:p=text_CPU,p! memory:t=text_Memory,t!
+aos:4:4|c=🗄️@50/32*2.6 n=📕;📗;📘@42;50;58/20;32;44 p=🧑;👩;🧔@16-84/82*1.3|roommates:p! cupboard:c! others:n1--p1,n2--p2,n3--p3 safe:c=🔒 private:n!
+aos:4:9|a=🏦@18/50*1.8:Chennai b=🏦@82/50*1.8:Mumbai m=✉️@30/36 n=✉️@70/64|chennai:a! mumbai:b! network:a--b,m>70/36,n>30/64 uncoordinated:m~,n~ balances:a"₹500?",b"₹700?"
+aos:4:8|d=🏛️@86/40*1.8 p=🧑;👩;🧔@20-64/64*1.3:Token_7;Token_8;Token_5|library:d! numbered:p! older:p3! jump:p3>76/64,p3=no restart:p3>64/64,p3"Start_again"
+aos:4:1|p=🧑x6@8-58/74 s=🧑‍🍳@82/22*1.4 h=🧑‍🍳x3@82-82/42-82|one:s!,s"Slow" three:+h parallel:h1!,h2!,h3!,p>66/74 threads:h=text_Thread
+wpd:0:0|c=🧑@12/56*1.6:You_=_browser k=👨‍🍳@88/56*1.7:Kitchen_=_server o=📝@22/34 m=🍛@78/34*1.3|order:o>74/34 kitchen:k!,-o meal:+m,m>26/34 web:c=text_Browser,k=text_Server
+wpd:0:1|c=🧑@12/60*1.6 s=👨‍🍳@88/60*1.7 q=💬@24/32:Request t=🍵@76/32*1.3:Response|canteen:s! ask:q>72/32,c"One_tea" gives:t>30/32,t! http:c=text_Browser,s=text_Server request:q! cycle:c->s,s->c
+aos:4:5|d=🛢️@74/38*2.2:Big_database o=📓@26/42*1.6:Notepad l=📚x5@52-94/82|complex:d! standard:o! notepad:o"Too_small" library:l! fit:o=no,o~
+aos:4:7|b=📕@50/40*1.8 p=🧑;👩;🧔@16-84/78*1.3 l=🔒@50/16*1.4|one:p2!,p2--b everyone:p1->b,p3->b mess:b~ locks:+l,l!
+aos:4:6|t=#T1;#T2;#T3@14-14/24-76 d=🛢️@78/50*2.2:Data x=💥@78/84|together:t1->d,t2->d,t3->d speed:t! without:+x,x! messed:d~,d=no
+wpd:0:4|h=📄@22/44*2:HTML c=🎨@50/20*1.5:CSS w=🌐x3@78-78/20-80*1.3:Page_1;Page_2;Page_3|html:h! css:c! stylish:c->h,h=✨ one:c! whole:c->w1,c->w2,c->w3,w=✨
+wpd:0:5|t=🍛;🥛;🍌;🥄@38;60;44;54/46;42;60;56 b=#Food;#Milk;#Fruit;#Spoon@24;76;24;76/28;28;78;78|messy:t~ space:+b,t1>24/42,t2>76/42,t3>24/64,t4>76/64 box:b! organized:t=ok
+wpd:0:2|p=📄@50/50*4 h=#Heading_1@50/22*1.2 s=#Heading_2@44/44 t=#text_text_text@50/62 A@88/80|headings:+h,h! neat:+s anyone:A! clearly:+t confusion:A=ok
+wpd:1:2|b=🛏️@26/36*1.7 t=🪑@70/40*1.5 l=🪴@50/70*1.3 j=#JavaScript@50/12*1.2|room:b!,t! rearrange:b>72/64,t>26/62,l>50/36 javascript:+j,j! browser:j=ok objects:j"document,_window"
+wpd:1:0|p=📱@50/46*3.2 m=#Idli;#Dosa;#Pongal@50-50/30-60 c=⚙️@82/76*1.4:Code|menu:p! loads:+m instantly:m! code:+c,c! device:c>58/74
+wpd:2:0|m=👨‍🍳@16/40*1.6:Master o=🫖x4@40-88/24 b=🫖@50/60*2:One_pot p=🧑x4@30-90/88|fresh:+o,o1--p1,o2--p2,o3--p3,o4--p4 forever:m"Too_slow" servlets:o%,+b,b! quickly:b->p1,b->p2,b->p3,b->p4
+wpd:1:3|f=📝@34/46*3 c=👩‍💼@86/50*1.6:Clerk n=#Name:_Arun@34/30 d=#Phone:_____@34/50|form:f!,+n miss:+d,d! stops:c"Stop!",d=no validation:c!
+wpd:2:1|p=📱@14/50*1.8:App s=🖥️@86/50*1.9:Server r=📤@22/30:Request g=⚙️@86/78*1.3 b=🧾@78/66:Receipt|order:p! request:r>76/30 processes:+g,g! back:+b,b>26/66 receipt:b=ok
+wpd:2:3|h=📋@20/36*1.8:HTML_=_design j=👨‍🍳@80/36*1.8:Java_=_kitchen m=🍛@50/76*2:JSP|menu:h! html:h! java:j! jsp:+m,h->m,j->m mix:m!
+wpd:2:2|c=👨‍🍳@50/46*2 j=🍛;🧹;🧾;🍽️@16;84;16;84/24;24;76;76*1.3:Serve;Clean;Accounts;Wash|cook:c! serves:c--j1 cleans:c--j2 accounts:c--j3 nothing:c~,c"Too_much" html:j=text_HTML java:c=text_Java
+wpd:0:3|n=📌x8@14-50/24-74/2 A@32/92 x=#h1_Results;#p_Arun:_Pass;#p_Meera:_Pass@76-76/24-70|messy:n~ result:A"Where?" xhtml:+x organizes:x1! exactly:x2!,x3!
+wpd:3:0|b=📕;📗;📘@20-80/62*1.6 l=#title;#author;#price@20-80/30|library:b! labels:+l,l1--b1,l2--b2,l3--b3 xml:l1=text_‹title›,l2=text_‹author›,l3=text_‹price› custom:l!
+wpd:2:5|A@14/70 d=🚪@52/54*2:Login p=🌐@88/44*1.6:Page k=🔑@14/38|logging:A!,k! check:k>46/46,d"Who_are_you?" letting:d=ok,A>72/70 jsp:p!
+wpd:2:4|c=🚰@50/36*2.2 A@16/74 M@84/74 w=💦x3@36-64/78|cooler:c! two:A!,M! once:A->c,M->c spills:+w,w~ servers:c=text_Server
+wpd:3:4|f=🏛️;🗄️;📚;📖@12-88/44*1.4:Library;Shelf;Row;Book p=#/library/shelf/row/book@50/80|book:f4! library:f1! path:f1->f2,f2->f3,f3->f4 folders:+p,p!
+wpd:3:5|c=📦@14/50*1.5:Parcel f=📄@50/50*1.6:Form h=🏠@86/50*1.6|courier:c! form:f!,c->f deliver:f->h,c>74/50 driver:f=text_JDBC_driver database:h=🛢️,c=text_Java
+wpd:3:3|b=📚@24/50*3 d=📄@24/26:One_detail p=🔎@78/46*2:Parser|whole:b! small:d! wastes:b"Read_all?" parser:+p,p! xml:p->d,d=ok
+wpd:3:2|r=📜@50/18*1.8:XSD_=_rulebook b=📕;📗;📘@20-80/66*1.6|book:b! rules:r! xsd:r->b1,r->b2,r->b3 valid:b1=ok,b2=ok,b3=no
+wpd:4:0|A@14/70 p=🌐@50/40*2:Portal m=🧠@84/30*1.6:Remembers s=📄@84/76*1.3:Static|portal:p! remembers:+m,m! login:p"Hi_Arun" application:p=ok static:s=no
+wpd:4:2|A@14/74 t=🎫@14/42:ID_42 c=🧑‍💼@84/34*1.5:Store i=👕;👟;🧢@40-64/74 l=#42:_👕_👟_🧢@72/62|token:t!,c->t shop:A! freely:i>20/90 remembers:+l,l! token#2:t!
+wpd:4:1|m=👨‍🍳@16/56*1.8 A@86/72 n=#Arun:_strong_tea,_less_sugar@50/26 t=🍵@50/68*1.4|anna:m! usual:A!,A"The_usual" sticky:+n,n! repeat:+t,t>74/60 morning:t=ok
+mbd:0:2|m=🧑‍💼@14/50*1.6 s=🧍x6@32-70/34 c=🖱️x6@32-70/62 b=📊@88/50*1.9|counts:s!,m"1,_2,_3..." sells:b! analytics:+c,c! improve:c>80/60,b=ok
+wpd:4:5|A@14/72 M@86/72 t=🎫@50/44*2:Last_ticket d=🛢️@50/82*1.3|two:A->t,M->t last:t! only:t>24/54,A=ok,M=no database:d!
+mbd:0:1|p=📱@50/50*2.2 s=💻;💬;📊@16;84;50/28;28;88*1.3:Tech;Social_media;Analytics f=🍛@50/50|food:p! choice:+f,f! tech:s1->p social:s2->p analytics:s3->p converged:p=✨
+wpd:4:4|l=📒@24/46*2.2:Ledger r=#Idli_₹30;#Dosa_₹50;#Bill_₹80@24-24/76-92 d=🛢️@78/46*2.2:MySQL w=🌐@50/18:Web_app|ledger:l! items:+r1,+r2 web:w! mysql:d!,w->d just:l--d
+mbd:0:3|A@14/74 h=👟;🎧;📱@36-76/72*1.2 b=🧠@56/28*1.8:Analysis n=🎁@88/30*1.6:Next_buy|apps:b! buy:A! analyzing:h1->b,h2->b,h3->b predict:b->n,+n next:n!
+mbd:0:0|l=💻@50/30*2.2:One_laptop p=🧑x8@8-92/82|everyone:p! once:p1--l,p3--l,p6--l,p8--l one:l! hangs:l~,l"Not_responding"
+mbd:0:5|b=📚x24@8-92/16-58/8 A@50/86 p=📄@66/44|millions:+b one:p! alone:A"Impossible!" system:b1! organize:b!,p=ok
+mbd:0:7|w=🌐@50/36*2.2:Wikipedia p=🧑;👩;🧔;👧;👴;👵@8-92/80*1.2|wikipedia:w! crowdsourcing:p! everyone:p1->w,p2->w,p3->w,p4->w,p5->w,p6->w one:p3!
+mbd:1:0|c=🧾@50/16*1.4:One_counter p=🧍x12@14-86/44-56/6 n=🖥️x4@14-86/84*1.3|single:c! everyone:p! mess:p~ splitting:c%,+n machines:p1..3>14/70,p4..6>38/70,p7..9>62/70,p10..12>86/70
+mbd:1:1|p=🍽️@50/50*4.4 f=🍛;🥗;🧾@16;84;50/20;20;90*1.4:Main_dish;Sides;Payment|meal:p! main:f1>40/46 sides:f2>60/46 payment:f3>50/62 aggregate:p! unit:p"One_unit"
+mbd:1:2|A@16/76 M@84/76 K@50/28 b=📕;📗@30;70/46;46|everyone:A--K,K--M,A--M likes:A->b1,K->b1,M->b2 graph:A!,M!,K!
+mbd:1:3|b=📚x8@14-86/20-36/4 h=🏛️x3@18-82/78*1.4:Hall_1;Hall_2;Hall_3 c=📚@82/54:Copy|many:b! split:b1..3>18/60,b4..6>50/60,b7..8>82/60 copies:+c,c! big:h!
+mbd:2:0|f=🗃️@14/40*1.6:Weather_files o=🖥️@46/40*1.6:42_minutes h=🖥️x6@66-94/24-64/3 e=🐘@80/86*1.4:Hadoop|weather:f! forty:o!,f->o hadoop:+e,+h fast:h!,h=ok
+mbd:0:6|c=☁️@50/28*2.6 m=🖥️x12@14-86/62-76/6 b=🏪@88/28*1.4:Buying t=⏳@14/28:Few_hours|machines:+m,m! renting:c! cheaper:b=no few:t!
+mbd:1:4|A@14/70 M@86/70 t=🎫@50/40*2:Last_berth a=💳@26/60 b=💳@74/60|two:A!,M! last:t! pay:a>42/50,b>58/50 only:t! left:A"Mine!",M"Mine!"
+mbd:2:4|A@12/70 b=📕@24/52 d=🧑‍💼@50/50*1.6:Interface h=🐘@88/50*2:Hadoop f=📁@24/52|returning:b>40/46,A! desk:d! hadoop:h! interfaces:d--h reads:-b,+f,h->d writes:f>74/50,d->h
+mbd:2:3|c=💻@16/40*1.7:One_computer m=🎬@16/74*1.6:Huge_file p=🎞️x4@44-92/40 n=🖥️x4@44-92/70*1.3|struggles:c~ huge:m! one:c"Full" hdfs:+p,+n,p! need:p1--n1,p2--n2,p3--n3,p4--n4
+mbd:1:5|A@14/74 M@86/74 d=📄@50/40*2.2 v=#v1@50/14|doc:d! two:A->d,M->d first:A=ok,M=no version:+v,v! track:v=text_v2,v!
+mbd:3:1|p=🧩x4@10-58/40*1.2 e=📝@88/40*1.8:Final_exam c=✅x4@10-58/62|final:e! small:p! parts:+c fail:e=ok
+mbd:2:5|t=👩‍🏫@14/56*1.7 p=📝@52/46*2.6 a=#45_+_40_=_85@52/82 h=🐘@88/50*1.7|teachers:t! totals:+a,a! hadoop:h! data:h"Checksum" changed:a=ok
+mbd:3:0|p=🍲@14/40*2:One_big_pot s=🔪;🍚;🔥;🍛@40-92/40*1.3 j=#Job_1;#Job_2;#Job_3;#Job_4@40-92/70|several:+s one:p=no small:+j jobs:s1->s2,s2->s3,s3->s4
+mbd:1:6|s=🧾x12@8-40/24-64/3 w=🧑x3@62-62/20-76 t=#Total@90/48|counting:s! hundreds:s~ breaks:s1..4>50/20,s5..8>50/48,s9..12>50/76 smaller:w! fast:w1->t,w2->t,w3->t,t=ok
+mbd:2:7|m=🏤@84/40*2:Mailroom s=✉️x18@8-58/20-70/6 b=📦@34/84*1.6:Big_box|mailroom:m! tiny:+s,s! big:b% hadoop:m=🐘 thousands:s>76/50,m~
+mbd:3:6|p=🍽️;🥣;🍽️;🥣;🥤;🍽️;🥤;🥣@8-92/22 k=#Plates;#Bowls;#Cups@18-82/84|plates:p! sort:p1>10/64,p3>18/64,p6>26/64,p2>42/64,p4>50/64,p8>58/64,p5>78/64,p7>86/64 size:k! shuffle:p! keys:k=ok
+mbd:3:2|o=🏢@50/28*2:Central_office s=🧑‍🎓x10@6-94/80|one:o! thousands:s!,s1--o,s4--o,s7--o,s10--o crashes:o~,o=no stuck:s2"Stuck",s9"Stuck" old:o"Hadoop_1"
+mbd:2:6|r=🍚;🍗;🥗@14-14/22-78*1.3 b=🍱@44/50*2 n=🖥️@88/50*1.7:Node|lunch:r! box:r>42/50 easily:b! serialization:b=text_0101 send:b>72/50 nodes:n!
+mbd:3:7|c=👨‍🍳x3@16-84/34*1.5:Cook_1;Cook_2;Cook_3 s=🔥x3@16-84/64 h=👨‍🍳@66/86*1.3:Helper|unique:c! station:s! slow:c3~,c3"Slow" second:+h,h! takes:h>84/86,s3=ok
+mbd:4:0|b=📚x18@6-58/20-64/6 i=📇@82/36*2:HBase f=📕@39/42|massive:b! hbase:+i,i! sorting:b! instantly:i->f,f!,f^
+mbd:4:3|j=📜@22/44*3:Long_Java p=🐷@56/44*1.7:Pig:_3_lines m=⚙️x3@86-86/20-72:MapReduce;MapReduce;MapReduce|java:j! exhausting:j"200_lines" pig:+p,p! short:p"Short" mapreduce:+m,p->m1,p->m2,p->m3
+mbd:4:2|p=🧑;👩;🧔;👧;👴@50;86;72;28;14/18;42;80;80;42*1.4 l=🧑‍💼@50/50*1.2|librarian:l=no,l% everyone:p1--p2,p2--p3,p3--p4,p4--p5,p5--p1 one:p3%,p3=no continue:p1!,p2!,p4!,p5!
+mbd:3:8|b=📕;📗;📘;📕;📘;📗;📕;📘@10-90/20*1.2 g=#Red;#Green;#Blue@18-82/84|library:b! group:b1>10/62,b4>18/62,b7>26/62,b2>46/62,b6>54/62,b3>74/62,b5>82/62,b8>90/62 genre:g! mapreduce:g=ok
+mbd:4:1|c=🧑‍💼@88/50*1.7:Counter s=🧑x6@8-66/60 b=📕x6@8-66/36|queue:s! submit:b6>80/44 hbase:c=text_HBase clients:s! requests:s6->c
+mbd:3:3|j=🖥️@22/34*2:Jobtracker w=📦x6@8-36/62-74/3 r=🖥️@66/26*1.5:Resource_Manager a=🖥️x3@52-92/70:App_Masters|one:j! overloaded:w>22/46,j~ yarn:j%,+r,r! splits:+a,r->a1,r->a2,r->a3 smoothly:a=ok
+cot:0:2|A@12/76 s=📚@34/50*1.6:This_shelf b=📚📚@78/50*1.8:Bigger_section k=📕@84/36|book:A! current:s!,A->s not:s=no bigger:b!,s->b look:k!,k=ok
+cot:0:3|l=🧑‍💼@14/40*1.6:Lex t=#x_=_a_+_10@50/18*1.2 k=#x;#=;#a;#+;#10@30-92/50*1.1 n=#name;#op;#name;#op;#num@30-92/76|librarian:l! lex:l! raw:t! tokens:+k,k! compiler:+n
+cot:0:1|p=☎️;📱@14-40/30*1.7 c=#0101;#MOV_A;#a_=_b_+_c@14;48;84/76 |wires:p1! sleek:p2!,p1->p2 machine:+c1 high:+c2,c1->c2 easier:+c3,c2->c3,c3!
+mbd:4:6|r=📒@20/44*2.2:Register s=#CREATE_DATABASE;#CREATE_TABLE;#DROP_TABLE@70-70/24-76|registers:r! databases:+s1 tables:+s2 drop:+s3 safely:s3=ok
+cot:0:4|l=🧑‍💼@14/44*1.6 b=📕@50/30*1.6 r=📜@84/44*1.6:Rules c=#a_=_b_+_;@50/72*1.1|librarian:l! rules:r!,b--r book:b=ok parser:l=text_Parser code:+c grammar:c--r,c=no
+cot:0:7|l=🔁@18/40*1.8:Loop m=#p_=_10_*_5@54/26 n=#p_=_10_*_5@54/46 o=#p_=_10_*_5@54/66 s=#p_=_50@84/46*1.2|multiplication:m! repeatedly:n!,o! removes:m%,n%,o%,m=no,n=no,o=no exact:+s,s=ok
+cot:0:6|i=🥕;🧅;🍅@14-14/22-78*1.3 k=🔪@44/50*1.5 d=🍛;🍲@84-84/30-70*1.6|ingredients:i! waste:i1->k,i2->k,i3->k,k! blocks:k->d1,k->d2 faster:d! dags:k"Shared_once"
+cot:1:3|a=#Room_A@26/16 b=#Room_B@74/16 c=🪑x4@16-36/40-60/2 s=⬜@74/50*2|apartment:a!,b! move:c3>66/50,c4>80/50 space:c1!,c2! instructions:c=text_ADD blocks:a=text_Block_A,b=text_Block_B
+mbd:4:7|r=📚@20/44*2 q=#SELECT_name_FROM_books@62/26 h=🐝@62/54*1.6:HiveQL t=▦@88/76:Result|searching:r! hiveql:+h,h! query:+q,q->r sql:q! data:+t,h->t
+mbd:4:4|l=📋@16/40*1.7:Guest_list c=👨‍🍳@50/40*1.7 f=🔥@84/40*1.7|cooking:f% until:c"Wait" guest:l! planning:c"Plan_first" processing:f!,c->f
+cot:1:4|A@12/74 b=🚌@36/34*1.4:Many_stops e=🚌@66/34*1.6:Express t=🏁@90/60*1.4|stand:A! express:e!,b% save:e->t fastest:e"Fast_path" speed:A=ok
+cot:1:6|c=👨‍🍳@50/20*1.6 a=🥘@24/62*1.7:Dish_1 b=🍲@76/62*1.7:Dish_2 f=🔥x2@24-76/88|chef:c!,+f1,a! next:b!,+f2 busy:f1!,f2! saves:a=ok,b=ok
+cot:2:0|a=👨‍🍳@50/20*1.5 c=👨‍🍳x4@14-86/46*1.4 d=🍛;🍲;🥘;🍚@14-86/78*1.4|one:a!,a--d1,a--d2,a--d3,a--d4 four:-a,+c faster:c1->d1,c2->d2,c3->d3,c4->d4 parallel:d=ok
+cot:2:2|s=🧑x4@10-70/30 i=#i=1;#i=2;#i=3;#i=4@10-70/52 g=🔵x16@24-76/62-92/4|lining:s! unique:+i loop:i! map:+g space:g!
+cot:1:2|b=📚@24/44*2.4:Thick_book m=📰@74/50*1.4:Magazine o=#1st;#2nd@24;74/82 A@50/84|library:A! thick:b!,+o1 thin:m!,+o2 scheduling:A"Big_first"
+cot:1:5|c=🧑‍💻@18/50*1.8:Compiler p=🔲@82/50*1.8:CPU t=📋@18/20*1.3:Big_plan d=⚡@82/20*1.3:Right_now|partner:c!,p! compiler:c!,+t cpu:p!,+d together:c--p maximum:c=ok,p=ok
+cot:2:1|b=📘x24@12-88/20-66/8 A@12/88|row:b1..8! row#2:A>88/88 wastes:b1!,b9!,b17!,A"Too_many_jumps" ordering:b9..16! speed:A=ok
+cot:2:5|A@14/70 M@86/70 i=🧅@50/50*1.8 x=💥@50/22*1.4|two:A!,M! same:A->i,M->i conflict:+x,x! track:i=text_A[i] parallel:A"?",M"?"
+cot:2:3|d=🪑x20@16-84/20-70/5 A@12/90 f=#row_2,_seat_4@60/90|fixed:d! formula:+f,f! find:d9!,A>66/40 affine:d9"A[2i+1]"
+cot:3:1|g=🚪@84/46*1.8:Main_gate p=🧑;👩;🧔;👧@10-60/84*1.2 m=🎬@84/16|movie:m! gate:p1>40/50,p2>50/50 no:g=no whole:p3>60/50,p4>68/50 arrives:g=ok,p>84/52
+cot:3:4|t=🍽️x4@14-86/62*1.5:Table_1;Table_2;Table_3;Table_4 p=🧑‍🍳x4@14-86/30*1.3|mess:t! split:p1--t1,p2--t2,p3--t3,p4--t4 fast:t=ok data:t=text_Data processors:p=text_CPU
+cot:4:1|o=🏢;🏢;🏢@14-86/40*1.7:Office_1;Office_2;Office_3 p=📦@14/66*1.3|courier:p!,p>50/66 one:o1! lose:p%,p"Lost?" whole:o1->o2,o2->o3 path:p!,p>86/66,p=ok
+cot:3:2|c=👨‍🍳x4@12-88/40*1.4 p=🍽️@12/68*1.3 i=🍚;🍛;🥗;🍮@12-88/16|line:c! adds:p>12/68,i1>12/66 passing:p>36/68,i1>34/64,i2>38/64 next:p>62/68,i1>58/64,i2>62/64,i3>66/64

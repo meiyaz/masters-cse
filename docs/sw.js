@@ -1,7 +1,7 @@
 // Service worker for the M.E. CSE study portal. Version changes on every build.
-const V='mecse-shell-20261228070556';
+const V='mecse-shell-20261229002142';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/maskable-512.png','icons/apple-touch-icon.png','icons/favicon.png'];
-const MORE=['vendor/semora-avatar.js?v=3ccb9a72'];
+const MORE=['vendor/semora-avatar.js?v=44af4f33'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL).then(()=>Promise.all(MORE.map(u=>c.add(u).catch(()=>{})).concat(['lessons-en.json','lessons-ta.json'].map(async f=>{try{const r=await fetch(f,{cache:'no-cache'});if(r.ok)await(await caches.open('mecse-lessons')).put(new URL(f,location.href).pathname,r)}catch(x){}}))))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mecse-shell-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});

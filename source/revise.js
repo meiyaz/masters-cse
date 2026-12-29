@@ -27,7 +27,7 @@ function rvList(s,ui){const lab=s.kind==='lab',us=ui===null?s.units.map((_,i)=>i
   return l}
 Object.assign(DR,{
  runit(s,o){o.innerHTML=`<div class="s-rv"><em>${esc(s.abbr)}</em><h4>${esc(s.cap)}</h4><ol>${s.names.map(n=>`<li>${esc(n)}</li>`).join('')}</ol></div>`;return[]},
- rev(s,o){o.innerHTML=`<div class="s-rv"><em>${s.lab?'Experiment':'Unit '+(s.ui+1)+' ·'} ${s.no} of ${s.of}${s.asked?` <b>asked ${s.asked>1?s.asked+' times':'once'}</b>`:''}</em><h4>${esc(s.cap)}</h4>${s.pts.map(p=>`<p class="hid">${esc(p)}</p>`).join('')}${s.f?`<div class="f hid">${esc(s.f)}</div>`:''}</div>`;return[...o.querySelectorAll('.hid')].map(e=>()=>e.classList.add('in'))},
+ rev(s,o){o.innerHTML=`<div class="s-rv"><em>${s.lab?'Experiment':'Unit '+(s.ui+1)+' ·'} ${s.no} of ${s.of}${s.asked?` <b>asked ${s.asked>1?s.asked+' times':'once'}</b>`:''}</em><h4>${esc(s.cap)}</h4>${s.pts.map(p=>`<p class="hid">${esc(p)}</p>`).join('')}${s.f?`<div class="f hid">${esc(s.f)}</div>`:''}</div>`;return[...o.querySelectorAll('.hid')].map(e=>IN(e))},
  rask(s,o){o.innerHTML=`<div class="s-rv rq"><em>${tr('Quick question','சின்ன கேள்வி')} ${s.no}</em><h4>${esc(tr(s.en,s.ta))}</h4><p class="th">${tr('Think, or say the answer','யோசிங்க, இல்லனா பதில் சொல்லுங்க')}</p></div>`;return[]},
  rans(s,o){o.innerHTML=`<div class="s-rv rq an"><em>${tr('Answer','பதில்')}</em><p class="q">${esc(tr(s.ask.q,s.ask.qt))}</p><h4>${esc(tr(s.en,s.ta))}</h4></div>`;return[]}});
 /* the lesson object of a revision. Its text is always the notes of the topic on the screen, so a doubt gets the right answer. */
@@ -77,7 +77,7 @@ function rvBtns(s){const lab=s.kind==='lab',b=(u,t)=>`<button type="button" data
 document.addEventListener('change',e=>{const q=e.target.closest&&e.target.closest('.trv select');if(q)q.parentNode.querySelector('.trb').innerHTML=rvBtns(subjOf(q.value))});
 /* recordings of the revision lines: a few lines ahead are fetched together */
 function vWin(l,k,i){const ids=vIds(l,k).slice(i,i+6),need=ids.filter(x=>!VO.mem.has(x));if(!need.length)return Promise.resolve();const n='w'+need[0]+need.length;if(VO.pk[n])return VO.pk[n];if(VO.mem.size>90){const keep=ids.map(x=>[x,VO.mem.get(x)]).filter(x=>x[1]);VO.mem.clear();VO.pk={};keep.forEach(([a,b])=>VO.mem.set(a,b))}
-  const dev=vGet(need),ask=q=>dev.then(async()=>{const m=q.filter(x=>!VO.mem.has(x));if(!m.length||!DBC.ok()||navigator.onLine===false)return;DBC.rows((await DBC.sql([['SELECT id, data FROM voice WHERE id IN ('+m.map(()=>'?').join()+')',m]]))[0]).forEach(([a,d])=>{if(!VO.mem.has(a)){const u=un64(d);VO.mem.set(a,u);vPut(a,u)}})}).catch(()=>{delete VO.pk[n]});
+  const dev=vGet(need),ask=q=>dev.then(async()=>{const m=q.filter(x=>!VO.mem.has(x));if(!m.length||!DBC.ok()||navigator.onLine===false)return;DBC.rows((await DBC.sql([['SELECT id, data, m FROM voice WHERE id IN ('+m.map(()=>'?').join()+')',m]]))[0]).forEach(([a,d,z])=>{if(!VO.mem.has(a)){const u=un64(d);VO.mem.set(a,u);if(z===VTAG)vPut(a,u)}})}).catch(()=>{delete VO.pk[n]});
   const p=need.length>1?ask(need):ask(need.slice(0,1));p.one=Promise.race([ask(need.slice(0,1)),p]);return VO.pk[n]=p}
 /* every line there is, for the recorder on the local site */
 function rvAll(langs){const o=[],seen=new Set();SEM.subjects.forEach(s=>{const l=rvList(s,null);s.units.forEach((_,u)=>{if(s.kind!=='lab')l.push(...rvList(s,u).filter(x=>x.k!=='rev'))});(langs||['ta','en']).forEach(g=>l.forEach(x=>{if(x.k!=='runit'&&!REV[x.key])return;const t=g==='ta'?x.ta:x.en,id=`${g}:${x.vk}:${vh(t)}`;if(t&&!seen.has(id)){seen.add(id);o.push([id,t])}}))});return o}

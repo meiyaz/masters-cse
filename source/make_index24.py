@@ -177,8 +177,7 @@ const store={get(k){const e=ST.t[k];return !!(e&&e.v)},set(k,v){const now=Date.n
 const LOCAL_KEYS=new Set(['open','mode']);
 const LS={get(k,d){return k in ST.ui?ST.ui[k]:d},set(k,v){ST.ui[k]=v;if(!LOCAL_KEYS.has(k))ST.uts[k]=Date.now();saveLocal();if(!LOCAL_KEYS.has(k))cloud.push(true)}};
 const TK='mecse.turso',TURL='https://masters-meiyaz.aws-ap-south-1.turso.io',ROW='me';
-const TDEF='eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTc0NDUwMTYsImlkIjoiMDFhMjdmYjUtZjAwMS03Y2E5LTg0MGQtMDNjYjIyOTVmN2NkIiwia2lkIjoiUm1CTl9Hb2JFbDNuWlRRWUp5MUdOVGp5U0Z2R28xU21zN1ZQN0lyU1ZkYyIsInJpZCI6ImFiOWI4MTJkLTFhYjMtNDQ5MS1hYjljLWU2M2Y1MDY1NTAwMiJ9.CNEuK8sqvh3xSaRR9DnzN4vfVutY2z4ZUsjL03uUJHOt8WAFfzypfwU1KA7An6YXnsJSjmXauL4hYFdP3eBdAQ'; // built-in database token (public site: anyone can read it)
-const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}catch(e){}return c&&c.token&&!c.off?c:{token:TDEF,builtin:1}})(),status:'off',timer:null,busy:false,
+const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}catch(e){}return c&&c.token&&!c.builtin?c:null})(),status:'off',timer:null,busy:false,
   ok(){return !/claude|claudeusercontent/.test(location.hostname)},
   get user(){return this.cfg&&this.cfg.token?this.cfg:null},
   saveCfg(){try{this.cfg?localStorage.setItem(TK,JSON.stringify(this.cfg)):localStorage.removeItem(TK)}catch(e){}},
@@ -187,7 +186,7 @@ const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}cat
     if(!r.ok){let t='';try{t=await r.text()}catch(x){}let m=t;try{m=JSON.parse(t).error||t}catch(x){}const auth=r.status===401||r.status===403||/jwt|token|auth|unauthori/i.test(t);const e=new Error(m||('HTTP '+r.status));e.code=auth?401:r.status;throw e}
     const j=await r.json();const bad=(j.results||[]).find(x=>x.type==='error');if(bad){const e=new Error(bad.error&&bad.error.message||'sql');e.code='sql';throw e}
     return j.results.filter(x=>x.type==='ok').map(x=>x.response&&x.response.result)},
-  async connect(token){this.cfg={token};this.saveCfg();await this.pull()},
+  async connect(token){await this.sql([['SELECT 1']],token);this.cfg={token};this.saveCfg();await this.pull()},
   disconnect(){},
   init(){if(!this.ok()){acct();return}
     addEventListener('online',()=>this.pull());document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.pull()});
@@ -229,15 +228,16 @@ const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}cat
     catch(e){this.fail(e)}},
   fail(e){this.set(e&&e.code===401?'auth':'err')},
   set(st){this.status=st;acct()}};
-function acct(){const a=$('acct');if(!a)return;
-  const bad=cloud.ok()&&{err:'Offline - changes will sync later',auth:'Sync stopped - database token not accepted'}[cloud.status];
-  a.innerHTML=bad?`<span class="syncwarn"><span class="dot off"></span> ${bad}</span>`:''}
+function acct(){const a=$('acct');if(!a)return;if(!cloud.ok()){a.innerHTML='';return}
+  const st=!cloud.user?['Ticks stay on this device only','Turn on sync']:{err:['Offline - changes will sync later'],auth:['Sync stopped - token not accepted','Paste a new token']}[cloud.status];
+  a.innerHTML=st?`<span class="syncwarn"><span class="dot off"></span> ${st[0]}</span>${st[1]?` <button type="button" class="syncbtn" data-sync>${st[1]}</button>`:''}`:'';
+  const b=a.querySelector('[data-sync]');if(b)b.onclick=authModal}
 function authModal(){const w=document.createElement('div');w.className='modal';
   w.innerHTML=`<form><h2>Turn on cloud sync</h2>
   <p>Ticks are saved to your Turso database <b>masters</b> (free tier). Paste its database token once on each device - phone and laptop then stay in step.</p>
   <ol style="margin:0;padding-left:20px;font-size:14px;color:var(--mut)"><li>Turso dashboard → database <b>masters</b> → <b>Create token</b> (read &amp; write), or run <code>turso db tokens create masters</code>.</li><li>Copy it and paste below.</li></ol>
   <input type="password" name="tk" placeholder="Paste database token (eyJ…)" required autocomplete="off" spellcheck="false">
-  <p style="font-size:13px">The token stays on this device and is sent only to your Turso database. It is never put in the website code.</p>
+  <p style="font-size:13px">The token stays on this device and is sent only to your Turso database. It is not in the website code.</p>
   <div class="err" id="ae"></div><div class="row"><button class="pri" type="submit">Connect</button><button type="button" data-x>Cancel</button></div></form>`;
   document.body.appendChild(w);const f=w.querySelector('form'),er=w.querySelector('#ae');const close=()=>w.remove();
   w.querySelector('[data-x]').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});f.tk.focus();

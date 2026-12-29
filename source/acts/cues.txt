@@ -1,0 +1,53 @@
+cnm:1:0#1 arrival service
+cnm:3:2#4 zero rises jumps
+dsa:0:0#3 thousand#2 lakh
+dsa:2:3#2 see longest shortest height
+dsa:3:1#3 eighteen fourteen sixty#1 sixty#2
+nplab:0:1#1 alone quick nothing
+nplab:0:1#2 send receive
+nplab:0:5#2 name number dns
+nplab:0:5#4 hello whom#1 whom#2 message dot
+oose:2:0#2 new enter item end payment answers
+or:0:1#3 line slack unused empty
+or:0:6#2 multiply now
+or:2:3#1 best usual worst
+or:3:2#1 share step dynamic
+or:4:5#2 one three
+pca:1:2#2 two needs changes odd
+cnm:2:1#3 timeout one slow start half again
+cnm:2:5#4 news good add little cut never
+cnm:4:1#2 receivers want meet bigger only
+or:1:5#2 one two three six twelve
+or:2:2#2 path c f g fifteen
+or:4:2#2 careful looks three four equal
+adslab:0:0#2 position two#1 two#2 plus
+cnm:0:2#3 carries switch reads way
+cnm:0:3#4 path virtual channel cells
+cnm:4:2#2 seventeen twenty thirty swaps
+dsa:1:3#2 link bigger under four
+dsa:2:2#3 tree top bottom leaves
+iot:2:3#1 battery memory network price
+or:0:5#2 right rows less greater
+or:2:3#3 use c e thirteen
+cnm:3:1#4 one#1 one#2 two
+dsa:1:0#2 five eighty eighty
+dsa:3:4#4 early urgent later
+iot:0:2#2 line company else
+nplab:0:1#4 set timeout one
+oose:0:2#2 structure system made behaviour show#2 does
+oose:1:3#2 boss login good
+oose:1:5#4 fast fast fast number number tested
+oose:3:0#3 class persistent keeps
+oose:4:1#3 real running line
+or:0:1#1 equations change standard
+or:0:5#1 maximum minimum equal
+or:2:2#1 longest delay project
+pca:0:4#2 overlap first decode second being fetched
+pca:1:4#3 guess wrong throw
+pca:2:3#1 depend mix different
+iot:3:2#4 monitoring monitoring history cloud fast fast control plant
+cnm:2:5#2 source goes around brings news
+dsa:3:0#4 smallest one removed time square
+oose:2:2#2 creates make item asks#2 total
+or:1:2#5 answer two#2 three#2 four#2 total
+pca:3:0#3 writing shouts throw copy copy

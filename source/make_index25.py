@@ -181,8 +181,7 @@ const store={get(k){const e=ST.t[k];return !!(e&&e.v)},set(k,v){const now=Date.n
 const LOCAL_KEYS=new Set(['open','mode','tvoice','more']);
 const LS={get(k,d){return k in ST.ui?ST.ui[k]:d},set(k,v){ST.ui[k]=v;if(!LOCAL_KEYS.has(k))ST.uts[k]=Date.now();saveLocal();if(!LOCAL_KEYS.has(k))cloud.push(true)}};
 const TK='mecse.turso',TURL='https://masters-meiyaz.aws-ap-south-1.turso.io',ROW='me';
-const TDEF='eyJhbGciOiJFZERTQSIsInR5cCI6IkpXVCJ9.eyJhIjoicnciLCJpYXQiOjE3OTc0NDUwMTYsImlkIjoiMDFhMjdmYjUtZjAwMS03Y2E5LTg0MGQtMDNjYjIyOTVmN2NkIiwia2lkIjoiUm1CTl9Hb2JFbDNuWlRRWUp5MUdOVGp5U0Z2R28xU21zN1ZQN0lyU1ZkYyIsInJpZCI6ImFiOWI4MTJkLTFhYjMtNDQ5MS1hYjljLWU2M2Y1MDY1NTAwMiJ9.CNEuK8sqvh3xSaRR9DnzN4vfVutY2z4ZUsjL03uUJHOt8WAFfzypfwU1KA7An6YXnsJSjmXauL4hYFdP3eBdAQ'; // built-in database token (public site: anyone can read it)
-const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}catch(e){}return c&&c.token&&!c.off?c:{token:TDEF,builtin:1}})(),status:'off',timer:null,busy:false,
+const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}catch(e){}return c&&c.token&&!c.builtin?c:null})(),status:'off',timer:null,busy:false,
   ok(){return !/claude|claudeusercontent/.test(location.hostname)},
   get user(){return this.cfg&&this.cfg.token?this.cfg:null},
   saveCfg(){try{this.cfg?localStorage.setItem(TK,JSON.stringify(this.cfg)):localStorage.removeItem(TK)}catch(e){}},
@@ -191,7 +190,7 @@ const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}cat
     if(!r.ok){let t='';try{t=await r.text()}catch(x){}let m=t;try{m=JSON.parse(t).error||t}catch(x){}const auth=r.status===401||r.status===403||/jwt|token|auth|unauthori/i.test(t);const e=new Error(m||('HTTP '+r.status));e.code=auth?401:r.status;throw e}
     const j=await r.json();const bad=(j.results||[]).find(x=>x.type==='error');if(bad){const e=new Error(bad.error&&bad.error.message||'sql');e.code='sql';throw e}
     return j.results.filter(x=>x.type==='ok').map(x=>x.response&&x.response.result)},
-  async connect(token){this.cfg={token};this.saveCfg();await this.pull()},
+  async connect(token){await this.sql([['SELECT 1']],token);this.cfg={token};this.saveCfg();await this.pull()},
   disconnect(){},
   init(){if(!this.ok()){acct();return}
     addEventListener('online',()=>this.pull());document.addEventListener('visibilitychange',()=>{if(!document.hidden)this.pull()});
@@ -233,15 +232,16 @@ const cloud={cfg:(()=>{let c=null;try{c=JSON.parse(localStorage.getItem(TK))}cat
     catch(e){this.fail(e)}},
   fail(e){this.set(e&&e.code===401?'auth':'err')},
   set(st){this.status=st;acct()}};
-function acct(){const a=$('acct');if(!a)return;
-  const bad=cloud.ok()&&{err:'Offline - changes will sync later',auth:'Sync stopped - database token not accepted'}[cloud.status];
-  a.innerHTML=bad?`<span class="syncwarn"><span class="dot off"></span> ${bad}</span>`:''}
+function acct(){const a=$('acct');if(!a)return;if(!cloud.ok()){a.innerHTML='';return}
+  const st=!cloud.user?['Ticks stay on this device only','Turn on sync']:{err:['Offline - changes will sync later'],auth:['Sync stopped - token not accepted','Paste a new token']}[cloud.status];
+  a.innerHTML=st?`<span class="syncwarn"><span class="dot off"></span> ${st[0]}</span>${st[1]?` <button type="button" class="syncbtn" data-sync>${st[1]}</button>`:''}`:'';
+  const b=a.querySelector('[data-sync]');if(b)b.onclick=authModal}
 function authModal(){const w=document.createElement('div');w.className='modal';
   w.innerHTML=`<form><h2>Turn on cloud sync</h2>
   <p>Ticks are saved to your Turso database <b>masters</b> (free tier). Paste its database token once on each device - phone and laptop then stay in step.</p>
   <ol style="margin:0;padding-left:20px;font-size:14px;color:var(--mut)"><li>Turso dashboard → database <b>masters</b> → <b>Create token</b> (read &amp; write), or run <code>turso db tokens create masters</code>.</li><li>Copy it and paste below.</li></ol>
   <input type="password" name="tk" placeholder="Paste database token (eyJ…)" required autocomplete="off" spellcheck="false">
-  <p style="font-size:13px">The token stays on this device and is sent only to your Turso database. It is never put in the website code.</p>
+  <p style="font-size:13px">The token stays on this device and is sent only to your Turso database. It is not in the website code.</p>
   <div class="err" id="ae"></div><div class="row"><button class="pri" type="submit">Connect</button><button type="button" data-x>Cancel</button></div></form>`;
   document.body.appendChild(w);const f=w.querySelector('form'),er=w.querySelector('#ae');const close=()=>w.remove();
   w.querySelector('[data-x]').onclick=close;w.addEventListener('click',e=>{if(e.target===w)close()});f.tk.focus();
@@ -278,7 +278,7 @@ const utk=(s,ui)=>s.units[ui].names.map((_,ti)=>`t:${s.sid}:${ui}:${ti}`);const 
 const pcOf=(s,k)=>{const p=s.papers.find(x=>x.pid===k);const m=k.match(/-u(\\d)$/);if(m){const a=upct(s,+m[1]-1);return a[2]}if(k.endsWith('-notes'))return pct(tkeys(s))[2];if(p)return pct(pkeys(p))[2];return null};
 const SC={cnm:'#3b82f6',dsa:'#8b5cf6',iot:'#06b6d4',pca:'#ec4899',oose:'#f97316',or:'#10b981',adslab:'#a855f7',nplab:'#0ea5e9',dbt:'#0891b2',aos:'#7c3aed',cot:'#db2777',wpd:'#ea580c',mbd:'#059669',rmi:'#2563eb',aoslab:'#9333ea',wplab:'#0284c7',erw:'#b45309',pdl:'#be185d',rps:'#4d7c0f'};const scs=s=>`--sc:${SC[s.sid]||'#818cf8'}`;
 const ownerOf=h=>SEM.subjects.find(s=>h.startsWith(s.sid+'-'));
-const mkFlow=()=>[...curS(),...restS()].flatMap(s=>seq(s).map(([h,l])=>({h,l,s})));let FLOW=mkFlow();
+let FLOWNX=null;const mkFlow=()=>{FLOWNX=mainNx();return [...curS(),...restS()].flatMap(s=>seq(s).map(([h,l])=>({h,l,s})))};let FLOW=mkFlow();
 function setMode(m){if(m===MODE)return;MODE=m;LS.set('mode',m);FLOW=mkFlow();const s=ownerOf(cur);if(s&&!seq(s).some(([h])=>h===cur)){location.hash=seq(s)[0][0];return}route(true)}
 function modeSw(){return `<div class="modesw" role="radiogroup" aria-label="Study mode">${[['prep','Exam prep'],['write','Write work']].map(([k,l])=>`<button type="button" role="radio" data-mode="${k}" aria-checked="${MODE===k}">${l}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)setMode(b.dataset.mode)});
@@ -289,7 +289,7 @@ function drawNav(){$('modesw').innerHTML=modeSw();
     return `<li class="grp${isOpen?' open':''}" style="${scs(s)}"><div class="gh"><a href="#${seq(s)[0][0]}" role="button" aria-expanded="${isOpen}" ${own===s?'data-own="1"':''}><span>${s.abbr}<small>${s.name}</small></span><span class="pc">${sp}%</span></a><button data-tg="${s.sid}" aria-expanded="${isOpen}" aria-label="Show ${s.abbr} sections">›</button></div>`
     +'<ul class="nav lv2">'+seq(s).map(([k,l])=>{const pc=pcOf(s,k);return `<li><a href="#${k}" ${k===h?'aria-current="page"':''}>${l}${pc!==null?` <span class="pc">${pc}%</span>`:''}</a></li>`}).join('')+'</ul></li>'};
   const vis=s=>inMode(s)||s===own,A=curS().filter(vis),B=restS().filter(vis),mo=LS.get('more',false)||(own&&B.includes(own));
-  o+=A.map(grp).join('');if(B.length)o+=`<li class="mor${mo?' open':''}"><button type="button" data-more aria-expanded="${!!mo}"><span>${restName()}<small>${B.length} subject${B.length===1?'':'s'}</small></span><i>›</i></button></li>`+(mo?B.map(grp).join(''):'');
+  o+=A.map(grp).join('');if(B.length)o+=`<li class="mor${mo?' open':''}"><button type="button" data-more aria-expanded="${!!mo}"><span>${restName()}<small>${mainNx()&&sem1Closed()?'closed · ':''}${B.length} subject${B.length===1?'':'s'}</small></span><i>›</i></button></li>`+(mo?B.map(grp).join(''):'');
   const chosen=(LS.get('electives',[])||[]).filter(c=>RC[c]);if(chosen.length)o+=`<li class="sep">My electives</li>`+chosen.map(c=>`<li><a href="#c-${c}" ${h==='c-'+c?'aria-current="page"':''}><span>${RC[c].title}</span> <span class="pc">${pct(ukeys(RC[c]))[2]}%</span></a></li>`).join('');
   nav.innerHTML=o;LS.set('open',[...openG]);setTimeout(()=>{const a=nav.querySelector('[aria-current=page]');if(!a)return;const sc=$('sscroll');const r=a.getBoundingClientRect(),sr=sc.getBoundingClientRect();if(r.bottom>sr.bottom||r.top<sr.top)sc.scrollTop+=r.top-sr.top-sr.height/3},60);
 }
@@ -400,14 +400,14 @@ const OE=[['43425O01','Biomedical Product Design and Development','BME'],['41025
 
 /* ---------- landing + profile ---------- */
 const EXAMS=[['cat1','CAT-I'],['cat2','CAT-II'],['sem','Semester exam']];
-function upNext(n){const last=LS.get('last',null),ls=last&&ownerOf(last);const order=ls?[ls,...curS().filter(x=>x!==ls)]:curS();const out=[];
+function upNext(n){const last=LS.get('last',null),l0=last&&ownerOf(last),ls=l0&&!!l0.nx===mainNx()?l0:null;const order=ls?[ls,...curS().filter(x=>x!==ls)]:curS();const out=[];
   for(const s of order){s.units.forEach((u,ui)=>u.names.forEach((nm,ti)=>{const k=`t:${s.sid}:${ui}:${ti}`;if(!store.get(k))out.push({k,t:nm,w:`${s.abbr} · ${s.kind==='lab'?'Lab':'Unit '+(ui+1)}`,h:s.kind==='lab'?s.sid+'-notes':s.sid+'-u'+(ui+1),g:`n-${ui}-${ti}`})}));
     s.papers.forEach(p=>p.qs.forEach(q=>{const k=`q:${p.pid}:${q}`;if(!store.get(k))out.push({k,t:`${p.label} - ${q}`,w:`${s.abbr} · question`,h:p.pid})}));if(out.length>=n)break}
   return out.slice(0,n)}
 function landing(){setPg(null);setDl(null);crumb.textContent='Home';
   const pf=LS.get('profile',{})||{};const hr=new Date().getHours();const g=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
   const allK=[...curS().flatMap(tkeys),...curS().flatMap(qkeys)];const [d,n,p]=pct(allK);
-  const last=LS.get('last',null),lf=last&&FLOW.find(f=>f.h===last);
+  const last=LS.get('last',null),lf=last&&FLOW.find(f=>f.h===last&&!!f.s.nx===mainNx());
   const today=new Date();today.setHours(0,0,0,0);
   const cd=upcoming().slice(0,4).map(e=>({l:e.title,days:daysTo(e.date),v:e.date}));const si=semInfo();
   let h=`<div class="hero"><div class="ring" style="--p:${p}" role="img" aria-label="${p}% done"><b>${p}%</b></div><div class="hx"><h2>${g}${pf.name?', '+esc(pf.name.split(' ')[0]):''}</h2><p>M.E. CSE${pf.stream?' ('+esc(pf.stream)+')':''} · ${semName(si.n)}${pf.batch?' · Batch '+esc(pf.batch):''} · VMKVEC</p><div class="chips"><span>${d} of ${n} done</span>${cd[0]?`<span>${cd[0].l} in ${cd[0].days} day${cd[0].days===1?'':'s'}</span>`:''}</div>${lf?`<a class="cont" href="#${lf.h}">Continue: ${lf.s.abbr} · ${lf.l} →</a>`:`<a class="cont" href="#${FLOW[0].h}">Start with ${FLOW[0].s.abbr} syllabus →</a>`}</div></div>`;
@@ -418,8 +418,8 @@ function landing(){setPg(null);setDl(null);crumb.textContent='Home';
   h+=cd.length?'<ul class="cdl">'+cd.map(c=>`<li><b>${c.days===0?'Today':c.days}</b><span>${c.days===0?'':'day'+(c.days===1?'':'s')+' to '}${c.l}<small>${new Date(c.v+'T00:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</small></span></li>`).join('')+'</ul>':'<p class="small">No upcoming dates. <a href="#dates">Add one</a> or <a href="#circulars">read a circular</a>.</p>';
   h+=`<div class="bar2" style="margin:12px 0 0"><a class="ghostb" href="#dates">＋ Add a date</a><a class="ghostb" href="#circulars">📄 Read a circular</a></div></section></div>`;
   const cs=curS().filter(inMode),rs=restS().filter(inMode),th=cs.filter(x=>x.kind==='theory'),labs=cs.filter(x=>x.kind==='lab');const ch=(LS.get('electives',[])||[]).filter(c=>RC[c]);
-  h+=`<div class="hsub"><h3 class="sub">${si.n>1?'Subjects after Semester I':semName(si.n)+' subjects'}</h3><a class="ghostb" href="pdf/All_Papers.pdf" download>⬇ ${si.n>1?'Semester I papers':'All papers'} (PDF)</a></div>${th.length?`<div class="sgrid">${th.map(subjCard).join('')}</div>`:'<p class="small">Question papers of these subjects are not here yet. The notes are under Exam prep.</p>'}<h3 class="sub">Labs</h3><div class="sgrid">${labs.map(subjCard).join('')}</div>`;
-  if(rs.length)h+=`<h3 class="sub" id="later">${restName()}</h3>${mainNx()||MODE==='write'?'':'<p class="small" style="margin:-4px 0 8px">Notes are ready. Question papers can be added when you get them.</p>'}<div class="lrs">${rs.map(s=>`<a href="#${seq(s)[0][0]}"><span><b>${s.abbr}</b><small>${s.name}</small></span><i>${subjProg(s)[2]}%</i></a>`).join('')}</div>`;
+  h+=`<div class="hsub"><h3 class="sub">${si.n>1?'Subjects after Semester I':semName(si.n)+' subjects'}</h3>${si.n>1?'':'<span class="hbt"><button type="button" class="ghostb" data-sem1="close">Close Semester I</button><a class="ghostb" href="pdf/All_Papers.pdf" download>⬇ All papers (PDF)</a></span>'}</div>${th.length?`<div class="sgrid">${th.map(subjCard).join('')}</div>`:'<p class="small">Question papers of these subjects are not here yet. The notes are under Exam prep.</p>'}<h3 class="sub">Labs</h3><div class="sgrid">${labs.map(subjCard).join('')}</div>`;
+  if(rs.length)h+=`<div class="hsub"><h3 class="sub" id="later">${restName()}${mainNx()&&sem1Closed()?' <span class="badge on">closed</span>':''}</h3>${mainNx()?`<span class="hbt"><button type="button" class="ghostb" data-sem1="open">Reopen</button><a class="ghostb" href="pdf/All_Papers.pdf" download>⬇ All papers (PDF)</a></span>`:''}</div>${mainNx()||MODE==='write'?'':'<p class="small" style="margin:-4px 0 8px">Notes are ready. Question papers can be added when you get them.</p>'}<div class="lrs">${rs.map(s=>`<a href="#${seq(s)[0][0]}"><span><b>${s.abbr}</b><small>${s.name}</small></span><i>${subjProg(s)[2]}%</i></a>`).join('')}</div>`;
   h+=ch.length?`<h3 class="sub">My electives</h3><div class="sgrid">${ch.map(c=>{const [d2,n2,p2]=pct(ukeys(RC[c]));return `<div class="sc"><div class="sct"><a href="#c-${c}"><b>${esc(RC[c].title)}</b><small>${c} · elective</small></a><span class="scp">${p2}%</span></div><div class="track"><i style="width:${p2}%"></i></div><div class="scs"><span>Units <b>${d2}/${n2}</b></span></div><div class="scl"><a href="#c-${c}">Syllabus</a></div></div>`}).join('')}</div>`:`<p class="small" style="margin-top:14px">Electives: <a href="#electives">choose yours</a> to see them here.</p>`;
   view.innerHTML=h;view.querySelectorAll('input[data-k]').forEach(c=>c.onchange=()=>setTimeout(landing,250))}
 /* ---------- profile ---------- */
@@ -447,7 +447,7 @@ function profile(){setPg(null);setDl(null);crumb.textContent='Profile & settings
   <label>Model<input id="aiM" value="${esc(ai.m||'')}" placeholder="${ai.p==='claude'?'claude-haiku-5-5':'Chosen automatically'}"></label>
   <div class="frow"><button type="button" class="cont" id="aiS">Save AI settings</button><span id="aim" class="small"></span></div></div>
   <p class="small"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free Gemini key</a></p></article>`;
-  $('pf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const o={};for(const [k,val] of f.entries())if(String(val).trim())o[k]=String(val).trim();for(const k of ['cat1','cat2','sem'])if(pf[k])o[k]=pf[k];LS.set('profile',o);drawNav();$('pfm').textContent='Saved.'};
+  $('pf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);const o={};for(const [k,val] of f.entries())if(String(val).trim())o[k]=String(val).trim();for(const k of ['cat1','cat2','sem'])if(pf[k])o[k]=pf[k];LS.set('profile',o);if(o.semsel)LS.set('sem1closed',o.semsel!=='1');FLOW=mkFlow();drawNav();$('pfm').textContent='Saved.'};
   view.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{setTheme(b.dataset.th);view.querySelectorAll('[data-th]').forEach(x=>x.setAttribute('aria-checked',x===b))});
   $('alDays').onchange=e=>{LS.set('alerts',Object.assign(alertCfg(),{days:e.target.value.split(',').map(Number)}))};
   $('notif').onclick=async()=>{if(!('Notification' in window))return;if(Notification.permission==='default')await Notification.requestPermission();$('notif').textContent=notifState();runAlerts(true)};
@@ -459,7 +459,11 @@ const aiCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem('mecse.ai'))||{}
 function notifState(){if(!('Notification' in window))return 'Not supported on this browser';return {granted:'Allowed ✓',denied:'Blocked in browser settings',default:'Allow notifications'}[Notification.permission]}
 
 /* ---------- current semester: from profile, or worked out from batch ---------- */
-function semInfo(){const pf=LS.get('profile',{})||{};const R=['I','II','III','IV'];
+function sem1Closed(){return LS.get('sem1closed',true)!==false}
+function closeSem1(v){LS.set('sem1closed',v);const pf=LS.get('profile',{})||{};if(v&&pf.semsel==='1'){const o=Object.assign({},pf);delete o.semsel;LS.set('profile',o)}FLOW=mkFlow();openG=new Set();LS.set('open',[]);LS.set('more',false);route(true);scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sem1]');if(b)closeSem1(b.dataset.sem1==='close')});
+function semInfo(){const r=semNow();return sem1Closed()&&r.n<2?{n:2,auto:false,closed:1,txt:'Semester I is closed. Choose Semester I here to open it again.'}:r}
+function semNow(){const pf=LS.get('profile',{})||{};const R=['I','II','III','IV'];
   if(pf.semsel)return {n:+pf.semsel,auto:false,txt:'Set by you.'};
   const y=parseInt(pf.batch,10);if(!y)return {n:1,auto:true,txt:'Add your batch year to work this out (odd semesters start in July).'};
   const t=new Date();const m=(t.getFullYear()-y)*12+(t.getMonth()+1-7);const n=Math.min(4,Math.max(1,Math.floor(m/6)+1));
@@ -639,7 +643,7 @@ function electives(){setPg(null);setDl(null);crumb.textContent='Programme › My
 function setTheme(n){const r=document.documentElement;if(n==='auto'){delete r.dataset.theme;r.style.removeProperty('color-scheme');try{localStorage.removeItem('mecse.theme')}catch(e){}}else{r.dataset.theme=n;r.style.setProperty('color-scheme',n,'important');try{localStorage.setItem('mecse.theme',n)}catch(e){}}LS.set('theme',n)}
 (()=>{const t=LS.get('theme',null);if(t&&!document.documentElement.dataset.theme&&t!=='auto')setTheme(t)})();
 function route(keep){
-  {const lm=LS.get('mode','prep');if(lm!==MODE){MODE=lm;FLOW=mkFlow()}}
+  {const lm=LS.get('mode','prep');if(lm!==MODE||FLOWNX!==mainNx()){MODE=lm;FLOW=mkFlow()}}
   const h=location.hash.slice(1)||'home';cur=h;msg.textContent='';side.classList.remove('open');menu.setAttribute('aria-expanded','false');
   if(h==='electives')electives();
   else if(h==='programme')programme();
@@ -779,7 +783,7 @@ aside h1{letter-spacing:-.01em}aside .tag,aside label,.nav .sep,.nav .sep button
 .scs{display:flex;gap:16px;font-size:13px;color:var(--mut)}.scs b{color:var(--ink);font-weight:600}
 .scl{display:flex;gap:8px;align-self:end}.sc{grid-template-rows:auto auto auto 1fr}.scl a{flex:1 1 auto;text-align:center;text-decoration:none;font-size:14px;font-weight:600;color:var(--brand);background:var(--soft);border-radius:10px;padding:8px 0}
 .scl a:hover{background:light-dark(#e2e5fb,#2d3160)}
-.lrs{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.lrs a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 16px;text-decoration:none;color:var(--ink);box-shadow:0 0 0 .5px var(--line)}.lrs a:hover{background:var(--soft)}.lrs b{display:block;color:var(--brand)}.lrs small{color:var(--mut);font-size:13px}.lrs i{font-style:normal;font-weight:700;color:var(--mut);white-space:nowrap}
+.hbt{display:inline-flex;gap:8px;flex-wrap:wrap}.lrs{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.lrs a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:8px 16px;text-decoration:none;color:var(--ink);box-shadow:0 0 0 .5px var(--line)}.lrs a:hover{background:var(--soft)}.lrs b{display:block;color:var(--brand)}.lrs small{color:var(--mut);font-size:13px}.lrs i{font-style:normal;font-weight:700;color:var(--mut);white-space:nowrap}
 @media(max-width:480px){.scl{gap:5px;flex-wrap:wrap}.scl a{font-size:13px;white-space:nowrap;padding:8px 5px}}
 
 /* landing + profile */
@@ -997,7 +1001,8 @@ def _v(f): return _h.md5(open(f,'rb').read()).hexdigest()[:8] if _o.path.exists(
 PACKV=_h.md5((_v(W+'/site/lessons-en.json')+_v(W+'/site/lessons-ta.json')).encode()).hexdigest()[:8]
 AVV=_v(W+'/vendor_x/semora-avatar.js')
 _pl=open(W+'/prepare_lessons.js').read(); _pl=_pl[_pl.index('  const TL = '):_pl.index('  const TAM = ')]
-_tj=open(W+'/tutor.js').read().replace('/*STORY*/',open(W+'/story.js').read().replace('/*STORIES*/',open(W+'/stories.json').read().replace('</','<\\/'))).replace('/*LIVE*/',open(W+'/live.js').read().replace('/*MEND*/',_pl)).replace('/*VOICE*/',open(W+'/voice.js').read()).replace('/*REVJS*/',open(W+'/revise.js').read().replace('/*REVISE*/',js(_j0.load(open(W+'/revise.json'))))).replace('/*PACKV*/',PACKV); _tj=re.sub(r"semora-avatar\.js\?v=\w+",'semora-avatar.js?v='+AVV,_tj)
+_acts=js(dict(l.rstrip('\n').split('|',1) for f in ('a1','a2','a3','a4') for l in open(W+'/acts/'+f+'.txt') if '|' in l))
+_tj=open(W+'/tutor.js').read().replace('/*STORY*/',open(W+'/story.js').read().replace('/*ACTS*/',_acts).replace('/*CUES*/',js(dict(l.strip().split(' ',1) for l in open(W+'/acts/cues.txt') if l.strip()))).replace('/*STORIES*/',open(W+'/stories.json').read().replace('</','<\\/'))).replace('/*LIVE*/',open(W+'/live.js').read().replace('/*MEND*/',_pl)).replace('/*VOICE*/',open(W+'/voice.js').read()).replace('/*REVJS*/',open(W+'/revise.js').read().replace('/*REVISE*/',js(_j0.load(open(W+'/revise.json'))))).replace('/*PACKV*/',PACKV); _tj=re.sub(r"semora-avatar\.js\?v=\w+",'semora-avatar.js?v='+AVV,_tj)
 _vj=open(W+'/video.js').read().replace('/*VIDEOS*/',open(W+'/videos.json').read())
 page = page.replace('/*TUTOR*/', _vj+_tj+open(W+'/back.js').read(), 1).replace('</body></html>', '<style>'+open(W+'/tutor.css').read()+open(W+'/video.css').read()+open(W+'/story.css').read()+open(W+'/revise.css').read()+'</style></body></html>', 1)
 OUTFILE=W + '/site/index.html'

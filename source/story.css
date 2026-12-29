@@ -53,3 +53,37 @@
 .tst .s-sv .e .w{paint-order:stroke;stroke:#eef5fc;stroke-width:4px}.tst .s-pt text{paint-order:stroke;stroke:#eef5fc;stroke-width:3px}
 [data-theme=dark] .tst .stcap{color:#d6e7ff}[data-theme=dark] .tst .stsub{color:#c6d4e4}[data-theme=dark] .tst .stbar i::before{background:#34465a}[data-theme=dark] .tst .stbar i::after{background:#38c98f}
 [data-theme=dark] .vt small{color:#a9b8c9}
+/* words in the boxes: as wide as the word, in smaller letters, on two lines when there is no room */
+.tst .s-ce.wd .ar{flex-wrap:wrap}.tst .s-ce.wd .ar i{flex:0 1 auto;min-width:40px;padding:0 8px;font-size:14px}
+.tst .s-br:has(.mn){padding-top:40px}.tst .s-br .mn{top:0}
+
+/* the acting stage: things appear, move and react on the word that is said */
+.k-story:has(.s-ac){container-type:size;width:100%;height:100%;display:block;padding:0}
+.tst .stsc>div.s-ac{position:absolute;inset:0;max-width:none;overflow:hidden;border-radius:inherit}
+.s-ac .lns{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.s-ac .lns>path{fill:none;transition:opacity .2s;stroke:#0a7a4b;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:saln .45s ease-out forwards}
+.s-ac .lns>path.ar{stroke-width:3.4}
+@keyframes saln{to{stroke-dashoffset:0}}
+.s-ac .th{position:absolute;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-50%);transition:left .75s cubic-bezier(.45,.05,.3,1),top .75s cubic-bezier(.45,.05,.3,1),opacity .3s,scale .35s cubic-bezier(.3,1.5,.5,1);z-index:1;line-height:1}
+.s-ac .th.up{z-index:3}
+.s-ac .th .gl{font-size:calc(13.5cqmin*var(--s));white-space:pre;line-height:1.08;transition:font-size .35s}
+.s-ac .th.md .gl{font-size:calc(11cqmin*var(--s))}.s-ac .th.sm .gl{font-size:calc(9cqmin*var(--s))}.s-ac .th.xs .gl{font-size:calc(7.4cqmin*var(--s))}
+.s-ac .th.kd .gl{width:calc(21cqmin*var(--s));font-size:0}.s-ac .th.kd svg{display:block;width:100%;height:auto}
+.s-ac .th small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:2px;padding:2px 7px;border-radius:7px;background:#fff;color:#0b3d6e;font-size:max(11.5px,3.7cqmin);font-weight:700;line-height:1.2;white-space:nowrap;box-shadow:0 1px 3px #0b3d6e2e}
+.s-ac .th small[hidden],.s-ac .th .bd[hidden]{display:none}
+.s-ac .th.tc .gl{font-size:calc(max(13px,4.6cqmin)*min(var(--s),1.35));font-weight:700;color:#0b3d6e;background:#fff;border:2px solid #9fc0e2;border-radius:9px;padding:5px 9px;line-height:1.15;box-shadow:0 2px 5px #0b3d6e1f}
+.s-ac .th .bd{position:absolute;right:-.35em;top:-.35em;font-style:normal;font-size:max(15px,5.6cqmin);line-height:1;filter:drop-shadow(0 1px 1px #0003)}
+.s-ac .th.sm .bd{font-size:max(12px,4.2cqmin)}
+.s-ac .th .bb{position:absolute;bottom:calc(100% + 5px);left:50%;transform:translateX(-50%);padding:5px 10px;border-radius:11px;background:#0b3d6e;color:#fff;font-style:normal;font-weight:700;font-size:max(13px,4.2cqmin);line-height:1.2;white-space:nowrap;box-shadow:0 2px 6px #0b3d6e40;animation:sabb .3s cubic-bezier(.3,1.5,.5,1);z-index:5;transition:opacity .25s}
+.s-ac .th .bb::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#0b3d6e;border-bottom:0}
+.s-ac .th .bb.dn{bottom:auto;top:calc(100% + 6px)}.s-ac .th .bb.dn::after{top:auto;bottom:100%;border:6px solid transparent;border-bottom-color:#0b3d6e;border-top:0}
+.s-ac .th small:not([hidden])~.bb.dn{top:calc(100% + 26px)}
+.s-ac .th .bb.lf{left:0;transform:none}.s-ac .th .bb.lf::after{left:22px}.s-ac .th .bb.rt{left:auto;right:0;transform:none}.s-ac .th .bb.rt::after{left:auto;right:16px}
+.s-ac .th .bb.go{opacity:0}
+@keyframes sabb{from{scale:.4;opacity:0}}
+.s-ac .off{opacity:0;scale:.3;pointer-events:none}
+.s-ac .gr{scale:1.35}.s-ac .le{scale:.72}.s-ac .dm{opacity:.32}.s-ac .dm.off{opacity:0}
+.s-ac .hi .gl{animation:sahi .7s ease-in-out}.s-ac .hi.tc .gl{border-color:#0a9a63;background:#e6fbf1}
+.s-ac .sh .gl{animation:sash .55s ease-in-out 2}.s-ac .pop{animation:sabb .3s cubic-bezier(.3,1.5,.5,1)}
+@keyframes sahi{40%{transform:scale(1.28)}}@keyframes sash{25%{transform:translateX(-7%) rotate(-5deg)}75%{transform:translateX(7%) rotate(5deg)}}
+@media (prefers-reduced-motion:reduce){.s-ac .th,.s-ac .gl,.s-ac .bb,.s-ac .lns>path{animation-duration:.01s!important;transition-duration:.01s!important}}
