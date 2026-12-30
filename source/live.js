@@ -30,7 +30,7 @@ ${P&&!P.raw?'WHAT EACH STEP MUST CONVEY:\n'+P.s.map((x,i)=>`${i+1}. ${x.k||''} $
 ${L.text}
 ${hasSto()?'STORY LINES:\n'+stOf(stKey()).map((x,i)=>(i+1)+'. '+stLine(x)).join('\n')+'\n':''}${L.qs.length?'ASKED IN EXAMS:\n- '+L.qs.join('\n- '):''}`}
 function liveSys(){const recent=S&&S.log.length&&!picking?S.log.slice(-10).map(m=>(m.r==='u'?'STUDENT: ':'YOU: ')+m.t.slice(0,300)).join('\n'):'';
-  return `You are Semora, a warm young tutor on a live voice call with one M.E. Computer Science student in Tamil Nadu, preparing for written exams.
+  return `You are Semora, ${me().as}, on a live voice call with one M.E. Computer Science student in Tamil Nadu, preparing for written exams.
 HOW TO TALK
 - ${lang==='ta'?TAMIL.replace('\nLANGUAGE: talk','Talk'):'Talk in simple Indian English. If the student speaks Tamil, answer in natural spoken Tamil with English technical terms.'}
 - Short turns: 2 to 4 sentences, then one short question or a pause. Never lecture for long. Sound like a person, not a book: warm, lively and clear, always in the same friendly voice and at the same easy pace.
@@ -54,7 +54,7 @@ async function liveStart(){if(busy)stopNow();failed=null;const gen=++LV.gen;LV.o
 function liveStop(){LV.gen++;LV.on=LV.ready=false;Ear.stop();liveFlush();clearTimeout(LV.to);clearInterval(LV.tick);const w=LV.ws;LV.ws=null;if(w){w.onclose=w.onmessage=w.onerror=null;try{w.close()}catch(e){}}if(LV.cur)LV.cur.live=0;LV.cur=LV.me=null;if(av&&av.live)av.live(null);meter(0)}
 /* could not connect at all: carry on with the browser's own voice and hearing */
 function liveFail(m){noLive=true;setTimeout(()=>{noLive=false},120000);liveStop();if(!conv)return;note(m);if(S&&S.plan.length&&!picking&&!S.log.some(x=>x.r==='a'))T.start();else listen()}
-function liveConnect(){const gen=LV.gen,key=aiCfg().k,[m,vn]=vPick()||VV[0];if(LV.m!==m){LV.m=m;LV.handle=''}clearTimeout(LV.to);let up=false;const w=LV.ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key));w.binaryType='arraybuffer';
+function liveConnect(){const gen=LV.gen,key=aiCfg().k,[m,vn]=vPick()||V1().vv[0];if(LV.m!==m){LV.m=m;LV.handle=''}clearTimeout(LV.to);let up=false;const w=LV.ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key='+encodeURIComponent(key));w.binaryType='arraybuffer';
   LV.to=setTimeout(()=>{if(!up)w.close()},9000);
   w.onopen=()=>{const s={model:'models/'+m,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:vn}}}},systemInstruction:{parts:[{text:liveSys()}]},tools:TOOLS(),inputAudioTranscription:{},outputAudioTranscription:{},contextWindowCompression:{slidingWindow:{}},sessionResumption:LV.handle?{handle:LV.handle}:{},realtimeInputConfig:{automaticActivityDetection:{startOfSpeechSensitivity:'START_SENSITIVITY_HIGH',endOfSpeechSensitivity:'END_SENSITIVITY_LOW',prefixPaddingMs:200,silenceDurationMs:700}}};if(m.includes('3.1'))delete s.tools;w.send(JSON.stringify({setup:s}))};
   w.onmessage=e=>{if(gen!==LV.gen||w!==LV.ws)return;let j;try{j=JSON.parse(typeof e.data==='string'?e.data:new TextDecoder().decode(e.data))}catch(x){return}
@@ -68,7 +68,7 @@ function liveConnect(){const gen=LV.gen,key=aiCfg().k,[m,vn]=vPick()||VV[0];if(L
     if(c.turnComplete){LV.turn=false;LV.skip=false;liveAt(()=>liveDone(false),LV.t,true)}};
   w.onclose=e=>{if(gen!==LV.gen||w!==LV.ws)return;LV.ready=false;clearTimeout(LV.to);
     if(!up&&/api key|not valid|permission|unauth/i.test(e.reason)){liveFail('Google did not accept this key for live talk, so I use the browser voice.');return}
-    if(!up)LV.handle='';if(vQ(e)||(!up&&LV.tries))vBusy(m,vQ(e));if(++LV.tries>(up?3:VV.length+1)||!vPick()){liveFail(navigator.onLine===false?'You are offline, so I use the voice on this device.':'The live voice is busy, so I use the voice on this device.');return}liveAgain(up)};
+    if(!up)LV.handle='';if(vQ(e)||(!up&&LV.tries))vBusy(m,vQ(e));if(++LV.tries>(up?3:V1().vv.length+1)||!vPick()){liveFail(navigator.onLine===false?'You are offline, so I use the voice on this device.':'The live voice is busy, so I use the voice on this device.');return}liveAgain(up)};
 }
 function liveAgain(keep){const w=LV.ws;LV.ws=null;LV.ready=false;if(w){w.onclose=w.onmessage=null;try{w.close()}catch(e){}}if(!keep)LV.handle='';setMode('join');const g=LV.gen;setTimeout(()=>{if(g===LV.gen&&LV.on)liveConnect()},LV.tries?600*LV.tries:50)}
 /* a new topic or language while the story is playing: the call is renewed in the background with the new lesson */
@@ -95,10 +95,10 @@ const a0=f=>f.args||{};
 /* the student spoke while the story was playing: it waits */
 function stCut(){if(!sto.on||!sto.play)return;sto.play=false;stClear();vStop();panel.classList.add('paused');chipsSto()}
 /* playing the voice */
-function livePlay(d){const s=atob(d),n=s.length>>1,f=new Float32Array(n);for(let i=0;i<n;i++){let v=s.charCodeAt(2*i)|(s.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;f[i]=v/32768}const b=LV.ctx.createBuffer(1,n,24000);b.copyToChannel(f,0);const x=LV.ctx.createBufferSource();x.buffer=b;x.connect(LV.gain);const now=LV.ctx.currentTime;if(LV.t<now+.02)LV.t=now+.08;if(!LV.q.length){LV.ts=LV.t;LV.tc=0}x.start(LV.t);LV.t+=b.duration;LV.q.push(x);x.onended=()=>{LV.q=LV.q.filter(y=>y!==x)};if(mode!=='speak'){LV.gain.gain.cancelScheduledValues(now);LV.gain.gain.value=1;LV.ratio=[];setMode('speak');if(av&&av.live)av.live(mouth)}}
+function livePlay(d){let f=pcm(d);const P=me().p;if(P!==1){if(!LV.sh||!LV.q.length)LV.sh=vShift(P);f=LV.sh(f)}if(!f.length)return;const b=LV.ctx.createBuffer(1,f.length,24000);b.copyToChannel(f,0);const x=LV.ctx.createBufferSource();x.buffer=b;x.connect(LV.gain);const now=LV.ctx.currentTime;if(LV.t<now+.02)LV.t=now+.08;if(!LV.q.length){LV.ts=LV.t;LV.tc=0}x.start(LV.t);LV.t+=b.duration;LV.q.push(x);x.onended=()=>{LV.q=LV.q.filter(y=>y!==x)};if(mode!=='speak'){LV.gain.gain.cancelScheduledValues(now);LV.gain.gain.value=1;LV.ratio=[];setMode('speak');if(av&&av.live)av.live(mouth)}}
 /* his voice arrives faster than it is heard, so words and pictures wait until the voice is there */
 function liveAt(f,at,done){const c=LV.ctx,now=c?c.currentTime:0,D=LV.due||(LV.due=[]);at=LV.q.length?Math.max(at||0,D.length?LV.last:0):0;LV.last=at;const ms=(at-now)*1000;if(ms<50&&!D.length){f();return}const z={done,t:setTimeout(()=>{LV.due=LV.due.filter(x=>x!==z);f()},Math.max(0,ms))};D.push(z)}
-function liveCap(x){const w=[...x].reduce((a,c)=>a+(/[\u0B80-\u0BFF]/.test(c)?(/\p{M}/u.test(c)?.02:.1):/[.?!]/.test(c)?.3:/,/.test(c)?.15:.062),0),at=LV.q.length?Math.min(LV.ts+LV.tc,LV.t):0;LV.tc+=w;liveAt(()=>caption('a',x),at)}
+function liveCap(x){const w=[...x].reduce((a,c)=>a+(/[\u0B80-\u0BFF]/.test(c)?(/\p{M}/u.test(c)?.02:.1):/[.?!]/.test(c)?.3:/,/.test(c)?.15:.062),0),at=LV.q.length?Math.min(LV.ts+LV.tc,LV.t):0;LV.tc+=w/me().p;liveAt(()=>caption('a',x),at)}
 function liveFlush(){const D=LV.due||[];LV.due=[];D.forEach(z=>clearTimeout(z.t));vStop();if(D.some(z=>z.done))liveDone(true);LV.q.forEach(x=>{x.onended=null;try{x.stop()}catch(e){}});LV.q=[];LV.t=0;if(av&&av.live)av.live(null)}
 const playing=()=>LV.q.length+VO.src.length>0;
 function outRms(){const a=new Float32Array(512);LV.an.getFloatTimeDomainData(a);let s=0,z=0;for(let i=0;i<512;i++){s+=a[i]*a[i];if(i&&(a[i]>0)!==(a[i-1]>0))z++}return [Math.sqrt(s/512),z/512]}

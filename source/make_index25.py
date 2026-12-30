@@ -374,12 +374,16 @@ function qsPage(s,t){const ps=qps(s,t),M=kit(s),show=LS.get('qans',false),pick=p
       const q=e.dataset.q,k=`q:${p.pid}:${q}`,x=M[k];if(!x)return;const me=x.it.src[x.i],oth=x.it.src.filter((_,i)=>i!==x.i),dn=done(x.it);
       rows+=`<div class="qa${dn?' done':''}" data-tq="${x.it.u}-${x.it.ti}"><input type="checkbox" data-ks="${x.ks.join('|')}" ${dn?'checked':''} aria-label="Mark as learnt"><details ${show?'open':''}><summary><span class="qt"><span class="qno">${esc(q.replace(/^(A-I+|A[0-9]) /,''))}</span> ${esc(me.t)}</span><span class="qm">${me.m?`<i><b>${me.m} marks</b></i>`:''}<i>Unit ${x.it.u+1}</i>${oth.map(o=>`<i class="lk">Also in ${esc(o.l)}</i>`).join('')}</span></summary><div class="ans">${qblock(p.pid,q)}</div></details></div>`});
     const n=pkeys(p).map(k=>M[k]).filter(Boolean);h+=`<section class="mg" data-pp="${p.pid}" ${pick&&pick!==p.pid?'hidden':''}><h3 class="mh">${p.label} <small class="cnt">${n.filter(done).length}/${n.length}</small><a class="dlx" href="pdf/${p.pdf}" download="${p.pdf}" data-f="${p.pdf}">⬇ PDF</a></h3>${rows}</section>`});
-  view.innerHTML=h+'</article>'+prevNext();dropRep();setPg({items:qsItems(s,t)},'questions');wrapTables();
+  view.innerHTML=h+'</article>'+prevNext();dropRep();setPg({items:qsItems(s,t)},'questions');wrapTables();addVideos(view);
   view.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{qsPick=b.dataset.pf;view.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-pressed',x===b));view.querySelectorAll('.mg').forEach(g=>g.hidden=!!qsPick&&g.dataset.pp!==qsPick)});
   $('qans').onchange=e=>{LS.set('qans',e.target.checked);view.querySelectorAll('.mg .qa details').forEach(d=>d.open=e.target.checked)};
 }
 let qsPick='';
 const dropRep=()=>view.querySelectorAll('.ans div').forEach(x=>{const s=x.textContent.split(/\\s+/).join(' ');if(s.length<260&&s.includes('repeated here so this paper is complete'))x.remove()});
+/* the tutor and voice of the whole app. v: which recorded voice, p: a little deeper and slower, cv: the voice inside Claude */
+const TUTORS=[{id:'anna',n:'Anna',d:'Young techie, lively voice',g:'m',v:0,p:1,cv:'buttery',as:'a warm young tutor, like an elder brother'},{id:'akka',n:'Akka',d:'Young techie, warm voice',g:'f',v:1,p:1,cv:'airy',as:'a warm young woman tutor, like an elder sister'},{id:'sir',n:'Sir',d:'Professor, deep calm voice',g:'m',v:0,p:.91,cv:'rounded',as:'a calm and kind senior professor'},{id:'madam',n:'Madam',d:'Professor, soft steady voice',g:'f',v:1,p:.92,cv:'glassy',as:'a calm and kind senior woman professor'}];
+const TFACE=__TFACES__;const tutorOf=()=>TUTORS.find(t=>t.id===LS.get('tutor','anna'))||TUTORS[0];
+const tutorBox=()=>`<div class="tus" role="radiogroup" aria-label="Tutor and voice">${TUTORS.map(t=>`<button type="button" role="radio" aria-checked="${t.id===tutorOf().id}" data-tut="${t.id}"><img src="${TFACE[t.id]}" alt=""><b>${t.n}</b><small>${t.d}</small></button>`).join('')}</div>`;
 const mkT=x=>x.m?x.m+' marks':'';
 const qaRow=(it,open)=>{const other=it.x?[]:it.src.filter(x=>x.t!==it.t);return `<div class="qa${done(it)?' done':''}" data-ms="${it.x?it.m:it.ms.join(' ')}"><input type="checkbox" data-ks="${it.ks.join('|')}" ${done(it)?'checked':''} aria-label="Mark as learnt"><details ${open?'open':''}><summary><span class="qt">${esc(it.t)}</span><span class="qm">${it.x?`<i class="lk">${it.m} marks · extra practice</i>`:it.src.map(x=>`<i>${esc(x.l)}${x.m?` <b>${x.m}m</b>`:''}</i>`).join('')}</span></summary>${other.length?`<div class="oth"><b>Also asked as</b><ul>${other.map(x=>`<li>${esc(x.t)} <small>${esc(x.l)}${x.m?', '+x.m+' marks':''}</small></li>`).join('')}</ul></div>`:''}<div class="ans">${it.h||qblock(it.pid,it.q)}</div></details></div>`};
 function unitPage(s,ui,qv){if(!hasQ(s))qv=false;const u=s.units[ui],items=BK(s).filter(x=>x.u===ui),base=s.sid+'-u'+(ui+1);
@@ -401,7 +405,7 @@ function unitPage(s,ui,qv){if(!hasQ(s))qv=false;const u=s.units[ui],items=BK(s).
   u.names.forEach((nm,ti)=>{const g=items.filter(x=>x.ti===ti);const al=((s.also||[])[ui]||[])[ti]||[];const alt=al.map(([a,b])=>`<a href="#${s.sid}-u${a+1}q" data-go="tq-${a}-${b}">${esc(s.units[a].names[b])}</a>`).join(', ');
     h+=`<section class="mg" id="tq-${ui}-${ti}"><h3 class="mh">${esc(nm)} <small class="cnt">${g.length?g.filter(done).length+'/'+g.length:''}</small> <a class="small" href="#${base}" data-go="n-${ui}-${ti}">notes</a></h3>${g.map(it=>qaRow(it,!st)).join('')}${alt?`<p class="small alt">Also part of a question under: ${alt}</p>`:g.length?'':'<p class="small alt">Not asked yet in the papers we have.</p>'}</section>`});
   if(ex.length)h+=`<details class="exq"><summary>Extra practice, not from your papers (${ex.length})</summary>${ex.map(it=>qaRow(it,false)).join('')}</details>`;
-  view.innerHTML=h+'</article>'+prevNext();dropRep();setPg({items},'questions');wrapTables();
+  view.innerHTML=h+'</article>'+prevNext();dropRep();setPg({items},'questions');wrapTables();addVideos(view);
   view.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{const m=b.dataset.mf;view.querySelectorAll('[data-mf]').forEach(x=>x.setAttribute('aria-pressed',x===b));view.querySelectorAll('.mg').forEach(g=>{let k=0;g.querySelectorAll('.qa').forEach(q=>{const on=!m||q.dataset.ms.split(' ').includes(m);q.hidden=!on;k+=on});g.hidden=!!m&&!k})});
   $('selft').onchange=e=>{LS.set('selftest',e.target.checked);view.querySelectorAll('.mg .qa details').forEach(d=>d.open=!e.target.checked)};
 }
@@ -414,7 +418,7 @@ function paper(s,p){
   crumb.textContent=`${semOf(s)} › ${s.name} › ${p.label}`;setDl('pdf/'+p.pdf,p.pdf,'Download '+s.abbr+' '+p.label+' (PDF)');
   view.innerHTML=`<article class="doc" style="${scs(s)}">${D.papers[p.pid]}</article>`+prevNext();setPg(pkeys(p),'questions');
   view.querySelectorAll('.doc h3[data-q]').forEach(h=>{const k='q:'+p.pid+':'+h.dataset.q;const c=document.createElement('input');c.type='checkbox';c.dataset.k=k;c.setAttribute('aria-label','Mark answered');c.checked=store.get(k);h.prepend(c)});
-  wrapTables();
+  wrapTables();addVideos(view);
 }
 
 /* ---------- programme (R2025, from the VMKVEC M.E. CSE curriculum) ---------- */
@@ -466,6 +470,7 @@ function profile(){setPg(null);setDl(null);crumb.textContent='Profile & settings
   <label>Email<input name="email" type="email" value="${v('email')}" autocomplete="email"></label>
   <label>Faculty advisor<input name="advisor" value="${v('advisor')}"></label>
   <div class="frow"><button class="cont" type="submit">Save profile</button><span id="pfm" class="small"></span></div></form>
+  <h3 class="cat">Tutor and voice</h3><p class="small">Semora teaches with the face and voice you choose here, everywhere: stories, revision, answers and live talk, on all your devices. Tap one to hear the voice.</p>${tutorBox()}
   <h3 class="cat">Study mode</h3><p class="small">Exam prep shows notes and questions unit by unit, all CAT and assignment questions, and a checklist. Write work shows CAT papers, assignments and lab records. You can also switch at the top of every page. This choice stays on this device only.</p>${modeSw()}<h3 class="cat">Appearance</h3><div class="seg" role="radiogroup" aria-label="Theme">${['auto','light','dark'].map(t=>`<button type="button" role="radio" aria-checked="${th===t}" data-th="${t}">${{auto:'Auto (follow device)',light:'Light',dark:'Dark'}[t]}</button>`).join('')}</div>
   <h3 class="cat">Alerts</h3>
   <div class="pform"><label>Remind me before a date<select id="alDays">${[[ '7,3,1,0','7, 3 and 1 day before, and on the day'],['3,1,0','3 and 1 day before, and on the day'],['1,0','1 day before, and on the day'],['0','On the day only']].map(([k,l])=>`<option value="${k}" ${alertCfg().days.join(',')===k?'selected':''}>${l}</option>`).join('')}</select></label>
@@ -1025,6 +1030,7 @@ a.brand{text-decoration:none}
 </body></html>'''
 page = page.replace('</style>\n<script type="application/json"', '</style>\n<style>' + css + '</style>\n<script type="application/json"', 1)
 import hashlib as _h, os as _o, json as _j0
+page = page.replace('__TFACES__', open(W+'/tutors.json').read(), 1)
 def _v(f): return _h.md5(open(f,'rb').read()).hexdigest()[:8] if _o.path.exists(f) else '0'
 PACKV=_h.md5((_v(W+'/site/lessons-en.json')+_v(W+'/site/lessons-ta.json')).encode()).hexdigest()[:8]
 AVV=_v(W+'/vendor_x/semora-avatar.js')

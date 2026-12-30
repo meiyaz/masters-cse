@@ -2,7 +2,8 @@
 .vgo{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 14px 6px 10px;border:1px solid #c5d3e4;border-radius:8px;background:#fff;color:#0b3d6e;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer}
 .vgo:hover{background:#eef3f9}.vb.on .vgo svg{display:none}.vb.on .vgo{padding-left:14px}
 .vp{margin-top:8px;max-width:720px}.vf{position:relative;aspect-ratio:16/9;background:#0d1b2a;border-radius:8px;overflow:hidden;display:grid;place-items:center}
-.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vno{color:#e8eef6!important;padding:16px;margin:0;text-align:center;font-size:14px}.vno a{color:#9fd0ff!important}
+.vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vf.sh{aspect-ratio:9/16;width:min(100%,330px);max-height:78vh}.vgo small{font-weight:500;opacity:.85;font-size:13px}.qa .vb{margin:8px 0 10px}.doc h3[data-q]+.vb{margin:8px 0 12px}
+.vno{color:#e8eef6!important;padding:16px;margin:0;text-align:center;font-size:14px}.vno a{color:#9fd0ff!important}
 .vt{margin:6px 0 0!important;font-size:14px;line-height:1.4}.vt small{color:#566472;margin-left:4px}
 .vl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.vl button{min-height:36px;padding:4px 14px;border:1px solid #c5d3e4;border-radius:8px;background:#fff;color:#0b3d6e;font:inherit;font-size:14px;cursor:pointer}.vl button[aria-pressed=true]{background:#0b3d6e;color:#fff;border-color:#0b3d6e}
 .vl:has(button:only-child){display:none}

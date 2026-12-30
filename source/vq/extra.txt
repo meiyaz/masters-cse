@@ -1,0 +1,6 @@
+cnm wlan fc backp backp slow atmt dscp,ints wfq ints rsvp mpls rtp
+dsa bigo mt bh fh sh trie bt sp job qs st tvs msg msg q8 gc kn lb kn
+iot - m2m gw - dom soc opc soc bms bms sb sb
+pca perf haz ooo rob unr - pred - mesi dir hit miss
+oose iter iter mvc up uc ucw dom gr cls dp obs fac act st dep cmp rel ad st,act cmp,dep,pkg
+or gm nwc nwc hun cpm stc stc stc sad mix sad j2

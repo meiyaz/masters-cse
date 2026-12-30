@@ -1,0 +1,26 @@
+dbt:0:0 enPRpQj4UFw:t:13
+dbt:0:1 enPRpQj4UFw:t:13
+dbt:0:2 ExPMrEanV00:e:6
+dbt:0:3 3gdE6WcMgTM:t:12
+dbt:0:5 mpAUobL7DLA:e:11 aMVP-y1hM3Y:e:6
+dbt:1:2 fzMdP7SxfSw:e:8
+dbt:1:3 wxYUrA9X9Dk:e:10
+dbt:1:5 WSdg_Km4rIg:e:8
+dbt:2:1 x6tKd1XBwZw:e:7
+dbt:2:2 oF_2uDb7DvQ:e:8
+dbt:2:3 7rs0i-9nOjo:e:7
+dbt:3:0 ae9n0JNhKlg:e:10
+dbt:3:1 J-drts33N8g:e:12
+dbt:3:2 c3YaDqvSDrQ:e:14
+dbt:3:3 GAe5oB742dw:e:5
+dbt:3:4 xuxgxdbCPnY:e:8
+dbt:3:5 3gdE6WcMgTM:t:12 xuxgxdbCPnY:e:8
+aos:1:3 HPJGkroB2Dk:e:0
+aos:1:6 rm13zcLPZfQ:e:0 7ZSn6--8DZM:e:0
+aos:1:7 Uy8hI-Gqjc4:e:0 -ssha1MbPAU:e:0
+aos:3:3 kRR-12dYun0:e:0 XQh2_zV4Dnc:e:0
+aos:3:4 NEEnrLSr0Ao:e:0
+aos:3:5 kaMLB1a7NvQ:e:0
+aos:4:9 ExPMrEanV00:e:6
+cot:0:4 2mH1hehY0x8:e:0 BocfpYSGYNE:e:0
+mbd:1:5 HPJGkroB2Dk:e:0

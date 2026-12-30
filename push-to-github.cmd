@@ -15,7 +15,7 @@ if exist server\vercel.json del /q server\vercel.json
 if exist server\public rmdir /s /q server\public
 if not exist .git git init -b main
 git add -A
-git commit -m "Semora: CAT and Assignments tabs for each subject"
+git commit -m "Semora: tutors and voices, practical videos on topics and questions"
 git remote get-url origin || git remote add origin https://github.com/meiyaz/masters-cse.git
 git push -u origin main
 pause
