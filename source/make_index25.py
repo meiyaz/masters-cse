@@ -279,16 +279,21 @@ const mainNx=()=>semInfo().n>1;const curS=()=>SEM.subjects.filter(s=>!!s.nx===ma
 const restName=()=>mainNx()?'Semester I':NXT.name;
 /* a subject without question papers has nothing for Write work yet */
 const hasQ=s=>s.papers.length>0||BK(s).length>0;const inMode=s=>MODE==='prep'||s.kind==='lab'||hasQ(s);
+/* the CAT and assignment tabs of a subject: every question of those papers on one page */
+const QT={cat:['CAT','CAT questions',/-cat-i+$/],asg:['Assignments','Assignment questions',/-a-i+$/]};
+const qps=(s,t)=>s.papers.filter(p=>QT[t][2].test(p.pid));const qtabs=s=>Object.keys(QT).filter(t=>qps(s,t).length);
+const KIT={};const kit=s=>KIT[s.sid]||(KIT[s.sid]=Object.fromEntries(BK(s).flatMap(x=>x.ks.map((k,i)=>[k,{it:x,i,ks:x.ks}]))));
+const qsItems=(s,t)=>qps(s,t).flatMap(p=>pkeys(p).map(k=>kit(s)[k]||{ks:[k]}));
 const seq=s=>{if(s.kind==='lab')return MODE==='prep'?[[s.sid+'-syllabus','Syllabus'],[s.sid+'-notes','Lab manual']]:[[s.sid+'-notes','Record']];
- if(MODE==='prep'||!hasQ(s)){const e=ese(s);return [[s.sid+'-syllabus','Syllabus'],...s.units.map((u,i)=>[s.sid+'-u'+(i+1),'Unit '+(i+1)+': '+u.title.replace(/&/g,'&amp;')]),...(e?[[e.pid,'Jan 2026 exam paper']]:[]),[s.sid+'-checklist','Checklist']]}
+ if(MODE==='prep'||!hasQ(s)){const e=ese(s);return [[s.sid+'-syllabus','Syllabus'],...s.units.map((u,i)=>[s.sid+'-u'+(i+1),'Unit '+(i+1)+': '+u.title.replace(/&/g,'&amp;')]),...qtabs(s).map(t=>[s.sid+'-'+t,QT[t][1]]),...(e?[[e.pid,'Jan 2026 exam paper']]:[]),[s.sid+'-checklist','Checklist']]}
  return [...wpapers(s).map(p=>[p.pid,p.label]),[s.sid+'-checklist','Checklist']]};
 const subjProg=s=>{if(s.kind==='lab')return pct(tkeys(s));if(MODE==='prep'||!hasQ(s)){const it=BK(s),tk=tkeys(s);const d=it.filter(done).length+tk.filter(k=>store.get(k)).length,n=it.length+tk.length;return [d,n,n?Math.round(100*d/n):0]}return pct(wpapers(s).flatMap(pkeys))};
 const utk=(s,ui)=>s.units[ui].names.map((_,ti)=>`t:${s.sid}:${ui}:${ti}`);const upct=(s,ui)=>{const it=BK(s).filter(x=>x.u===ui),tk=utk(s,ui);const d=it.filter(done).length+tk.filter(k=>store.get(k)).length,n=it.length+tk.length;return [d,n,n?Math.round(100*d/n):0]};
-const pcOf=(s,k)=>{const p=s.papers.find(x=>x.pid===k);const m=k.match(/-u(\\d)$/);if(m){const a=upct(s,+m[1]-1);return a[2]}if(k.endsWith('-notes'))return pct(tkeys(s))[2];if(p)return pct(pkeys(p))[2];return null};
+const pcOf=(s,k)=>{const p=s.papers.find(x=>x.pid===k);const m=k.match(/-u(\\d)$/);if(m){const a=upct(s,+m[1]-1);return a[2]}const w=k.match(/-(cat|asg)$/);if(w)return bpct(qsItems(s,w[1]))[2];if(k.endsWith('-notes'))return pct(tkeys(s))[2];if(p)return pct(pkeys(p))[2];return null};
 const SC={cnm:'#3b82f6',dsa:'#8b5cf6',iot:'#06b6d4',pca:'#ec4899',oose:'#f97316',or:'#10b981',adslab:'#a855f7',nplab:'#0ea5e9',dbt:'#0891b2',aos:'#7c3aed',cot:'#db2777',wpd:'#ea580c',mbd:'#059669',rmi:'#2563eb',aoslab:'#9333ea',wplab:'#0284c7',erw:'#b45309',pdl:'#be185d',rps:'#4d7c0f'};const scs=s=>`--sc:${SC[s.sid]||'#818cf8'}`;
 const ownerOf=h=>SEM.subjects.find(s=>h.startsWith(s.sid+'-'));
 let FLOWNX=null;const mkFlow=()=>{FLOWNX=mainNx();return [...curS(),...restS()].flatMap(s=>seq(s).map(([h,l])=>({h,l,s})))};let FLOW=mkFlow();
-function setMode(m){if(m===MODE)return;MODE=m;LS.set('mode',m);FLOW=mkFlow();const s=ownerOf(cur);if(s&&!seq(s).some(([h])=>h===cur)){location.hash=seq(s)[0][0];return}route(true)}
+function setMode(m){if(m===MODE)return;MODE=m;LS.set('mode',m);FLOW=mkFlow();const s=ownerOf(cur);if(s&&!seq(s).some(([h])=>h===cur)){const w=cur.match(/-(cat|asg)$/),t=qtabs(s).find(t=>qps(s,t).some(p=>p.pid===cur));location.hash=w?qps(s,w[1])[0].pid:t?s.sid+'-'+t:seq(s)[0][0];return}route(true)}
 function modeSw(){return `<div class="modesw" role="radiogroup" aria-label="Study mode">${[['prep','Exam prep'],['write','Write work']].map(([k,l])=>`<button type="button" role="radio" data-mode="${k}" aria-checked="${MODE===k}">${l}</button>`).join('')}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-mode]');if(b)setMode(b.dataset.mode)});
 function drawNav(){$('modesw').innerHTML=modeSw();
@@ -314,7 +319,7 @@ function subjCard(s){const t=tkeys(s),q=qkeys(s),[,,pp]=pct([...t,...q]),[td,tn]
     return `<div class="sc" style="${scs(s)}"><div class="sct"><a href="#${seq(s)[0][0]}"><b>${s.abbr}</b><small>${s.name}</small></a><span class="scp">${pp}%</span></div>
     <div class="track"><i style="width:${pp}%"></i></div>
     <div class="scs"><span>${s.kind==='lab'?'Experiments':'Topics'} <b>${td}/${tn}</b></span>${qn?`<span>Questions <b>${qd}/${qn}</b></span>`:''}</div>
-    <div class="scl">${seq(s).slice(0,6).map(([k,l])=>`<a href="#${k}">${l.replace(/^(Unit [0-9]).*/,'$1').replace(/^Assignment /,'Asg ')}</a>`).join('')}</div></div>`}
+    <div class="scl">${seq(s).filter(([k],i)=>i<6||/-(cat|asg)$/.test(k)).map(([k,l])=>`<a href="#${k}">${l.replace(/^(Unit [0-9]).*/,'$1').replace(/^CAT questions$/,'CAT').replace(/^Assignment questions$/,'Assignments').replace(/^Assignment /,'Asg ')}</a>`).join('')}</div></div>`}
 function home(){setPg(null);
   crumb.textContent=SEM.name+' › Overview';setDl('pdf/All_Papers.pdf','ME_CSE_Sem1_All.pdf','Download everything (PDF)');
   const allT=curS().flatMap(tkeys),allQ=curS().flatMap(qkeys);const [d,n,p]=pct([...allT,...allQ]);
@@ -359,7 +364,22 @@ function checklist(s){if((MODE==='prep'||!hasQ(s))&&s.kind==='theory')return pre
   $('reset').onclick=e=>{const b=e.currentTarget;if(b.dataset.c){[...tkeys(s),...qkeys(s)].forEach(k=>store.set(k,false));route()}else{b.dataset.c='1';b.textContent='Click again to clear all '+s.abbr+' ticks'}};
 }
 const PCACHE={};
-function qblock(pid,q){let doc=PCACHE[pid];if(!doc){doc=document.createElement('div');doc.innerHTML=D.papers[pid];PCACHE[pid]=doc}const h=[...doc.querySelectorAll('h3[data-q]')].find(x=>x.dataset.q===q);if(!h)return '';let o='',n=h.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)&&!n.classList.contains('part')&&!n.classList.contains('pb')){o+=n.outerHTML;n=n.nextElementSibling}return o}
+function pdoc(pid){let doc=PCACHE[pid];if(!doc){doc=document.createElement('div');doc.innerHTML=D.papers[pid];PCACHE[pid]=doc}return doc}
+function qblock(pid,q){const doc=pdoc(pid),h=[...doc.querySelectorAll('h3[data-q]')].find(x=>x.dataset.q===q);if(!h)return '';let o='',n=h.nextElementSibling;while(n&&!/^H[23]$/.test(n.tagName)&&!n.classList.contains('part')&&!n.classList.contains('pb')){o+=n.outerHTML;n=n.nextElementSibling}return o}
+/* all CAT questions, or all assignment questions, of a subject */
+function qsPage(s,t){const ps=qps(s,t),M=kit(s),show=LS.get('qans',false),pick=ps.some(p=>p.pid===qsPick)?qsPick:'';crumb.textContent=`${semOf(s)} › ${s.name} › ${QT[t][1]}`;setDl(null);
+  let h=`<article class="doc w3 un" style="${scs(s)}"><h2>${esc(s.name)}</h2><nav class="uv" aria-label="Questions">${qtabs(s).map(x=>`<a href="#${s.sid}-${x}" ${x===t?'aria-current="page"':''}>${QT[x][0]} <small>${qsItems(s,x).length}</small></a>`).join('')}</nav>
+  <div class="qtools"><div class="seg" role="group" aria-label="Choose the paper">${[['','All'],...ps.map(p=>[p.pid,p.label])].map(([k,l])=>`<button type="button" data-pf="${k}" aria-pressed="${k===pick}">${l.replace(/^Assignment /,'<span class="lw">Assignment </span>')}</button>`).join('')}</div><label class="stl"><input type="checkbox" id="qans" ${show?'checked':''}> Show all answers</label></div>`;
+  ps.forEach(p=>{const doc=pdoc(p.pid);let rows='';doc.querySelectorAll('.part,h3[data-q]').forEach(e=>{if(e.matches('.part')){rows+=`<p class="prt">${esc(e.textContent.replace(/\\s+/g,' ').trim())}</p>`;return}
+      const q=e.dataset.q,k=`q:${p.pid}:${q}`,x=M[k];if(!x)return;const me=x.it.src[x.i],oth=x.it.src.filter((_,i)=>i!==x.i),dn=done(x.it);
+      rows+=`<div class="qa${dn?' done':''}" data-tq="${x.it.u}-${x.it.ti}"><input type="checkbox" data-ks="${x.ks.join('|')}" ${dn?'checked':''} aria-label="Mark as learnt"><details ${show?'open':''}><summary><span class="qt"><span class="qno">${esc(q.replace(/^(A-I+|A[0-9]) /,''))}</span> ${esc(me.t)}</span><span class="qm">${me.m?`<i><b>${me.m} marks</b></i>`:''}<i>Unit ${x.it.u+1}</i>${oth.map(o=>`<i class="lk">Also in ${esc(o.l)}</i>`).join('')}</span></summary><div class="ans">${qblock(p.pid,q)}</div></details></div>`});
+    const n=pkeys(p).map(k=>M[k]).filter(Boolean);h+=`<section class="mg" data-pp="${p.pid}" ${pick&&pick!==p.pid?'hidden':''}><h3 class="mh">${p.label} <small class="cnt">${n.filter(done).length}/${n.length}</small><a class="dlx" href="pdf/${p.pdf}" download="${p.pdf}" data-f="${p.pdf}">⬇ PDF</a></h3>${rows}</section>`});
+  view.innerHTML=h+'</article>'+prevNext();dropRep();setPg({items:qsItems(s,t)},'questions');wrapTables();
+  view.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{qsPick=b.dataset.pf;view.querySelectorAll('[data-pf]').forEach(x=>x.setAttribute('aria-pressed',x===b));view.querySelectorAll('.mg').forEach(g=>g.hidden=!!qsPick&&g.dataset.pp!==qsPick)});
+  $('qans').onchange=e=>{LS.set('qans',e.target.checked);view.querySelectorAll('.mg .qa details').forEach(d=>d.open=e.target.checked)};
+}
+let qsPick='';
+const dropRep=()=>view.querySelectorAll('.ans div').forEach(x=>{const s=x.textContent.split(/\\s+/).join(' ');if(s.length<260&&s.includes('repeated here so this paper is complete'))x.remove()});
 const mkT=x=>x.m?x.m+' marks':'';
 const qaRow=(it,open)=>{const other=it.x?[]:it.src.filter(x=>x.t!==it.t);return `<div class="qa${done(it)?' done':''}" data-ms="${it.x?it.m:it.ms.join(' ')}"><input type="checkbox" data-ks="${it.ks.join('|')}" ${done(it)?'checked':''} aria-label="Mark as learnt"><details ${open?'open':''}><summary><span class="qt">${esc(it.t)}</span><span class="qm">${it.x?`<i class="lk">${it.m} marks · extra practice</i>`:it.src.map(x=>`<i>${esc(x.l)}${x.m?` <b>${x.m}m</b>`:''}</i>`).join('')}</span></summary>${other.length?`<div class="oth"><b>Also asked as</b><ul>${other.map(x=>`<li>${esc(x.t)} <small>${esc(x.l)}${x.m?', '+x.m+' marks':''}</small></li>`).join('')}</ul></div>`:''}<div class="ans">${it.h||qblock(it.pid,it.q)}</div></details></div>`};
 function unitPage(s,ui,qv){if(!hasQ(s))qv=false;const u=s.units[ui],items=BK(s).filter(x=>x.u===ui),base=s.sid+'-u'+(ui+1);
@@ -381,7 +401,7 @@ function unitPage(s,ui,qv){if(!hasQ(s))qv=false;const u=s.units[ui],items=BK(s).
   u.names.forEach((nm,ti)=>{const g=items.filter(x=>x.ti===ti);const al=((s.also||[])[ui]||[])[ti]||[];const alt=al.map(([a,b])=>`<a href="#${s.sid}-u${a+1}q" data-go="tq-${a}-${b}">${esc(s.units[a].names[b])}</a>`).join(', ');
     h+=`<section class="mg" id="tq-${ui}-${ti}"><h3 class="mh">${esc(nm)} <small class="cnt">${g.length?g.filter(done).length+'/'+g.length:''}</small> <a class="small" href="#${base}" data-go="n-${ui}-${ti}">notes</a></h3>${g.map(it=>qaRow(it,!st)).join('')}${alt?`<p class="small alt">Also part of a question under: ${alt}</p>`:g.length?'':'<p class="small alt">Not asked yet in the papers we have.</p>'}</section>`});
   if(ex.length)h+=`<details class="exq"><summary>Extra practice, not from your papers (${ex.length})</summary>${ex.map(it=>qaRow(it,false)).join('')}</details>`;
-  view.innerHTML=h+'</article>'+prevNext();view.querySelectorAll('.ans div').forEach(x=>{const s=x.textContent.split(/\\s+/).join(' ');if(s.length<260&&s.includes('repeated here so this paper is complete'))x.remove()});setPg({items},'questions');wrapTables();
+  view.innerHTML=h+'</article>'+prevNext();dropRep();setPg({items},'questions');wrapTables();
   view.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{const m=b.dataset.mf;view.querySelectorAll('[data-mf]').forEach(x=>x.setAttribute('aria-pressed',x===b));view.querySelectorAll('.mg').forEach(g=>{let k=0;g.querySelectorAll('.qa').forEach(q=>{const on=!m||q.dataset.ms.split(' ').includes(m);q.hidden=!on;k+=on});g.hidden=!!m&&!k})});
   $('selft').onchange=e=>{LS.set('selftest',e.target.checked);view.querySelectorAll('.mg .qa details').forEach(d=>d.open=!e.target.checked)};
 }
@@ -446,7 +466,7 @@ function profile(){setPg(null);setDl(null);crumb.textContent='Profile & settings
   <label>Email<input name="email" type="email" value="${v('email')}" autocomplete="email"></label>
   <label>Faculty advisor<input name="advisor" value="${v('advisor')}"></label>
   <div class="frow"><button class="cont" type="submit">Save profile</button><span id="pfm" class="small"></span></div></form>
-  <h3 class="cat">Study mode</h3><p class="small">Exam prep shows notes and questions unit by unit, with a checklist. Write work shows CAT papers, assignments and lab records. You can also switch at the top of every page. This choice stays on this device only.</p>${modeSw()}<h3 class="cat">Appearance</h3><div class="seg" role="radiogroup" aria-label="Theme">${['auto','light','dark'].map(t=>`<button type="button" role="radio" aria-checked="${th===t}" data-th="${t}">${{auto:'Auto (follow device)',light:'Light',dark:'Dark'}[t]}</button>`).join('')}</div>
+  <h3 class="cat">Study mode</h3><p class="small">Exam prep shows notes and questions unit by unit, all CAT and assignment questions, and a checklist. Write work shows CAT papers, assignments and lab records. You can also switch at the top of every page. This choice stays on this device only.</p>${modeSw()}<h3 class="cat">Appearance</h3><div class="seg" role="radiogroup" aria-label="Theme">${['auto','light','dark'].map(t=>`<button type="button" role="radio" aria-checked="${th===t}" data-th="${t}">${{auto:'Auto (follow device)',light:'Light',dark:'Dark'}[t]}</button>`).join('')}</div>
   <h3 class="cat">Alerts</h3>
   <div class="pform"><label>Remind me before a date<select id="alDays">${[[ '7,3,1,0','7, 3 and 1 day before, and on the day'],['3,1,0','3 and 1 day before, and on the day'],['1,0','1 day before, and on the day'],['0','On the day only']].map(([k,l])=>`<option value="${k}" ${alertCfg().days.join(',')===k?'selected':''}>${l}</option>`).join('')}</select></label>
   <label>Device notifications<button type="button" id="notif" class="ghostb">${notifState()}</button></label></div>
@@ -660,9 +680,9 @@ function route(keep){
   else if(h==='profile')profile();
   else if(h==='dates')dates();
   else if(h==='circulars')circulars();
-  else{const mu=h.match(/^([a-z]+)-u([0-9])(q?)$/);const mn=h.match(/^([a-z]+)-notes$/);if(mn&&subj(mn[1])&&subj(mn[1]).kind==='theory'){const g=/^n-([0-9])-/.exec(pendingGo||'');location.replace('#'+mn[1]+'-u'+(g?+g[1]+1:1));return}if(mu&&subj(mu[1])&&subj(mu[1]).units[+mu[2]-1]){cur=mu[1]+'-u'+mu[2];unitPage(subj(mu[1]),+mu[2]-1,!!mu[3])}else{const m=h.match(/^([a-z]+)-(syllabus|notes|checklist)$/);
+  else{const mu=h.match(/^([a-z]+)-u([0-9])(q?)$/);const mn=h.match(/^([a-z]+)-notes$/);if(mn&&subj(mn[1])&&subj(mn[1]).kind==='theory'){const g=/^n-([0-9])-/.exec(pendingGo||'');location.replace('#'+mn[1]+'-u'+(g?+g[1]+1:1));return}if(mu&&subj(mu[1])&&subj(mu[1]).units[+mu[2]-1]){cur=mu[1]+'-u'+mu[2];unitPage(subj(mu[1]),+mu[2]-1,!!mu[3])}else{const qm=h.match(/^([a-z]+)-(cat|asg)$/);if(qm&&subj(qm[1])&&qps(subj(qm[1]),qm[2]).length)qsPage(subj(qm[1]),qm[2]);else{const m=h.match(/^([a-z]+)-(syllabus|notes|checklist)$/);
     if(m&&subj(m[1])){const S=subj(m[1]);m[2]==='syllabus'?syllabus(S):m[2]==='notes'?notes(S):checklist(S)}
-    else{let f=null;for(const s of SEM.subjects)for(const p of s.papers)if(p.pid===h)f=[s,p];if(f)paper(...f);else{cur='home';home()}}}}
+    else{let f=null;for(const s of SEM.subjects)for(const p of s.papers)if(p.pid===h)f=[s,p];if(f)paper(...f);else{cur='home';home()}}}}}
   if(FLOW.some(f=>f.h===cur))LS.set('last',cur);
   drawNav();
   if(keep)return;
@@ -992,8 +1012,9 @@ a.brand{text-decoration:none}
 .mg{scroll-margin-top:70px}.mh a{font-weight:400;float:right}.alt{margin:6px 2px}
 .qa .qm b{font-weight:600}.oth{font-size:14px;margin:0 0 8px;color:var(--mut)}.oth ul{margin:2px 0 0;padding-left:20px}
 .exq{margin:22px 0 0;border-top:1px solid var(--line)}.exq>summary{font-weight:600}
+.qa .qno{color:light-dark(#04794e,#5fd3a4);white-space:nowrap}.prt{font-size:13px;font-weight:600;color:var(--mut);margin:14px 2px 4px}.mh .dlx{min-height:34px;padding:0 10px;font-size:13px;margin:-4px 0 -4px 8px;background:var(--card)}
 .cl .tpc{font-weight:600;margin-top:10px}.cl .sq{margin-left:26px}
-@media (max-width:640px){.un .topic{padding:2px 10px 10px}.uv a{flex:1;text-align:center;padding:10px 6px}}
+@media (max-width:640px){.qtools .lw{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.qtools .seg button{min-width:48px}.un .topic{padding:2px 10px 10px}.uv a{flex:1;text-align:center;padding:10px 6px}}
 .dlbox{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0 12px;background:var(--card)}.dlbox div,.dlu{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
 .dlx{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid #04AA6D;border-radius:8px;text-decoration:none!important;font-weight:600;font-size:14px;color:inherit!important}
 .ab{font-weight:400;font-style:normal;color:var(--mut)}
