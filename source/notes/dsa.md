@@ -34,7 +34,7 @@ A *program* need not be finite (an operating system runs forever); an *algorithm
 
 **Exam tip.** For 2 marks, define and list the five properties. For 6 or 12 marks, add the insertion-sort-versus-merge-sort calculation and two or three application areas.
 
-@topic Time and space complexity; program performance measurement | c1:Q5 (B); a1:A-I Q3; e:Q1
+@topic Time and space complexity; program performance measurement | c1:Q5 (B); a1:A-I Q3; e:Q1; e2:Q1; e2:Q6 (A)
 **Space complexity.** S(P) = c + Sₚ(instance), where
 
 - c is the *fixed part*: space for code, simple variables, constants; independent of input size.
@@ -61,7 +61,7 @@ The result is expressed as a function of input size n, then simplified to its or
 
 **Exam tip.** Write S(P) = c + Sₚ with a recursive example, the two counting methods, and four or five points on measurement.
 
-@topic Asymptotic analysis and notation | c1:Q2; c1:Q8 (A); a1:A-I Q2; e:Q11 (B)
+@topic Asymptotic analysis and notation | c1:Q2; c1:Q8 (A); a1:A-I Q2; e:Q11 (B); e2:Q11 (A)
 **Why asymptotic.** Exact step counts depend on details; for large n only the fastest-growing term matters. Asymptotic notation describes the growth rate and hides constant factors.
 
 **Definitions** (all for n ≥ n₀, with positive constants c, c₁, c₂):
@@ -143,7 +143,7 @@ ax.axvline(1.5,ls=':',color='gray');ax.set_xticks([1.5]);ax.set_xticklabels(['n�
 
 **Exam tip.** Define the three cases, work linear search fully, mention quicksort's gap, and include a growth table.
 
-@topic Recurrences: substitution and recursion-tree methods | c1:Q6 (A); c1:Q6 (B); c1:Q8 (B); a1:A-I Q4; e:Q6 (A); e:Q6 (B)
+@topic Recurrences: substitution and recursion-tree methods | c1:Q6 (A); c1:Q6 (B); c1:Q8 (B); a1:A-I Q4; e:Q6 (A); e:Q6 (B); e2:Q6 (B); e2:Q11 (B)
 **Where recurrences come from.** A recursive algorithm's time is expressed in terms of its time on smaller inputs, for example merge sort: T(n) = 2T(n/2) + Θ(n), T(1) = Θ(1).
 
 **1. Substitution method** (guess, then prove by induction).
@@ -236,7 +236,7 @@ r0[label="→ c n²",shape=plaintext,style=""];r1[label="→ (3/16) c n²",shape
 **Exam tip.** Define ADT and data structure, give a short table, then two or three examples where changing the data structure changes the complexity.
 
 @unit HEAP STRUCTURES
-@topic Min-max heaps | c1:Q3; c1:Q9 (B); a1:A-I Q5; e:Q12 (A)
+@topic Min-max heaps | c1:Q3; c1:Q9 (B); a1:A-I Q5; e:Q12 (A); e2:Q2; e2:Q12 (A)
 **First, the max heap (binary heap).** A complete binary tree in which every parent is ≥ its children, so the largest key is at the root. In an array the parent of i is ⌊i/2⌋ and the children are 2i and 2i + 1.
 
 - **Insert:** put the key at the end and move it up while it is larger than its parent. O(log n).
@@ -351,7 +351,7 @@ Delete-max is symmetric on the right subtree. All operations follow one root-to-
 
 **Exam tip.** Define s(x) with a small tree labelled with s values, state the leftist property, and trace one meld showing the child swaps.
 
-@topic Binomial heaps | c1:Q7 (A)
+@topic Binomial heaps | c1:Q7 (A); e2:Q7 (A)
 **Binomial tree Bₖ.** Defined recursively: B₀ is a single node; Bₖ is two Bₖ₋₁ trees linked so that one root becomes the leftmost child of the other.
 
 Properties of Bₖ:
@@ -394,7 +394,7 @@ subgraph cluster3{label="B3";style=rounded; d0--d1; d0--d2; d0--d3; d1--d4; d1--
 
 **Exam tip.** Draw B₀–B₃, state the properties, and show union as binary addition with one worked example.
 
-@topic Fibonacci heaps | c1:Q9 (A)
+@topic Fibonacci heaps | c1:Q9 (A); e2:Q12 (B)
 **Purpose.** A priority queue with very cheap amortised operations, giving the best known bounds for Dijkstra's and Prim's algorithms (O(E + V log V)).
 
 **Structure.**
@@ -443,7 +443,7 @@ k[label="dark node = marked",shape=plaintext,style="",fixedsize=false];
 
 **Exam tip.** Draw a small Fibonacci heap, show extract-min with consolidation, and a decrease-key that triggers a cascading cut; give the cost table.
 
-@topic Skew heaps | c1:Q7 (B); e:Q7 (B)
+@topic Skew heaps | c1:Q7 (B); e:Q7 (B); e2:Q7 (B)
 **Idea.** A *self-adjusting* version of the leftist heap: it stores no s-values and keeps no balance condition. Instead, it swaps children unconditionally during every merge, which keeps right paths short on average.
 
 **Merge(A, B)** (min skew heap):
@@ -498,7 +498,7 @@ The lazy binomial heap still keeps every tree binomial, so decrease-key bubbles 
 **Exam tip.** Explain "lazy" (defer consolidation), give the potential argument in two lines and the comparison table.
 
 @unit SEARCH STRUCTURES
-@topic Binary search trees | c2:Q1; a2:A-II Q1; e:Q13 (A)
+@topic Binary search trees | c2:Q1; a2:A-II Q1; e:Q13 (A); e2:Q3
 **Definition.** A binary tree in which, for every node with key k, all keys in the left subtree are < k and all keys in the right subtree are > k. An in-order traversal lists the keys in sorted order.
 
 **Search(x).** Start at the root; if x equals the key, stop; if smaller go left, else go right; reaching null means x is absent. Cost O(h), h = height.
@@ -530,7 +530,7 @@ subgraph cluster_b{label="After deleting 50";style=rounded; A[label="60",fillcol
 
 **Exam tip.** Define, trace insertion of a key sequence, show all three deletion cases with diagrams, and note the O(n) worst case motivating balancing.
 
-@topic AVL trees | c2:Q2; c2:Q5 (A); a2:A-II Q1; e:Q13 (B)
+@topic AVL trees | c2:Q2; c2:Q5 (A); a2:A-II Q1; e:Q13 (B); e2:Q8 (A); e2:Q8 (B); e2:Q13 (A)
 **Definition** (Adelson-Velsky and Landis, 1962). A binary search tree in which, for every node, the heights of the left and right subtrees differ by at most 1. **Balance factor** bf = height(left) − height(right) ∈ {−1, 0, +1}.
 
 **Height bound.** The minimum number of nodes in an AVL tree of height h satisfies N(h) = N(h−1) + N(h−2) + 1 (a Fibonacci-like recurrence), so h < 1.44 log₂(n + 2). Search, insert and delete are therefore O(log n) in the worst case.
@@ -598,7 +598,7 @@ subgraph cluster_c{label="Insert 40, 50: [30 40 50] splits, 40 goes up";style=ro
 
 **Exam tip.** Draw the node types, trace a sequence of 7–10 insertions showing each split, and state the 2-3-4 / red-black correspondence.
 
-@topic Red-black trees | c2:Q6 (A); c2:Q6 (B); a2:A-II Q3
+@topic Red-black trees | c2:Q6 (A); c2:Q6 (B); a2:A-II Q3; e2:Q8 (B); e2:Q13 (B)
 **Definition.** A binary search tree with one extra bit per node (colour) and these properties:
 
 1. Every node is red or black.
@@ -745,7 +745,7 @@ subgraph cluster_b{label="After zig-zag";style=rounded; x2[label="x",fillcolor="
 **Exam tip.** For splay trees, draw the three cases and splay a node in a small tree; for tries, build one for 5–6 words and state the O(L) cost.
 
 @unit GREEDY & DIVIDE AND CONQUER
-@topic Quicksort | c2:Q4; c2:Q7 (A); a2:A-II Q5; e:Q14 (A)
+@topic Quicksort | c2:Q4; c2:Q7 (A); a2:A-II Q5; e:Q14 (A); e2:Q14 (A)
 **Divide and conquer** solves a problem by (1) dividing it into smaller subproblems, (2) conquering them recursively, and (3) combining the results.
 
 **Quicksort** (Hoare, 1960) applies it to sorting:
@@ -809,7 +809,7 @@ Then C₁₁ = P + S − T + V, C₁₂ = R + T, C₂₁ = Q + S, C₂₂ = P + 
 
 **Exam tip.** Write all seven products and four combinations, derive the recurrence, and do one 2 × 2 example with a check.
 
-@topic Convex hull | c2:Q9 (A); e:Q14 (B)
+@topic Convex hull | c2:Q9 (A); e:Q14 (B); e2:Q4; e2:Q9 (B)
 **Problem.** Given n points in the plane, find the smallest convex polygon that contains all of them; its vertices are a subset of the points. Think of a rubber band stretched around nails.
 
 **Orientation test** (used by every method). For points p, q, r compute the cross product
@@ -848,7 +848,7 @@ ax.set_xticks([]);ax.set_yticks([]);ax.spines['left'].set_visible(False);ax.spin
 
 **Exam tip.** Define the hull, give the orientation test, explain QuickHull with a figure, and state the complexities of the other methods.
 
-@topic Tree-vertex splitting | c2:Q9 (A); e:Q9 (A)
+@topic Tree-vertex splitting | c2:Q9 (A); e:Q9 (A); e2:Q9 (A); e2:Q14 (B)
 **Problem (TVSP).** A directed tree T models a signal distribution network (for example, power or data flowing from the root). Each edge (u, v) has weight w(u, v), the loss along it. Placing a **booster** at a node resets the signal to full strength. Given a tolerance δ, place the **minimum number of boosters** so that no node receives a signal with total loss greater than δ. Splitting a vertex means placing a booster there.
 
 **Greedy idea.** Work bottom-up (post-order). For every node u compute d(u), the largest loss from u down to any leaf in its subtree, assuming no booster below:
@@ -956,7 +956,7 @@ Store the choice d(i, j) at each vertex to recover the path.
 
 **Exam tip.** State the principle of optimality, write the forward recurrence, show the cost and d tables for a 5-stage graph and trace the path back.
 
-@topic 0/1 knapsack using dynamic programming | a3:A-III Q3; e:Q5
+@topic 0/1 knapsack using dynamic programming | a3:A-III Q3; e:Q5; e2:Q10 (B)
 **Problem.** n items with weights wᵢ and profits pᵢ; knapsack capacity m. Choose xᵢ ∈ {0, 1} to maximise Σ pᵢxᵢ subject to Σ wᵢxᵢ ≤ m. (Items cannot be broken, so the greedy ratio method that works for the fractional knapsack fails here.)
 
 **Recurrence.** Let V[i, w] be the best profit using items 1 … i with capacity w:
@@ -983,7 +983,7 @@ Answer **7**. Trace back: V[4,5] = V[3,5] so item 4 out; V[3,5] = V[2,5] so item
 
 **Exam tip.** Give the recurrence, fill the table fully, and trace back the chosen items.
 
-@topic Flow shop scheduling | a3:A-III Q4
+@topic Flow shop scheduling | a3:A-III Q4; e2:Q10 (A)
 **Problem.** n jobs must each be processed on m machines in the same order (machine 1, then 2, …, then m). tᵢⱼ is the time of job i on machine j. A machine handles one job at a time. Find the job order that minimises the **makespan** (finish time of the last job on the last machine).
 
 **Two machines: Johnson's rule** (optimal, O(n log n)).
@@ -1009,7 +1009,7 @@ Times: M1 finishes jobs at 3, 7, 12, 19. M2 starts job 1 at 3 → ends 9; job 3 
 
 **Exam tip.** State the problem and Johnson's rule, apply it to 5–6 jobs, and draw a Gantt chart computing the makespan.
 
-@topic 8-queens problem | a3:A-III Q4; e:Q15 (A)
+@topic 8-queens problem | a3:A-III Q4; e:Q15 (A); e2:Q15 (B)
 **Backtracking** builds a solution one component at a time and abandons ("backtracks") a partial solution as soon as it cannot possibly lead to a valid complete one. It searches a **state-space tree** depth first, using a **bounding function** to prune.
 
 **Problem.** Place 8 queens on an 8 × 8 chessboard so that no two attack each other (no two in the same row, column or diagonal). Generalises to n-queens.
@@ -1055,7 +1055,7 @@ ax.set_xlim(0,8);ax.set_ylim(0,8);ax.set_xticks([i+0.5 for i in range(8)]);ax.se
 
 **Exam tip.** Explain backtracking and the state-space tree, give the Place test and algorithm, and draw the pruned tree for 4-queens.
 
-@topic Graph colouring | a3:A-III Q5; e:Q10 (B)
+@topic Graph colouring | a3:A-III Q5; e:Q10 (B); e2:Q5; e2:Q15 (A)
 **Problem (m-colourability).** Given a graph G and m colours, colour the vertices so that no two adjacent vertices share a colour. The smallest such m is the **chromatic number** χ(G). Deciding whether χ(G) ≤ m is NP-complete for m ≥ 3.
 
 **Applications.** Timetable/exam scheduling (courses are vertices, a shared student is an edge, colours are time slots), register allocation in compilers, frequency assignment, map colouring (four colours suffice for planar maps).

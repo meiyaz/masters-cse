@@ -6,10 +6,10 @@ W='/home/claude/work'
 def md2html(md):
     import diag; md=diag.preprocess(md)
     return subprocess.run(['pandoc','-f','markdown+pipe_tables+raw_html-smart','-t','html5'],input=md,capture_output=True,text=True).stdout
-P={'c1':'cat-i','c2':'cat-ii','a1':'a-i','a2':'a-ii','a3':'a-iii','e':'ese'}
+P={'c1':'cat-i','c2':'cat-ii','a1':'a-i','a2':'a-ii','a3':'a-iii','e':'ese','e2':'ese2'}
 # questions that ask for the same thing in different papers (checked by hand)
-SAME={'cnm':'c1:Q8A a1:Q1 e:Q11A|c2:Q5B a2:Q2|c2:Q8B a2:Q4|c2:Q9B a3:Q1|c2:Q7A a2:Q5 e:Q14A|c2:Q8A a2:Q3|c2:Q9A e:Q14B|a3:Q4 e:Q15B|a3:Q5 e:Q10B|a3:Q2 e:Q10A|c1:Q7A a1:Q5',
-'dsa':'c1:Q8A a1:Q2 e:Q11B|c2:Q8A a2:Q4|c2:Q3 e:Q4|c2:Q7A e:Q14A|a3:Q1 e:Q9B',
+SAME={'cnm':'c1:Q8A a1:Q1 e:Q11A e2:Q11A|c2:Q5A e2:Q8A|c2:Q6B e2:Q8B|e:Q12B e2:Q12A|a3:Q3 e2:Q15A|c2:Q5B a2:Q2|c2:Q8B a2:Q4|c2:Q9B a3:Q1|c2:Q7A a2:Q5 e:Q14A|c2:Q8A a2:Q3|c2:Q9A e:Q14B|a3:Q4 e:Q15B|a3:Q5 e:Q10B|a3:Q2 e:Q10A e2:Q10A|c1:Q7A a1:Q5',
+'dsa':'c1:Q8A a1:Q2 e:Q11B e2:Q11A|e:Q6B e2:Q6B|c2:Q5A e2:Q8A|e:Q10B e2:Q15A|c2:Q8A a2:Q4|c2:Q3 e:Q4|c2:Q7A e:Q14A|a3:Q1 e:Q9B',
 'iot':'c1:Q5A e:Q11A|c1:Q8B a1:Q1|c1:Q8A a1:Q2|c1:Q6B e:Q11B|c1:Q7A e:Q7A|c1:Q9A a1:Q4|c2:Q8A a2:Q3|c2:Q8B a2:Q4|c2:Q9A a3:Q2 e:Q9B|c2:Q7A a2:Q5 e:Q14A|c2:Q7B a3:Q1 e:Q14B|a3:Q4 e:Q15B e:Q10B',
 'pca':'c1:Q5A e:Q11A|c1:Q6A a1:Q2|c1:Q7B e:Q7B|a1:Q4 e:Q11B|c2:Q8A e:Q14A|c2:Q5B a2:Q5|c2:Q6A a3:Q1|c2:Q7A a3:Q3|a2:Q3 e:Q13A',
 'oose':'c1:Q8B a1:Q1|c2:Q6A a2:Q1|c2:Q9B a3:Q1',
@@ -21,7 +21,7 @@ def lab(sid,r):
     key=(f'{sid}-{P[k]}',s); assert key in ix,(sid,r,s); return key
 mk=lambda b:int(re.match(r'(\d+)',b['mk']).group(1)) if re.match(r'\d',b['mk']) else 0
 clean=lambda t:re.sub(r'^A\d Q\d+\.\s*','',t).strip()
-short=lambda b:b['plabel'].replace('Semester Exam','Jan 2026 exam')+' '+re.sub(r'^(A-I+|A\d) ','',b['q'])
+short=lambda b:b['plabel'].replace('Semester Exam Dec 2026','Dec 2026 exam').replace('Semester Exam','Jan 2026 exam')+' '+re.sub(r'^(A-I+|A\d) ','',b['q'])
 def newq(sid):
     out=[]
     for i,blk in enumerate(re.split(r'^@@ ',open(f'{W}/bank/{sid}.md').read(),flags=re.M)[1:]):
@@ -67,7 +67,7 @@ jobs=[];e=_h.escape
 mt=lambda x:x['l']+(f" ({x['m']} marks)" if x['m'] else '')
 for sid,items in bank.items():
     s=SUBJ[sid];real=[x for x in items if not x.get('x')]
-    out=f'<h1>{e(s["name"])} ({s["code"]})</h1><p>Questions from CAT, assignments{" and the Jan 2026 semester exam" if any("-ese" in p["pid"] for p in s["papers"]) else ""}, arranged by unit and topic. Similar questions are together.</p>'
+    out=f'<h1>{e(s["name"])} ({s["code"]})</h1><p>Questions from CAT, assignments{" and the semester exams (Jan and Dec 2026)" if any(p["pid"].endswith("-ese2") for p in s["papers"]) else " and the Jan 2026 semester exam" if any("-ese" in p["pid"] for p in s["papers"]) else ""}, arranged by unit and topic. Similar questions are together.</p>'
     for ui,u in enumerate(s['units']):
         out+=f'<h2 class="{"un" if ui else ""}">Unit {ui+1}: {e(u["title"])}</h2>'
         for ti,n in enumerate(u['names']):

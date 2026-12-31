@@ -13,6 +13,7 @@ SUBJ = {
 }
 
 def paper_key(h2):
+    if 'Semester Exam Dec 2026' in h2: return 'ESE2'
     if 'Semester Exam' in h2: return 'ESE'
     if re.search(r'CAT-II', h2): return 'CAT-II'
     if re.search(r'CAT-I\b', h2): return 'CAT-I'
@@ -85,7 +86,7 @@ def get_body(subj, key, qid, qual):
         elif 'second part' in qual: t = '**Main memory performance**' + t.split('**Main memory performance**')[1]
     return q['title'], t
 
-refre = re.compile(r'<b>((?:CAT-I{1,2} )?Q\d+(?: \([AB]\))?(?: \+ Q\d+(?: \([AB]\))?)?)</b>')
+refre = re.compile(r'<b>((?:CAT-I{1,2} |Jan 2026 )?Q\d+(?: \([AB]\))?(?: \+ Q\d+(?: \([AB]\))?)?)</b>')
 
 def expand_ref(p, line):
     inner = re.sub(r'^<div class="ref">|</div>\s*$', '', line)
@@ -94,8 +95,8 @@ def expand_ref(p, line):
         before = inner[pos:m.start()]; after = inner[m.end():m.end() + 20]
         pos = m.end()
         txt = m.group(1)
-        mm = re.match(r'(CAT-I{1,2}) (.*)', txt)
-        if mm: last_paper, rest = mm.group(1), mm.group(2)
+        mm = re.match(r'(CAT-I{1,2}|Jan 2026) (.*)', txt)
+        if mm: last_paper, rest = mm.group(1).replace('Jan 2026', 'ESE'), mm.group(2)
         else: rest = txt
         qual = ''
         q1 = re.search(r'(part [AB]|sections? [\d–\- and]+|first part|second part|DiffServ part) of\s*$', before)
@@ -106,17 +107,17 @@ def expand_ref(p, line):
             parts.append((last_paper, qid, qual))
     if not parts: return line
     out = ['<div class="ref">This part also appears in ' +
-           ', '.join(f'{pp} {q}' for pp, q, _ in parts) + ' - repeated here so this paper is complete.</div>', '']
+           ', '.join(f'{pp} {q}'.replace('ESE', 'Jan 2026 exam') for pp, q, _ in parts) + ' - repeated here so this paper is complete.</div>', '']
     seen = set()
     for pp, qid, qual in parts:
         if (pp, qid, qual) in seen: continue
         seen.add((pp, qid, qual))
         title, body = get_body(p['subj'], pp, qid, qual)
-        out += ([f'#### {title}', ''] if not qual else []) + [body, '']
+        out += ([f'#### {title}', ''] if not qual and not (p['key'] == 'ESE2' and len(parts) == 1) else []) + [body, '']
     return '\n'.join(out)
 
 for p in papers:
-    if p['key'].startswith('A-') or p['key'] == 'ESE':
+    if p['key'].startswith('A-') or p['key'].startswith('ESE'):
         p['md'] = '\n'.join(expand_ref(p, l) if l.startswith('<div class="ref">') else l for l in p['md'].split('\n'))
 
 # ---------- render ----------
@@ -125,7 +126,7 @@ def md2html(md):
     r = subprocess.run(['pandoc', '-f', 'markdown+pipe_tables+raw_html+hard_line_breaks-smart', '-t', 'html5'], input=md.encode(), capture_output=True)
     return r.stdout.decode()
 
-PAPER_LABEL = {'CAT-I': 'CAT-I', 'CAT-II': 'CAT-II', 'A-I': 'Assignment I', 'A-II': 'Assignment II', 'A-III': 'Assignment III', 'ESE': 'Semester Exam'}
+PAPER_LABEL = {'CAT-I': 'CAT-I', 'CAT-II': 'CAT-II', 'A-I': 'Assignment I', 'A-II': 'Assignment II', 'A-III': 'Assignment III', 'ESE': 'Semester Exam', 'ESE2': 'Semester Exam Dec 2026'}
 CSS = open('/home/claude/work/site_style.css').read()
 
 nav = []; sections = []; pdfjobs = []
@@ -135,9 +136,10 @@ for p in papers:
     label = PAPER_LABEL[p['key']]
     # retitle the h2 to a clean, consistent header
     body_md = p['md'].split('\n', 1)[1]
-    head = f"## {sname}{' (' + scode + ')' if scode else ''} - {label}"
+    head = f"## {sname}{' (' + scode + ')' if scode else ''} - {'Semester Exam Jan 2026' if label == 'Semester Exam' else label}"
     h = md2html(head + '\n\n' + body_md)
     import abbr; h = ''.join(abbr.expand(sid, x) for x in re.split(r'(?=<h3)', h))
+    h = re.sub(r'generalised\s+processor\s+sharing;\s+(?=Global\s+Positioning)', '', h)  # one question is about the satellite system
     fname = f"{sabbr}_{label.replace(' ', '_')}.pdf"
     p.update(pid=pid, label=label, html=h, pdf=fname, sname=sname, sabbr=sabbr)
     sections.append(p)

@@ -34,7 +34,7 @@ for k in T:
 for s in B:
     for i,x in enumerate(B[s]):
         if x.get('x'): continue
-        ks=[c for c in C if c[0].split('.')[0]==s and str(i) in c[3].split(',')];tp=f"{x['u']}:{x['ti']}"
+        mine={k[2:] for k in x['ks']};ks=[c for c in C if c[0].split('.')[0]==s and mine&set(c[3].split(';'))];tp=f"{x['u']}:{x['ti']}"
         ks.sort(key=lambda c:tp not in c[2].split(','))
         o=mix([c[0] for c in ks],4)
         if o: Q.setdefault(s,{})[i]=o

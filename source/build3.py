@@ -31,8 +31,8 @@ SUBJ = [
 ]
 from official2 import OFFICIAL2, SUBJ2
 OFFICIAL.update(OFFICIAL2); SUBJ += SUBJ2
-PREF = {'c1': 'cat-i', 'c2': 'cat-ii', 'a1': 'a-i', 'a2': 'a-ii', 'a3': 'a-iii', 'e': 'ese'}
-PLAB = {'cat-i': 'CAT-I', 'cat-ii': 'CAT-II', 'a-i': 'Asg I', 'a-ii': 'Asg II', 'a-iii': 'Asg III', 'ese': 'Jan 2026 exam'}
+PREF = {'c1': 'cat-i', 'c2': 'cat-ii', 'a1': 'a-i', 'a2': 'a-ii', 'a3': 'a-iii', 'e': 'ese', 'e2': 'ese2'}
+PLAB = {'cat-i': 'CAT-I', 'cat-ii': 'CAT-II', 'a-i': 'Asg I', 'a-ii': 'Asg II', 'a-iii': 'Asg III', 'ese': 'Jan 2026 exam', 'ese2': 'Dec 2026 exam'}
 
 def md2html(md):
     import diag; md = diag.preprocess(md)

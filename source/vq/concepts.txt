@@ -1,182 +1,182 @@
 # key | search | topics | questions (bank numbers) | t = also search in Tamil
-cnm.hw|hub switch router modem explained animation|0:0|0|t
-cnm.osi|OSI model explained animation|0:1|1|t
-cnm.tcpip|TCP/IP model explained animation|0:1||
-cnm.fr|frame relay explained DLCI|0:2|2,3,4|
-cnm.frc|frame relay FECN BECN DE congestion|1:4|26,25|
-cnm.atm|ATM asynchronous transfer mode cell VPI VCI explained|0:3|4,5,6,7,8|t
-cnm.aal|ATM service categories CBR VBR ABR UBR AAL adaptation layer|0:4|9,10,5|
-cnm.eth|fast ethernet vs gigabit ethernet speed explained|0:5|11,13|
-cnm.fc|fibre channel SAN explained animation|0:5|12|
-cnm.wlan|how wifi works access point animation 802.11|0:6|14,12|t
-cnm.mm1|M/M/1 queue solved example Little's law|1:0,1:1|15,16,17,18,19,20|t
-cnm.cong|network congestion explained animation|1:2|21,22|
-cnm.leaky|leaky bucket token bucket algorithm animation|1:3|24,25,22|t
-cnm.backp|back pressure choke packet congestion control|1:3|23|
-cnm.win|TCP sliding window flow control animation|2:0|27,28|t
-cnm.slow|TCP congestion control slow start animation|2:1|28|t
-cnm.rto|TCP retransmission timeout RTT estimation Karn's algorithm example|2:2|29,30,31|
-cnm.atmt|ATM traffic management peak cell rate leaky bucket GCRA|2:4|33,34,35,36|
-cnm.abr|ATM ABR flow control RM cells|2:5,2:6|37,38,39|
-cnm.ints|IntServ vs DiffServ QoS explained|3:0|40,41,42,43|
-cnm.wfq|weighted fair queuing example explained|3:1|43,44,45|
-cnm.red|random early detection RED WRED queue explained|3:2|46,47|
-cnm.dscp|DiffServ DSCP per hop behavior expedited forwarding explained|3:3|48,47|
-cnm.rsvp|RSVP protocol path message resv message explained|4:0,4:1|49,50,51,52|
-cnm.mpls|MPLS label switching explained animation|4:2|53|t
-cnm.rtp|RTP RTCP protocol explained wireshark VoIP|4:3|54|
-dsa.algo|what is an algorithm explained real life example animation|0:0|0,1,2|t
-dsa.eff|linear search vs binary search speed visualization|0:3|0,5|
-dsa.tsc|time complexity space complexity explained with code examples|0:1|3,4,5,2|t
-dsa.bigo|big O notation explained visually|0:2|6,7|t
-dsa.wc|best case worst case average case analysis example|0:3|8,7|
-dsa.sub|recurrence relation back substitution method solved example|0:4|9,11,14|t
-dsa.rt|recursion tree method solved example T(n)=3T(n/4)+cn^2|0:4|10,12,13,14|t
+cnm.hw|hub switch router modem explained animation|0:0|cnm-ese:Q1|t
+cnm.osi|OSI model explained animation|0:1|cnm-cat-i:Q8 (A);cnm-ese2:Q11 (A)|t
+cnm.tcpip|TCP/IP model explained animation|0:1|cnm-ese2:Q1|
+cnm.fr|frame relay explained DLCI|0:2|cnm-cat-i:Q2;cnm-ese:Q6 (A);cnm-a-i:A-I Q2;cnm-ese2:Q6 (B)|
+cnm.frc|frame relay FECN BECN DE congestion|1:4|cnm-ese:Q12 (B);cnm-cat-i:Q9 (B);cnm-ese2:Q12 (A)|
+cnm.atm|ATM asynchronous transfer mode cell VPI VCI explained|0:3|cnm-a-i:A-I Q2;cnm-cat-i:Q1;cnm-cat-i:Q5 (A);cnm-cat-i:Q5 (B);cnm-cat-i:Q6 (A);cnm-ese2:Q11 (B)|t
+cnm.aal|ATM service categories CBR VBR ABR UBR AAL adaptation layer|0:4|cnm-ese:Q6 (B);cnm-cat-i:Q8 (B);cnm-cat-i:Q1;cnm-ese2:Q4;cnm-ese2:Q11 (B)|
+cnm.eth|fast ethernet vs gigabit ethernet speed explained|0:5|cnm-cat-i:Q6 (B);cnm-a-i:A-I Q3|
+cnm.fc|fibre channel SAN explained animation|0:5|cnm-cat-i:Q9 (A);cnm-ese2:Q6 (A)|
+cnm.wlan|how wifi works access point animation 802.11|0:6|cnm-ese:Q11 (B);cnm-cat-i:Q9 (A);cnm-ese2:Q2|t
+cnm.mm1|M/M/1 queue solved example Little's law|1:0,1:1|cnm-cat-i:Q4;cnm-cat-i:Q7 (B);cnm-ese:Q7 (B);cnm-a-i:A-I Q4;cnm-ese:Q2;cnm-ese:Q12 (A);cnm-ese2:Q7 (A);cnm-ese2:Q12 (B)|t
+cnm.cong|network congestion explained animation|1:2|cnm-cat-i:Q3;cnm-cat-i:Q7 (A);cnm-ese2:Q3;cnm-ese2:Q7 (B)|
+cnm.leaky|leaky bucket token bucket algorithm animation|1:3|cnm-ese:Q8 (B);cnm-cat-i:Q9 (B);cnm-cat-i:Q7 (A);cnm-ese2:Q7 (B)|t
+cnm.backp|back pressure choke packet congestion control|1:3|cnm-ese:Q7 (A)|
+cnm.win|TCP sliding window flow control animation|2:0|cnm-cat-ii:Q5 (A);cnm-a-ii:A-II Q1;cnm-ese2:Q8 (A)|t
+cnm.slow|TCP congestion control slow start animation|2:1|cnm-a-ii:A-II Q1|t
+cnm.rto|TCP retransmission timeout RTT estimation Karn's algorithm example|2:2|cnm-cat-ii:Q1;cnm-cat-ii:Q5 (B);cnm-ese:Q13 (A);cnm-ese2:Q13 (A)|
+cnm.atmt|ATM traffic management peak cell rate leaky bucket GCRA|2:4|cnm-ese:Q3;cnm-cat-ii:Q6 (A);cnm-cat-ii:Q8 (A);cnm-ese:Q13 (B)|
+cnm.abr|ATM ABR flow control RM cells|2:5,2:6|cnm-cat-ii:Q2;cnm-ese:Q8 (A);cnm-cat-ii:Q8 (B)|
+cnm.ints|IntServ vs DiffServ QoS explained|3:0|cnm-cat-ii:Q3;cnm-ese:Q4;cnm-cat-ii:Q7 (A);cnm-cat-ii:Q7 (B)|
+cnm.wfq|weighted fair queuing example explained|3:1|cnm-cat-ii:Q7 (B);cnm-ese:Q9 (A);cnm-cat-ii:Q9 (A);cnm-ese2:Q14 (A)|
+cnm.red|random early detection RED WRED queue explained|3:2|cnm-cat-ii:Q4;cnm-cat-ii:Q9 (B);cnm-ese2:Q9 (B);cnm-ese2:Q14 (B)|
+cnm.dscp|DiffServ DSCP per hop behavior expedited forwarding explained|3:3|cnm-ese:Q9 (B);cnm-cat-ii:Q9 (B)|
+cnm.rsvp|RSVP protocol path message resv message explained|4:0,4:1|cnm-ese:Q5;cnm-a-iii:A-III Q2;cnm-ese:Q15 (A);cnm-a-iii:A-III Q3;cnm-ese2:Q10 (A);cnm-ese2:Q15 (A)|
+cnm.mpls|MPLS label switching explained animation|4:2|cnm-a-iii:A-III Q4|t
+cnm.rtp|RTP RTCP protocol explained wireshark VoIP|4:3|cnm-a-iii:A-III Q5;cnm-ese2:Q5;cnm-ese2:Q10 (B);cnm-ese2:Q15 (B)|
+dsa.algo|what is an algorithm explained real life example animation|0:0|dsa-cat-i:Q1;dsa-ese:Q11 (A);dsa-a-i:A-I Q1|t
+dsa.eff|linear search vs binary search speed visualization|0:3|dsa-cat-i:Q1;dsa-a-i:A-I Q3|
+dsa.tsc|time complexity space complexity explained with code examples|0:1|dsa-ese:Q1;dsa-cat-i:Q5 (B);dsa-a-i:A-I Q3;dsa-a-i:A-I Q1;dsa-ese2:Q1;dsa-ese2:Q6 (A)|t
+dsa.bigo|big O notation explained visually|0:2|dsa-cat-i:Q2;dsa-cat-i:Q8 (A);dsa-ese2:Q11 (A)|t
+dsa.wc|best case worst case average case analysis example|0:3|dsa-cat-i:Q5 (A);dsa-cat-i:Q8 (A)|
+dsa.sub|recurrence relation back substitution method solved example|0:4|dsa-cat-i:Q6 (A);dsa-ese:Q6 (A);dsa-a-i:A-I Q4|t
+dsa.rt|recursion tree method solved example T(n)=3T(n/4)+cn^2|0:4|dsa-cat-i:Q6 (B);dsa-ese:Q6 (B);dsa-cat-i:Q8 (B);dsa-a-i:A-I Q4;dsa-ese2:Q6 (B);dsa-ese2:Q11 (B)|t
 dsa.ds|data structures explained real life examples animation|0:5||
-dsa.mm|min max heap double ended priority queue insertion deletion example|1:0|15,16,18|
-dsa.mh|max heap insertion deletion heapify animation|1:0|17,18|t
-dsa.deap|deap data structure insertion deletion example|1:1|16,18|
-dsa.lh|leftist heap merge example step by step|1:2|19,20,21,22,18|t
-dsa.bh|binomial heap union insert example animation|1:3|23,18|t
-dsa.fh|fibonacci heap visualized extract min decrease key|1:4|24|
-dsa.sh|skew heap merge example|1:5|25,20|
-dsa.lb|lazy binomial heap|1:6|26,16|
-dsa.bst|binary search tree insertion deletion animation|2:0|27,28,29|t
-dsa.avl|AVL tree rotations insertion example animation|2:1|30,31,32,29|t
-dsa.t23|2-3 tree insertion deletion example|2:2|33,36|
-dsa.t234|2-3-4 tree insertion example|2:2|34,35,36|
-dsa.rb|red black tree insertion example animation|2:3|37,38,34|t
-dsa.bt|B tree insertion deletion order 5 example animation|2:4|39,40,38|t
-dsa.sp|splay tree zig zig zig zag rotation example|2:5|41,42|
-dsa.trie|trie data structure insert search animation|2:5|42|t
-dsa.qs|quick sort step by step visualization example|3:0|43,44,45|t
-dsa.st|strassen matrix multiplication solved example|3:1|46,45|t
-dsa.hull|convex hull divide and conquer merge hull visualization|3:2|47,48|
-dsa.tvs|tree vertex splitting problem greedy example|3:3|49,47|t
-dsa.job|job sequencing with deadlines solved example greedy|3:4|50,51,52|t
-dsa.tape|optimal storage on tapes example greedy|3:5|53,52|t
-dsa.msg|multistage graph dynamic programming solved example|4:0|54,55|t
-dsa.kn|0/1 knapsack dynamic programming table visualization|4:1|56,55|t
-dsa.fs|flow shop scheduling johnson algorithm example|4:2|57|
-dsa.q8|8 queens backtracking visualization|4:3|58,57|t
-dsa.gc|graph coloring backtracking m coloring example|4:4|59,60|t
-dsa.kb|knapsack problem backtracking state space tree example|4:5|61,60|
-iot.m2m|M2M vs IoT difference explained example|0:0,0:2|0,1,4,3|t
-iot.how|how IoT works animation real life examples|0:0,0:1,2:0|1,2,3,23|t
-iot.val|IoT value chain sensor data to business value example|0:3|5,6,8|
-iot.hc|IoT healthcare smart hospital patient monitoring demo|0:3|7|
-iot.city|smart city IoT demo traffic lighting parking|0:4|7,9|
-iot.eco|IoT ecosystem companies platforms devices connectivity explained|0:4,0:5|9,10,11|
-iot.arch|IoT architecture layers explained with example animation|1:0,2:2|12,13,14,33,34|t
-iot.prot|MQTT vs CoAP IoT protocols explained animation|1:1|15,29|t
-iot.gw|IoT gateway explained sensors to cloud demo|1:2|17,18,19|
-iot.lora|LoRaWAN vs wifi vs bluetooth vs zigbee range explained|1:2|16,18|
-iot.xaas|SaaS PaaS IaaS explained simple example animation|1:3|20|t
-iot.an|IoT predictive maintenance data analytics demo|1:3|21,22|
-iot.dom|IoT reference model domain model functional model explained example|2:1|24,25,27,28,30,31|
-iot.com|IoT communication models request response publish subscribe push pull|2:1|26,29|t
-iot.view|IoT system design smart home functional view deployment example|2:2|32,33,34|
-iot.con|IoT device constraints battery power bandwidth challenges explained|2:3|35,36,37|
-iot.viz|IoT sensor data dashboard grafana node-red demo|2:3|38,37|
-iot.soa|service oriented architecture explained with example|3:0|39,40|
-iot.ind|industrial automation PLC SCADA IIoT smart factory animation|3:0|40,41|t
-iot.soc|SOCRADES project device web services enterprise integration demo|3:1|42,43,45|
-iot.opc|OPC UA industrial IoT cloud SCADA explained|3:2|44,45|
-iot.bms|building management system HVAC explained animation|4:0,4:1|46,47,48|
-iot.sb|smart building IoT energy saving demo|4:2|49,50,51|
-pca.perf|CPU performance equation CPI clock rate solved example|0:0,0:2|0,1,3,4|t
-pca.ben|CPU benchmarks explained how performance is measured|0:1|1,0|
-pca.amd|Amdahl's law solved example|0:2|2,3,4|t
-pca.isa|instruction set architecture explained animation|0:3|5,7|
-pca.sag|stack accumulator register memory architecture example code|0:3|6,5|
-pca.pipe|CPU pipelining explained animation|0:4|11,12|t
-pca.haz|pipeline hazards data control structural forwarding stall example|0:4|8,9,10,12|t
-pca.mc|multicycle floating point pipeline operations hazards|0:5|13,11|
-pca.ilp|superscalar processor instruction level parallelism explained|1:0,1:3|14,22|
-pca.ooo|out of order execution explained animation|1:1|15,16,17,14|
-pca.tom|tomasulo algorithm example step by step|1:1|18,17|
-pca.bp|branch prediction 2-bit predictor example explained|1:2|19,20,21|
-pca.rob|reorder buffer hardware speculation example|1:4,2:5|20,31|
-pca.lim|limits of instruction level parallelism power wall explained|1:5|23|
-pca.chip|inside a modern CPU microarchitecture explained intel arm|1:5|24|
-pca.unr|loop unrolling instruction scheduling example|2:0,2:3|25,26,29|
+dsa.mm|min max heap double ended priority queue insertion deletion example|1:0|dsa-cat-i:Q3;dsa-cat-i:Q9 (B);dsa-a-i:A-I Q5|
+dsa.mh|max heap insertion deletion heapify animation|1:0|dsa-ese:Q12 (A);dsa-a-i:A-I Q5;dsa-ese2:Q2;dsa-ese2:Q12 (A)|t
+dsa.deap|deap data structure insertion deletion example|1:1|dsa-cat-i:Q9 (B);dsa-a-i:A-I Q5|
+dsa.lh|leftist heap merge example step by step|1:2|dsa-cat-i:Q4;dsa-cat-i:Q7 (B);dsa-ese:Q7 (A);dsa-ese:Q12 (B);dsa-a-i:A-I Q5|t
+dsa.bh|binomial heap union insert example animation|1:3|dsa-cat-i:Q7 (A);dsa-a-i:A-I Q5;dsa-ese2:Q7 (A)|t
+dsa.fh|fibonacci heap visualized extract min decrease key|1:4|dsa-cat-i:Q9 (A);dsa-ese2:Q12 (B)|
+dsa.sh|skew heap merge example|1:5|dsa-ese:Q7 (B);dsa-cat-i:Q7 (B);dsa-ese2:Q7 (B)|
+dsa.lb|lazy binomial heap|1:6|dsa-ese:Q2;dsa-cat-i:Q9 (B)|
+dsa.bst|binary search tree insertion deletion animation|2:0|dsa-cat-ii:Q1;dsa-ese:Q13 (A);dsa-a-ii:A-II Q1;dsa-ese2:Q3|t
+dsa.avl|AVL tree rotations insertion example animation|2:1|dsa-cat-ii:Q2;dsa-cat-ii:Q5 (A);dsa-ese:Q13 (B);dsa-a-ii:A-II Q1;dsa-ese2:Q8 (A);dsa-ese2:Q8 (B);dsa-ese2:Q13 (A)|t
+dsa.t23|2-3 tree insertion deletion example|2:2|dsa-cat-ii:Q5 (B);dsa-a-ii:A-II Q2;dsa-ese2:Q9 (A)|
+dsa.t234|2-3-4 tree insertion example|2:2|dsa-cat-ii:Q6 (B);dsa-ese:Q8 (A);dsa-a-ii:A-II Q2|
+dsa.rb|red black tree insertion example animation|2:3|dsa-cat-ii:Q6 (A);dsa-a-ii:A-II Q3;dsa-cat-ii:Q6 (B);dsa-ese2:Q8 (B);dsa-ese2:Q13 (B)|t
+dsa.bt|B tree insertion deletion order 5 example animation|2:4|dsa-ese:Q8 (B);dsa-cat-ii:Q8 (B);dsa-a-ii:A-II Q3|t
+dsa.sp|splay tree zig zig zig zag rotation example|2:5|dsa-ese:Q3;dsa-cat-ii:Q8 (A)|
+dsa.trie|trie data structure insert search animation|2:5|dsa-cat-ii:Q8 (A)|t
+dsa.qs|quick sort step by step visualization example|3:0|dsa-cat-ii:Q4;dsa-cat-ii:Q7 (A);dsa-a-ii:A-II Q5;dsa-ese2:Q14 (A)|t
+dsa.st|strassen matrix multiplication solved example|3:1|dsa-cat-ii:Q7 (B);dsa-a-ii:A-II Q5|t
+dsa.hull|convex hull divide and conquer merge hull visualization|3:2|dsa-cat-ii:Q9 (A);dsa-ese:Q14 (B);dsa-ese2:Q4;dsa-ese2:Q9 (B)|
+dsa.tvs|tree vertex splitting problem greedy example|3:3|dsa-ese:Q9 (A);dsa-cat-ii:Q9 (A)|t
+dsa.job|job sequencing with deadlines solved example greedy|3:4|dsa-cat-ii:Q3;dsa-a-iii:A-III Q1;dsa-cat-ii:Q9 (B)|t
+dsa.tape|optimal storage on tapes example greedy|3:5|dsa-a-iii:A-III Q2;dsa-cat-ii:Q9 (B)|t
+dsa.msg|multistage graph dynamic programming solved example|4:0|dsa-ese:Q10 (A);dsa-a-iii:A-III Q3|t
+dsa.kn|0/1 knapsack dynamic programming table visualization|4:1|dsa-ese:Q5;dsa-a-iii:A-III Q3;dsa-ese2:Q10 (B)|t
+dsa.fs|flow shop scheduling johnson algorithm example|4:2|dsa-a-iii:A-III Q4;dsa-ese2:Q10 (A)|
+dsa.q8|8 queens backtracking visualization|4:3|dsa-ese:Q15 (A);dsa-a-iii:A-III Q4;dsa-ese2:Q15 (B)|t
+dsa.gc|graph coloring backtracking m coloring example|4:4|dsa-ese:Q10 (B);dsa-a-iii:A-III Q5;dsa-ese2:Q5;dsa-ese2:Q15 (A)|t
+dsa.kb|knapsack problem backtracking state space tree example|4:5|dsa-ese:Q15 (B);dsa-a-iii:A-III Q5|
+iot.m2m|M2M vs IoT difference explained example|0:0,0:2|iot-cat-i:Q1;iot-cat-i:Q8 (B);iot-cat-i:Q5 (B);iot-ese:Q6 (A)|t
+iot.how|how IoT works animation real life examples|0:0,0:1,2:0|iot-cat-i:Q8 (B);iot-cat-i:Q5 (A);iot-ese:Q6 (A);iot-a-ii:A-II Q1|t
+iot.val|IoT value chain sensor data to business value example|0:3|iot-cat-i:Q2;iot-cat-i:Q6 (A);iot-cat-i:Q8 (A)|
+iot.hc|IoT healthcare smart hospital patient monitoring demo|0:3|iot-ese:Q6 (B)|
+iot.city|smart city IoT demo traffic lighting parking|0:4|iot-ese:Q6 (B);iot-cat-i:Q6 (B)|
+iot.eco|IoT ecosystem companies platforms devices connectivity explained|0:4,0:5|iot-cat-i:Q6 (B);iot-ese:Q1;iot-a-i:A-I Q3|
+iot.arch|IoT architecture layers explained with example animation|1:0,2:2|iot-cat-i:Q3;iot-cat-i:Q7 (A);iot-cat-i:Q9 (A);iot-cat-ii:Q8 (A);iot-ese:Q13 (B)|t
+iot.prot|MQTT vs CoAP IoT protocols explained animation|1:1|iot-a-i:A-I Q5;iot-cat-ii:Q6 (A)|t
+iot.gw|IoT gateway explained sensors to cloud demo|1:2|iot-cat-i:Q7 (B);iot-cat-i:Q9 (B);iot-ese:Q12 (A)|
+iot.lora|LoRaWAN vs wifi vs bluetooth vs zigbee range explained|1:2|iot-ese:Q2;iot-cat-i:Q9 (B)|
+iot.xaas|SaaS PaaS IaaS explained simple example animation|1:3|iot-cat-i:Q4|t
+iot.an|IoT predictive maintenance data analytics demo|1:3|iot-ese:Q7 (B);iot-ese:Q12 (B)|
+iot.dom|IoT reference model domain model functional model explained example|2:1|iot-cat-ii:Q1;iot-cat-ii:Q2;iot-cat-ii:Q5 (A);iot-cat-ii:Q5 (B);iot-ese:Q8 (A);iot-a-ii:A-II Q2|
+iot.com|IoT communication models request response publish subscribe push pull|2:1|iot-ese:Q3;iot-cat-ii:Q6 (A)|t
+iot.view|IoT system design smart home functional view deployment example|2:2|iot-cat-ii:Q6 (B);iot-cat-ii:Q8 (A);iot-ese:Q13 (B)|
+iot.con|IoT device constraints battery power bandwidth challenges explained|2:3|iot-cat-ii:Q3;iot-ese:Q8 (B);iot-cat-ii:Q8 (B)|
+iot.viz|IoT sensor data dashboard grafana node-red demo|2:3|iot-ese:Q13 (A);iot-cat-ii:Q8 (B)|
+iot.soa|service oriented architecture explained with example|3:0|iot-ese:Q4;iot-cat-ii:Q7 (A)|
+iot.ind|industrial automation PLC SCADA IIoT smart factory animation|3:0|iot-cat-ii:Q7 (A);iot-ese:Q9 (A)|t
+iot.soc|SOCRADES project device web services enterprise integration demo|3:1|iot-cat-ii:Q4;iot-cat-ii:Q7 (B);iot-cat-ii:Q9 (B)|
+iot.opc|OPC UA industrial IoT cloud SCADA explained|3:2|iot-cat-ii:Q9 (A);iot-cat-ii:Q9 (B)|
+iot.bms|building management system HVAC explained animation|4:0,4:1|iot-a-iii:A-III Q3;iot-ese:Q5;iot-a-iii:A-III Q4|
+iot.sb|smart building IoT energy saving demo|4:2|iot-ese:Q10 (A);iot-ese:Q15 (A);iot-a-iii:A-III Q5|
+pca.perf|CPU performance equation CPI clock rate solved example|0:0,0:2|pca-a-i:A-I Q1;pca-cat-i:Q5 (B);pca-ese:Q1;pca-cat-i:Q5 (A)|t
+pca.ben|CPU benchmarks explained how performance is measured|0:1|pca-cat-i:Q5 (B);pca-a-i:A-I Q1|
+pca.amd|Amdahl's law solved example|0:2|pca-cat-i:Q2;pca-ese:Q1;pca-cat-i:Q5 (A)|t
+pca.isa|instruction set architecture explained animation|0:3|pca-cat-i:Q6 (A);pca-ese:Q6 (A)|
+pca.sag|stack accumulator register memory architecture example code|0:3|pca-cat-i:Q6 (B);pca-cat-i:Q6 (A)|
+pca.pipe|CPU pipelining explained animation|0:4|pca-cat-i:Q8 (B);pca-a-i:A-I Q3|t
+pca.haz|pipeline hazards data control structural forwarding stall example|0:4|pca-cat-i:Q1;pca-ese:Q6 (B);pca-cat-i:Q8 (A);pca-a-i:A-I Q3|t
+pca.mc|multicycle floating point pipeline operations hazards|0:5|pca-a-i:A-I Q4;pca-cat-i:Q8 (B)|
+pca.ilp|superscalar processor instruction level parallelism explained|1:0,1:3|pca-a-i:A-I Q5;pca-cat-i:Q7 (A)|
+pca.ooo|out of order execution explained animation|1:1|pca-cat-i:Q3;pca-ese:Q2;pca-ese:Q7 (A);pca-a-i:A-I Q5|
+pca.tom|tomasulo algorithm example step by step|1:1|pca-cat-i:Q9 (A);pca-ese:Q7 (A)|
+pca.bp|branch prediction 2-bit predictor example explained|1:2|pca-cat-i:Q4;pca-cat-i:Q9 (B);pca-ese:Q12 (A)|
+pca.rob|reorder buffer hardware speculation example|1:4,2:5|pca-cat-i:Q9 (B);pca-a-ii:A-II Q3|
+pca.lim|limits of instruction level parallelism power wall explained|1:5|pca-cat-i:Q7 (B)|
+pca.chip|inside a modern CPU microarchitecture explained intel arm|1:5|pca-ese:Q12 (B)|
+pca.unr|loop unrolling instruction scheduling example|2:0,2:3|pca-ese:Q13 (B);pca-a-ii:A-II Q1;pca-a-ii:A-II Q2|
 pca.sbp|branch delay slot static branch prediction example|2:1||
-pca.vliw|VLIW processor explained|2:2|27,28,22|
-pca.pred|predicated execution compiler hardware support parallelism|2:4|29,30|
-pca.numa|UMA vs NUMA shared memory explained|3:0|32,33,34|
-pca.mesi|cache coherence MESI protocol example animation|3:1|35,39|
-pca.lock|spinlock test and set atomic instruction explained|3:2|36|
-pca.cons|memory consistency models sequential consistency example|3:3|37,38,39|
-pca.smt|hyperthreading simultaneous multithreading cores vs threads animation|3:4|40,41,42|t
-pca.cmp|multicore processor how it works animation|3:4,3:5|42,43,44,45|
-pca.cache|CPU cache explained L1 L2 L3 animation|4:0|49,47|t
-pca.miss|cache miss compulsory capacity conflict associativity example|4:0|46,47,48|
-pca.hit|cache hit time average memory access time example|4:1|50|
-pca.dram|how DRAM works SRAM vs DRAM animation|4:2|51,52,53,50|
-pca.disk|how SSD and hard disk work animation|4:3|53,54|
-pca.raid|RAID 0 1 5 6 10 explained animation|4:4|54,55,57,58|t
-pca.bus|computer bus address data control explained animation|4:4|56,58|
-pca.io|IOPS throughput latency storage performance explained|4:5|56|
-oose.ooad|object oriented analysis and design worked example|0:0|0,1|
-oose.iter|waterfall vs iterative vs agile explained animation|0:1|4,5|t
-oose.up|rational unified process phases explained|0:1,1:0|2,3,5,11|
-oose.uml|UML diagrams explained with examples|0:2|5,6|t
-oose.dp|design patterns explained with real examples code|0:3|7,8|
-oose.mvc|MVC architecture explained with example animation|0:4|9,28|t
-oose.furps|functional vs non functional requirements examples|1:1|12,13|
-oose.uc|use case diagram tutorial example|1:2,1:4|14,15,16|t
-oose.ucw|how to write a use case step by step example|1:0,1:3|10,16,17|
+pca.vliw|VLIW processor explained|2:2|pca-ese:Q3;pca-ese:Q8 (A);pca-cat-i:Q7 (A)|
+pca.pred|predicated execution compiler hardware support parallelism|2:4|pca-a-ii:A-II Q2;pca-ese:Q8 (B)|
+pca.numa|UMA vs NUMA shared memory explained|3:0|pca-cat-ii:Q1;pca-cat-ii:Q8 (A);pca-a-ii:A-II Q4|
+pca.mesi|cache coherence MESI protocol example animation|3:1|pca-cat-ii:Q5 (A);pca-ese:Q14 (B)|
+pca.lock|spinlock test and set atomic instruction explained|3:2|pca-cat-ii:Q8 (B)|
+pca.cons|memory consistency models sequential consistency example|3:3|pca-cat-ii:Q2;pca-cat-ii:Q5 (B);pca-ese:Q14 (B)|
+pca.smt|hyperthreading simultaneous multithreading cores vs threads animation|3:4|pca-ese:Q4;pca-cat-ii:Q6 (A);pca-cat-ii:Q6 (B)|t
+pca.cmp|multicore processor how it works animation|3:4,3:5|pca-cat-ii:Q6 (B);pca-ese:Q9 (A);pca-ese:Q9 (B);pca-a-iii:A-III Q2|
+pca.cache|CPU cache explained L1 L2 L3 animation|4:0|pca-ese:Q15 (B);pca-cat-ii:Q7 (A)|t
+pca.miss|cache miss compulsory capacity conflict associativity example|4:0|pca-cat-ii:Q3;pca-cat-ii:Q7 (A);pca-ese:Q10 (A)|
+pca.hit|cache hit time average memory access time example|4:1|pca-cat-ii:Q7 (B)|
+pca.dram|how DRAM works SRAM vs DRAM animation|4:2|pca-ese:Q5;pca-ese:Q10 (B);pca-a-iii:A-III Q4;pca-cat-ii:Q7 (B)|
+pca.disk|how SSD and hard disk work animation|4:3|pca-a-iii:A-III Q4;pca-cat-ii:Q9 (A)|
+pca.raid|RAID 0 1 5 6 10 explained animation|4:4|pca-cat-ii:Q9 (A);pca-cat-ii:Q4;pca-ese:Q15 (A);pca-a-iii:A-III Q5|t
+pca.bus|computer bus address data control explained animation|4:4|pca-cat-ii:Q9 (B);pca-a-iii:A-III Q5|
+pca.io|IOPS throughput latency storage performance explained|4:5|pca-cat-ii:Q9 (B)|
+oose.ooad|object oriented analysis and design worked example|0:0|oose-cat-i:Q1;oose-cat-i:Q8 (B)|
+oose.iter|waterfall vs iterative vs agile explained animation|0:1|oose-cat-i:Q5 (B);oose-a-i:A-I Q2|t
+oose.up|rational unified process phases explained|0:1,1:0|oose-cat-i:Q2;oose-cat-i:Q5 (A);oose-a-i:A-I Q2;oose-a-i:A-I Q4|
+oose.uml|UML diagrams explained with examples|0:2|oose-a-i:A-I Q2;oose-cat-i:Q8 (A)|t
+oose.dp|design patterns explained with real examples code|0:3|oose-cat-i:Q6 (B);oose-a-i:A-I Q3|
+oose.mvc|MVC architecture explained with example animation|0:4|oose-cat-i:Q6 (A);oose-cat-ii:Q8 (B)|t
+oose.furps|functional vs non functional requirements examples|1:1|oose-cat-i:Q3;oose-cat-i:Q7 (A)|
+oose.uc|use case diagram tutorial example|1:2,1:4|oose-cat-i:Q4;oose-a-i:A-I Q5;oose-cat-i:Q7 (B)|t
+oose.ucw|how to write a use case step by step example|1:0,1:3|oose-cat-i:Q9 (A);oose-cat-i:Q7 (B);oose-cat-i:Q9 (B)|
 oose.srs|how to write software requirements example|1:5||
-oose.ssd|system sequence diagram example|2:0|18,19|
-oose.dom|domain model class diagram step by step example|2:1|20,21,22,39|
-oose.seq|UML sequence diagram tutorial example|2:2|23,24|t
-oose.comm|UML communication diagram example|2:2|23|
-oose.gr|GRASP principles object oriented design example code|2:3|24,25,26,27|
-oose.cls|UML class diagram tutorial example|2:4|28|t
-oose.pf|GRASP pure fabrication indirection example|3:0|29,30|
-oose.sing|singleton pattern code example|3:1|30,31,32|t
-oose.fac|factory pattern code example|3:2|33|t
-oose.fcd|facade pattern real example code|3:3|34,35|
-oose.obs|observer pattern publish subscribe code example|3:4|35|
-oose.st|UML state machine diagram tutorial example|4:0|36|
-oose.act|UML activity diagram tutorial example|4:0|36|
-oose.cmp|UML component diagram tutorial example|4:1|37|
-oose.dep|UML deployment diagram tutorial example|4:1|37|
-oose.rel|use case include extend generalization example|4:2|38|
-oose.pkg|UML package diagram layered architecture tutorial example|4:3|39|
-or.gm|graphical method linear programming solved example|0:0|0,2,3,4,5,6,8|t
-or.form|linear programming formulation word problem example|0:0|1,7,2,3|t
-or.sf|LPP standard form slack surplus variables example|0:1|9,10,11|
-or.sx|simplex method maximization step by step example|0:2|12,13,14,15|t
+oose.ssd|system sequence diagram example|2:0|oose-cat-ii:Q1;oose-cat-ii:Q6 (A)|
+oose.dom|domain model class diagram step by step example|2:1|oose-cat-ii:Q5 (A);oose-cat-ii:Q5 (B);oose-a-ii:A-II Q2;oose-a-iii:A-III Q5|
+oose.seq|UML sequence diagram tutorial example|2:2|oose-cat-ii:Q6 (B);oose-a-ii:A-II Q3|t
+oose.comm|UML communication diagram example|2:2|oose-cat-ii:Q6 (B)|
+oose.gr|GRASP principles object oriented design example code|2:3|oose-a-ii:A-II Q3;oose-cat-ii:Q2;oose-cat-ii:Q8 (A);oose-a-ii:A-II Q4|
+oose.cls|UML class diagram tutorial example|2:4|oose-cat-ii:Q8 (B)|t
+oose.pf|GRASP pure fabrication indirection example|3:0|oose-cat-ii:Q9 (A);oose-a-ii:A-II Q5|
+oose.sing|singleton pattern code example|3:1|oose-a-ii:A-II Q5;oose-cat-ii:Q3;oose-cat-ii:Q7 (A)|t
+oose.fac|factory pattern code example|3:2|oose-cat-ii:Q7 (B)|t
+oose.fcd|facade pattern real example code|3:3|oose-cat-ii:Q4;oose-cat-ii:Q9 (B)|
+oose.obs|observer pattern publish subscribe code example|3:4|oose-cat-ii:Q9 (B)|
+oose.st|UML state machine diagram tutorial example|4:0|oose-a-iii:A-III Q2|
+oose.act|UML activity diagram tutorial example|4:0|oose-a-iii:A-III Q2|
+oose.cmp|UML component diagram tutorial example|4:1|oose-a-iii:A-III Q3|
+oose.dep|UML deployment diagram tutorial example|4:1|oose-a-iii:A-III Q3|
+oose.rel|use case include extend generalization example|4:2|oose-a-iii:A-III Q4|
+oose.pkg|UML package diagram layered architecture tutorial example|4:3|oose-a-iii:A-III Q5|
+or.gm|graphical method linear programming solved example|0:0|or-cat-i:Q1;or-cat-i:Q5 (A);or-cat-i:Q5 (B);or-cat-i:Q6 (A);or-ese:Q6 (A);or-cat-i:Q8 (A);or-a-i:A1 Q3|t
+or.form|linear programming formulation word problem example|0:0|or-ese:Q1;or-a-i:A1 Q1;or-cat-i:Q5 (A);or-cat-i:Q5 (B)|t
+or.sf|LPP standard form slack surplus variables example|0:1|or-cat-i:Q2;or-cat-i:Q3;or-ese:Q6 (B)|
+or.sx|simplex method maximization step by step example|0:2|or-cat-i:Q6 (B);or-cat-i:Q8 (B);or-ese:Q11 (A);or-a-i:A1 Q4|t
 or.rsx|revised simplex method solved example|0:3||
 or.exc|simplex method degeneracy unbounded infeasible alternative optimum examples|0:4||
 or.du|primal to dual conversion linear programming example|0:5||
-or.dsx|dual simplex method solved example|0:6|16|t
-or.nwc|transportation problem north west corner least cost method example|1:0|17,21,24,27,28|t
-or.unb|unbalanced transportation problem example|1:0|18|
-or.vam|vogel's approximation method solved example|1:0|19,20,22,23,26,24|t
-or.modi|MODI method transportation optimal solution example|1:0|25|t
+or.dsx|dual simplex method solved example|0:6|or-ese:Q11 (B)|t
+or.nwc|transportation problem north west corner least cost method example|1:0|or-cat-i:Q4;or-ese:Q7 (A);or-cat-i:Q9 (B);or-a-i:A1 Q7;or-a-i:A1 Q8|t
+or.unb|unbalanced transportation problem example|1:0|or-ese:Q2|
+or.vam|vogel's approximation method solved example|1:0|or-cat-i:Q7 (A);or-cat-i:Q7 (B);or-ese:Q7 (B);or-cat-i:Q9 (A);or-a-i:A1 Q6;or-cat-i:Q9 (B)|t
+or.modi|MODI method transportation optimal solution example|1:0|or-ese:Q12 (A)|t
 or.tsh|transshipment problem solved example|1:1||
-or.hun|hungarian method assignment problem solved example|1:2|29,30|t
+or.hun|hungarian method assignment problem solved example|1:2|or-ese:Q12 (B);or-a-i:A1 Q10|t
 or.tsp|travelling salesman problem hungarian method solved example|1:3||
 or.dij|dijkstra shortest path algorithm animation example|1:4||t
 or.mst|kruskal prim minimum spanning tree animation|1:5||t
 or.mf|max flow ford fulkerson animation example|1:6||
-or.nt|project network diagram activity event dummy dangling rules|2:0|31,32,33,34|
-or.net|draw activity on arrow network diagram from predecessor table example|2:1|35,36|t
-or.cpm|critical path method ES EF LS LF total float free float example|2:2|37,38,39,40,41|t
-or.pert|PERT expected time variance probability solved example|2:3|42,43,44,45|t
-or.dp|dynamic programming explained visually simple example|3:0,3:3|46,47,48,49|t
-or.stc|stagecoach problem backward recursion dynamic programming operations research|3:1|50,47|
-or.dpl|LPP solved by dynamic programming operations research example|3:1|51,52,53,54|t
-or.dpa|applications of dynamic programming real life example|3:2|55|
-or.sad|game theory saddle point pay-off matrix solved example|4:0|56,57,58|t
-or.mix|2x2 game mixed strategy value of the game solved example|4:1|59|t
-or.odd|3x3 game matrix oddment method solved example|4:1|60,61|
-or.gg|game theory graphical method 2xn mx2 solved example|4:2|62,63|t
-or.domi|dominance property game theory solved example|4:3|64,65|t
-or.j2|johnson's rule n jobs 2 machines sequencing example|4:4|66,67|t
-or.j3|n jobs 3 machines sequencing problem example|4:5|68|t
+or.nt|project network diagram activity event dummy dangling rules|2:0|or-cat-ii:Q1;or-cat-ii:Q2;or-cat-ii:Q3;or-cat-ii:Q5 (A)|
+or.net|draw activity on arrow network diagram from predecessor table example|2:1|or-ese:Q8 (A);or-ese:Q8 (B)|t
+or.cpm|critical path method ES EF LS LF total float free float example|2:2|or-ese:Q3;or-cat-ii:Q6 (A);or-cat-ii:Q6 (B);or-ese:Q13 (A);or-ese:Q13 (B)|t
+or.pert|PERT expected time variance probability solved example|2:3|or-cat-ii:Q5 (B);or-cat-ii:Q8 (A);or-cat-ii:Q8 (B);or-a-ii:A2 Q9|t
+or.dp|dynamic programming explained visually simple example|3:0,3:3|or-cat-ii:Q4;or-ese:Q4;or-cat-ii:Q7 (B);or-cat-ii:Q9 (B)|t
+or.stc|stagecoach problem backward recursion dynamic programming operations research|3:1|or-ese:Q9 (A);or-ese:Q4|
+or.dpl|LPP solved by dynamic programming operations research example|3:1|or-cat-ii:Q9 (A);or-ese:Q14 (A);or-ese:Q14 (B);or-a-ii:A2 Q7|t
+or.dpa|applications of dynamic programming real life example|3:2|or-cat-ii:Q7 (A)|
+or.sad|game theory saddle point pay-off matrix solved example|4:0|or-ese:Q5;or-a-iii:A3 Q1;or-a-iii:A3 Q2|t
+or.mix|2x2 game mixed strategy value of the game solved example|4:1|or-ese:Q10 (A)|t
+or.odd|3x3 game matrix oddment method solved example|4:1|or-a-iii:A3 Q3;or-a-iii:A3 Q5|
+or.gg|game theory graphical method 2xn mx2 solved example|4:2|or-ese:Q15 (A);or-ese:Q15 (B)|t
+or.domi|dominance property game theory solved example|4:3|or-ese:Q10 (B);or-a-iii:A3 Q4|t
+or.j2|johnson's rule n jobs 2 machines sequencing example|4:4|or-a-iii:A3 Q6;or-a-iii:A3 Q7|t
+or.j3|n jobs 3 machines sequencing problem example|4:5|or-a-iii:A3 Q8|t
 or.jg|2 jobs m machines graphical method sequencing example|4:6||
 adslab.1|min heap implementation code insert extract visualization|0:0||
 adslab.2|double ended priority queue deap min max heap implementation|0:1||
@@ -199,3 +199,5 @@ nplab.8|NS2 network simulator tutorial demo|0:7||
 dsa.mt|master theorem solved example||
 oose.ad|adapter pattern code example||
 pca.dir|directory based cache coherence example||
+cnm.gps|GPS three segments animation||cnm-ese2:Q9 (A)|
+dsa.g2b|general tree to binary tree example||dsa-ese2:Q14 (B)|

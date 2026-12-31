@@ -38,7 +38,7 @@
 
 **Exam tip.** Draw the layered model with peer protocols and interfaces, and give the classification table.
 
-@topic OSI and TCP/IP reference models | c1:Q8 (A); a1:A-I Q1; e:Q11 (A)
+@topic OSI and TCP/IP reference models | c1:Q8 (A); a1:A-I Q1; e:Q11 (A); e2:Q1; e2:Q11 (A)
 **OSI reference model** (ISO, 7 layers), from bottom to top:
 
 | Layer | Job | Data unit / examples |
@@ -94,7 +94,7 @@ n[shape=plaintext,style="",label=<<table border="0" cellborder="1" cellspacing="
 
 **Exam tip.** Draw both stacks side by side with layer correspondences, give each OSI layer's function in one line, and add the comparison table.
 
-@topic Frame Relay networks | c1:Q2; a1:A-I Q2; e:Q6 (A)
+@topic Frame Relay networks | c1:Q2; a1:A-I Q2; e:Q6 (A); e2:Q6 (B)
 **What it is.** A WAN packet-switching technology designed for reliable digital links (fibre), replacing X.25. Because modern links rarely corrupt data, Frame Relay **removes hop-by-hop error and flow control**, leaving them to the end systems. This makes switching much faster (originally up to 2 Mbps, later 45 Mbps).
 
 **X.25 versus Frame Relay.**
@@ -149,7 +149,7 @@ sequenceDiagram
 
 **Exam tip.** Give the motivation (remove X.25 overhead), the comparison table, the frame format with each address bit's role, and the DLCI/CIR concepts.
 
-@topic ATM: protocol architecture, logical connections, cell | c1:Q1; c1:Q5 (A); c1:Q5 (B); c1:Q6 (A)
+@topic ATM: protocol architecture, logical connections, cell | c1:Q1; c1:Q5 (A); c1:Q5 (B); c1:Q6 (A); e2:Q11 (B)
 **Asynchronous Transfer Mode (ATM)** is a connection-oriented, cell-switching technology designed for B-ISDN to carry voice, video and data together with guaranteed quality of service. All data is sent in small **fixed-size cells of 53 bytes** (5-byte header + 48-byte payload). Fixed small cells allow fast hardware switching and low, predictable delay (good for voice).
 
 **Protocol architecture** (three planes and three main layers):
@@ -257,7 +257,7 @@ User data (0–65535 bytes){4} | PAD (0–47) | UU (1) | CPI (1) | Length (2) | 
 
 **Exam tip.** Give the category table with parameters (PCR, SCR, MBS, MCR), explain CS and SAR, and compare the AAL types, noting why AAL5 is most widely used.
 
-@topic High-speed LANs: Fast Ethernet, Gigabit Ethernet, Fibre Channel | c1:Q6 (B); c1:Q9 (A); a1:A-I Q3
+@topic High-speed LANs: Fast Ethernet, Gigabit Ethernet, Fibre Channel | c1:Q6 (B); c1:Q9 (A); a1:A-I Q3; e2:Q6 (A)
 **Classic Ethernet (IEEE 802.3).** 10 Mbps, bus or star with hubs, **CSMA/CD** medium access: listen before sending; if the medium is idle, transmit; if a collision is detected, stop, send a jam signal, and retry after a random **binary exponential backoff**. Minimum frame 64 bytes so a collision is detected before transmission ends.
 
 **Fast Ethernet (100BASE-T, IEEE 802.3u, 100 Mbps).**
@@ -292,7 +292,7 @@ FC-0: Physical media and interfaces
 
 **Exam tip.** Compare 10, 100 and 1000 Mbps Ethernet in a table (media, distances, encoding, MAC changes), and describe Fibre Channel's layers and topologies.
 
-@topic Wireless LANs | c1:Q9 (A); e:Q11 (B)
+@topic Wireless LANs | c1:Q9 (A); e:Q11 (B); e2:Q2
 **IEEE 802.11 (Wi-Fi)** standards:
 
 | Standard | Band | Maximum rate |
@@ -342,7 +342,7 @@ rankdir=LR; label="IBSS (ad hoc): no access point";labelloc=b; node[shape=circle
 **Exam tip.** Draw BSS/ESS, explain why CSMA/CD cannot be used, then CSMA/CA with RTS/CTS and the hidden terminal problem, and give a short standards table.
 
 @unit CONGESTION AND TRAFFIC MANAGEMENT
-@topic Queuing analysis and queuing models | c1:Q4; c1:Q7 (B); a1:A-I Q4; e:Q7 (B)
+@topic Queuing analysis and queuing models | c1:Q4; c1:Q7 (B); a1:A-I Q4; e:Q7 (B); e2:Q7 (A); e2:Q12 (B)
 **Why queuing analysis.** Routers, switches and servers hold arriving packets in buffers while they wait to be sent. Queuing theory predicts delay, buffer occupancy and loss from the arrival and service patterns, so networks can be designed without building them first.
 
 **Elements of a queuing system.**
@@ -460,7 +460,7 @@ ax.set_xlabel('Offered load');ax.set_ylabel('Delay');ax.set_xticks([]);ax.set_yt
 
 **Exam tip.** Draw the three throughput-versus-load curves (ideal, controlled, uncontrolled) and the matching delay curves, and explain why throughput falls under heavy load.
 
-@topic Congestion control and traffic management | c1:Q9 (B); e:Q7 (A); e:Q8 (B)
+@topic Congestion control and traffic management | c1:Q9 (B); e:Q7 (A); e:Q8 (B); e2:Q3; e2:Q7 (B)
 **Congestion control** keeps the load below the level where performance falls sharply. **Traffic management** is the broader set of policies that decide how network resources are shared (fairness, quality of service, reservations).
 
 **Congestion control mechanisms** (Stallings):
@@ -498,7 +498,7 @@ in->b; b->out[label=" leak rate r"]; b->of[style=dashed,color="#c53030"];
 
 **Exam tip.** List the four mechanisms with an example of each, then the three traffic management concerns.
 
-@topic Congestion control in packet-switching networks and Frame Relay | c1:Q9 (B); e:Q12 (B)
+@topic Congestion control in packet-switching networks and Frame Relay | c1:Q9 (B); e:Q12 (B); e2:Q12 (A)
 **Packet-switching networks.** Techniques include:
 
 - Sending a control (choke) packet from a congested node to some or all sources.
@@ -544,7 +544,7 @@ ax.set_xlabel('Time interval T');ax.set_ylabel('Bits');ax.set_xticks([]);ax.set_
 **Exam tip.** Explain CIR, Bc, Be and DE with the three regions (normal, DE marked, discarded) on a diagram, then FECN and BECN.
 
 @unit TCP AND ATM CONGESTION CONTROL
-@topic TCP flow control and window management | c2:Q5 (A); a2:A-II Q1
+@topic TCP flow control and window management | c2:Q5 (A); a2:A-II Q1; e2:Q8 (A)
 **Flow control** stops a fast sender from overwhelming a slow receiver.
 
 **TCP's credit (sliding window) scheme.**
@@ -612,7 +612,7 @@ ax.set_xlabel('Transmission round (RTT)');ax.set_ylabel('cwnd (segments)')
 
 **Exam tip.** Define cwnd and ssthresh, explain slow start and congestion avoidance with a graph of cwnd against RTT, and add fast retransmit and recovery.
 
-@topic Retransmission timer, exponential RTO back-off, Karn's algorithm | c2:Q1; c2:Q5 (B); a2:A-II Q2; e:Q13 (A)
+@topic Retransmission timer, exponential RTO back-off, Karn's algorithm | c2:Q1; c2:Q5 (B); a2:A-II Q2; e:Q13 (A); e2:Q13 (A)
 **The problem.** TCP retransmits a segment if it is not acknowledged within the **retransmission timeout (RTO)**. Too short an RTO causes needless retransmissions that add to congestion; too long slows recovery. RTT varies widely and changes over time, so RTO must adapt.
 
 **Simple average.** ARTT(K + 1) = (1/(K + 1)) Σ RTT(i): all samples weigh equally, which reacts slowly to changes.
@@ -654,7 +654,7 @@ sequenceDiagram
 
 **Exam tip.** Give the formulas for SRTT, SDEV and RTO with g and h, explain doubling on timeout, and state Karn's problem and three rules.
 
-@topic Performance of TCP over ATM | c2:Q6 (B)
+@topic Performance of TCP over ATM | c2:Q6 (B); e2:Q8 (B)
 **Context.** Much traffic carried by ATM networks is IP/TCP. TCP segments are carried in AAL5 frames, each split into many 48-byte cells. How the ATM network drops cells has a large effect on TCP throughput.
 
 **TCP over UBR (no ATM congestion control).**
@@ -725,7 +725,7 @@ td[label="Tag (CLP=1)\nor drop",shape=note,fillcolor="#fff5f5",color="#c53030"];
 
 **Exam tip.** Explain why feedback is hard in ATM, list the requirements, give the time-scale framework table, and describe CAC, UPC with GCRA, selective discard and shaping.
 
-@topic ABR traffic management | c2:Q2; c2:Q8 (B); a2:A-II Q4; e:Q8 (A)
+@topic ABR traffic management | c2:Q2; c2:Q8 (B); a2:A-II Q4; e:Q8 (A); e2:Q4; e2:Q13 (B)
 **ABR (available bit rate)** is the only ATM service with **closed-loop, rate-based feedback**. A source is guaranteed a Minimum Cell Rate (MCR) and may send up to a Peak Cell Rate (PCR), adjusting its **Allowed Cell Rate (ACR)** according to feedback from the network.
 
 **Resource management (RM) cells.** The source inserts an RM cell after every Nrm (typically 32) data cells. RM cells travel to the destination, which turns them around back to the source; switches on both paths can modify them.
@@ -841,7 +841,7 @@ r->rdb; rs->tdb; ac->tdb; ma->tdb; in->cl->ps->out; rdb->cl[style=dashed]; tdb->
 
 **Exam tip.** Draw the ISA router block diagram (background and forwarding parts), define flow, explain the three services and the token bucket.
 
-@topic Queuing disciplines: FQ, PS, BRFQ, GPS, WFQ | c2:Q9 (A); e:Q9 (A); e:Q14 (B)
+@topic Queuing disciplines: FQ, PS, BRFQ, GPS, WFQ | c2:Q9 (A); e:Q9 (A); e:Q14 (B); e2:Q9 (A); e2:Q14 (A)
 **FIFO problem.** First-in, first-out treats all packets alike: a greedy flow can take most of the buffer and bandwidth, short urgent packets wait behind long ones, and there is no protection or fairness.
 
 **Fair queuing (FQ, Nagle).** Each flow (or source) gets its **own queue**; the router serves the queues in **round robin**, one packet from each non-empty queue per turn. A greedy flow only lengthens its own queue. Problem: flows with long packets get more bandwidth than flows with short packets.
@@ -882,7 +882,7 @@ rankdir=LR; f1[label="Flow 1 queue"];f2[label="Flow 2 queue"];f3[label="Flow 3 q
 
 **Exam tip.** Explain each discipline in order as a progression, give the BRFQ/WFQ finish-number formula, and finish with the summary table.
 
-@topic Random Early Detection | c2:Q4; c2:Q9 (B); a3:A-III Q1
+@topic Random Early Detection | c2:Q4; c2:Q9 (B); a3:A-III Q1; e2:Q9 (B); e2:Q14 (B)
 **Problem with tail drop.** Routers usually drop packets only when the queue is full. With many TCP flows, a full queue drops packets from all flows at once; they all halve their windows together and then grow together (**global synchronisation**), so the link swings between congestion and under-use. Full queues also add long delays and are biased against bursty traffic.
 
 **RED (Floyd and Jacobson, 1993)** drops packets **early and randomly** as the average queue grows, so TCP sources slow down gradually and at different times.
@@ -982,7 +982,7 @@ ef->q1->s; af->q2->s; be->q3->s; s->l;
 **Exam tip.** Draw a DS domain with edge and core routers, explain the DS field and DSCP, list the conditioning functions, describe EF and AF, and compare with IntServ.
 
 @unit PROTOCOLS FOR QoS SUPPORT
-@topic RSVP: goals, characteristics, data flow | a3:A-III Q2; e:Q5; e:Q10 (A)
+@topic RSVP: goals, characteristics, data flow | a3:A-III Q2; e:Q5; e:Q10 (A); e2:Q10 (A)
 **RSVP (Resource ReSerVation Protocol, RFC 2205)** is the signalling protocol that IntServ uses to set up resource reservations for flows along a path, for both **unicast and multicast**. It is not a routing protocol; it uses the routes that routing protocols compute.
 
 **Design goals.**
@@ -1032,7 +1032,7 @@ sequenceDiagram
 
 **Exam tip.** List the goals and characteristics (especially receiver-initiated and soft state), and explain session, flowspec (Rspec + Tspec) and filter spec.
 
-@topic RSVP operations and protocol mechanisms | a3:A-III Q3; e:Q15 (A)
+@topic RSVP operations and protocol mechanisms | a3:A-III Q3; e:Q15 (A); e2:Q15 (A)
 **Two main message types.**
 
 1. **Path** messages travel **downstream** from each sender toward the receivers along the routes data will take. They carry the sender's Tspec and set up **path state** in each router: the previous hop address, so reservations can later be sent back along exactly the same route.
@@ -1132,7 +1132,7 @@ h1->i; i->l1[label="17"]; l1->l2[label="42"]; l2->e[label="9"]; e->h2;
 
 **Exam tip.** Define LSR, LER, FEC and LSP, describe push, swap and pop with a diagram of an LSP, explain label stacking, and draw the 32-bit label entry.
 
-@topic RTP: architecture, data transfer protocol, RTCP | a3:A-III Q5; e:Q10 (B)
+@topic RTP: architecture, data transfer protocol, RTCP | a3:A-III Q5; e:Q10 (B); e2:Q5; e2:Q10 (B); e2:Q15 (B)
 **Real-time Transport Protocol (RTP, RFC 3550)** carries real-time media (audio, video) over IP networks, usually on top of **UDP**. TCP is unsuitable because retransmissions arrive too late to be useful and its congestion control can stall the stream. RTP does not guarantee delivery or QoS; it gives applications the information they need (timing, ordering, source identity) to play media properly.
 
 **Architecture concepts.**
